@@ -74,43 +74,6 @@ fn _uses_expr(node, into)
   match node
   when {tag: "var", name: name}
     into[name] = true
-  when {tag: "int"}
-    return nil
-  when {tag: "float"}
-    return nil
-  when {tag: "string"}
-    return nil
-  when {tag: "bool"}
-    return nil
-  when {tag: "nil"}
-    return nil
-  when {tag: "binop", left: l, right: r}
-    _uses_expr(l, into)
-    _uses_expr(r, into)
-  when {tag: "unop", expr: e}
-    _uses_expr(e, into)
-  when {tag: "dot", object: o}
-    _uses_expr(o, into)
-  when {tag: "index", object: o, key: k}
-    _uses_expr(o, into)
-    _uses_expr(k, into)
-  when {tag: "call", func: func, args: args}
-    _uses_expr(func, into)
-    for a in args
-      _uses_expr(a, into)
-    end
-  when {tag: "table", entries: entries}
-    for e in entries
-      _uses_expr(e.value, into)
-    end
-  when {tag: "array", elements: elements}
-    for e in elements
-      _uses_expr(e, into)
-    end
-  when {tag: "interp", parts: parts}
-    for p in parts
-      _uses_expr(p, into)
-    end
   when {tag: "anon_fn"}
     lset_union_into(into, closure_free(node, {}))
   else
@@ -246,10 +209,6 @@ fn _transfer_stmt(s, live_out, ctx)
     return set_union(ctx.cont, {})
   when {tag: "fn_def"}
     return set_union(live_out, {})
-  when {tag: "call"}
-    let live_in = set_union(live_out, {})
-    _uses_expr(s, live_in)
-    return live_in
   else
     let live_in = set_union(live_out, {})
     _uses_expr(s, live_in)

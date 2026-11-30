@@ -1,7 +1,8 @@
 # Constant folding of literal binops/unops, matching gem_ops.c: division by zero and cross-type ordering
 # stay for the runtime to raise; == and != fold across types (gem_val_eq is false there).
 
-load "./ast" (make_int, make_float, make_string, make_bool, make_nil_node)
+load "./ast" (make_int, make_float, make_string, make_bool)
+load "./cgutil" (map_children)
 
 fn is_node(n, tag)
   type(n) == "table" and n.tag == tag
@@ -118,116 +119,11 @@ fn try_fold_unop(node)
   node
 end
 
-fn fold_arms(arms)
-  for w in arms
-    w.value = fold(w.value)
-    fold_stmts(w.bindings)
-    fold_stmts(w.body)
-  end
-end
-
-fn fold_stmts(stmts)
-  if stmts == nil then return end
-  for i = 0, len(stmts)
-    stmts[i] = fold(stmts[i])
-  end
-end
-
 fn fold(node)
-  if node == nil then return nil end
-  if type(node) != "table" then return node end
-  if node.tag == nil then return node end
-
-  match node
-  when {tag: "binop"}
-    node.left = fold(node.left)
-    node.right = fold(node.right)
-    return try_fold_binop(node)
-  when {tag: "unop"}
-    node.expr = fold(node.expr)
-    return try_fold_unop(node)
-  when {tag: "call"}
-    node.func = fold(node.func)
-    let args = node.args
-    for i = 0, len(args)
-      args[i] = fold(args[i])
-    end
-  when {tag: "dot"}
-    node.object = fold(node.object)
-  when {tag: "index"}
-    node.object = fold(node.object)
-    node.key = fold(node.key)
-  when {tag: "anon_fn"}
-    fold_stmts(node.body)
-    if node.defaults != nil
-      for i = 0, len(node.defaults)
-        if node.defaults[i] != nil
-          node.defaults[i] = fold(node.defaults[i])
-        end
-      end
-    end
-  when {tag: "table"}
-    for e in node.entries
-      e.value = fold(e.value)
-      if type(e.key) == "table" and e.key.tag != nil
-        e.key = fold(e.key)
-      end
-    end
-  when {tag: "array"}
-    let elems = node.elements
-    for i = 0, len(elems)
-      elems[i] = fold(elems[i])
-    end
-  when {tag: "interp"}
-    let parts = node.parts
-    for i = 0, len(parts)
-      parts[i] = fold(parts[i])
-    end
-  when {tag: "let"}
-    node.value = fold(node.value)
-  when {tag: "assign"}
-    node.value = fold(node.value)
-  when {tag: "dot_assign"}
-    node.object = fold(node.object)
-    node.value = fold(node.value)
-  when {tag: "index_assign"}
-    node.object = fold(node.object)
-    node.key = fold(node.key)
-    node.value = fold(node.value)
-  when {tag: "fn_def"}
-    fold_stmts(node.body)
-    if node.defaults != nil
-      for i = 0, len(node.defaults)
-        if node.defaults[i] != nil
-          node.defaults[i] = fold(node.defaults[i])
-        end
-      end
-    end
-  when {tag: "if"}
-    node.cond = fold(node.cond)
-    fold_stmts(node.then)
-    if node.else != nil then fold_stmts(node.else) end
-  when {tag: "while"}
-    node.cond = fold(node.cond)
-    fold_stmts(node.body)
-  when {tag: "match"}
-    node.target = fold(node.target)
-    fold_arms(node.whens)
-    if node.else != nil then fold_stmts(node.else) end
-  when {tag: "receive_match"}
-    fold_arms(node.arms)
-    if node.after_ms != nil then node.after_ms = fold(node.after_ms) end
-    if node.after_body != nil then fold_stmts(node.after_body) end
-  when {tag: "return"}
-    if node.value != nil then node.value = fold(node.value) end
-  when {tag: "block"}
-    fold_stmts(node.stmts)
-  when {tag: "program"}
-    fold_stmts(node.stmts)
-  else
-    nil
-  end
-
+  if type(node) != "table" or node.tag == nil then return node end
+  map_children(node, fold)
+  if node.tag == "binop" then return try_fold_binop(node) end
+  if node.tag == "unop" then return try_fold_unop(node) end
   node
 end
 

@@ -3,7 +3,7 @@
 #   if/match/receive as value -> moved into statements before it, value in a temp
 #   match_arm + patterns     -> when_clause {value, bindings, body}, in match whens and receive arms
 
-load "./cgutil" (each_child)
+load "./cgutil" (each_child, map_children, any_child)
 load "./ast" (make_program, make_int, make_float, make_string, make_bool, make_nil_node, make_var, make_binop, make_unop, make_call, make_dot, make_index, make_anon_fn, make_table, make_table_entry, make_array, make_interp, make_let, make_assign, make_dot_assign, make_index_assign, make_fn_def, make_if, make_while, make_match, make_when, make_receive_match, make_return, make_break, make_continue, make_export, make_extern_fn, make_extern_param, make_extern_include, make_error_expr, make_error_stmt)
 
 fn lower(ast)
@@ -59,65 +59,8 @@ fn lower_node(node, state)
     node.stmts = lower_stmts(node.stmts, state)
     return node
   end
-  if tag == "binop"
-    node.left = lower_node(node.left, state)
-    node.right = lower_node(node.right, state)
-    return node
-  end
-  if tag == "unop"
-    node.expr = lower_node(node.expr, state)
-    return node
-  end
-  if tag == "call"
-    node.func = lower_node(node.func, state)
-    node.args = lower_nodes(node.args, state)
-    return node
-  end
-  if tag == "dot"
-    node.object = lower_node(node.object, state)
-    return node
-  end
-  if tag == "index"
-    node.object = lower_node(node.object, state)
-    node.key = lower_node(node.key, state)
-    return node
-  end
   if tag == "anon_fn" or tag == "fn_def"
     return lower_fn(node, state)
-  end
-  if tag == "table"
-    for e in node.entries
-      e.key = lower_node(e.key, state)
-      e.value = lower_node(e.value, state)
-    end
-    return node
-  end
-  if tag == "array"
-    node.elements = lower_nodes(node.elements, state)
-    return node
-  end
-  if tag == "interp"
-    node.parts = lower_nodes(node.parts, state)
-    return node
-  end
-  if tag == "let"
-    node.value = lower_node(node.value, state)
-    return node
-  end
-  if tag == "assign"
-    node.value = lower_node(node.value, state)
-    return node
-  end
-  if tag == "dot_assign"
-    node.object = lower_node(node.object, state)
-    node.value = lower_node(node.value, state)
-    return node
-  end
-  if tag == "index_assign"
-    node.object = lower_node(node.object, state)
-    node.key = lower_node(node.key, state)
-    node.value = lower_node(node.value, state)
-    return node
   end
   if tag == "if"
     node.cond = lower_node(node.cond, state)
@@ -132,16 +75,11 @@ fn lower_node(node, state)
     node.body = lower_stmts(node.body, state)
     return node
   end
-  if tag == "return"
-    node.value = lower_node(node.value, state)
-    return node
-  end
   if tag == "block"
     node.stmts = lower_stmts(node.stmts, state)
     return node
   end
-
-  node
+  map_children(node, fn(c) lower_node(c, state) end)
 end
 
 fn lower_nodes(nodes, state)
@@ -384,50 +322,10 @@ end
 
 # does evaluating `e` run a block-as-value? (not counting fn literal bodies)
 fn contains_block(e)
-  if type(e) != "table" or e.tag == nil
+  if type(e) != "table" or e.tag == nil or e.tag == "anon_fn"
     return false
   end
-  if is_block_value(e)
-    return true
-  end
-  let tag = e.tag
-  if tag == "binop"
-    return contains_block(e.left) or contains_block(e.right)
-  elif tag == "unop"
-    return contains_block(e.expr)
-  elif tag == "dot"
-    return contains_block(e.object)
-  elif tag == "index"
-    return contains_block(e.object) or contains_block(e.key)
-  elif tag == "call"
-    if contains_block(e.func)
-      return true
-    end
-    for a in e.args
-      if contains_block(a)
-        return true
-      end
-    end
-  elif tag == "table"
-    for en in e.entries
-      if contains_block(en.value)
-        return true
-      end
-    end
-  elif tag == "array"
-    for x in e.elements
-      if contains_block(x)
-        return true
-      end
-    end
-  elif tag == "interp"
-    for x in e.parts
-      if contains_block(x)
-        return true
-      end
-    end
-  end
-  false
+  is_block_value(e) or any_child(e, contains_block)
 end
 
 # scan() fills, before lowering:

@@ -5,7 +5,7 @@ load "std/string"
 load "./parser" (parse_source, collect_pattern_names)
 load "./lower" (tag_file)
 load "./ast" (make_program, make_let, make_nil_node, make_var, make_table, make_table_entry)
-load "./cgutil" (is_node)
+load "./cgutil" (is_node, each_child)
 load "./loader" (resolve_load_path, load_target_problem)
 load "./builtins" (BUILTIN_FNS)
 load "./lexer" (build_keyword_set, normalize_newlines)
@@ -274,28 +274,6 @@ fn rename_node(node, rmap, shadowed)
     if has_key(rmap, name) and not has_key(shadowed, name)
       node.name = rmap[name]
     end
-  when {tag: "call", func: func, args: args}
-    rename_node(func, rmap, shadowed)
-    for a in args
-      rename_node(a, rmap, shadowed)
-    end
-  when {tag: "binop", left: left, right: right}
-    rename_node(left, rmap, shadowed)
-    rename_node(right, rmap, shadowed)
-  when {tag: "unop", expr: expr}
-    rename_node(expr, rmap, shadowed)
-  when {tag: "dot", object: object}
-    rename_node(object, rmap, shadowed)
-  when {tag: "index", object: object, key: key}
-    rename_node(object, rmap, shadowed)
-    rename_node(key, rmap, shadowed)
-  when {tag: "dot_assign", object: object, value: value}
-    rename_node(object, rmap, shadowed)
-    rename_node(value, rmap, shadowed)
-  when {tag: "index_assign", object: object, key: key, value: value}
-    rename_node(object, rmap, shadowed)
-    rename_node(key, rmap, shadowed)
-    rename_node(value, rmap, shadowed)
   when {tag: "if", cond: cond}
     rename_node(cond, rmap, shadowed)
     rename_stmts(node.then, rmap, shadowed)
@@ -346,26 +324,10 @@ fn rename_node(node, rmap, shadowed)
     let inner = copy_set(shadowed)
     inner[node.var_name] = true
     rename_stmts(body, rmap, inner)
-  when {tag: "return", value: value}
-    if value != nil
-      rename_node(value, rmap, shadowed)
-    end
-  when {tag: "table", entries: entries}
-    for e in entries
-      rename_node(e.value, rmap, shadowed)
-    end
-  when {tag: "array", elements: elements}
-    for e in elements
-      rename_node(e, rmap, shadowed)
-    end
-  when {tag: "interp", parts: parts}
-    for p in parts
-      rename_node(p, rmap, shadowed)
-    end
   when {tag: "block", stmts: stmts}
     rename_stmts(stmts, rmap, shadowed)
   else
-    nil
+    each_child(node, fn(c) rename_node(c, rmap, shadowed) end)
   end
 end
 

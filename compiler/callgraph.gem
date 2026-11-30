@@ -318,17 +318,6 @@ fn build_call_graph(fn_defs, top_stmts, builtin_names = {}, extern_names = [])
       return nil
     end
 
-    if node.tag == "binop"
-      collect_calls(node.left, false, caller_id)
-      collect_calls(node.right, false, caller_id)
-      return nil
-    end
-
-    if node.tag == "unop"
-      collect_calls(node.expr, false, caller_id)
-      return nil
-    end
-
     if node.tag == "dot"
       # `mod.f` as a value: only `f` escapes, not the whole namespace.
       if is_node(node.object, "var") and module_dot_to_fn[node.object.name] != nil
@@ -356,41 +345,7 @@ fn build_call_graph(fn_defs, top_stmts, builtin_names = {}, extern_names = [])
       return nil
     end
 
-    if node.tag == "index"
-      collect_calls(node.object, false, caller_id)
-      collect_calls(node.key, false, caller_id)
-      return nil
-    end
-
-    if node.tag == "table"
-      if node.entries != nil
-        for e in node.entries
-          collect_calls(e.key, false, caller_id)
-          collect_calls(e.value, false, caller_id)
-        end
-      end
-      return nil
-    end
-
-    if node.tag == "array"
-      if node.elements != nil
-        for el in node.elements
-          collect_calls(el, false, caller_id)
-        end
-      end
-      return nil
-    end
-
-    if node.tag == "interp"
-      if node.parts != nil
-        for p in node.parts
-          collect_calls(p, false, caller_id)
-        end
-      end
-      return nil
-    end
-
-    nil
+    each_child(node, fn(c) collect_calls(c, false, caller_id) end)
   end
 
   collect_calls_in_body = fn(stmts, is_tail_pos, caller_id)

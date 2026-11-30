@@ -176,6 +176,20 @@ fn each_child(node, f)
   nil
 end
 
+# each_child that puts f(child) in the child's place
+fn map_children(node, f)
+  for k, v in node
+    if type(v) == "table" and k != "liveness_result"
+      if v.tag != nil
+        node[k] = f(v)
+      else
+        map_children(v, f)
+      end
+    end
+  end
+  node
+end
+
 # each_child that stops at the first child for which f returns true
 fn any_child(node, f)
   for k, v in node
@@ -325,4 +339,4 @@ fn with_name(set, name)
   out
 end
 
-export escape_c_string, pad_for, c_int_literal, format_float, set_add, set_contains, set_union, set_intersect, sorted_array_to_set, find_closest_export, is_node, each_child, any_child, arm_stmts, fn_stmts, walk_scoped, walk_scoped_fn, walk_scoped_node, add_stmt_lets
+export escape_c_string, pad_for, c_int_literal, format_float, set_add, set_contains, set_union, set_intersect, sorted_array_to_set, find_closest_export, is_node, each_child, map_children, any_child, arm_stmts, fn_stmts, walk_scoped, walk_scoped_fn, walk_scoped_node, add_stmt_lets
