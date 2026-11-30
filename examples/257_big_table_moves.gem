@@ -1,0 +1,109 @@
+# fresh strings stored into tables of 300+ entries made before the loop, some then moved by a builtin across
+# a 16-slot boundary, and a table that grows past 256 entries inside it
+
+fn fill(n)
+  let t = []
+  for i = 0, n
+    push(t, i)
+  end
+  return t
+end
+
+fn keyed(prefix, n)
+  let t = {}
+  for i = 0, n
+    t["{prefix}{i}"] = i
+  end
+  return t
+end
+
+fn sparse(n)
+  let t = {}
+  for i = 0, n
+    t[1000 + i] = i
+  end
+  return t
+end
+
+fn desc(a, b)
+  if a < b
+    return 1
+  elif a > b
+    return -1
+  end
+  return 0
+end
+
+let ins = fill(300)
+let rem = fill(300)
+let srt = []
+for i = 0, 300
+  push(srt, "a" + to_string(1000 + i))
+end
+let srt_cmp = []
+for i = 0, 300
+  push(srt_cmp, "a" + to_string(1000 + i))
+end
+let del = keyed("d", 300)
+let named = keyed("n", 300)
+let ints = fill(300)
+let neg = fill(300)
+let spr = sparse(300)
+let app = fill(300)
+let grown = []
+
+let j = 0
+while j < 300
+  # slot 15 to 16: the next card
+  ins[15] = "f{j}"
+  insert(ins, 0, -1)
+  # slot 16 to 15: the card before
+  rem[16] = "f{j}"
+  remove_at(rem, 0)
+  push(rem, -1)
+  # slot 0 to later in the table
+  srt[0] = "z{j}"
+  sort(srt)
+  srt_cmp[len(srt_cmp) - 1] = "b{j}"
+  sort(srt_cmp, desc)
+  # the last entry into the deleted key's slot
+  del["x{j}"] = "f{j}"
+  delete(del, "d{j}")
+  named["n{(j * 37) % 300}"] = "f{j}"
+  ints[(j * 53) % 300] = "f{j}"
+  neg[-1 - (j * 11) % 300] = "f{j}"
+  spr[1000 + (j * 29) % 300] = "f{j}"
+  spr[5000 + j] = "f{j}"
+  app[len(app)] = "f{j}"
+  push(grown, "f{j}")
+  j += 1
+end
+
+fn check(name, t)
+  let fresh = 0
+  let bad = 0
+  for k, v in t
+    if type(v) == "string" and len(v) > 1 and (substr(v, 0, 1) == "f" or substr(v, 0, 1) == "z" or substr(v, 0, 1) == "b")
+      let n = to_int(substr(v, 1), -1)
+      if n < 0 or substr(v, 0, 1) + to_string(n) != v
+        bad += 1
+      else
+        fresh += 1
+      end
+    end
+  end
+  print(name, len(t), fresh, bad)
+end
+
+check("insert", ins)
+check("remove_at", rem)
+check("sort", srt)
+check("sort with a comparator", srt_cmp)
+check("delete", del)
+check("string key", named)
+check("int key", ints)
+check("negative index", neg)
+check("sparse key", spr)
+check("append by index", app)
+check("grown", grown)
+print(ins[16], rem[15], srt[len(srt) - 1], srt_cmp[0], del["x299"], grown[299])

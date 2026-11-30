@@ -283,8 +283,10 @@ static GemVal gem_copy_shallow(GemVal val, GemCopyMap *map) {
             gem_copy_map_add(map, t, nt);
             nt->len = t->len;
             nt->cap = t->cap;
+            /* new, so no live point needs a stamp for its slots yet */
+            nt->has_cards = !map->use_malloc && t->cap >= GEM_CARDS_MIN_CAP;
             nt->keys = (GemVal *)gem_copy_alloc(map, sizeof(GemVal) * t->cap);
-            nt->vals = (GemVal *)gem_copy_alloc(map, sizeof(GemVal) * t->cap);
+            nt->vals = (GemVal *)gem_copy_alloc(map, gem_table_vals_bytes(t->cap, nt->has_cards));
             nt->str_index = NULL;
             nt->nstr = t->nstr;
             nt->shape_id = gem_shape_counter++;
@@ -584,7 +586,8 @@ void gem_pin_free_all(GemProcess *proc) {
    - the resetting frame's locals: codegen roots everything live at the back-edge.
    - callers: a newer value only reaches them by return (after the loop) or by a store into an older object.
    - older tables, buffers, pinned boxes, mailbox nodes: found via the write barrier's remembered log
-     (gem_table_written), the arena's buffer list, the pin-set and the mailbox, and fixed up in place.
+     (gem_table_written; for a table with cards, only the slots of cards stamped since the point), the
+     arena's buffer list, the pin-set and the mailbox, and fixed up in place.
      Arena envs and capture boxes are write-once and strings immutable, so older ones can't point in.
    - module slots, the mailbox: walked here.
    - other processes: never. spawn and send deep-copy, and a copied-in pinned box becomes ours (gem_copy_new_box).
@@ -943,20 +946,27 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
         scanned += sizeof(GemRemEntry);
         if (gem_region_contains(&region, t) || t->rem_flag) continue;
         t->rem_flag = 1;
-        size_t arr = sizeof(GemVal) * (size_t)t->cap;
-        scanned += 2 * arr;
         if (gem_region_contains(&region, t->keys)) {
-            GemVal *nk = (GemVal *)gem_arena_alloc(arena, arr);
+            GemVal *nk = (GemVal *)gem_arena_alloc(arena, sizeof(GemVal) * (size_t)t->cap);
             memcpy(nk, t->keys, sizeof(GemVal) * (size_t)t->len);
             t->keys = nk;
         }
         if (gem_region_contains(&region, t->vals)) {
-            GemVal *nv = (GemVal *)gem_arena_alloc(arena, arr);
+            GemVal *nv = (GemVal *)gem_arena_alloc(arena, gem_table_vals_bytes(t->cap, t->has_cards));
             memcpy(nv, t->vals, sizeof(GemVal) * (size_t)t->len);
+            if (t->has_cards)
+                memcpy(nv + t->cap, gem_table_cards(t), sizeof(uint64_t) * (size_t)(t->cap >> GEM_CARD_SHIFT));
             t->vals = nv;
         }
         int n_moved = 0;
+        uint64_t *cards = t->has_cards ? gem_table_cards(t) : NULL;
+        size_t walked = 0;
         for (int i = 0; i < t->len; i++) {
+            if (cards && cards[i >> GEM_CARD_SHIFT] < pt->clock) {
+                i |= (1 << GEM_CARD_SHIFT) - 1;
+                continue;
+            }
+            walked++;
             if (gem_val_in_region(&map, t->keys[i])) {
                 t->keys[i] = gem_deep_copy_internal(t->keys[i], &map);
                 if (t->keys[i].type == VAL_STRING) {
@@ -972,6 +982,8 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
                 t->vals[i] = gem_deep_copy_internal(t->vals[i], &map);
             }
         }
+        if (cards) scanned += sizeof(uint64_t) * (size_t)(t->cap >> GEM_CARD_SHIFT) + 2 * sizeof(GemVal) * walked;
+        else scanned += 2 * sizeof(GemVal) * (size_t)t->cap;
         if (n_moved) gem_rekey_index(t, moved, n_moved);
     }
     free(moved);

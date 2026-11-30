@@ -407,13 +407,21 @@ static inline void gem_table_appended(GemTable *t) {
 
 void gem_table_grow(GemTable *t) {
     int new_cap = t->cap * 2;
+    int cards = new_cap >= GEM_CARDS_MIN_CAP;
     GemVal *new_keys = ALLOC_N(GemVal, new_cap);
-    GemVal *new_vals = ALLOC_N(GemVal, new_cap);
+    GemVal *new_vals = (GemVal *)gem_arena_alloc(gem_current_arena(), gem_table_vals_bytes(new_cap, cards));
     memcpy(new_keys, t->keys, sizeof(GemVal) * t->len);
     memcpy(new_vals, t->vals, sizeof(GemVal) * t->len);
+    uint64_t *new_cards = (uint64_t *)(new_vals + new_cap);
+    if (t->has_cards) {
+        memcpy(new_cards, gem_table_cards(t), sizeof(uint64_t) * (size_t)(t->cap >> GEM_CARD_SHIFT));
+    } else if (cards) {
+        for (int c = 0; c < (t->len + (1 << GEM_CARD_SHIFT) - 1) >> GEM_CARD_SHIFT; c++) new_cards[c] = t->mut_seq;
+    }
     t->keys = new_keys;
     t->vals = new_vals;
     t->cap = new_cap;
+    t->has_cards = cards;
     gem_table_written(t);
 }
 
@@ -468,7 +476,7 @@ void gem_ns_refresh(GemVal ns, const char *field, GemVal val) {
                 gem_table_mutate_slow(t);
                 t->immutable = 1;
             }
-            gem_table_written(t);
+            gem_table_written_at(t, i);
             t->vals[i] = val;
             return;
         }
@@ -480,16 +488,17 @@ void gem_table_set(GemVal tbl, GemVal key, GemVal val) {
     if (tbl.type != VAL_TABLE) { char buf[128]; snprintf(buf, sizeof(buf), "index set on non-table: got %s", gem_type_str(tbl)); gem_error(buf); }
     GemTable *t = tbl.table;
     gem_table_check_mutable(t);
-    gem_table_written(t);
 
     if (key.type == VAL_STRING) {
         int found = gem_table_str_pos(t, key.sval, key.slen);
         if (found >= 0) {
+            gem_table_written_at(t, found);
             t->vals[found] = val;
             return;
         }
         if (t->len >= t->cap) gem_table_grow(t);
         int pos = t->len;
+        gem_table_written_at(t, pos);
         t->keys[pos] = key;
         t->vals[pos] = val;
         t->len++;
@@ -507,18 +516,21 @@ void gem_table_set(GemVal tbl, GemVal key, GemVal val) {
             int64_t resolved = (int64_t)t->len + ik;
             if (resolved < 0) { char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld", (long long)ik); gem_error(buf); }
             if (resolved < t->len && t->keys[resolved].type == VAL_INT && t->keys[resolved].ival == resolved) {
+                gem_table_written_at(t, (int)resolved);
                 t->vals[resolved] = val;
                 return;
             }
             char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld", (long long)ik); gem_error(buf);
         }
         if (ik >= 0 && ik < t->len && t->keys[ik].type == VAL_INT && t->keys[ik].ival == ik) {
+            gem_table_written_at(t, (int)ik);
             t->vals[ik] = val;
             return;
         }
         /* t[len] = v appends; a key past len makes it a non-array */
         if (t->is_array && ik >= t->len) {
             if (t->len >= t->cap) gem_table_grow(t);
+            gem_table_written_at(t, t->len);
             t->keys[t->len] = key;
             t->vals[t->len] = val;
             t->is_array = (ik == t->len);
@@ -534,11 +546,13 @@ void gem_table_set(GemVal tbl, GemVal key, GemVal val) {
 
     int found = gem_table_key_pos(t, key);
     if (found >= 0) {
+        gem_table_written_at(t, found);
         t->vals[found] = val;
         return;
     }
 
     if (t->len >= t->cap) gem_table_grow(t);
+    gem_table_written_at(t, t->len);
     t->keys[t->len] = key;
     t->vals[t->len] = val;
     t->is_array = 0;

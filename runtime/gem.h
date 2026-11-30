@@ -347,6 +347,7 @@ struct GemTable {
     uint8_t immutable;       /* frozen module namespace table (gem_table_freeze); copies keep the flag */
     uint8_t rem_flag : 2;    /* scratch for a reset's remembered-log compaction (0, 1 or 2) */
     uint8_t braces : 1;      /* made by a `{...}` literal (std/json writes it empty as `{}`); copies keep it */
+    uint8_t has_cards : 1;   /* cards follow the cap slots of vals (see "Cards" below) */
     uint8_t index_stale;     /* str_index and nstr not built yet (gem_table_index builds them) */
     uint8_t is_array;        /* key i at entry i for every i, so t[len] = v appends without a search; other appends
                                 and deletes that move entries clear it, sort sets it */
@@ -354,10 +355,11 @@ struct GemTable {
     uint64_t mut_seq;        /* gem_mut_clock at creation or the last logged write (see gem_table_written) */
 };
 
-/* Write barrier. Every runtime path that stores into a table or reallocates its arrays must call
+/* Write barrier. Every runtime path that stores into a table's slots (moving values between them included)
+   must call gem_table_written_at or gem_table_written_range, and one that reallocates its arrays
    gem_table_written(t). gem_mut_clock ticks at every arena point and the first write in an epoch logs
    (t, epoch), so the log is sorted and the older tables that can point into a mark's region are its suffix
-   from the mark's clock on. Just permuting existing values (sort, delete, pop, remove_at) needs no barrier. */
+   from the mark's clock on. */
 extern uint64_t gem_mut_clock;
 
 typedef struct GemRemEntry {
@@ -371,6 +373,37 @@ static inline void gem_table_written(GemTable *t) {
     if (t->mut_seq != gem_mut_clock) {
         t->mut_seq = gem_mut_clock;
         gem_remember_table(t);
+    }
+}
+
+/* Cards. An arena table's arrays of GEM_CARDS_MIN_CAP slots or more carry one card per 2^GEM_CARD_SHIFT slots
+   after the cap slots of vals (has_cards): the epoch of the last store into one of those slots. A reset walks
+   only the cards stamped at or after its point's clock, other logged tables whole. Every store into an
+   existing table's slot, moves included, goes through gem_table_written_at or gem_table_written_range; the
+   exceptions are a reset's fix-ups of a slot (the store being fixed up stamped it) and the fill of a new copy. */
+#define GEM_CARD_SHIFT 4
+#define GEM_CARDS_MIN_CAP 256
+
+static inline uint64_t *gem_table_cards(GemTable *t) {
+    return (uint64_t *)(t->vals + t->cap);
+}
+
+/* bytes for a vals array of cap slots, with its cards when has_cards */
+static inline size_t gem_table_vals_bytes(int cap, int has_cards) {
+    return sizeof(GemVal) * (size_t)cap + (has_cards ? sizeof(uint64_t) * (size_t)(cap >> GEM_CARD_SHIFT) : 0);
+}
+
+static inline void gem_table_written_at(GemTable *t, int i) {
+    gem_table_written(t);
+    if (t->has_cards) gem_table_cards(t)[i >> GEM_CARD_SHIFT] = gem_mut_clock;
+}
+
+/* slots lo .. hi-1 */
+static inline void gem_table_written_range(GemTable *t, int lo, int hi) {
+    gem_table_written(t);
+    if (t->has_cards && lo < hi) {
+        uint64_t *cards = gem_table_cards(t);
+        for (int c = lo >> GEM_CARD_SHIFT; c <= (hi - 1) >> GEM_CARD_SHIFT; c++) cards[c] = gem_mut_clock;
     }
 }
 

@@ -2050,6 +2050,7 @@ GemVal gem_processes_builtin(void *_env, GemVal *args, int argc) {
         if (gem_proc_table[i].state != GEM_PROC_FREE &&
             gem_proc_table[i].state != GEM_PROC_DEAD) {
             if (t->len >= t->cap) gem_table_grow(t);
+            gem_table_written_at(t, t->len);
             t->keys[t->len] = gem_int(t->len);
             t->vals[t->len] = gem_int(gem_pid_of_slot(i));
             t->len++;

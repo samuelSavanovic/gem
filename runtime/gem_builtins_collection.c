@@ -17,7 +17,7 @@ GemVal gem_push_fn(void *_env, GemVal *args, int argc) {
     }
     gem_table_check_mutable(t);
     if (t->len >= t->cap) gem_table_grow(t);
-    gem_table_written(t);
+    gem_table_written_at(t, t->len);
     t->keys[t->len] = gem_int(t->len);
     t->vals[t->len] = val;
     gem_key_index_put(t, t->keys[t->len], t->len);
@@ -214,6 +214,7 @@ GemVal gem_delete_fn(void *_env, GemVal *args, int argc) {
     if (pos < last) {
         t->is_array = 0;
         GemVal moved_key = t->keys[last];
+        gem_table_written_at(t, pos);
         t->keys[pos] = moved_key;
         t->vals[pos] = t->vals[last];
         if (moved_key.type == VAL_STRING && t->str_index != NULL) {
@@ -371,10 +372,10 @@ GemVal gem_sort_fn(void *_env, GemVal *args, int argc) {
         /* again: the comparator may have spawned and snapshotted the table */
         gem_table_check_mutable(t);
         memcpy(t->vals, buf + n, (size_t)n * sizeof(GemVal));
-        gem_table_written(t);
     } else {
         qsort(t->vals, (size_t)t->len, sizeof(GemVal), gem_default_cmp);
     }
+    gem_table_written_range(t, 0, t->len);
     for (int i = 0; i < t->len; i++) {
         t->keys[i] = gem_int(i);
     }
@@ -406,7 +407,7 @@ GemVal gem_insert_fn(void *_env, GemVal *args, int argc) {
     if (idx < 0 || idx > t->len) { gem_error("insert: index out of bounds"); }
     if (t->len >= t->cap) gem_table_grow(t);
     int pos = (int)idx;
-    gem_table_written(t);
+    gem_table_written_range(t, pos, t->len + 1);
     memmove(&t->vals[pos + 1], &t->vals[pos], ((size_t)(t->len - pos)) * sizeof(GemVal));
     t->vals[pos] = args[2];
     t->len++;
@@ -431,6 +432,7 @@ GemVal gem_remove_at_fn(void *_env, GemVal *args, int argc) {
     GemVal removed = t->vals[pos];
     memmove(&t->vals[pos], &t->vals[pos + 1], ((size_t)(t->len - pos - 1)) * sizeof(GemVal));
     t->len--;
+    gem_table_written_range(t, pos, t->len);
     for (int i = pos; i < t->len; i++) {
         t->keys[i] = gem_int(i);
     }
