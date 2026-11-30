@@ -238,11 +238,43 @@ static int gem_stack_pages_resident(char *lo, char *keep) {
     return 0;
 }
 
+#ifdef GEM_ASAN
+void __asan_get_shadow_mapping(size_t *shadow_scale, size_t *shadow_offset);
+
+/* Unpoisoning a whole stack writes all its shadow pages (1 MB per 8 MB stack).
+   Shadow that was never written is zero, so only resident shadow pages can hold poison. */
+static void gem_asan_unpoison_written(char *ptr, size_t len) {
+    size_t scale, offset;
+    __asan_get_shadow_mapping(&scale, &offset);
+    uintptr_t beg = (uintptr_t)ptr, end = beg + len;
+    uintptr_t sp = (((beg >> scale) + offset) / gem_page_size) * gem_page_size;
+    uintptr_t send = ((end - 1) >> scale) + offset + 1;
+    unsigned char vec[256];
+    while (sp < send) {
+        size_t npages = (send - sp + gem_page_size - 1) / gem_page_size;
+        if (npages > sizeof vec) npages = sizeof vec;
+        if (mincore((void *)sp, npages * gem_page_size, (void *)vec) != 0) {
+            GEM_ASAN_UNPOISON(ptr, len);
+            return;
+        }
+        for (size_t i = 0; i < npages; i++, sp += gem_page_size) {
+            if (!(vec[i] & 1)) continue;
+            uintptr_t a = (sp - offset) << scale, b = (sp + gem_page_size - offset) << scale;
+            if (a < beg) a = beg;
+            if (b > end) b = end;
+            GEM_ASAN_UNPOISON((void *)a, b - a);
+        }
+    }
+}
+#endif
+
 static void gem_coro_stack_free(void *ptr, size_t size, void *udata) {
     size_t len = gem_round_up(size, gem_page_size);
     size_t guard_off = (size_t)udata;
+#ifdef GEM_ASAN
     /* a process killed while suspended leaves ASan redzones poisoned */
-    GEM_ASAN_UNPOISON(ptr, len);
+    gem_asan_unpoison_written(ptr, len);
+#endif
     if (len == gem_stack_cache_block && guard_off == gem_stack_cache_guard_off &&
         gem_stack_cache_len < GEM_STACK_CACHE_MAX) {
         char *lo = (char *)ptr + guard_off + gem_guard_size;
