@@ -11,15 +11,19 @@ set -eu
 cd "$(dirname "$0")/../.."
 
 CLANG=${CLANG:-clang}
+# the per-target runtime directory, or the older lib/<os> layout some distributions still ship
 dir=$("$CLANG" --print-runtime-dir 2>/dev/null || true)
+old_dir=$("$CLANG" -print-resource-dir 2>/dev/null || true)/lib/$(uname | tr '[:upper:]' '[:lower:]')
 lib=""
 arch=$(uname -m)
-for f in "$dir/libclang_rt.fuzzer_no_main-$arch.a" "$dir/libclang_rt.fuzzer_no_main.a" \
-         "$dir/libclang_rt.fuzzer_no_main_osx.a"; do
-  [ -f "$f" ] && lib=$f && break
+for d in "$dir" "$old_dir"; do
+  for f in "$d/libclang_rt.fuzzer_no_main-$arch.a" "$d/libclang_rt.fuzzer_no_main.a" \
+           "$d/libclang_rt.fuzzer_no_main_osx.a"; do
+    [ -f "$f" ] && lib=$f && break 2
+  done
 done
 if [ -z "$lib" ]; then
-  echo "fuzz-parser: no libclang_rt.fuzzer_no_main in '$dir' ($CLANG): install libFuzzer (see this script's header)" >&2
+  echo "fuzz-parser: no libclang_rt.fuzzer_no_main in '$dir' or '$old_dir' ($CLANG): install libFuzzer (see this script's header)" >&2
   exit 2
 fi
 case $(uname) in
