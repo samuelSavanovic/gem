@@ -171,6 +171,9 @@ GemBuffer *gem_buffer_alloc(int cap);
 /* slen, len and cap are ints, and a buffer keeps cap > len */
 #define GEM_MAX_STRLEN (INT_MAX - 1)
 
+#if defined(__GNUC__)
+__attribute__((noreturn, cold))
+#endif
 void gem_strlen_error(size_t n, const char *who);
 
 static inline int gem_strlen_check(size_t n, const char *who) {
@@ -541,6 +544,9 @@ typedef struct {
 extern GemPcallFrame gem_pcall_stack[GEM_MAX_PCALL_DEPTH];
 extern int gem_pcall_depth;
 
+#if defined(__GNUC__)
+__attribute__((noreturn, cold))
+#endif
 void gem_raise_error(const char *msg);
 void gem_print_stack_trace(void);
 void gem_print_runtime_error(const char *msg);
@@ -757,6 +763,9 @@ int64_t gem_run_program(const char *path, const uint8_t *args, int64_t len, int6
 
 const char *gem_type_str(GemVal v);
 GemVal gem_len_val(GemVal v);
+#if defined(__GNUC__)
+__attribute__((noreturn, cold))
+#endif
 void gem_error(const char *msg);
 GemVal gem_error_at_fn(const char *file, int line, GemVal *args, int argc);
 void gem_check_callable(GemVal v, const char *file, int line);
