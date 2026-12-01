@@ -1,0 +1,112 @@
+# a receive arm whose expression runs a receive of its own
+
+fn take(m)
+  receive
+  when ^m then true
+  after 0 then false
+  end
+end
+
+fn drain()
+  let got = []
+  while true
+    receive
+    when m
+      push(got, m)
+    after 0
+      return got
+    end
+  end
+end
+
+# the arm takes the message before the one the scan matches
+fn take_a()
+  take("A")
+  "B"
+end
+send(self(), "A")
+send(self(), "B")
+send(self(), "C")
+receive
+when take_a()
+  print("earlier taken, got B")
+end
+print(drain())
+
+# the arm takes the message it is testing, then names it: that message is gone, so the scan starts over
+fn take_b()
+  if take("B") then "B" else "C" end
+end
+send(self(), "B")
+send(self(), "C")
+send(self(), "D")
+receive
+when take_b()
+  print("current taken, got C")
+end
+print(drain())
+
+# the arm takes a later message
+fn take_c()
+  take("C")
+  "A"
+end
+send(self(), "A")
+send(self(), "B")
+send(self(), "C")
+receive
+when take_c()
+  print("later taken, got A")
+end
+print(drain())
+
+# nested two deep, with the arm's own arm taking messages
+fn take_x()
+  receive
+  when take_a()
+    "X"
+  after 0
+    "none"
+  end
+end
+send(self(), "A")
+send(self(), "B")
+send(self(), "X")
+send(self(), "Y")
+receive
+when take_x()
+  print("nested, got X")
+after 0
+  print("nested, no match")
+end
+print(drain())
+
+# a server loop whose arm takes a "noise" message each time it is tested
+fn skip_noise()
+  take("noise")
+  "tick"
+end
+let parent = self()
+let pid = spawn(fn()
+  let ticks = 0
+  while true
+    receive
+    when "stop"
+      send(parent, {ticks: ticks, left: drain()})
+      return nil
+    when skip_noise()
+      ticks = ticks + 1
+    end
+  end
+end)
+for i = 0, 2000
+  send(pid, "noise")
+  send(pid, "tick")
+end
+send(pid, "stop")
+receive
+when {ticks, left}
+  print("server done", ticks, left)
+end
+send(self(), "after")
+print(drain())

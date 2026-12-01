@@ -822,6 +822,8 @@ typedef struct GemMsgNode {
 typedef struct {
     GemMsgNode *head;
     GemMsgNode *tail;
+    /* bumped by every removal, so a selective receive scan sees an arm expression's own receive */
+    uint64_t removals;
 } GemMailbox;
 
 typedef enum {
@@ -1020,6 +1022,7 @@ __attribute__((noreturn)) void gem_report_main_killed(int64_t from_pid, const ch
 void gem_run_main(GemFnPtr fn, void *env);
 
 void gem_mailbox_remove(GemMailbox *mb, GemMsgNode *prev, GemMsgNode *node);
+int gem_mailbox_relink(GemMailbox *mb, GemMsgNode **prev, GemMsgNode *node);
 
 void gem_selective_yield(int64_t deadline_ms);
 int64_t gem_deadline_in(int64_t ms);

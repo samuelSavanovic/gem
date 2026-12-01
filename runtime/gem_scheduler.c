@@ -951,6 +951,7 @@ static GemVal gem_mailbox_pop(GemMailbox *mb) {
     GemVal val = node->value;
     mb->head = node->next;
     if (!mb->head) mb->tail = NULL;
+    mb->removals++;
     return val;
 }
 
@@ -963,6 +964,19 @@ void gem_mailbox_remove(GemMailbox *mb, GemMsgNode *prev, GemMsgNode *node) {
     if (node == mb->tail) {
         mb->tail = prev;
     }
+    mb->removals++;
+}
+
+/* finds node's predecessor again after the mailbox changed under a scan; 0 if node is no longer queued */
+int gem_mailbox_relink(GemMailbox *mb, GemMsgNode **prev, GemMsgNode *node) {
+    GemMsgNode *p = NULL;
+    for (GemMsgNode *n = mb->head; n; p = n, n = n->next) {
+        if (n == node) {
+            *prev = p;
+            return 1;
+        }
+    }
+    return 0;
 }
 
 int64_t gem_now_ms(void) {

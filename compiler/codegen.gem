@@ -1724,6 +1724,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     let cur_tmp = tmp()
     let deadline_tmp = tmp()
     let proc_tmp = tmp()
+    let seen_tmp = tmp()
 
     let b = buf_new()
 
@@ -1747,6 +1748,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     buf_push(b, if len(arms) == 0 then "{p2}while (0) \{\n" else "{p2}while ({cur_tmp}) \{\n" end)
     let p3 = pad_for(indent + 2)
     buf_push(b, "{p3}{recv_tmp} = {cur_tmp}->value;\n")
+    buf_push(b, "{p3}uint64_t {seen_tmp} = {proc_tmp}->mailbox.removals;\n")
 
     for i = 0, len(arms)
       let arm = arms[i]
@@ -1769,6 +1771,13 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     end
     buf_push(b, "\n")
 
+    # an arm expression ran a receive: find cur's place again, or rescan if it took cur itself
+    buf_push(b, "{p3}if ({proc_tmp}->mailbox.removals != {seen_tmp} && !gem_mailbox_relink(&{proc_tmp}->mailbox, &{prev_tmp}, {cur_tmp})) \{\n")
+    buf_push(b, "{pad_for(indent + 3)}{prev_tmp} = NULL;\n")
+    buf_push(b, "{pad_for(indent + 3)}{cur_tmp} = {proc_tmp}->mailbox.head;\n")
+    buf_push(b, "{pad_for(indent + 3)}{matched_tmp} = -1;\n")
+    buf_push(b, "{pad_for(indent + 3)}continue;\n")
+    buf_push(b, "{p3}}\n")
     buf_push(b, "{p3}if ({matched_tmp} >= 0) \{\n")
     let p4 = pad_for(indent + 3)
     buf_push(b, "{p4}gem_mailbox_remove(&{proc_tmp}->mailbox, {prev_tmp}, {cur_tmp});\n")
