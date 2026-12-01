@@ -156,6 +156,10 @@ static int *gem_poll_pids = NULL;
 
 #include <sys/mman.h>
 #include <sys/resource.h>
+#ifdef __APPLE__
+#include <mach-o/getsect.h>
+#include <mach-o/ldsyms.h>
+#endif
 #include <pthread.h>
 #include <signal.h>
 #include <unistd.h>
@@ -349,7 +353,42 @@ static const void *gem_rescue_back_bottom;
 static size_t gem_rescue_back_size;
 #endif
 
+/* the program's own code. A guard-page fault outside it (libc, malloc, a shared library) may have left a
+   lock held that the rest of the program needs, so it ends the program instead of the process. */
+static uintptr_t gem_text_lo, gem_text_hi;
+static volatile uintptr_t gem_rescue_pc;
+
+static void gem_text_range_init(void) {
+#if defined(__APPLE__)
+    unsigned long size = 0;
+    uint8_t *p = getsegmentdata(&_mh_execute_header, "__TEXT", &size);
+    if (p) { gem_text_lo = (uintptr_t)p; gem_text_hi = (uintptr_t)p + size; }
+#elif defined(__linux__)
+    extern const char __executable_start[], etext[];
+    gem_text_lo = (uintptr_t)__executable_start;
+    gem_text_hi = (uintptr_t)etext;
+#endif
+}
+
+static void gem_native_overflow_fatal(void) {
+    char msg[400];
+    const char *from = gem_leaf_site ? gem_leaf_site->name
+                       : gem_call_depth > 0 ? gem_call_stack[(gem_call_depth <= GEM_MAX_CALL_DEPTH ? gem_call_depth
+                                                                                                  : GEM_MAX_CALL_DEPTH) - 1].name
+                       : "main";
+    int n = snprintf(msg, sizeof msg,
+                     "gem: stack overflow in a library called from %s (process %lld); "
+                     "it may hold a lock the program needs, so the program stops\n",
+                     from, (long long)gem_pid_of_slot(gem_rescue_slot));
+    if (n > (int)sizeof msg - 1) n = (int)sizeof msg - 1;
+    if (write(2, msg, (size_t)n) < 0) {}
+    _exit(1);
+}
+
 static void gem_stack_overflow_rescue(void) {
+    uintptr_t pc = gem_rescue_pc;
+    gem_rescue_pc = 0;
+    if (pc && gem_text_hi && (pc < gem_text_lo || pc >= gem_text_hi)) gem_native_overflow_fatal();
     int slot = gem_rescue_slot;
     GemProcess *proc = &gem_proc_table[slot];
     gem_current_pid = slot;
@@ -369,18 +408,22 @@ static int gem_redirect_to_rescue(void *uctx_v) {
     ucontext_t *uc = (ucontext_t *)uctx_v;
     (void)uc; (void)top;
 #if defined(__APPLE__) && defined(__x86_64__)
+    gem_rescue_pc = (uintptr_t)uc->uc_mcontext->__ss.__rip;
     uc->uc_mcontext->__ss.__rip = (uint64_t)(uintptr_t)gem_stack_overflow_rescue;
     uc->uc_mcontext->__ss.__rsp = (uint64_t)(top - 8);  /* as if called */
     return 1;
 #elif defined(__APPLE__) && defined(__aarch64__) && defined(__darwin_arm_thread_state64_set_sp)
+    gem_rescue_pc = (uintptr_t)__darwin_arm_thread_state64_get_pc(uc->uc_mcontext->__ss);
     __darwin_arm_thread_state64_set_pc_fptr(uc->uc_mcontext->__ss, gem_stack_overflow_rescue);
     __darwin_arm_thread_state64_set_sp(uc->uc_mcontext->__ss, top);
     return 1;
 #elif defined(__linux__) && defined(__x86_64__) && defined(REG_RIP)
+    gem_rescue_pc = (uintptr_t)uc->uc_mcontext.gregs[REG_RIP];
     uc->uc_mcontext.gregs[REG_RIP] = (greg_t)(uintptr_t)gem_stack_overflow_rescue;
     uc->uc_mcontext.gregs[REG_RSP] = (greg_t)(top - 8);  /* as if called */
     return 1;
 #elif defined(__linux__) && defined(__aarch64__)
+    gem_rescue_pc = (uintptr_t)uc->uc_mcontext.pc;
     uc->uc_mcontext.pc = (uint64_t)(uintptr_t)gem_stack_overflow_rescue;
     uc->uc_mcontext.sp = (uint64_t)top;
     return 1;
@@ -425,6 +468,7 @@ static void gem_install_overflow_handler(void) {
     gem_guard_size = gem_round_up(GEM_STACK_GUARD_BYTES, gem_page_size);
     gem_sched_thread = pthread_self();
     gem_sched_thread_set = 1;
+    gem_text_range_init();
     /* must match gem_coro_create's sizing */
     gem_stack_cache_guard_off = gem_round_up(GEM_CORO_HEADER_BYTES, gem_page_size);
     gem_stack_cache_block = gem_round_up(gem_stack_cache_guard_off + gem_guard_size +

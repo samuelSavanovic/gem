@@ -163,9 +163,14 @@ static char *gem_rx_translate(const char *pat, const char **err) {
     int quantified = 0;  /* the last token is a quantifier */
     int alt_empty = 1;   /* nothing yet in the current alternative */
     int depth = 0;
+    /* glibc's regcomp takes memory quadratic in these (200 MB at 5,000 alternatives) and recurses on them
+       into the stack guard past about 20,000 */
+    int ops = 0;
 #define RX_FAIL(msg) do { free(b.p); *err = (msg); return NULL; } while (0)
     for (size_t i = 0; i < n; i++) {
         char c = pat[i];
+        if ((c == '|' || c == '(' || c == '*' || c == '+' || c == '?' || c == '{') && ++ops > 1000)
+            RX_FAIL("more than 1000 groups, alternatives and quantifiers");
         if (c == '|' || c == ')') {
             if (c == ')' && depth-- == 0) RX_FAIL("parentheses not balanced");
             if (alt_empty) sb_puts(&b, "x{0}");

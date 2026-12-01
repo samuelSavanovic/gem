@@ -42,3 +42,7 @@ print(regex.check_pattern("(a)\\1"), regex.check_pattern("a+?"), regex.check_pat
 print(regex.test("a\\'b", "a'b"), regex.test("a\\`b", "a`b"), regex.test("a\\.b", "axb"), regex.test('\{2\}', '{2}'), regex.test("a\\-b\\/c\\@", "a-b/c@"))
 print(regex.test('^\d{4}-\d{2}$', "2026-10"), regex.test("^\\d\{4\}$", "2026"), regex.test("^\\d{4}$", "54"), regex.test(regex.escape('a{2}'), 'a{2}'), regex.test(regex.escape('a{2}'), 'aa'))
 print(regex.check_pattern("\\q"), regex.check_pattern("a\\0"), regex.check_pattern("\\A"), regex.check_pattern("\\<"))
+# at most 1000 groups, alternatives and quantifiers; brackets and escapes don't count
+load "std/string"
+print(regex.test(string.repeat("a|", 999) + "b", "b"), regex.check_pattern(string.repeat("a?", 1001)))
+print(regex.check_pattern(string.repeat("(", 1001) + string.repeat(")", 1001)) != nil, regex.test(string.repeat("[(|*]\\(", 2000), string.repeat("|(", 2000)))
