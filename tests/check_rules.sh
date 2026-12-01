@@ -8,6 +8,7 @@
 #   - close( in the socket code only on an fd no resource entry owns yet, or through
 #     gem_tcp_close_fd_checked; everything else uses gem_res_close
 #   - mco_create only in gem_coro_create
+#   - the runtime compiles without warnings under -Wall -Wextra, as built for release and for make asan
 # Allowlist entries are `file|trimmed line|count`; C comments are dropped before matching.
 #
 # Builtins: every user-visible name in BUILTIN_FNS is in docs/CHEATSHEET.md, the VS Code and
@@ -77,6 +78,15 @@ check_rule "mco_create is called only by gem_coro_create" \
   'mco_create\(' \
   'runtime/gem_scheduler.c|mco_result res = mco_create(out, &desc);|1' \
   $RUNTIME_C
+
+tls_cflags=$(cat build/tls_cflags 2>/dev/null)
+for flags in "" "-DGEM_DEBUG -fsanitize=address,undefined"; do
+  for f in runtime/gem_*.c; do
+    # shellcheck disable=SC2086
+    "${CC:-cc}" -std=gnu11 -Wall -Wextra -Werror -fsyntax-only $flags $tls_cflags -Iruntime "$f" \
+      || fail "$f has warnings${flags:+ with $flags}"
+  done
+done
 
 # builtins
 builtin_block() {   # names of the table literal `let <name> = {` in builtins.gem

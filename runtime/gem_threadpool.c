@@ -206,7 +206,7 @@ static void *gem_io_worker_fn(void *arg) {
 
         __atomic_store_n(&req->done, 1, __ATOMIC_RELEASE);
         char c = 1;
-        (void)write(gem_io_wake_pipe_fds[1], &c, 1);
+        if (write(gem_io_wake_pipe_fds[1], &c, 1) < 0) {}  /* full: a wake-up is already pending */
         gem_io_release(req);
     }
     return NULL;

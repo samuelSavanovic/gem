@@ -104,7 +104,7 @@ static int gem_lookup_done(GemIORequest *req) {
 
 static void gem_lookup_forget(const char *host, GemIORequest *req) {
     if (shget(gem_lookups, host) != req) return;
-    shdel(gem_lookups, host);
+    (void)shdel(gem_lookups, host);
     gem_io_release(req);
 }
 
@@ -126,7 +126,7 @@ static GemIORequest *gem_lookup_start(const char *host) {
         for (ptrdiff_t i = shlen(gem_lookups) - 1; i >= 0; i--) {
             GemIORequest *r = gem_lookups[i].value;
             if (!gem_lookup_done(r)) continue;
-            shdel(gem_lookups, gem_lookups[i].key);
+            (void)shdel(gem_lookups, gem_lookups[i].key);
             gem_io_release(r);
         }
         ptrdiff_t n = shlen(gem_lookups) * 2;

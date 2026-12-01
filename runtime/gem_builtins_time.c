@@ -16,14 +16,15 @@ GemVal gem_epoch_ms_fn(void *_env, GemVal *args, int argc) {
  * Appends \x01 (see format_tm). Caller frees. */
 static char *prepare_fmt(const char *fmt, int64_t secs, int utc, long year) {
     size_t len = strlen(fmt);
-    char *out = (char *)malloc(len * 21 + 2);
+    size_t cap = len * 21 + 2;
+    char *out = (char *)malloc(cap);
     if (!out) return NULL;
     size_t o = 0;
     for (size_t i = 0; i < len; i++) {
         if (fmt[i] == '%' && i + 1 < len) {
             char c = fmt[i + 1];
             if (c == 'Y' || c == 'F') {
-                o += (size_t)sprintf(out + o, year < 0 ? "%05ld" : "%04ld", year);
+                o += (size_t)snprintf(out + o, cap - o, year < 0 ? "%05ld" : "%04ld", year);
                 if (c == 'F') { memcpy(out + o, "-%m-%d", 6); o += 6; }
                 i++;
                 continue;
@@ -31,7 +32,7 @@ static char *prepare_fmt(const char *fmt, int64_t secs, int utc, long year) {
             if (!utc) { out[o++] = fmt[i]; out[o++] = fmt[++i]; continue; }
             if (c == 'z') { memcpy(out + o, "+0000", 5); o += 5; i++; continue; }
             if (c == 'Z') { memcpy(out + o, "UTC", 3); o += 3; i++; continue; }
-            if (c == 's') { o += (size_t)sprintf(out + o, "%lld", (long long)secs); i++; continue; }
+            if (c == 's') { o += (size_t)snprintf(out + o, cap - o, "%lld", (long long)secs); i++; continue; }
             out[o++] = fmt[i];
             out[o++] = fmt[++i];
             continue;

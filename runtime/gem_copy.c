@@ -550,7 +550,7 @@ static void gem_pin_sweep_from(GemProcess *proc, uint64_t min_seq) {
         }
     }
     for (size_t i = 0; i < arrlenu(to_free); i++) {
-        hmdel(proc->pinned_boxes, to_free[i]);
+        (void)hmdel(proc->pinned_boxes, to_free[i]);
         free(to_free[i]);
     }
     arrfree(to_free);

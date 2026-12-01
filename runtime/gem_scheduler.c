@@ -867,7 +867,7 @@ void gem_scheduler_init(void) {
 static void gem_free_proc_slot(int pid) {
     GemProcess *proc = &gem_proc_table[pid];
 
-    proc->mailbox = (GemMailbox){NULL, NULL};
+    proc->mailbox = (GemMailbox){0};
 
     GemLinkNode *l = proc->links;
     while (l) { GemLinkNode *next = l->next; free(l); l = next; }
@@ -1023,17 +1023,15 @@ typedef struct {
 } GemCoroCtx;
 
 static void gem_coro_entry(mco_coro *co) {
-    GemCoroCtx *ctx = (GemCoroCtx *)mco_get_user_data(co);
-    int pid = gem_current_pid;
-    GemProcess *proc = &gem_proc_table[pid];
+    GemCoroCtx ctx = *(GemCoroCtx *)mco_get_user_data(co);
 
-    if (setjmp(proc->proc_jmp) == 0) {
-        ctx->fn(ctx->env, NULL, 0);
-        proc->exit_reason = strdup("normal");
+    if (setjmp(gem_proc_table[gem_current_pid].proc_jmp) == 0) {
+        ctx.fn(ctx.env, NULL, 0);
+        gem_proc_table[gem_current_pid].exit_reason = strdup("normal");
     } else {
         /* exit_reason is already set, except after a guard-page overflow
-           (the rescue can't allocate). Locals are unreliable after longjmp. */
-        proc = &gem_proc_table[gem_current_pid];
+           (the rescue can't allocate) */
+        GemProcess *proc = &gem_proc_table[gem_current_pid];
         if (proc->stack_overflowed) {
             proc->stack_overflowed = 0;
 #ifdef GEM_ASAN
@@ -1150,7 +1148,7 @@ int gem_spawn_fn(GemFnPtr fn, void *env) {
     gem_proc_table[pid].stack_overflowed = 0;
 
     gem_proc_table[pid].coro = co;
-    gem_proc_table[pid].mailbox = (GemMailbox){NULL, NULL};
+    gem_proc_table[pid].mailbox = (GemMailbox){0};
     gem_proc_table[pid].pid = pid;
     gem_proc_table[pid].io_request = NULL;
     gem_proc_table[pid].monitors = NULL;
@@ -1307,7 +1305,7 @@ void gem_run_main(GemFnPtr fn, void *env) {
     gem_proc_table[pid].stack_overflowed = 0;
 
     gem_proc_table[pid].coro = co;
-    gem_proc_table[pid].mailbox = (GemMailbox){NULL, NULL};
+    gem_proc_table[pid].mailbox = (GemMailbox){0};
     gem_proc_table[pid].pid = pid;
     gem_proc_table[pid].io_request = NULL;
     gem_proc_table[pid].monitors = NULL;
@@ -1760,7 +1758,7 @@ int gem_whereis_name(const char *name) {
 void gem_unregister_name_for_pid(int pid) {
     for (int i = (int)shlen(gem_name_registry) - 1; i >= 0; i--) {
         if (gem_name_registry[i].value == pid) {
-            shdel(gem_name_registry, gem_name_registry[i].key);
+            (void)shdel(gem_name_registry, gem_name_registry[i].key);
         }
     }
 }
