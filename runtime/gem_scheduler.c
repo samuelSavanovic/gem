@@ -910,6 +910,12 @@ static void gem_free_proc_slot(int pid) {
 
 #define GEM_REDUCTION_LIMIT 4000
 
+/* the running process passed its limit: make its next back-edge yield, so the scheduler can kill it */
+void gem_arena_over_limit(GemArena *arena) {
+    if (gem_running_slot >= 0 && arena == &gem_proc_table[gem_running_slot].arena)
+        gem_proc_table[gem_running_slot].reductions = GEM_REDUCTION_LIMIT;
+}
+
 void gem_yield_check(void) {
     if (gem_current_pid < 0) return;
     GemProcess *proc = &gem_proc_table[gem_current_pid];
@@ -1098,6 +1104,8 @@ int gem_spawn_fn(GemFnPtr fn, void *env) {
     }
 
     gem_arena_init(&gem_proc_table[pid].arena);
+    if (gem_current_pid >= 0)
+        gem_proc_table[pid].arena.max_memory = gem_proc_table[gem_current_pid].arena.max_memory;
     /* before the copy below, which registers pinned boxes in the child */
     gem_proc_table[pid].pinned_boxes = NULL;
 
@@ -1171,7 +1179,9 @@ void gem_send_msg(int pid, GemVal val) {
     gem_mailbox_push(&proc->mailbox, copied);
     gem_current_pid = saved;
 
-    if (proc->state == GEM_PROC_WAITING) gem_proc_set_state(pid, GEM_PROC_READY);
+    /* past its limit, a process blocked on I/O is woken too, and the scheduler kills it */
+    if (proc->state == GEM_PROC_WAITING || (proc->state == GEM_PROC_IO_WAIT && proc->arena.over_memory))
+        gem_proc_set_state(pid, GEM_PROC_READY);
 }
 
 GemVal gem_receive_msg(void) {
@@ -1264,6 +1274,30 @@ static int64_t gem_earliest_timer_deadline(void) {
     return gem_timer_count > 0 ? gem_timers[0].deadline_ms : -1;
 }
 
+/* GEM_MAX_PROCESS_MEMORY: main's starting limit, in bytes or with a K, M or G suffix */
+static size_t gem_env_max_memory(void) {
+    const char *env = getenv("GEM_MAX_PROCESS_MEMORY");
+    if (!env) return 0;
+    uint64_t n = 0;
+    const char *c = env;
+    int ok = *c >= '0' && *c <= '9';
+    for (; *c >= '0' && *c <= '9' && ok; c++) {
+        n = n * 10 + (uint64_t)(*c - '0');
+        if (n > ((uint64_t)1 << 50)) ok = 0;
+    }
+    int shift = 0;
+    if (*c == 'K' || *c == 'k') shift = 10;
+    else if (*c == 'M' || *c == 'm') shift = 20;
+    else if (*c == 'G' || *c == 'g') shift = 30;
+    if (shift) c++;
+    if (!ok || *c != '\0' || n == 0 || n > (((uint64_t)1 << 50) >> shift)) {
+        fprintf(stderr, "gem: GEM_MAX_PROCESS_MEMORY must be a number of bytes above 0, optionally with a K, M or G "
+                        "suffix, got '%s'\n", env);
+        exit(1);
+    }
+    return (size_t)(n << shift);
+}
+
 void gem_run_main(GemFnPtr fn, void *env) {
     int pid = gem_proc_alloc_slot();
     if (pid < 0) {
@@ -1272,6 +1306,7 @@ void gem_run_main(GemFnPtr fn, void *env) {
     }
 
     gem_arena_init(&gem_proc_table[pid].arena);
+    gem_proc_table[pid].arena.max_memory = gem_env_max_memory();
     gem_main_pid = pid;
     gem_proc_table[pid].globals = gem_globals_alloc();
 
@@ -1358,6 +1393,32 @@ void gem_report_main_killed(int64_t from_pid, const char *reason, int linked) {
     exit(1);
 }
 
+/* kill a process that isn't running: it dies where it last yielded */
+static void gem_kill_slot(int pid, const char *reason) {
+    GemProcess *proc = &gem_proc_table[pid];
+    proc->exit_reason = gem_xstrdup(reason);
+    if (proc->coro) {
+        mco_destroy(proc->coro);
+        proc->coro = NULL;
+    }
+    gem_proc_set_state(pid, GEM_PROC_DEAD);
+    gem_deliver_down_messages(pid, proc->exit_reason);
+    gem_unregister_name_for_pid(pid);
+    gem_propagate_exit(pid, proc->exit_reason);
+}
+
+/* with the process's frames swapped in, so the trace shows where it last yielded */
+static void gem_report_out_of_memory(int slot) {
+    char msg[160];
+    snprintf(msg, sizeof msg, "out of memory: the process passed its limit of %zu bytes (process_flag \"max_memory\")",
+             gem_proc_table[slot].arena.max_memory);
+    if (slot == gem_main_pid) {
+        gem_print_runtime_error(msg);
+        exit(1);
+    }
+    gem_report_process_crash(slot, msg);
+}
+
 static void gem_run_proc(int i) {
     GemProcess *proc = &gem_proc_table[i];
     gem_current_pid = i;
@@ -1372,9 +1433,19 @@ static void gem_run_proc(int i) {
     gem_cur_globals = proc->globals;
     gem_running_slot = i;
     gem_stack_limit = (uintptr_t)proc->stack_lo + GEM_STACK_RED_ZONE;
-    GEM_ASSERT(gem_tail_fn == NULL, "the mutual-TCO TLB is set while no body runs");
-    mco_resume(proc->coro);
-    GEM_ASSERT(gem_tail_fn == NULL, "a process yielded with the mutual-TCO TLB set");
+    int oom = 0;
+    if (proc->arena.over_memory) {
+        GemArena *a = &proc->arena;
+        if (a->bytes_allocated - a->bytes_freed > a->max_memory) oom = 1;
+        else a->over_memory = 0;
+    }
+    if (oom) {
+        gem_report_out_of_memory(i);
+    } else {
+        GEM_ASSERT(gem_tail_fn == NULL, "the mutual-TCO TLB is set while no body runs");
+        mco_resume(proc->coro);
+        GEM_ASSERT(gem_tail_fn == NULL, "a process yielded with the mutual-TCO TLB set");
+    }
     gem_stack_limit = 0;
     gem_running_slot = -1;
     proc->call_depth = gem_call_depth;
@@ -1385,7 +1456,10 @@ static void gem_run_proc(int i) {
     gem_call_stack = saved_global_stack;
     gem_cur_globals = NULL;
 
-    if (mco_status(proc->coro) == MCO_DEAD) {
+    if (oom) {
+        proc->crashed = 1;
+        gem_kill_slot(i, "out of memory");
+    } else if (mco_status(proc->coro) == MCO_DEAD) {
         mco_destroy(proc->coro);
         proc->coro = NULL;
         const char *reason = proc->exit_reason ? proc->exit_reason : "normal";
@@ -1393,6 +1467,9 @@ static void gem_run_proc(int i) {
         gem_deliver_down_messages(i, reason);
         gem_unregister_name_for_pid(i);
         gem_propagate_exit(i, reason);
+    } else if (proc->arena.over_memory && proc->state != GEM_PROC_READY) {
+        /* passed its limit, then blocked: run it again so the check above kills it */
+        gem_proc_set_state(i, GEM_PROC_READY);
     }
 }
 
@@ -1929,8 +2006,16 @@ GemVal gem_process_flag_builtin(void *_env, GemVal *args, int argc) {
         proc->trap_exit = gem_truthy(args[1]) ? 1 : 0;
         return gem_bool(old);
     }
+    if (strcmp(args[0].sval, "max_memory") == 0) {
+        if (!(args[1].type == VAL_NIL || (args[1].type == VAL_INT && args[1].ival > 0)))
+            gem_error("process_flag: \"max_memory\" takes a number of bytes above 0, or nil for no limit");
+        size_t old = proc->arena.max_memory;
+        proc->arena.max_memory = args[1].type == VAL_NIL ? 0 : (size_t)args[1].ival;
+        gem_arena_check_limit(&proc->arena);
+        return old ? gem_int((int64_t)old) : GEM_NIL;
+    }
     char buf[200];
-    snprintf(buf, sizeof(buf), "process_flag: unknown flag \"%.60s\" (the one flag is \"trap_exit\")", args[0].sval);
+    snprintf(buf, sizeof(buf), "process_flag: unknown flag \"%.60s\" (the flags are \"trap_exit\" and \"max_memory\")", args[0].sval);
     gem_error(buf);
     return GEM_NIL;
 }
@@ -1967,15 +2052,7 @@ GemVal gem_exit_builtin(void *_env, GemVal *args, int argc) {
     if (pid == gem_main_pid)
         gem_report_main_killed(gem_pid_of_slot(gem_current_pid), reason, 0);
 
-    proc->exit_reason = gem_xstrdup(reason);
-    if (proc->coro) {
-        mco_destroy(proc->coro);
-        proc->coro = NULL;
-    }
-    gem_proc_set_state(pid, GEM_PROC_DEAD);
-    gem_deliver_down_messages(pid, proc->exit_reason);
-    gem_unregister_name_for_pid(pid);
-    gem_propagate_exit(pid, proc->exit_reason);
+    gem_kill_slot(pid, reason);
     return gem_bool(1);
 }
 
@@ -2121,6 +2198,8 @@ GemVal gem_process_info_builtin(void *_env, GemVal *args, int argc) {
     gem_table_set(info, gem_string("resources"), gem_int(proc->res_count));
 
     gem_table_set(info, gem_string("memory"), gem_int((int64_t)gem_arena_mapped_bytes(&proc->arena)));
+    gem_table_set(info, gem_string("max_memory"),
+                  proc->arena.max_memory ? gem_int((int64_t)proc->arena.max_memory) : GEM_NIL);
 
     return info;
 }

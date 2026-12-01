@@ -1,0 +1,39 @@
+old limit: nil
+
+[Runtime Error in process 1]: out of memory: the process passed its limit of 2097152 bytes (process_flag "max_memory")
+  --> examples/260_process_max_memory.gem:19
+    |
+ 19 |       push(parts, chunk + "")
+    |
+Stack trace:
+  at anonymous fn (examples/260_process_max_memory.gem:19)
+  at anonymous fn (examples/260_process_max_memory.gem:16)
+runaway: out of memory
+main's old limit: nil
+child: 67108864
+loop kept 10 strings
+loop: normal
+
+[Runtime Error in process 4]: out of memory: the process passed its limit of 1048576 bytes (process_flag "max_memory")
+  --> examples/260_process_max_memory.gem:51
+    |
+ 51 |   sleep(60000)
+    |
+Stack trace:
+  at anonymous fn (examples/260_process_max_memory.gem:51)
+sleeper: out of memory
+process_flag: "max_memory" takes a number of bytes above 0, or nil for no limit
+process_flag: "max_memory" takes a number of bytes above 0, or nil for no limit
+process_flag: "max_memory" takes a number of bytes above 0, or nil for no limit
+process_flag: "max_memory" takes a number of bytes above 0, or nil for no limit
+info: 67108864
+cleared, was 67108864
+info: nil
+
+[Runtime Error]: out of memory: the process passed its limit of 2097152 bytes (process_flag "max_memory")
+  --> examples/260_process_max_memory.gem:73
+    |
+ 73 |   push(parts, chunk + "")
+    |
+Stack trace:
+  at main (examples/260_process_max_memory.gem:73)

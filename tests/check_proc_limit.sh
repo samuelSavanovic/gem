@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # GEM_MAX_PROCS lowers the limit, spawn past it raises a catchable "spawn: process table full", std/http
 # answers 503 when it can't spawn and keeps accepting, and bad GEM_MAX_PROCS / GEM_MAX_MAPS /
-# GEM_POOL_SIZE stop the program up front. Also spawn's headroom under vm.max_map_count (Linux) and
+# GEM_POOL_SIZE / GEM_MAX_PROCESS_MEMORY stop the program up front. Also spawn's headroom under vm.max_map_count (Linux) and
 # pool work from over 1024 processes.
 
 set -u
@@ -229,6 +229,30 @@ GEM
   check "GEM_POOL_SIZE=16" "17" "$(GEM_POOL_SIZE=16 "$dir/threads")"
   check "GEM_POOL_SIZE above 256" "257" "$(GEM_POOL_SIZE=99999999999999999999 "$dir/threads")"
 fi
+
+# GEM_MAX_PROCESS_MEMORY: main's starting process_flag("max_memory"), which spawned processes inherit; bytes,
+# or with a K, M or G suffix
+cat > "$dir/maxmem.gem" <<'GEM'
+let {pid} = spawn_monitor do
+  print(process_info(self()).max_memory)
+end
+receive
+when {tag: "DOWN"} then nil
+end
+GEM
+"$GEM" "$dir/maxmem.gem" -o "$dir/maxmem" > /dev/null
+check "no GEM_MAX_PROCESS_MEMORY" "nil" "$("$dir/maxmem")"
+check "GEM_MAX_PROCESS_MEMORY=300000" "300000" "$(GEM_MAX_PROCESS_MEMORY=300000 "$dir/maxmem")"
+check "GEM_MAX_PROCESS_MEMORY=512K" "524288" "$(GEM_MAX_PROCESS_MEMORY=512K "$dir/maxmem")"
+check "GEM_MAX_PROCESS_MEMORY=64m" "67108864" "$(GEM_MAX_PROCESS_MEMORY=64m "$dir/maxmem")"
+check "GEM_MAX_PROCESS_MEMORY=2G" "2147483648" "$(GEM_MAX_PROCESS_MEMORY=2G "$dir/maxmem")"
+for bad in 0 -5 abc 12x "" " 5" 5X 1.5M 2GB 99999999999999999G; do
+  out=$(GEM_MAX_PROCESS_MEMORY=$bad "$dir/maxmem" 2>&1)
+  code=$?
+  check "GEM_MAX_PROCESS_MEMORY='$bad'" "gem: GEM_MAX_PROCESS_MEMORY must be a number of bytes above 0, optionally with a K, M or G suffix, got '$bad'
+exit 1" "$out
+exit $code"
+done
 
 if [ "$fails" -eq 0 ]; then
   echo "proc limit: ok"

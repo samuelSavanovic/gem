@@ -801,11 +801,14 @@ static void gem_debug_check_reset(GemProcess *proc, const GemArenaMark *mark, co
     for (GemArenaBlock *b = arena->head; b; b = b->next) c.nblocks++;
     c.blocks = (GemDbgBlock *)gem_xmalloc(sizeof(GemDbgBlock) * (size_t)(c.nblocks ? c.nblocks : 1));
     int i = 0;
+    size_t mapped = 0;
     for (GemArenaBlock *b = arena->head; b; b = b->next, i++) {
         GEM_ASSERT(b->used <= b->cap, "an arena block used past its capacity");
         c.blocks[i].lo = b->data;
         c.blocks[i].hi = b->data + b->used;
+        mapped += sizeof(GemArenaBlock) + b->cap;
     }
+    GEM_ASSERT(mapped == arena->mapped, "the arena's mapped count differs from its blocks");
     qsort(c.blocks, (size_t)c.nblocks, sizeof(GemDbgBlock), gem_dbg_block_cmp);
     GemArenaBlock *bb = mark->base.block;
     gem_region_build(&c.kept, bb->data + mark->base.used, bb->data + bb->used, bb->next);
@@ -871,9 +874,13 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
     GemArena *arena = &proc->arena;
     GEM_ASSERT(mark->base.arena == arena && mark->young.arena == arena,
                "a reset of a mark taken in another process's arena");
+    /* survivors are copied before the region is unmapped: check the limit after */
+    size_t max_memory = arena->max_memory;
+    arena->max_memory = 0;
 
-    /* full before the first promotion, or once kept memory passes old_limit */
-    int full = mark->young.clock == mark->base.clock || mark->old_bytes > mark->old_limit;
+    /* full before the first promotion, once kept memory passes old_limit, or past the memory limit */
+    int full = mark->young.clock == mark->base.clock || mark->old_bytes > mark->old_limit ||
+               (max_memory && arena->mapped > max_memory);
     GemArenaPoint *pt = full ? &mark->base : &mark->young;
     GemArenaBlock *mb = pt->block;
 
@@ -1059,7 +1066,7 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
     (void)post_buffers;
     size_t region_bytes = 0;
     for (int i = 0; i < region.n; i++) region_bytes += (size_t)(region.ranges[i].hi - region.ranges[i].lo);
-    gem_arena_free_blocks(post_blocks);
+    arena->mapped -= gem_arena_free_blocks(post_blocks);
     arena->bytes_freed += region_used;
     if (!tail_free) {
         if (mb->dirty < mb->used) mb->dirty = mb->used;
@@ -1076,7 +1083,7 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
        comparator, a callback) leaves a mapping behind each time, and with no enclosing loop to free them they
        pile up past vm.max_map_count under GEM_RESET_STRESS. */
     if (copied == 0 && !tail_free) {
-        gem_arena_free_blocks(mb->next);
+        arena->mapped -= gem_arena_free_blocks(mb->next);
         mb->next = NULL;
         arena->current = mb;
     }
@@ -1103,6 +1110,12 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
         size_t factor = (mark->old_bytes > 0 && 2 * copied >= region_bytes) ? 4 : 2;
         mark->old_bytes = copied;
         mark->old_limit = factor * copied + gem_reset_threshold;
+        /* under a memory limit, promoted garbage gets only the room the limit leaves */
+        if (max_memory) {
+            size_t room = max_memory > arena->mapped + gem_reset_threshold
+                              ? max_memory - arena->mapped - gem_reset_threshold : 0;
+            if (mark->old_limit > copied + room) mark->old_limit = copied + room;
+        }
         /* the promotions before it already paid for the full copy */
         budget = scanned / 2;
     } else {
@@ -1113,6 +1126,8 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
     size_t extra = budget > gem_idle_reset_threshold ? budget - gem_idle_reset_threshold : 0;
     if (extra > gem_idle_reset_gap) extra = gem_idle_reset_gap;
     mark->idle_extra = extra > UINT32_MAX ? UINT32_MAX : (uint32_t)extra;
+    arena->max_memory = max_memory;
+    gem_arena_check_limit(arena);
 #ifdef GEM_DEBUG
     gem_debug_check_reset(proc, mark, &region, roots, n_roots, pinned_roots, n_pinned, region_used + copied);
 #endif

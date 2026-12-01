@@ -127,6 +127,8 @@ monitor(pid)                         # → true (false if already monitoring); D
 demonitor(pid)                       # → true if a monitor was removed; a delivered DOWN stays
 link(pid); unlink(pid)
 process_flag("trap_exit", true)
+process_flag("max_memory", 64 * 1024 * 1024)  # past it this process dies: "out of memory"; spawned children inherit it
+                                     #   (GEM_MAX_PROCESS_MEMORY=64M sets main's at startup)
 kill(pid, "shutdown")                # → true if alive; EXIT msg if pid traps exits
                                      #   reason "normal" is ignored unless pid == self()
 kill(pid, "kill")                    # untrappable: pid dies with reason "killed"

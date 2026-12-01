@@ -39,7 +39,7 @@ static GemArenaBlock *gem_arena_new_block(size_t min_cap) {
         NULL, total, PROT_READ | PROT_WRITE,
         MAP_PRIVATE | MAP_ANON, -1, 0);
     if (block == MAP_FAILED) {
-        fprintf(stderr, "gem_arena: mmap failed (size=%zu)\n", total);
+        fprintf(stderr, "gem: out of memory (%zu bytes)\n", total);
         exit(1);
     }
     gem_runtime_maps++;
@@ -67,10 +67,22 @@ void gem_arena_init(GemArena *arena) {
     arena->ret_min = 0;
     arena->ret_at = 0;
     arena->wait_clock = 0;
+    arena->mapped = sizeof(GemArenaBlock) + block->cap;
+    arena->max_memory = 0;
+    arena->over_memory = 0;
+}
+
+/* checked when a block is mapped and after a reset */
+void gem_arena_check_limit(GemArena *arena) {
+    if (arena->max_memory && !arena->over_memory && arena->mapped > arena->max_memory) {
+        arena->over_memory = 1;
+        gem_arena_over_limit(arena);
+    }
 }
 
 GemArenaBlock *gem_arena_append_block(GemArena *arena, GemArenaBlock *after, size_t min_cap) {
     GemArenaBlock *nb = gem_arena_new_block(min_cap);
+    arena->mapped += sizeof(GemArenaBlock) + nb->cap;
     after->next = nb;
     arena->current = nb;
     if (nb->data < arena->lo) arena->lo = nb->data;
@@ -105,12 +117,15 @@ static void gem_arena_unmap(void *p, size_t n) {
 }
 #endif
 
-void gem_arena_free_blocks(GemArenaBlock *block) {
+size_t gem_arena_free_blocks(GemArenaBlock *block) {
+    size_t n = 0;
     while (block) {
         GemArenaBlock *next = block->next;
+        n += sizeof(GemArenaBlock) + block->cap;
         gem_arena_unmap(block, sizeof(GemArenaBlock) + block->cap);
         block = next;
     }
+    return n;
 }
 
 void gem_strlen_error(size_t n, const char *who) {
@@ -166,6 +181,7 @@ void *gem_arena_alloc(GemArena *arena, size_t size) {
     if (next_cap < size) next_cap = size;
 
     GemArenaBlock *new_block = gem_arena_new_block(next_cap);
+    arena->mapped += sizeof(GemArenaBlock) + new_block->cap;
     block->next = new_block;
     arena->current = new_block;
 
@@ -175,14 +191,13 @@ void *gem_arena_alloc(GemArena *arena, size_t size) {
 
     void *ptr = new_block->data + new_block->used;   /* fresh mmap: zeroed */
     new_block->used += size;
+    if (arena->max_memory) gem_arena_check_limit(arena);
     return ptr;
 }
 
 
 size_t gem_arena_mapped_bytes(const GemArena *arena) {
-    size_t n = 0;
-    for (const GemArenaBlock *b = arena->head; b; b = b->next) n += sizeof(GemArenaBlock) + b->cap;
-    return n;
+    return arena->mapped;
 }
 
 void gem_arena_destroy(GemArena *arena) {
@@ -199,6 +214,7 @@ void gem_arena_destroy(GemArena *arena) {
     arena->rem_len = arena->rem_cap = 0;
 
     gem_arena_free_blocks(arena->head);
+    arena->mapped = 0;
     arena->head = NULL;
     arena->current = NULL;
 }

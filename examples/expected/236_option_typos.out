@@ -16,5 +16,5 @@ dynamic_supervisor.start: unknown restart "transiant" (did you mean "transient"?
 http.start: unknown option "prot" (did you mean "port"?)
 request.get: unknown option "timeout" (did you mean "timeout_ms"?)
 log.set_level: unknown level wrn (did you mean "warn"?); use "debug", "info", "warn" or "error"
-process_flag: unknown flag "trap_exits" (the one flag is "trap_exit")
+process_flag: unknown flag "trap_exits" (the flags are "trap_exit" and "max_memory")
 length nil

@@ -44,13 +44,18 @@ typedef struct {
     size_t ret_min;                 /* return-reset hysteresis (gem_arena_reset_return) */
     size_t ret_at;                  /* bytes_allocated after the last return reset */
     uint64_t wait_clock;            /* gem_mut_clock + 1 when the process last blocked in receive or sleep, or on a socket */
+    size_t mapped;                  /* bytes of blocks mapped */
+    size_t max_memory;              /* 0: no limit; else the process dies once mapped passes it */
+    int over_memory;                /* passed max_memory; still past it when the scheduler resumes it, it dies */
 } GemArena;
 
 void gem_arena_init(GemArena *arena);
 void *gem_arena_alloc(GemArena *arena, size_t size);
 void gem_arena_destroy(GemArena *arena);
 GemArenaBlock *gem_arena_append_block(GemArena *arena, GemArenaBlock *after, size_t min_cap);
-void gem_arena_free_blocks(GemArenaBlock *block);
+void gem_arena_check_limit(GemArena *arena);
+void gem_arena_over_limit(GemArena *arena);
+size_t gem_arena_free_blocks(GemArenaBlock *block);
 
 /* minimum allocation between two resets of a loop; the real gap grows with the last reset's cost
    (gem_arena_reset_region), so reset work stays amortized O(1) per allocated byte */

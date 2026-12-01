@@ -1,0 +1,74 @@
+# process_flag("max_memory", bytes): a process whose arena passes it dies with reason "out of memory"
+load "std/string"
+
+let chunk = string.repeat("x", 100000)
+let me = self()
+
+fn down_reason(pid)
+  receive
+  when {tag: "DOWN", pid: ^pid, reason: r} then r
+  end
+end
+
+# a runaway worker dies; pcall doesn't catch it
+let {pid} = spawn_monitor do
+  print("old limit: {process_flag("max_memory", 2 * 1024 * 1024)}")
+  let r = pcall do
+    let parts = []
+    while true
+      push(parts, chunk + "")
+    end
+  end
+  print("not reached: {r.ok}")
+end
+print("runaway: {down_reason(pid)}")
+
+# children inherit the limit of the process that spawns them
+print("main's old limit: {process_flag("max_memory", 64 * 1024 * 1024)}")
+let p2 = spawn_monitor do
+  print("child: {process_info(self()).max_memory}")
+end
+down_reason(p2.pid)
+
+# a loop that keeps 1 MB and makes garbage stays under a 4 MB limit
+let p3 = spawn_monitor do
+  process_flag("max_memory", 4 * 1024 * 1024)
+  let keep = []
+  for i = 0, 10
+    push(keep, "")
+  end
+  for i = 0, 300
+    keep[i % 10] = chunk + "{i}"
+  end
+  print("loop kept {len(keep)} strings")
+end
+print("loop: {down_reason(p3.pid)}")
+
+# a sleeping process whose mailbox floods is killed without waking first
+let p4 = spawn_monitor do
+  process_flag("max_memory", 1024 * 1024)
+  send(me, "ready")
+  sleep(60000)
+end
+receive
+when "ready" then nil
+end
+for i = 0, 20
+  send(p4.pid, chunk)
+end
+print("sleeper: {down_reason(p4.pid)}")
+
+for bad in [0, -1, "1M", 1.5]
+  let r = pcall process_flag("max_memory", bad)
+  print(r.error)
+end
+print("info: {process_info(self()).max_memory}")
+print("cleared, was {process_flag("max_memory", nil)}")
+print("info: {process_info(self()).max_memory}")
+
+# main over its limit ends the program
+process_flag("max_memory", 2 * 1024 * 1024)
+let parts = []
+while true
+  push(parts, chunk + "")
+end
