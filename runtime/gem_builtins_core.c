@@ -490,8 +490,8 @@ static void gem_env_init_locked(void) {
     size_t n = 0;
     while (environ && environ[n]) n++;
     gem_env_cap = n + 8;
-    gem_env = (char **)malloc(gem_env_cap * sizeof(char *));
-    for (size_t i = 0; i < n; i++) gem_env[i] = strdup(environ[i]);
+    gem_env = (char **)gem_xmalloc(gem_env_cap * sizeof(char *));
+    for (size_t i = 0; i < n; i++) gem_env[i] = gem_xstrdup(environ[i]);
     gem_env_n = n;
 }
 
@@ -507,7 +507,7 @@ char **gem_env_snapshot(void) {
     gem_env_init_locked();
     size_t bytes = (gem_env_n + 1) * sizeof(char *);
     for (size_t i = 0; i < gem_env_n; i++) bytes += strlen(gem_env[i]) + 1;
-    char **out = (char **)malloc(bytes);
+    char **out = (char **)gem_xmalloc(bytes);
     char *p = (char *)(out + gem_env_n + 1);
     for (size_t i = 0; i < gem_env_n; i++) {
         size_t len = strlen(gem_env[i]) + 1;
@@ -530,7 +530,7 @@ GemVal gem_getenv_fn(void *_env, GemVal *args, int argc) {
     pthread_mutex_lock(&gem_env_mu);
     gem_env_init_locked();
     long i = gem_env_find_locked(name, nlen);
-    if (i >= 0) val = strdup(gem_env[i] + nlen + 1);
+    if (i >= 0) val = gem_xstrdup(gem_env[i] + nlen + 1);
     pthread_mutex_unlock(&gem_env_mu);
     if (!val) return GEM_NIL;
     GemVal r = gem_string(val);
@@ -554,7 +554,7 @@ GemVal gem_setenv_fn(void *_env, GemVal *args, int argc) {
     if (args[1].type != VAL_NIL) {
         if ((int64_t)strlen(args[1].sval) != args[1].slen) gem_error("setenv: the value contains a NUL byte");
         size_t vlen = (size_t)args[1].slen;
-        entry = (char *)malloc(nlen + vlen + 2);
+        entry = (char *)gem_xmalloc(nlen + vlen + 2);
         memcpy(entry, name, nlen);
         entry[nlen] = '=';
         memcpy(entry + nlen + 1, args[1].sval, vlen + 1);
@@ -569,7 +569,7 @@ GemVal gem_setenv_fn(void *_env, GemVal *args, int argc) {
     } else if (entry) {
         if (gem_env_n + 1 >= gem_env_cap) {
             gem_env_cap *= 2;
-            gem_env = (char **)realloc(gem_env, gem_env_cap * sizeof(char *));
+            gem_env = (char **)gem_xrealloc(gem_env, gem_env_cap * sizeof(char *));
         }
         gem_env[gem_env_n++] = entry;
     }
@@ -631,12 +631,12 @@ GemVal gem_read_stdin_fn(void *_env, GemVal *args, int argc) {
     (void)_env;
     if (argc < 1 || args[0].type == VAL_NIL) {
         size_t cap = 65536, len = 0;
-        char *buf = (char *)malloc(cap);
+        char *buf = (char *)gem_xmalloc(cap);
         for (;;) {
             if (len == cap) {
                 if (len > (size_t)GEM_MAX_STRLEN) { free(buf); gem_strlen_check(len, "read_stdin"); }
                 cap *= 2;
-                buf = (char *)realloc(buf, cap);
+                buf = (char *)gem_xrealloc(buf, cap);
             }
             size_t got = fread(buf + len, 1, cap - len, stdin);
             if (got == 0) break;

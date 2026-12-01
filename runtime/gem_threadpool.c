@@ -54,7 +54,7 @@ char *gem_read_whole_file(const char *path, size_t *out_len, char **err_msg) {
     FILE *f = gem_fopen(path, "rb");
     if (!f) {
         snprintf(msg, sizeof(msg), "cannot open '%s': %s", path, strerror(errno));
-        *err_msg = strdup(msg);
+        *err_msg = gem_xstrdup(msg);
         return NULL;
     }
     /* st_size only for regular files; procfs reports 0 and pipes nothing useful, so those read to EOF */
@@ -64,21 +64,21 @@ char *gem_read_whole_file(const char *path, size_t *out_len, char **err_msg) {
         if (S_ISDIR(st.st_mode)) {
             fclose(f);
             snprintf(msg, sizeof(msg), "'%s' is a directory", path);
-            *err_msg = strdup(msg);
+            *err_msg = gem_xstrdup(msg);
             return NULL;
         }
         if (S_ISREG(st.st_mode) && (uint64_t)st.st_size > (uint64_t)GEM_MAX_STRLEN) {
             fclose(f);
             snprintf(msg, sizeof(msg), "'%s' is %lld bytes, over the string limit of %d bytes",
                      path, (long long)st.st_size, GEM_MAX_STRLEN);
-            *err_msg = strdup(msg);
+            *err_msg = gem_xstrdup(msg);
             return NULL;
         }
         if (S_ISREG(st.st_mode) && st.st_size > 0) cap = (size_t)st.st_size + 1;
     }
     char *data = (char *)malloc(cap);
     size_t len = 0;
-    for (;;) {
+    while (data) {
         len += fread(data + len, 1, cap - 1 - len, f);
         if (len < cap - 1) break;          /* short read: EOF or error */
         int c = fgetc(f);                  /* full: is there more? */
@@ -88,22 +88,30 @@ char *gem_read_whole_file(const char *path, size_t *out_len, char **err_msg) {
             break;
         }
         cap *= 2;
-        data = (char *)realloc(data, cap);
+        char *grown = (char *)realloc(data, cap);
+        if (!grown) { free(data); data = NULL; break; }
+        data = grown;
         data[len++] = (char)c;
+    }
+    if (!data) {
+        fclose(f);
+        snprintf(msg, sizeof(msg), "out of memory reading '%s'", path);
+        *err_msg = gem_xstrdup(msg);
+        return NULL;
     }
     if (len > (size_t)GEM_MAX_STRLEN) {
         fclose(f);
         free(data);
         snprintf(msg, sizeof(msg), "'%s' holds more than the string limit of %d bytes",
                  path, GEM_MAX_STRLEN);
-        *err_msg = strdup(msg);
+        *err_msg = gem_xstrdup(msg);
         return NULL;
     }
     if (ferror(f)) {
         fclose(f);
         free(data);
         snprintf(msg, sizeof(msg), "read failed for '%s'", path);
-        *err_msg = strdup(msg);
+        *err_msg = gem_xstrdup(msg);
         return NULL;
     }
     fclose(f);
@@ -121,7 +129,7 @@ static void gem_io_do_write(GemIORequest *req, const char *mode) {
     if (!f) {
         char buf[512];
         snprintf(buf, sizeof(buf), "cannot open '%s' for writing: %s", req->path, strerror(errno));
-        req->error_msg = strdup(buf);
+        req->error_msg = gem_xstrdup(buf);
         return;
     }
     size_t nwritten = req->content_len ? fwrite(req->content, 1, req->content_len, f) : 0;
@@ -129,7 +137,7 @@ static void gem_io_do_write(GemIORequest *req, const char *mode) {
     if (nwritten != req->content_len) {
         char buf[512];
         snprintf(buf, sizeof(buf), "write failed for '%s'", req->path);
-        req->error_msg = strdup(buf);
+        req->error_msg = gem_xstrdup(buf);
     }
 }
 
@@ -163,7 +171,7 @@ const char *gem_resolve4(const char *host, uint32_t *addr) {
 
 static void gem_io_do_resolve(GemIORequest *req) {
     const char *err = gem_resolve4(req->path, &req->addr4);
-    if (err) req->error_msg = strdup(err);
+    if (err) req->error_msg = gem_xstrdup(err);
 }
 
 static void *gem_io_worker_fn(void *arg) {
@@ -330,13 +338,13 @@ static int gem_io_enqueue(GemIORequest *req) {
 
 GemIORequest *gem_io_submit(GemIOOp op, const char *path,
                             const char *content, size_t content_len) {
-    GemIORequest *req = (GemIORequest *)calloc(1, sizeof(GemIORequest));
+    GemIORequest *req = (GemIORequest *)gem_xcalloc(1, sizeof(GemIORequest));
     req->op = op;
     req->requester_pid = gem_current_pid;
     req->refs = 2;
-    req->path = strdup(path);
+    req->path = gem_xstrdup(path);
     if (content && content_len > 0) {
-        req->content = (char *)malloc(content_len);
+        req->content = (char *)gem_xmalloc(content_len);
         memcpy(req->content, content, content_len);
         req->content_len = content_len;
     }
@@ -354,11 +362,11 @@ GemIORequest *gem_io_submit(GemIOOp op, const char *path,
 }
 
 GemIORequest *gem_io_submit_range(const char *path, int64_t offset, int64_t count) {
-    GemIORequest *req = (GemIORequest *)calloc(1, sizeof(GemIORequest));
+    GemIORequest *req = (GemIORequest *)gem_xcalloc(1, sizeof(GemIORequest));
     req->op = GEM_IO_READ_RANGE;
     req->requester_pid = gem_current_pid;
     req->refs = 2;
-    req->path = strdup(path);
+    req->path = gem_xstrdup(path);
     req->offset = offset;
     req->count = count;
     pthread_mutex_lock(&gem_io_mutex);
@@ -374,7 +382,7 @@ GemIORequest *gem_io_submit_range(const char *path, int64_t offset, int64_t coun
 
 GemIORequest *gem_io_submit_extern(void (*fn)(void *), void *args,
                                    void (*free_args)(void *)) {
-    GemIORequest *req = (GemIORequest *)calloc(1, sizeof(GemIORequest));
+    GemIORequest *req = (GemIORequest *)gem_xcalloc(1, sizeof(GemIORequest));
     req->op = GEM_IO_EXTERN;
     req->requester_pid = gem_current_pid;
     req->refs = 2;

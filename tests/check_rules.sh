@@ -8,6 +8,7 @@
 #   - close( in the socket code only on an fd no resource entry owns yet, or through
 #     gem_tcp_close_fd_checked; everything else uses gem_res_close
 #   - mco_create only in gem_coro_create
+#   - malloc, calloc, realloc and strdup go through the gem_x* wrappers, except where the caller handles NULL
 #   - the runtime compiles without warnings under -Wall -Wextra, as built for release and for make asan
 # Allowlist entries are `file|trimmed line|count`; C comments are dropped before matching.
 #
@@ -78,6 +79,26 @@ check_rule "mco_create is called only by gem_coro_create" \
   'mco_create\(' \
   'runtime/gem_scheduler.c|mco_result res = mco_create(out, &desc);|1' \
   $RUNTIME_C
+
+check_rule "an allocation goes through gem_xmalloc and friends, or its caller handles NULL" \
+  '(^|[^_[:alnum:]])(malloc|calloc|realloc|strdup)\(' \
+  'runtime/gem_core.c|void *p = malloc(n);|1
+runtime/gem_core.c|void *p = calloc(count, n);|1
+runtime/gem_core.c|void *p = realloc(q, n);|1
+runtime/gem_core.c|char *p = strdup(s);|1
+runtime/gem_builtins_io.c|char *data = (char *)malloc(cap + 1);|1
+runtime/gem_builtins_io.c|char *grown = (char *)realloc(data, cap + 1);|1
+runtime/gem_threadpool.c|char *data = (char *)malloc(cap);|1
+runtime/gem_threadpool.c|char *grown = (char *)realloc(data, cap);|1
+runtime/gem_threadpool.c|GemIORequest **q = (GemIORequest **)malloc(sizeof(GemIORequest *) * (size_t)cap);|1
+runtime/gem_builtins_time.c|char *out = (char *)malloc(cap);|2
+runtime/gem_builtins_tls.c|GemTls *t = ssl ? (GemTls *)malloc(sizeof(GemTls)) : NULL;|1
+runtime/gem_builtins_tls.c|t->pend = (char *)malloc(chunk);|1
+runtime/gem_scheduler.c|GemTimer *t = (GemTimer *)realloc(gem_timers, sizeof(GemTimer) * new_cap);|1
+runtime/gem_scheduler.c|ss.ss_sp = malloc(alt);|1
+runtime/gem_scheduler.c|int *wl = (int *)realloc(gem_exit_worklist, sizeof(int) * (size_t)want);|1
+runtime/gem_scheduler.c|const char **rs = (const char **)realloc(gem_exit_reasons, sizeof(char *) * (size_t)want);|1' \
+  $(ls runtime/gem_*.c)
 
 tls_cflags=$(cat build/tls_cflags 2>/dev/null)
 for flags in "" "-DGEM_DEBUG -fsanitize=address,undefined"; do

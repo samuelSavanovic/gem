@@ -168,6 +168,12 @@ typedef struct GemBuffer {
 /* in the current arena, linked on its buffer_list (resets scan it) */
 GemBuffer *gem_buffer_alloc(int cap);
 
+/* malloc and friends that end the program with a message when memory runs out */
+void *gem_xmalloc(size_t n);
+void *gem_xcalloc(size_t count, size_t n);
+void *gem_xrealloc(void *p, size_t n);
+char *gem_xstrdup(const char *s);
+
 /* slen, len and cap are ints, and a buffer keeps cap > len */
 #define GEM_MAX_STRLEN (INT_MAX - 1)
 

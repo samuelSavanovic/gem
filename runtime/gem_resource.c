@@ -46,11 +46,6 @@ typedef struct {
 static GemResParked *gem_res_parked = NULL;
 static int gem_res_parked_n = 0, gem_res_parked_cap = 0, gem_res_parked_live = 0;
 
-static void gem_res_oom(void) {
-    fprintf(stderr, "gem: out of memory (resource table)\n");
-    exit(1);
-}
-
 static int32_t *gem_res_own_head(GemResEntry *e) {
     if (e->parked >= 0) return &gem_res_parked[e->parked].head;
     if (e->owner_slot >= 0) return &gem_proc_table[e->owner_slot].res_owned;
@@ -142,8 +137,7 @@ GemVal gem_res_new(int kind) {
     } else {
         if (gem_res_hwm == gem_res_cap) {
             int32_t cap = gem_res_cap ? gem_res_cap * 2 : 64;
-            GemResEntry *a = (GemResEntry *)realloc(gem_res, sizeof(GemResEntry) * (size_t)cap);
-            if (!a) gem_res_oom();
+            GemResEntry *a = (GemResEntry *)gem_xrealloc(gem_res, sizeof(GemResEntry) * (size_t)cap);
             gem_res = a;
             gem_res_cap = cap;
         }
@@ -297,8 +291,7 @@ static int gem_res_batch_cap = 0;
 static void gem_res_batch_push(int *n, int32_t i) {
     if (*n == gem_res_batch_cap) {
         int cap = gem_res_batch_cap ? gem_res_batch_cap * 2 : 16;
-        int32_t *a = (int32_t *)realloc(gem_res_batch, sizeof(int32_t) * (size_t)cap);
-        if (!a) gem_res_oom();
+        int32_t *a = (int32_t *)gem_xrealloc(gem_res_batch, sizeof(int32_t) * (size_t)cap);
         gem_res_batch = a;
         gem_res_batch_cap = cap;
     }
@@ -316,8 +309,7 @@ static int gem_res_park_slot(GemIORequest *req) {
     }
     if (gem_res_parked_n == gem_res_parked_cap) {
         int cap = gem_res_parked_cap ? gem_res_parked_cap * 2 : 8;
-        GemResParked *a = (GemResParked *)realloc(gem_res_parked, sizeof(GemResParked) * (size_t)cap);
-        if (!a) gem_res_oom();
+        GemResParked *a = (GemResParked *)gem_xrealloc(gem_res_parked, sizeof(GemResParked) * (size_t)cap);
         gem_res_parked = a;
         gem_res_parked_cap = cap;
     }
@@ -449,8 +441,7 @@ int gem_extern_socket_fd(GemVal v, const char *fn, int argi) {
 }
 
 void gem_res_busy_begin(GemIORequest *req, const GemVal *args, const int *idx, int n) {
-    req->busy = (struct GemResBusy *)malloc(sizeof(struct GemResBusy) * (size_t)n);
-    if (!req->busy) gem_res_oom();
+    req->busy = (struct GemResBusy *)gem_xmalloc(sizeof(struct GemResBusy) * (size_t)n);
     req->nbusy = 0;
     for (int k = 0; k < n; k++) {
         GemResEntry *e = gem_res_lookup(args[idx[k]]);

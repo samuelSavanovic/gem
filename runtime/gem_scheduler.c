@@ -46,8 +46,9 @@ static inline int gem_timer_lt(const GemTimer *a, const GemTimer *b) {
 
 static void gem_timer_heap_grow(void) {
     int new_cap = gem_timer_cap == 0 ? 16 : gem_timer_cap * 2;
-    gem_timers = (GemTimer *)realloc(gem_timers, sizeof(GemTimer) * new_cap);
-    if (!gem_timers) gem_error("send_after: out of memory growing timer heap");
+    GemTimer *t = (GemTimer *)realloc(gem_timers, sizeof(GemTimer) * new_cap);
+    if (!t) gem_error("send_after: out of memory growing timer heap");
+    gem_timers = t;
     gem_timer_cap = new_cap;
 }
 
@@ -686,8 +687,7 @@ static void gem_dl_sift_down(int i) {
 static void gem_dl_push(int slot, int64_t dl) {
     if (gem_dl_n == gem_dl_cap) {
         int cap = gem_dl_cap ? gem_dl_cap * 2 : 64;
-        GemDeadline *h = (GemDeadline *)realloc(gem_dl_heap, sizeof(GemDeadline) * (size_t)cap);
-        if (!h) { fprintf(stderr, "gem: out of memory (deadline heap)\n"); exit(1); }
+        GemDeadline *h = (GemDeadline *)gem_xrealloc(gem_dl_heap, sizeof(GemDeadline) * (size_t)cap);
         gem_dl_heap = h;
         gem_dl_cap = cap;
     }
@@ -714,8 +714,7 @@ static int gem_n_msg_wait = 0;
 static void gem_waitlist_add(GemWaitList *wl, int slot) {
     if (wl->n == wl->cap) {
         int cap = wl->cap ? wl->cap * 2 : 64;
-        int *a = (int *)realloc(wl->slots, sizeof(int) * (size_t)cap);
-        if (!a) { fprintf(stderr, "gem: out of memory (waiter list)\n"); exit(1); }
+        int *a = (int *)gem_xrealloc(wl->slots, sizeof(int) * (size_t)cap);
         wl->slots = a;
         wl->cap = cap;
     }
@@ -723,11 +722,8 @@ static void gem_waitlist_add(GemWaitList *wl, int slot) {
     wl->slots[wl->n++] = slot;
     if (wl == &gem_fd_waiters && gem_poll_cap < wl->n + 1) {
         int cap = wl->cap + 1;
-        struct pollfd *f = (struct pollfd *)realloc(gem_poll_fds, sizeof(struct pollfd) * (size_t)cap);
-        if (f) gem_poll_fds = f;
-        int *pp = (int *)realloc(gem_poll_pids, sizeof(int) * (size_t)cap);
-        if (pp) gem_poll_pids = pp;
-        if (!f || !pp) { fprintf(stderr, "gem: out of memory (poll set)\n"); exit(1); }
+        gem_poll_fds = (struct pollfd *)gem_xrealloc(gem_poll_fds, sizeof(struct pollfd) * (size_t)cap);
+        gem_poll_pids = (int *)gem_xrealloc(gem_poll_pids, sizeof(int) * (size_t)cap);
         gem_poll_cap = cap;
     }
 }
@@ -792,8 +788,7 @@ static int gem_expire_deadlines(void) {
         if (e.pass == gem_pass_no) {
             if (held == gem_dl_held_cap) {
                 int cap = gem_dl_held_cap ? gem_dl_held_cap * 2 : 64;
-                GemDeadline *h = (GemDeadline *)realloc(gem_dl_held, sizeof(GemDeadline) * (size_t)cap);
-                if (!h) { fprintf(stderr, "gem: out of memory (deadline heap)\n"); exit(1); }
+                GemDeadline *h = (GemDeadline *)gem_xrealloc(gem_dl_held, sizeof(GemDeadline) * (size_t)cap);
                 gem_dl_held = h;
                 gem_dl_held_cap = cap;
             }
@@ -851,12 +846,8 @@ void gem_scheduler_init(void) {
     gem_proc_table_reserve();
     gem_map_limit_init();
     gem_poll_cap = 65;
-    gem_poll_fds = (struct pollfd *)malloc(sizeof(struct pollfd) * (size_t)gem_poll_cap);
-    gem_poll_pids = (int *)malloc(sizeof(int) * (size_t)gem_poll_cap);
-    if (!gem_poll_fds || !gem_poll_pids) {
-        fprintf(stderr, "gem: out of memory (poll set)\n");
-        exit(1);
-    }
+    gem_poll_fds = (struct pollfd *)gem_xmalloc(sizeof(struct pollfd) * (size_t)gem_poll_cap);
+    gem_poll_pids = (int *)gem_xmalloc(sizeof(int) * (size_t)gem_poll_cap);
     gem_install_overflow_handler();
     /* registry keys come from arenas a reset or exit frees, so the table keeps its own copies */
     sh_new_strdup(gem_name_registry);
@@ -1027,7 +1018,7 @@ static void gem_coro_entry(mco_coro *co) {
 
     if (setjmp(gem_proc_table[gem_current_pid].proc_jmp) == 0) {
         ctx.fn(ctx.env, NULL, 0);
-        gem_proc_table[gem_current_pid].exit_reason = strdup("normal");
+        gem_proc_table[gem_current_pid].exit_reason = gem_xstrdup("normal");
     } else {
         /* exit_reason is already set, except after a guard-page overflow
            (the rescue can't allocate) */
@@ -1061,7 +1052,7 @@ static void gem_coro_entry(mco_coro *co) {
             }
             gem_report_process_crash(gem_current_pid, msg);
             if (proc->exit_reason) free((char *)proc->exit_reason);
-            proc->exit_reason = strdup(msg);
+            proc->exit_reason = gem_xstrdup(msg);
             proc->crashed = 1;
             proc->pcall_depth = 0;
             gem_call_depth = 0;
@@ -1076,7 +1067,7 @@ void gem_exit_self(const char *reason) {
         exit(1);
     }
     GemProcess *proc = &gem_proc_table[gem_current_pid];
-    proc->exit_reason = strdup(reason);
+    proc->exit_reason = gem_xstrdup(reason);
     proc->pcall_depth = 0;
     gem_call_depth = 0;
     longjmp(proc->proc_jmp, 1);
@@ -1360,7 +1351,7 @@ void gem_report_main_killed(int64_t from_pid, const char *reason, int linked) {
         gem_leaf_line = mp->leaf_line;
     }
     size_t n = strlen(reason) + 96;
-    char *msg = (char *)malloc(n);
+    char *msg = (char *)gem_xmalloc(n);
     snprintf(msg, n, "main process killed by %sprocess %lld: %s",
              linked ? "linked " : "", (long long)from_pid, reason);
     gem_print_runtime_error(msg);
@@ -1562,7 +1553,7 @@ int gem_monitor_fn(int64_t target_pid) {
         link = &node->next;
     }
 
-    GemMonitorNode *new_node = (GemMonitorNode *)malloc(sizeof(GemMonitorNode));
+    GemMonitorNode *new_node = (GemMonitorNode *)gem_xmalloc(sizeof(GemMonitorNode));
     new_node->pid = caller_pid;
     new_node->next = target->monitors;
     target->monitors = new_node;
@@ -1595,7 +1586,7 @@ static void gem_link_add(GemProcess *proc, int pid) {
         if (node->pid == pid) return;
         node = node->next;
     }
-    GemLinkNode *new_node = (GemLinkNode *)malloc(sizeof(GemLinkNode));
+    GemLinkNode *new_node = (GemLinkNode *)gem_xmalloc(sizeof(GemLinkNode));
     new_node->pid = pid;
     new_node->next = proc->links;
     proc->links = new_node;
@@ -1707,7 +1698,7 @@ void gem_propagate_exit(int dead_pid, const char *reason) {
             } else if (lpid == gem_main_pid) {
                 gem_report_main_killed(gem_pid_of_slot(pid), r, 1);
             } else {
-                lproc->exit_reason = strdup(r);
+                lproc->exit_reason = gem_xstrdup(r);
                 if (lproc->coro) {
                     mco_destroy(lproc->coro);
                     lproc->coro = NULL;
@@ -1852,7 +1843,7 @@ GemVal gem_spawn_monitor_builtin(void *_env, GemVal *args, int argc) {
     /* before the child can run */
     int caller = gem_current_pid;
     if (caller >= 0) {
-        GemMonitorNode *mn = (GemMonitorNode *)malloc(sizeof(GemMonitorNode));
+        GemMonitorNode *mn = (GemMonitorNode *)gem_xmalloc(sizeof(GemMonitorNode));
         mn->pid = gem_pid_of_slot(caller);
         mn->next = gem_proc_table[pid].monitors;
         gem_proc_table[pid].monitors = mn;
@@ -1976,7 +1967,7 @@ GemVal gem_exit_builtin(void *_env, GemVal *args, int argc) {
     if (pid == gem_main_pid)
         gem_report_main_killed(gem_pid_of_slot(gem_current_pid), reason, 0);
 
-    proc->exit_reason = strdup(reason);
+    proc->exit_reason = gem_xstrdup(reason);
     if (proc->coro) {
         mco_destroy(proc->coro);
         proc->coro = NULL;

@@ -25,7 +25,7 @@ typedef struct { char *p; size_t n, cap; } GemSb;
 static void sb_put(GemSb *b, const char *s, size_t n) {
     if (b->n + n + 1 > b->cap) {
         b->cap = (b->n + n + 1) * 2;
-        b->p = (char *)realloc(b->p, b->cap);
+        b->p = (char *)gem_xrealloc(b->p, b->cap);
     }
     memcpy(b->p + b->n, s, n);
     b->n += n;
@@ -303,7 +303,7 @@ static GemRxEntry *gem_rx_get(const char *pat, int64_t flags) {
     GemRxEntry *e = &gem_rx_cache[gem_rx_next];
     gem_rx_next = (gem_rx_next + 1) % GEM_RX_CACHE;
     if (e->pattern) { free(e->pattern); regfree(&e->rx); }
-    e->pattern = strdup(pat);
+    e->pattern = gem_xstrdup(pat);
     e->flags = flags;
     e->rx = rx;
     e->ngroups = rx.re_nsub;
@@ -318,7 +318,7 @@ GemVal gem_regex_exec(const char *pat, int64_t flags, const uint8_t *s, int64_t 
     GemRxEntry *e = gem_rx_get(pat, flags);
     size_t nm = e->ngroups + 1;
     regmatch_t stackm[16];
-    regmatch_t *m = nm <= 16 ? stackm : (regmatch_t *)malloc(nm * sizeof(regmatch_t));
+    regmatch_t *m = nm <= 16 ? stackm : (regmatch_t *)gem_xmalloc(nm * sizeof(regmatch_t));
     m[0].rm_so = (regoff_t)start;
     m[0].rm_eo = (regoff_t)slen;
     int eflags = REG_STARTEND;
@@ -357,7 +357,7 @@ GemVal gem_base64_encode(const uint8_t *s, int64_t n, int64_t url) {
     const char *alpha = url ? GEM_B64URL : GEM_B64;
     size_t cap = (size_t)((n + 2) / 3) * 4 + 1;
     gem_strlen_check(cap - 1, "base64.encode");
-    char *out = (char *)malloc(cap);
+    char *out = (char *)gem_xmalloc(cap);
     size_t o = 0;
     int64_t i = 0;
     for (; i + 2 < n; i += 3) {
@@ -390,7 +390,7 @@ static int gem_b64_val(uint8_t c) {
 
 /* either alphabet, padding optional, whitespace skipped; nil if malformed */
 GemVal gem_base64_decode(const uint8_t *s, int64_t n) {
-    char *out = (char *)malloc((size_t)(n / 4 + 1) * 3 + 1);
+    char *out = (char *)gem_xmalloc((size_t)(n / 4 + 1) * 3 + 1);
     size_t o = 0;
     uint32_t acc = 0;
     int bits = 0, count = 0, pad = 0;
@@ -418,7 +418,7 @@ GemVal gem_base64_decode(const uint8_t *s, int64_t n) {
 GemVal gem_hex_encode(const uint8_t *s, int64_t n) {
     static const char digits[] = "0123456789abcdef";
     gem_strlen_check((size_t)n * 2, "hex.encode");
-    char *out = (char *)malloc((size_t)n * 2 + 1);
+    char *out = (char *)gem_xmalloc((size_t)n * 2 + 1);
     for (int64_t i = 0; i < n; i++) {
         out[2 * i] = digits[s[i] >> 4];
         out[2 * i + 1] = digits[s[i] & 15];
@@ -435,7 +435,7 @@ static int gem_hex_val(uint8_t c) {
 
 GemVal gem_hex_decode(const uint8_t *s, int64_t n) {
     if (n % 2) return GEM_NIL;
-    char *out = (char *)malloc((size_t)n / 2 + 1);
+    char *out = (char *)gem_xmalloc((size_t)n / 2 + 1);
     for (int64_t i = 0; i < n; i += 2) {
         int a = gem_hex_val(s[i]), b = gem_hex_val(s[i + 1]);
         if (a < 0 || b < 0) { free(out); return GEM_NIL; }
@@ -689,7 +689,7 @@ static int32_t gem_case_map(int32_t c, int upper) {
 
 GemVal gem_utf8_case(const uint8_t *s, int64_t n, int64_t upper) {
     gem_strlen_check((size_t)n, upper ? "utf8.upper" : "utf8.lower");
-    char *out = (char *)malloc((size_t)n + 1);
+    char *out = (char *)gem_xmalloc((size_t)n + 1);
     size_t o = 0;
     int32_t cp;
     for (int64_t i = 0; i < n;) {

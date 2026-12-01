@@ -55813,7 +55813,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
     GemVal _t13029 = gem_v_b;
     GemVal _t13027 = gem_v_name;
     GemVal _t13026 = gem_v_name;
-    GemVal _t13028[] = {GEM_STR_LIT("        struct _blk_", 20), _t13027, GEM_STR_LIT("_args *_ba = (struct _blk_", 26), _t13026, GEM_STR_LIT("_args *)calloc(1, sizeof(struct _blk_", 37), gem_v_name, GEM_STR_LIT("_args));\n", 9)};
+    GemVal _t13028[] = {GEM_STR_LIT("        struct _blk_", 20), _t13027, GEM_STR_LIT("_args *_ba = (struct _blk_", 26), _t13026, GEM_STR_LIT("_args *)gem_xcalloc(1, sizeof(struct _blk_", 42), gem_v_name, GEM_STR_LIT("_args));\n", 9)};
     GemVal _t13030[] = {_t13029, gem_interp(7, _t13028)};
     (void)(gem_buf_push_fn(NULL, _t13030, 2));
 #line 2124 "compiler/codegen.gem"
@@ -55851,7 +55851,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
             gem_set_line(2127);
     GemVal _t13035 = gem_v_b;
     GemVal _t13033 = gem_v_i;
-    GemVal _t13034[] = {GEM_STR_LIT("        _ba->_p", 15), _t13033, GEM_STR_LIT(" = strdup(_p", 12), gem_v_i, GEM_STR_LIT(");\n", 3)};
+    GemVal _t13034[] = {GEM_STR_LIT("        _ba->_p", 15), _t13033, GEM_STR_LIT(" = gem_xstrdup(_p", 17), gem_v_i, GEM_STR_LIT(");\n", 3)};
     GemVal _t13036[] = {_t13035, gem_interp(5, _t13034)};
             (void)(gem_buf_push_fn(NULL, _t13036, 2));
         } else {
@@ -55862,7 +55862,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                 gem_set_line(2129);
     GemVal _t13039 = gem_v_b;
     GemVal _t13037 = gem_v_i;
-    GemVal _t13038[] = {GEM_STR_LIT("        _ba->_p", 15), _t13037, GEM_STR_LIT(" = (uint8_t*)malloc((size_t)_p", 30), gem_v_i, GEM_STR_LIT("_len);\n", 7)};
+    GemVal _t13038[] = {GEM_STR_LIT("        _ba->_p", 15), _t13037, GEM_STR_LIT(" = (uint8_t*)gem_xmalloc((size_t)_p", 35), gem_v_i, GEM_STR_LIT("_len);\n", 7)};
     GemVal _t13040[] = {_t13039, gem_interp(5, _t13038)};
                 (void)(gem_buf_push_fn(NULL, _t13040, 2));
 #line 2130 "compiler/codegen.gem"

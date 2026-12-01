@@ -49,7 +49,7 @@ static void gem_region_build(GemRegion *rg, const char *first_lo, const char *fi
                              GemArenaBlock *blocks) {
     int n = 1;
     for (GemArenaBlock *b = blocks; b; b = b->next) n++;
-    rg->ranges = (GemRange *)malloc(sizeof(GemRange) * (size_t)n);
+    rg->ranges = (GemRange *)gem_xmalloc(sizeof(GemRange) * (size_t)n);
     rg->n = 0;
     if (first_lo && first_hi > first_lo) {
         rg->ranges[rg->n].lo = first_lo;
@@ -138,8 +138,7 @@ static void gem_copy_map_cleanup(GemCopyMap *map) {
 static void gem_copy_push_task(GemCopyMap *map, void *src, void *dst, int is_env) {
     if (map->ntasks == map->taskcap) {
         size_t ncap = map->taskcap * 2;
-        GemCopyTask *nt = (GemCopyTask *)malloc(sizeof(GemCopyTask) * ncap);
-        if (!nt) { fprintf(stderr, "gem: out of memory (copy worklist)\n"); exit(1); }
+        GemCopyTask *nt = (GemCopyTask *)gem_xmalloc(sizeof(GemCopyTask) * ncap);
         memcpy(nt, map->tasks, sizeof(GemCopyTask) * map->ntasks);
         if (map->tasks != map->task_buf) free(map->tasks);
         map->tasks = nt;
@@ -169,8 +168,7 @@ static void gem_copy_table_grow(GemCopyMap *map) {
     GemCopyEntry *old = map->table;
     size_t old_cap = map->tcap;
     map->tcap = old_cap ? old_cap * 2 : 64;
-    map->table = (GemCopyEntry *)calloc(map->tcap, sizeof(GemCopyEntry));
-    if (!map->table) { fprintf(stderr, "gem: out of memory (copy map)\n"); exit(1); }
+    map->table = (GemCopyEntry *)gem_xcalloc(map->tcap, sizeof(GemCopyEntry));
     if (old) {
         for (size_t i = 0; i < old_cap; i++)
             if (old[i].old_ptr) gem_copy_table_insert(map, old[i].old_ptr, old[i].new_ptr);
@@ -210,7 +208,7 @@ static void gem_copy_map_add(GemCopyMap *map, void *old, void *new_ptr) {
 }
 
 static void *gem_copy_alloc(GemCopyMap *map, size_t size) {
-    if (map->use_malloc) return calloc(1, size);
+    if (map->use_malloc) return gem_xcalloc(1, size);
     return gem_arena_alloc(gem_current_arena(), size);
 }
 
@@ -271,8 +269,7 @@ static GemVal gem_copy_shallow(GemVal val, GemCopyMap *map) {
                 if (!seen) {
                     if (map->probe_n == map->probe_cap) {
                         map->probe_cap = map->probe_cap ? map->probe_cap * 2 : 8;
-                        map->probe_gens = (uint32_t *)realloc(map->probe_gens, sizeof(uint32_t) * (size_t)map->probe_cap);
-                        if (!map->probe_gens) { fprintf(stderr, "gem: out of memory (spawn)\n"); exit(1); }
+                        map->probe_gens = (uint32_t *)gem_xrealloc(map->probe_gens, sizeof(uint32_t) * (size_t)map->probe_cap);
                     }
                     map->probe_gens[map->probe_n++] = t->snap_gen;
                 }
@@ -361,7 +358,7 @@ static int gem_copy_box_is_pinned(GemCopyMap *map, GemVal *box) {
 static GemVal *gem_copy_new_box(GemCopyMap *map, GemVal *old) {
     if (!map->preserve_external && gem_copy_box_is_pinned(map, old)) {
         if (map->use_malloc) {
-            GemVal *b = (GemVal *)calloc(1, sizeof(GemVal));
+            GemVal *b = (GemVal *)gem_xcalloc(1, sizeof(GemVal));
             GemPinEntry e = { .key = b, .value = 0, .seq = 0 };
             hmputs(gem_malloc_pinned, e);
             return b;
@@ -454,8 +451,7 @@ void gem_deep_free_n(const GemVal *vals, int nvals) {
     GemVal *stack = NULL;
     size_t n = 0, cap = 0;
 #define GEM_FREE_PUSH(v) do { \
-        if (n == cap) { cap = cap ? cap * 2 : 64; stack = (GemVal *)realloc(stack, sizeof(GemVal) * cap); \
-                        if (!stack) { fprintf(stderr, "gem: out of memory (free)\n"); exit(1); } } \
+        if (n == cap) { cap = cap ? cap * 2 : 64; stack = (GemVal *)gem_xrealloc(stack, sizeof(GemVal) * cap); } \
         stack[n++] = (v); } while (0)
     for (int vi = 0; vi < nvals; vi++) GEM_FREE_PUSH(vals[vi]);
     while (n > 0) {
@@ -518,7 +514,7 @@ void gem_deep_free_n(const GemVal *vals, int nvals) {
    walked once), always walks boxes older than its point (callers may hold them), and frees newer unreached ones. */
 
 GemVal *gem_box_alloc(void) {
-    GemVal *p = (GemVal *)calloc(1, sizeof(GemVal));
+    GemVal *p = (GemVal *)gem_xcalloc(1, sizeof(GemVal));
     if (gem_current_pid >= 0) {
         GemProcess *proc = &gem_proc_table[gem_current_pid];
         GemPinEntry e = { .key = p, .value = 0, .seq = proc->arena.pin_seq++ };
@@ -803,7 +799,7 @@ static void gem_debug_check_reset(GemProcess *proc, const GemArenaMark *mark, co
     c.proc = proc;
     c.freed = freed;
     for (GemArenaBlock *b = arena->head; b; b = b->next) c.nblocks++;
-    c.blocks = (GemDbgBlock *)malloc(sizeof(GemDbgBlock) * (size_t)(c.nblocks ? c.nblocks : 1));
+    c.blocks = (GemDbgBlock *)gem_xmalloc(sizeof(GemDbgBlock) * (size_t)(c.nblocks ? c.nblocks : 1));
     int i = 0;
     for (GemArenaBlock *b = arena->head; b; b = b->next, i++) {
         GEM_ASSERT(b->used <= b->cap, "an arena block used past its capacity");
@@ -972,8 +968,7 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
                 if (t->keys[i].type == VAL_STRING) {
                     if (n_moved == moved_cap) {
                         moved_cap = moved_cap ? moved_cap * 2 : 64;
-                        moved = (int *)realloc(moved, sizeof(int) * (size_t)moved_cap);
-                        if (!moved) { fprintf(stderr, "gem: out of memory (reset)\n"); exit(1); }
+                        moved = (int *)gem_xrealloc(moved, sizeof(int) * (size_t)moved_cap);
                     }
                     moved[n_moved++] = i;
                 }
@@ -1128,8 +1123,7 @@ void gem_remember_table(GemTable *t) {
     GemArena *a = gem_current_arena();
     if (a->rem_len == a->rem_cap) {
         a->rem_cap = a->rem_cap ? a->rem_cap * 2 : 256;
-        a->rem = (GemRemEntry *)realloc(a->rem, sizeof(GemRemEntry) * a->rem_cap);
-        if (!a->rem) { fprintf(stderr, "gem: out of memory (remembered log)\n"); exit(1); }
+        a->rem = (GemRemEntry *)gem_xrealloc(a->rem, sizeof(GemRemEntry) * a->rem_cap);
     }
     a->rem[a->rem_len].t = t;
     a->rem[a->rem_len].epoch = gem_mut_clock;
@@ -1245,8 +1239,7 @@ void gem_globals_init_lazy(int n) {
 
 GemVal *gem_globals_alloc(void) {
     size_t n = (size_t)(gem_n_globals > 0 ? gem_n_globals : 1);
-    GemVal *g = (GemVal *)calloc(1, n * sizeof(GemVal) + 2 * n * sizeof(GemModUnit *));
-    if (!g) { fprintf(stderr, "gem: out of memory (module slots)\n"); exit(1); }
+    GemVal *g = (GemVal *)gem_xcalloc(1, n * sizeof(GemVal) + 2 * n * sizeof(GemModUnit *));
     for (int i = 0; i < gem_n_globals; i++) g[i] = GEM_NIL;
     return g;
 }
@@ -1370,9 +1363,8 @@ static void gem_mod_build_units(GemProcess *p) {
     for (int i = 0; i < n; i++) {
         if (g[i].type == VAL_LAZY || out[i] || !gem_mod_heavy(g[i])) continue;
         if (!R) {
-            R = (int *)malloc(sizeof(int) * (size_t)n);
-            inR = (char *)calloc((size_t)n, 1);
-            if (!R || !inR) { fprintf(stderr, "gem: out of memory (spawn)\n"); exit(1); }
+            R = (int *)gem_xmalloc(sizeof(int) * (size_t)n);
+            inR = (char *)gem_xcalloc((size_t)n, 1);
         }
         R[nr++] = i;
         inR[i] = 1;
@@ -1381,7 +1373,7 @@ static void gem_mod_build_units(GemProcess *p) {
 
     /* 1. components: an object reached from two slots unites them. Reaching a table of a still-valid unit
        drops it and pulls its slots in, so units stay disjoint. */
-    int *uf = (int *)malloc(sizeof(int) * (size_t)n);
+    int *uf = (int *)gem_xmalloc(sizeof(int) * (size_t)n);
     for (int i = 0; i < n; i++) uf[i] = i;
     GemCopyMap owner;  /* object -> first slot that reached it, +1 */
     gem_copy_map_init(&owner, 1);
@@ -1389,8 +1381,7 @@ static void gem_mod_build_units(GemProcess *p) {
     size_t sn = 0, scap = 0;
 #define GEM_MOD_PUSH(v) do { GemVal _v = (v); \
         if (_v.type == VAL_TABLE || _v.type == VAL_BUFFER || (_v.type == VAL_FN && _v.env)) { \
-            if (sn == scap) { scap = scap ? scap * 2 : 64; stack = (GemVal *)realloc(stack, sizeof(GemVal) * scap); \
-                              if (!stack) { fprintf(stderr, "gem: out of memory (spawn)\n"); exit(1); } } \
+            if (sn == scap) { scap = scap ? scap * 2 : 64; stack = (GemVal *)gem_xrealloc(stack, sizeof(GemVal) * scap); } \
             stack[sn++] = _v; } } while (0)
     for (int ri = 0; ri < nr; ri++) {
         int i = R[ri];
@@ -1436,16 +1427,16 @@ static void gem_mod_build_units(GemProcess *p) {
 
     /* 2. One unit per component, slots ascending. */
     qsort(R, (size_t)nr, sizeof(int), gem_int_cmp);
-    int *cnt = (int *)calloc((size_t)n, sizeof(int));
-    GemModUnit **unit_of = (GemModUnit **)calloc((size_t)n, sizeof(GemModUnit *));
+    int *cnt = (int *)gem_xcalloc((size_t)n, sizeof(int));
+    GemModUnit **unit_of = (GemModUnit **)gem_xcalloc((size_t)n, sizeof(GemModUnit *));
     for (int ri = 0; ri < nr; ri++) cnt[gem_uf_find(uf, R[ri])]++;
     for (int ri = 0; ri < nr; ri++) {
         int r = gem_uf_find(uf, R[ri]);
         GemModUnit *u = unit_of[r];
         if (!u) {
-            u = (GemModUnit *)calloc(1, sizeof(GemModUnit));
-            u->slots = (int *)malloc(sizeof(int) * (size_t)cnt[r]);
-            u->vals = (GemVal *)malloc(sizeof(GemVal) * (size_t)cnt[r]);
+            u = (GemModUnit *)gem_xcalloc(1, sizeof(GemModUnit));
+            u->slots = (int *)gem_xmalloc(sizeof(int) * (size_t)cnt[r]);
+            u->vals = (GemVal *)gem_xmalloc(sizeof(GemVal) * (size_t)cnt[r]);
             unit_of[r] = u;
         }
         u->slots[u->n++] = R[ri];
@@ -1471,8 +1462,7 @@ static void gem_mod_build_units(GemProcess *p) {
         }
         if (p->mod_live_n == p->mod_live_cap) {
             p->mod_live_cap = p->mod_live_cap ? p->mod_live_cap * 2 : 16;
-            p->mod_live = (GemModUnit **)realloc(p->mod_live, sizeof(GemModUnit *) * (size_t)p->mod_live_cap);
-            if (!p->mod_live) { fprintf(stderr, "gem: out of memory (spawn)\n"); exit(1); }
+            p->mod_live = (GemModUnit **)gem_xrealloc(p->mod_live, sizeof(GemModUnit *) * (size_t)p->mod_live_cap);
         }
         p->mod_live[p->mod_live_n++] = u;
     }
@@ -1503,7 +1493,7 @@ void gem_spawn_module_state(GemVal *fn_val, GemVal *cg, int parent) {
         for (int gi = 0; gi < map.probe_n; gi++) {
             GemModUnit *u = gem_mod_live_find(p, map.probe_gens[gi]);
             if (!u) continue;  /* a stale stamp */
-            if (!eager) eager = (char *)calloc((size_t)gem_n_globals, 1);
+            if (!eager) eager = (char *)gem_xcalloc((size_t)gem_n_globals, 1);
             for (int k = 0; k < u->n; k++) {
                 int s = u->slots[k];
                 if (eager[s]) continue;

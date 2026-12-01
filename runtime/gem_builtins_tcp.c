@@ -394,8 +394,7 @@ GemVal gem_tcp_read_fn(void *_env, GemVal *args, int argc) {
 
         if (gem_tcp_scratch_cap < want) {
             free(gem_tcp_scratch);
-            gem_tcp_scratch = (char *)malloc(want);
-            if (!gem_tcp_scratch) { fprintf(stderr, "gem: out of memory (tcp_read)\n"); exit(1); }
+            gem_tcp_scratch = (char *)gem_xmalloc(want);
             gem_tcp_scratch_cap = want;
         }
 

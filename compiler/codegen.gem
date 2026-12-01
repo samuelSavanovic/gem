@@ -2118,15 +2118,15 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     end
 
     buf_push(b, "    if (gem_current_pid >= 0) \{\n")
-    buf_push(b, "        struct _blk_{name}_args *_ba = (struct _blk_{name}_args *)calloc(1, sizeof(struct _blk_{name}_args));\n")
+    buf_push(b, "        struct _blk_{name}_args *_ba = (struct _blk_{name}_args *)gem_xcalloc(1, sizeof(struct _blk_{name}_args));\n")
 
     # copy String/Bytes out of the arena: a killed caller's arena may be gone while the worker still reads them
     for i = 0, len(params)
       let ptype = params[i]["type"]
       if ptype == "String"
-        buf_push(b, "        _ba->_p{i} = strdup(_p{i});\n")
+        buf_push(b, "        _ba->_p{i} = gem_xstrdup(_p{i});\n")
       elif ptype == "Bytes"
-        buf_push(b, "        _ba->_p{i} = (uint8_t*)malloc((size_t)_p{i}_len);\n")
+        buf_push(b, "        _ba->_p{i} = (uint8_t*)gem_xmalloc((size_t)_p{i}_len);\n")
         buf_push(b, "        if (_p{i}_len > 0) memcpy(_ba->_p{i}, _p{i}, (size_t)_p{i}_len);\n")
         buf_push(b, "        _ba->_p{i}_len = _p{i}_len;\n")
       else

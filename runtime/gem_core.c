@@ -5,8 +5,9 @@
 #include <math.h>
 #include <float.h>
 
+void *gem_xrealloc(void *p, size_t n);
 #define STB_DS_IMPLEMENTATION
-#define STBDS_REALLOC(c, p, s) realloc((p), (s))
+#define STBDS_REALLOC(c, p, s) gem_xrealloc((p), (s))
 #define STBDS_FREE(c, p)       free(p)
 #include "stb_ds.h"
 
@@ -14,6 +15,35 @@
 #include <signal.h>
 
 GemVal GEM_NIL = {VAL_NIL, GEM_MAGIC, {0}};
+
+static void gem_out_of_memory(size_t n) {
+    fprintf(stderr, "gem: out of memory (%zu bytes)\n", n);
+    exit(1);
+}
+
+void *gem_xmalloc(size_t n) {
+    void *p = malloc(n);
+    if (!p && n) gem_out_of_memory(n);
+    return p;
+}
+
+void *gem_xcalloc(size_t count, size_t n) {
+    void *p = calloc(count, n);
+    if (!p && count && n) gem_out_of_memory(count * n);
+    return p;
+}
+
+void *gem_xrealloc(void *q, size_t n) {
+    void *p = realloc(q, n);
+    if (!p && n) gem_out_of_memory(n);
+    return p;
+}
+
+char *gem_xstrdup(const char *s) {
+    char *p = strdup(s);
+    if (!p) gem_out_of_memory(strlen(s) + 1);
+    return p;
+}
 
 int gem_stored_argc = 0;
 char **gem_stored_argv = NULL;
@@ -200,8 +230,7 @@ int gem_str_index_get(const GemStrIndex *ix, const char *key, int64_t len) {
 }
 
 static GemStrIndex *gem_str_index_alloc(int cap) {
-    GemStrIndex *ix = (GemStrIndex *)calloc(1, sizeof(GemStrIndex) + (size_t)cap * sizeof(GemStrSlot));
-    if (ix == NULL) { fprintf(stderr, "gem: out of memory (string key index)\n"); exit(1); }
+    GemStrIndex *ix = (GemStrIndex *)gem_xcalloc(1, sizeof(GemStrIndex) + (size_t)cap * sizeof(GemStrSlot));
     ix->cap = cap;
     return ix;
 }
@@ -323,8 +352,7 @@ static void gem_key_index_insert_new(GemKeyIndex *ix, uint64_t h, int pos) {
 static GemKeyIndex *gem_key_index_resize(GemKeyIndex *old, int live) {
     int cap = 16;
     while ((live + 1) * 2 > cap) cap *= 2;
-    GemKeyIndex *ix = (GemKeyIndex *)calloc(1, sizeof(GemKeyIndex) + (size_t)cap * sizeof(GemKeySlot));
-    if (ix == NULL) { fprintf(stderr, "gem: out of memory (table key index)\n"); exit(1); }
+    GemKeyIndex *ix = (GemKeyIndex *)gem_xcalloc(1, sizeof(GemKeyIndex) + (size_t)cap * sizeof(GemKeySlot));
     ix->cap = cap;
     if (old) {
         for (int i = 0; i < old->cap; i++)

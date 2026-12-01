@@ -27,7 +27,7 @@ static void gem_sqlite_open_worker(void *arg) {
     GemSqliteOpenArgs *a = (GemSqliteOpenArgs *)arg;
     int rc = sqlite3_open(a->path, &a->db);
     if (rc != SQLITE_OK) {
-        a->error = strdup(sqlite3_errmsg(a->db));
+        a->error = gem_xstrdup(sqlite3_errmsg(a->db));
         sqlite3_close(a->db);
         a->db = NULL;
         return;
@@ -66,8 +66,8 @@ GemVal gem_sqlite_open_fn(void *_env, GemVal *args, int argc) {
     const char *path = args[0].sval;
 
     if (gem_current_pid >= 0) {
-        GemSqliteOpenArgs *a = (GemSqliteOpenArgs *)malloc(sizeof(GemSqliteOpenArgs));
-        a->path = strdup(path);
+        GemSqliteOpenArgs *a = (GemSqliteOpenArgs *)gem_xmalloc(sizeof(GemSqliteOpenArgs));
+        a->path = gem_xstrdup(path);
         a->db = NULL;
         a->error = NULL;
 
@@ -114,7 +114,7 @@ GemVal gem_sqlite_close_fn(void *_env, GemVal *args, int argc) {
     sqlite3 *db = (sqlite3 *)e->ptr;
 
     if (gem_current_pid >= 0) {
-        GemSqliteCloseArgs *a = (GemSqliteCloseArgs *)malloc(sizeof(GemSqliteCloseArgs));
+        GemSqliteCloseArgs *a = (GemSqliteCloseArgs *)gem_xmalloc(sizeof(GemSqliteCloseArgs));
         a->db = db;
 
         GemIORequest *req = gem_io_submit_extern(gem_sqlite_close_worker, a, gem_sqlite_close_free);

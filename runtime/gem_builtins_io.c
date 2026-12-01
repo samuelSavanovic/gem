@@ -50,31 +50,31 @@ char *gem_read_file_range(const char *path, int64_t offset, int64_t count,
     /* check before open too: opening a FIFO blocks until a writer shows up */
     if (offset > 0 && stat(path, &st) == 0 && !S_ISDIR(st.st_mode) && !gem_keeps_bytes(&st)) {
         snprintf(msg, sizeof(msg), GEM_NO_OFFSET_FMT, path);
-        *err_msg = strdup(msg);
+        *err_msg = gem_xstrdup(msg);
         return NULL;
     }
     FILE *f = gem_fopen(path, "rb");
     if (!f) {
         snprintf(msg, sizeof(msg), "cannot open '%s': %s", path, strerror(errno));
-        *err_msg = strdup(msg);
+        *err_msg = gem_xstrdup(msg);
         return NULL;
     }
     if (fstat(fileno(f), &st) != 0) {
         fclose(f);
         snprintf(msg, sizeof(msg), "cannot stat '%s': %s", path, strerror(errno));
-        *err_msg = strdup(msg);
+        *err_msg = gem_xstrdup(msg);
         return NULL;
     }
     if (S_ISDIR(st.st_mode)) {
         fclose(f);
         snprintf(msg, sizeof(msg), "'%s' is a directory", path);
-        *err_msg = strdup(msg);
+        *err_msg = gem_xstrdup(msg);
         return NULL;
     }
     if (offset > 0 && (!gem_keeps_bytes(&st) || fseeko(f, (off_t)offset, SEEK_SET) != 0)) {
         fclose(f);
         snprintf(msg, sizeof(msg), GEM_NO_OFFSET_FMT, path);
-        *err_msg = strdup(msg);
+        *err_msg = gem_xstrdup(msg);
         return NULL;
     }
     /* size from st_size when we have it (procfs reports 0), else 64 KB, growing while bytes keep coming */
@@ -87,18 +87,26 @@ char *gem_read_file_range(const char *path, int64_t offset, int64_t count,
     }
     char *data = (char *)malloc(cap + 1);
     size_t len = 0;
-    for (;;) {
+    while (data) {
         len += fread(data + len, 1, cap - len, f);
         if (len < cap || len == want) break;
         cap = cap ? cap * 2 : 4096;
         if (cap > want) cap = want;
-        data = (char *)realloc(data, cap + 1);
+        char *grown = (char *)realloc(data, cap + 1);
+        if (!grown) free(data);
+        data = grown;
+    }
+    if (!data) {
+        fclose(f);
+        snprintf(msg, sizeof(msg), "out of memory reading '%s'", path);
+        *err_msg = gem_xstrdup(msg);
+        return NULL;
     }
     if (ferror(f)) {
         fclose(f);
         free(data);
         snprintf(msg, sizeof(msg), "read failed for '%s'", path);
-        *err_msg = strdup(msg);
+        *err_msg = gem_xstrdup(msg);
         return NULL;
     }
     fclose(f);
@@ -281,7 +289,7 @@ GemVal gem_dirname_fn(void *_env, GemVal *args, int argc) {
     if (argc < 1 || args[0].type != VAL_STRING) {
         char buf[128]; snprintf(buf, sizeof(buf), "dirname: expected string path, got %s", argc < 1 ? "nothing" : gem_type_str(args[0])); gem_error(buf);
     }
-    char *copy = strdup(args[0].sval);
+    char *copy = gem_xstrdup(args[0].sval);
     char *dir = dirname(copy);
     GemVal r = gem_string(dir);
     free(copy);
@@ -466,7 +474,7 @@ int64_t gem_file_age(const char *path) {
 int64_t gem_run_program(const char *path, const uint8_t *args, int64_t len, int64_t replace) {
     int64_t argc = 1;
     for (int64_t i = 0; i < len; i++) if (args[i] == 0) argc++;
-    char **argv = (char **)malloc(sizeof(char *) * (size_t)(argc + 1));
+    char **argv = (char **)gem_xmalloc(sizeof(char *) * (size_t)(argc + 1));
     argv[0] = (char *)path;
     int64_t k = 1, start = 0;
     for (int64_t i = 0; i < len; i++) {
@@ -650,7 +658,7 @@ typedef struct { char *data; size_t len, cap; int over; } GemGrowBuf;
 static void gem_growbuf_read(GemGrowBuf *b, int fd, int *open_flag) {
     if (b->cap - b->len < 65536 + 1) {
         b->cap = b->cap ? b->cap * 2 : 65536 * 2;
-        b->data = (char *)realloc(b->data, b->cap);
+        b->data = (char *)gem_xrealloc(b->data, b->cap);
     }
     ssize_t n = read(fd, b->data + b->len, 65536);
     if (n > 0) {
@@ -726,10 +734,10 @@ int gem_run_capture(const char *cmd, const char *in, size_t in_len,
     if (bo.over || be.over) {
         char msg[200];
         snprintf(msg, sizeof(msg), "the command's %s is over the string limit of %d bytes", bo.over ? "stdout" : "stderr", GEM_MAX_STRLEN);
-        *errmsg = strdup(msg);
+        *errmsg = gem_xstrdup(msg);
     }
-    if (!bo.data) bo.data = (char *)malloc(1);
-    if (!be.data) be.data = (char *)malloc(1);
+    if (!bo.data) bo.data = (char *)gem_xmalloc(1);
+    if (!be.data) be.data = (char *)gem_xmalloc(1);
     bo.data[bo.len] = '\0';
     be.data[be.len] = '\0';
     *out = bo.data; *out_len = bo.len;
