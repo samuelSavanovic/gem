@@ -258,7 +258,7 @@ GemVal gem_tcp_connect_fn(void *_env, GemVal *args, int argc) {
     }
     int64_t deadline = -1;
     if (argc >= 3 && args[2].type == VAL_INT) {
-        deadline = gem_now_ms() + (args[2].ival > 0 ? args[2].ival : 0);
+        deadline = gem_deadline_in(args[2].ival);
     } else if (argc >= 3 && args[2].type != VAL_NIL) {
         char errbuf[160];
         snprintf(errbuf, sizeof(errbuf), "tcp_connect: timeout_ms must be an int (milliseconds) or nil, got %s",
@@ -399,7 +399,7 @@ GemVal gem_tcp_read_fn(void *_env, GemVal *args, int argc) {
             gem_tcp_scratch_cap = want;
         }
 
-        int64_t deadline = own_deadline ? gem_now_ms() + timeout_ms : -1;
+        int64_t deadline = own_deadline ? gem_deadline_in(timeout_ms) : -1;
         proc->deadline_ms = deadline;
         while (1) {
             ssize_t n = read(fd, gem_tcp_scratch, want);
@@ -493,7 +493,7 @@ GemVal gem_tcp_write_fn(void *_env, GemVal *args, int argc) {
     if (gem_current_pid >= 0) {
         GemProcess *proc = gem_tcp_begin_wait();
         int own_deadline = has_timeout && timeout_ms > 0;
-        int64_t deadline = own_deadline ? gem_now_ms() + timeout_ms : -1;
+        int64_t deadline = own_deadline ? gem_deadline_in(timeout_ms) : -1;
         proc->deadline_ms = deadline;
         size_t sent = 0;
         while (sent < total) {

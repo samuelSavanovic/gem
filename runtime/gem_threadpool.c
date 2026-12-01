@@ -282,7 +282,10 @@ void gem_threadpool_shutdown(void) {
         pthread_join(lane->workers[i], NULL);
     lane->nworkers = 0;
 
-    if (gem_io_lanes[GEM_LANE_RESOLVE].nworkers > 0) return;
+    pthread_mutex_lock(&gem_io_mutex);
+    int resolvers = gem_io_lanes[GEM_LANE_RESOLVE].nworkers;
+    pthread_mutex_unlock(&gem_io_mutex);
+    if (resolvers > 0) return;
     if (gem_io_wake_pipe_fds[0] >= 0) close(gem_io_wake_pipe_fds[0]);
     if (gem_io_wake_pipe_fds[1] >= 0) close(gem_io_wake_pipe_fds[1]);
     gem_io_wake_pipe_fds[0] = gem_io_wake_pipe_fds[1] = -1;

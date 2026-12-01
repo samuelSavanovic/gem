@@ -108,7 +108,7 @@ static void gem_tls_cut(const char *how) {
 
 /* SSL_read returns at most one record (16 KB), so buf never needs to be bigger */
 static GemVal gem_tls_read(GemVal sock, size_t max_bytes, int has_timeout, int64_t timeout_ms) {
-    int64_t deadline = has_timeout && timeout_ms > 0 ? gem_now_ms() + timeout_ms : -1;
+    int64_t deadline = has_timeout && timeout_ms > 0 ? gem_deadline_in(timeout_ms) : -1;
     char buf[GEM_TLS_CHUNK];
     int want = max_bytes < sizeof(buf) ? (int)max_bytes : (int)sizeof(buf);
     while (1) {
@@ -155,7 +155,7 @@ static void gem_tls_drop_pend(GemTls *t) {
 }
 
 static GemVal gem_tls_write(GemVal sock, const char *data, size_t total, int has_timeout, int64_t timeout_ms) {
-    int64_t deadline = has_timeout && timeout_ms > 0 ? gem_now_ms() + timeout_ms : -1;
+    int64_t deadline = has_timeout && timeout_ms > 0 ? gem_deadline_in(timeout_ms) : -1;
     int fd;
     GemTls *t = gem_tls_of(sock, &fd, "tcp_write");
     if (t->pend && total > 0 && (total < (size_t)t->pend_len || memcmp(data, t->pend, (size_t)t->pend_len) != 0)) {
@@ -335,7 +335,7 @@ GemVal gem_tls_connect_fn(void *_env, GemVal *args, int argc) {
     const char *name = gem_tls_opt_string(opts, "server_name");
     if (!name) name = host;
 
-    int64_t deadline = timeout_ms > 0 ? gem_now_ms() + timeout_ms : -1;
+    int64_t deadline = timeout_ms > 0 ? gem_deadline_in(timeout_ms) : -1;
     GemVal sock = gem_tcp_connect_to(host, port, deadline, "tls_connect");
 
     SSL_CTX *ctx;
