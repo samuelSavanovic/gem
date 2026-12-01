@@ -42,8 +42,9 @@ x0x1x2
 {"a\0b": 1, ok: "x\0y"}
 8 true
 -- renumber --
-nil nil [9, 3, 1]
-nil nil [1, 2]
-1 {a: 1, 1: 7, 2: 2}
+insert: expected an array (keys 0 .. n-1), got a table with other keys
+remove_at: expected an array (keys 0 .. n-1), got a table with other keys
+insert: expected an array (keys 0 .. n-1), got a table with other keys {a: 1, 1: 2}
+pop: expected an array (keys 0 .. n-1), got a table with other keys {a: 1, 1: 2}
 sort: expected an array (keys 0 .. n-1), got a table with other keys
 -9223372036854775808 9223372036854775807 -2 -9223372036854775808 -9223372036854775808

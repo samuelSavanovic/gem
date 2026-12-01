@@ -1,0 +1,74 @@
+# pop, insert and remove_at on arrays built out of order and on other tables; NaN in sort; long socket timeouts
+
+let t = {}
+t[2] = "c"
+t[0] = "a"
+t[1] = "b"
+insert(t, 1, "x")
+print(t, len(t))
+
+let u = {}
+u[1] = "b"
+u[0] = "a"
+print(remove_at(u, 0), u)
+
+let w = {}
+w[1] = "b"
+w[0] = "a"
+print(pop(w), w)
+push(w, "z")
+print(w)
+
+let e = []
+insert(e, 0, "only")
+print(e)
+print(pop(e), e)
+
+fn record()
+  let r = {}
+  r[1] = "x"
+  r.k = "y"
+  r
+end
+for res in [pcall insert(record(), 0, 1), pcall insert(record(), 5, 1), pcall remove_at(record(), 0), pcall pop(record())]
+  print(res.error)
+end
+let r = record()
+pcall insert(r, 1, "z")
+print(r)
+
+let nan = to_float("nan")
+let inf = to_float("inf")
+print(sort([3, nan, 1, 2, 5, 4]))
+print(sort([nan, 2.5, 1, nan, -inf, inf, 0, "s", nil]))
+let bad = 0
+for round = 0, 50
+  let a = []
+  for i = 0, 500
+    push(a, if random(10) == 0 then nan else random(1000) end)
+  end
+  sort(a)
+  let last = -1
+  for v in a
+    if v == v
+      if v < last
+        bad += 1
+        break
+      end
+      last = v
+    end
+  end
+end
+print("unsorted rounds:", bad)
+
+let forever = 9223372036854775807
+let l = tcp_listen("127.0.0.1", 0)
+let c = tcp_connect("127.0.0.1", tcp_local_port(l), forever)
+let peer = tcp_accept(l)
+spawn do
+  sleep(100)
+  tcp_write(peer, "late data")
+end
+print(tcp_read(c, 100, forever))
+print(tcp_write(c, "back", forever))
+print(tcp_read(peer, 100, forever))

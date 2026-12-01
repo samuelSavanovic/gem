@@ -7,33 +7,33 @@ small has_key true true false false
 small in true true false false
 small delete 0 nil nil 4
 small after delete 40 true 10
-small pop 30 3 true
-small set again 4
-small keys 4 4
+small pop pop: expected an array (keys 0 .. n-1), got a table with other keys 4 true
+small set again 5
+small keys 5 5
 edge get 0 70 nil nil
 edge has_key true true false false
 edge in true true false false
 edge delete 0 nil nil 7
 edge after delete 70 true 10
-edge pop 60 6 true
-edge set again 7
-edge keys 7 7
+edge pop pop: expected an array (keys 0 .. n-1), got a table with other keys 7 true
+edge set again 8
+edge keys 8 8
 over get 0 80 nil nil
 over has_key true true false false
 over in true true false false
 over delete 0 nil nil 8
 over after delete 80 true 10
-over pop 70 7 true
-over set again 8
-over keys 8 8
+over pop pop: expected an array (keys 0 .. n-1), got a table with other keys 8 true
+over set again 9
+over keys 9 9
 large get 0 390 nil nil
 large has_key true true false false
 large in true true false false
 large delete 0 nil nil 39
 large after delete 390 true 10
-large pop 380 38 true
-large set again 39
-large keys 39 39
+large pop pop: expected an array (keys 0 .. n-1), got a table with other keys 39 true
+large set again 40
+large keys 40 40
 mixed 11 m 81 true true
 mixed extra 1 m m nil 1
 array+tag 4 t 3 true true

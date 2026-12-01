@@ -151,6 +151,32 @@ static int gem_table_is_array_keys(GemTable *t) {
     return 1;
 }
 
+static void gem_table_drop_str_index(GemTable *t);
+
+/* pop, insert and remove_at work on entry positions: keys 0 .. n-1 added out of order get put in key order */
+static void gem_table_require_array(GemTable *t, const char *who) {
+    if (t->is_array) return;
+    if (!gem_table_is_array_keys(t)) {
+        char buf[128];
+        snprintf(buf, sizeof(buf), "%s: expected an array (keys 0 .. n-1), got a table with other keys", who);
+        gem_error(buf);
+    }
+    gem_table_written_range(t, 0, t->len);
+    for (int i = 0; i < t->len; i++) {
+        while (t->keys[i].ival != i) {
+            int j = (int)t->keys[i].ival;
+            GemVal k = t->keys[j], v = t->vals[j];
+            t->keys[j] = t->keys[i];
+            t->vals[j] = t->vals[i];
+            t->keys[i] = k;
+            t->vals[i] = v;
+        }
+    }
+    t->is_array = 1;
+    gem_table_drop_str_index(t);
+    t->shape_id++;
+}
+
 /* `[p1, ..., pn]` patterns: an array of exactly n */
 GemVal gem_is_array_n_fn(void *_env, GemVal *args, int argc) {
     (void)_env;
@@ -236,17 +262,11 @@ GemVal gem_pop_fn(void *_env, GemVal *args, int argc) {
     GemTable *t = args[0].table;
     gem_table_check_mutable(t);
     if (t->len == 0) { gem_error("pop: empty table"); }
+    gem_table_require_array(t, "pop");
     gem_table_index(t);
     t->len--;
     GemVal removed = t->vals[t->len];
-    GemVal removed_key = t->keys[t->len];
-    if (removed_key.type == VAL_STRING) {
-        gem_str_index_del(t->str_index, removed_key.sval, removed_key.slen);
-        t->nstr--;
-    } else {
-        gem_key_index_del(t, removed_key);
-    }
-    if (t->len == 0) t->is_array = 1;
+    gem_key_index_del(t, t->keys[t->len]);
     t->shape_id++;
     return removed;
 }
@@ -263,6 +283,13 @@ GemVal gem_values_fn(void *_env, GemVal *args, int argc) {
     return result;
 }
 
+/* NaN after every other number, so qsort gets a consistent order */
+static int gem_float_cmp(double a, double b) {
+    int an = a != a, bn = b != b;
+    if (an || bn) return an - bn;
+    return (a > b) - (a < b);
+}
+
 static int gem_default_cmp(const void *a, const void *b) {
     GemVal va = *(const GemVal *)a;
     GemVal vb = *(const GemVal *)b;
@@ -270,7 +297,7 @@ static int gem_default_cmp(const void *a, const void *b) {
         return (va.ival > vb.ival) - (va.ival < vb.ival);
     }
     if (va.type == VAL_FLOAT && vb.type == VAL_FLOAT) {
-        return (va.fval > vb.fval) - (va.fval < vb.fval);
+        return gem_float_cmp(va.fval, vb.fval);
     }
     if (va.type == VAL_STRING && vb.type == VAL_STRING) {
         size_t la = (size_t)va.slen, lb = (size_t)vb.slen;
@@ -283,7 +310,7 @@ static int gem_default_cmp(const void *a, const void *b) {
         (vb.type == VAL_INT || vb.type == VAL_FLOAT)) {
         double da = va.type == VAL_INT ? (double)va.ival : va.fval;
         double db = vb.type == VAL_INT ? (double)vb.ival : vb.fval;
-        return (da > db) - (da < db);
+        return gem_float_cmp(da, db);
     }
     return (int)va.type - (int)vb.type;
 }
@@ -403,6 +430,7 @@ GemVal gem_insert_fn(void *_env, GemVal *args, int argc) {
     if (args[1].type != VAL_INT) { gem_error("insert: index must be an integer"); }
     GemTable *t = args[0].table;
     gem_table_check_mutable(t);
+    gem_table_require_array(t, "insert");
     int64_t idx = args[1].ival;
     if (idx < 0 || idx > t->len) { gem_error("insert: index out of bounds"); }
     if (t->len >= t->cap) gem_table_grow(t);
@@ -426,6 +454,7 @@ GemVal gem_remove_at_fn(void *_env, GemVal *args, int argc) {
     if (args[1].type != VAL_INT) { gem_error("remove_at: index must be an integer"); }
     GemTable *t = args[0].table;
     gem_table_check_mutable(t);
+    gem_table_require_array(t, "remove_at");
     int64_t idx = args[1].ival;
     if (idx < 0 || idx >= t->len) { gem_error("remove_at: index out of bounds"); }
     int pos = (int)idx;

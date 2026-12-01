@@ -1,0 +1,17 @@
+["a", "x", "b", "c"] 4
+a ["b"]
+b ["a"]
+["a", "z"]
+["only"]
+only {}
+insert: expected an array (keys 0 .. n-1), got a table with other keys
+insert: expected an array (keys 0 .. n-1), got a table with other keys
+remove_at: expected an array (keys 0 .. n-1), got a table with other keys
+pop: expected an array (keys 0 .. n-1), got a table with other keys
+{1: "x", k: "y"}
+[1, 2, 3, 4, 5, nan]
+[nil, -inf, 0, 1, 2.5, inf, nan, nan, "s"]
+unsorted rounds: 0
+late data
+4
+back

@@ -40,7 +40,7 @@ fn exercise(label, n)
   print(label, "in", "f0" in r, last in r, "nope" in r, 0 in r)
   print(label, "delete", delete(r, "f0"), delete(r, "f0"), delete(r, "nope"), len(r))
   print(label, "after delete", r[last], has_key(r, last), r.f1)
-  print(label, "pop", pop(r), len(r), has_key(r, last))
+  print(label, "pop", (pcall pop(r)).error, len(r), has_key(r, last))
   r.f0 = "again"
   print(label, "set", r.f0, len(r))
   let ks = keys(r)
