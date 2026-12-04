@@ -1,0 +1,13 @@
+# extern fns may have the names the generated wrappers use for their own locals
+extern include "support/wrapper_names.h"
+extern fn args(x: Int) -> Int
+extern fn argc() -> Int
+extern blocking fn a(x: Int) -> Int
+extern fn _ret(x: Float) -> Float
+extern fn _p0(s: String) -> String
+print(args(1), argc(), a(1), _ret(1.5), _p0("p"))
+spawn do
+  print(a(41))
+end
+let ok = pcall do args("x") end
+print(ok.error)

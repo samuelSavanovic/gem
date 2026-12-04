@@ -1890,7 +1890,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
   let emit_extern_validation = fn(b, name, params)
     # counts Gem args (Bytes is one Gem arg, two C args)
     let n = len(params)
-    buf_push(b, "    if (argc != {n}) \{ char _eb[128]; snprintf(_eb, sizeof(_eb), \"{name}: expected {n} argument(s), got %d\", argc); gem_error(_eb); }\n")
+    buf_push(b, "    if (__argc != {n}) \{ char __eb[128]; snprintf(__eb, sizeof(__eb), \"{name}: expected {n} argument(s), got %d\", __argc); gem_error(__eb); }\n")
     for i = 0, n
       let ptype = params[i]["type"]
       let val_tag = if ptype == "Int"
@@ -1909,7 +1909,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
         "VAL_TABLE"
       end
       if val_tag != nil
-        buf_push(b, "    if (args[{i}].type != {val_tag}) \{ char _eb[128]; snprintf(_eb, sizeof(_eb), \"{name}: arg {i} expected {ptype}, got %s\", gem_type_str(args[{i}])); gem_error(_eb); }\n")
+        buf_push(b, "    if (__args[{i}].type != {val_tag}) \{ char __eb[128]; snprintf(__eb, sizeof(__eb), \"{name}: arg {i} expected {ptype}, got %s\", gem_type_str(__args[{i}])); gem_error(__eb); }\n")
       end
     end
   end
@@ -1924,7 +1924,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     end
 
     let b = buf_new()
-    buf_push(b, "static GemVal gem_fn_{name}(void *_env, GemVal *args, int argc) \{\n")
+    buf_push(b, "static GemVal gem_fn_{name}(void *__env, GemVal *__args, int __argc) \{\n")
     emit_extern_validation(b, c_sym, params)
 
     let c_args = []
@@ -1932,32 +1932,32 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
       let p = params[i]
       let ptype = p["type"]
       if ptype == "Int"
-        buf_push(b, "    int64_t _p{i} = args[{i}].ival;\n")
-        push(c_args, "_p{i}")
+        buf_push(b, "    int64_t __p{i} = __args[{i}].ival;\n")
+        push(c_args, "__p{i}")
       elif ptype == "Float"
-        buf_push(b, "    double _p{i} = args[{i}].fval;\n")
-        push(c_args, "_p{i}")
+        buf_push(b, "    double __p{i} = __args[{i}].fval;\n")
+        push(c_args, "__p{i}")
       elif ptype == "String"
-        buf_push(b, "    char* _p{i} = args[{i}].sval;\n")
-        push(c_args, "_p{i}")
+        buf_push(b, "    char* __p{i} = __args[{i}].sval;\n")
+        push(c_args, "__p{i}")
       elif ptype == "Bool"
-        buf_push(b, "    int _p{i} = args[{i}].bval;\n")
-        push(c_args, "_p{i}")
+        buf_push(b, "    int __p{i} = __args[{i}].bval;\n")
+        push(c_args, "__p{i}")
       elif ptype == "Ptr"
-        buf_push(b, "    void* _p{i} = (void*)(intptr_t)args[{i}].ival;\n")
-        push(c_args, "_p{i}")
+        buf_push(b, "    void* __p{i} = (void*)(intptr_t)__args[{i}].ival;\n")
+        push(c_args, "__p{i}")
       elif ptype == "Bytes"
-        buf_push(b, "    const uint8_t* _p{i} = (const uint8_t*)args[{i}].sval;\n")
-        buf_push(b, "    int64_t _p{i}_len = (int64_t)args[{i}].slen;\n")
-        push(c_args, "_p{i}")
-        push(c_args, "_p{i}_len")
+        buf_push(b, "    const uint8_t* __p{i} = (const uint8_t*)__args[{i}].sval;\n")
+        buf_push(b, "    int64_t __p{i}_len = (int64_t)__args[{i}].slen;\n")
+        push(c_args, "__p{i}")
+        push(c_args, "__p{i}_len")
       elif ptype == "Socket"
-        buf_push(b, "    int _p{i} = gem_extern_socket_fd(args[{i}], \"{c_sym}\", {i});\n")
-        push(c_args, "_p{i}")
+        buf_push(b, "    int __p{i} = gem_extern_socket_fd(__args[{i}], \"{c_sym}\", {i});\n")
+        push(c_args, "__p{i}")
       elif ptype == "Table"
-        push(c_args, "args[{i}]")
+        push(c_args, "__args[{i}]")
       else
-        push(c_args, "args[{i}]")
+        push(c_args, "__args[{i}]")
       end
     end
 
@@ -1978,25 +1978,25 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     elif ret_type == "Table"
       buf_push(b, "    return {call_expr};\n")
     elif ret_type == "Int"
-      buf_push(b, "    int64_t _ret = {call_expr};\n")
-      buf_push(b, "    return gem_int(_ret);\n")
+      buf_push(b, "    int64_t __ret = {call_expr};\n")
+      buf_push(b, "    return gem_int(__ret);\n")
     elif ret_type == "Float"
-      buf_push(b, "    double _ret = {call_expr};\n")
-      buf_push(b, "    return gem_float(_ret);\n")
+      buf_push(b, "    double __ret = {call_expr};\n")
+      buf_push(b, "    return gem_float(__ret);\n")
     elif ret_type == "String"
       # const: we only copy it, and the C side may return a const char *
-      buf_push(b, "    const char* _ret = {call_expr};\n")
-      buf_push(b, "    return _ret ? gem_string(_ret) : GEM_NIL;\n")
+      buf_push(b, "    const char* __ret = {call_expr};\n")
+      buf_push(b, "    return __ret ? gem_string(__ret) : GEM_NIL;\n")
     elif ret_type == "Bool"
-      buf_push(b, "    int _ret = {call_expr};\n")
-      buf_push(b, "    return gem_bool(_ret);\n")
+      buf_push(b, "    int __ret = {call_expr};\n")
+      buf_push(b, "    return gem_bool(__ret);\n")
     elif ret_type == "Ptr"
-      buf_push(b, "    void *_ret = {call_expr};\n")
-      buf_push(b, "    return gem_int((int64_t)(intptr_t)_ret);\n")
+      buf_push(b, "    void *__ret = {call_expr};\n")
+      buf_push(b, "    return gem_int((int64_t)(intptr_t)__ret);\n")
     elif ret_type == "Bytes"
-      buf_push(b, "    GemBytes _ret = {call_expr};\n")
-      buf_push(b, "    if (_ret.data && _ret.len > GEM_MAX_STRLEN) gem_strlen_check((size_t)_ret.len, \"{c_sym}\");\n")
-      buf_push(b, "    return _ret.data ? gem_string_with_len((const char*)_ret.data, _ret.len) : GEM_NIL;\n")
+      buf_push(b, "    GemBytes __ret = {call_expr};\n")
+      buf_push(b, "    if (__ret.data && __ret.len > GEM_MAX_STRLEN) gem_strlen_check((size_t)__ret.len, \"{c_sym}\");\n")
+      buf_push(b, "    return __ret.data ? gem_string_with_len((const char*)__ret.data, __ret.len) : GEM_NIL;\n")
     else
       buf_push(b, "    {call_expr};\n")
       buf_push(b, "    return GEM_NIL;\n")
@@ -2004,7 +2004,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
 
     buf_push(b, "}")
 
-    push(forward_decls, "static GemVal gem_fn_{name}(void *_env, GemVal *args, int argc);")
+    push(forward_decls, "static GemVal gem_fn_{name}(void *__env, GemVal *__args, int __argc);")
     emit_extern_c_decl(c_sym, params, ret_type, node)
 
     to_string(b)
@@ -2020,20 +2020,20 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     for i = 0, len(params)
       let ptype = params[i]["type"]
       if ptype == "Int"
-        buf_push(b, "    int64_t _p{i};\n")
+        buf_push(b, "    int64_t __p{i};\n")
       elif ptype == "Float"
-        buf_push(b, "    double _p{i};\n")
+        buf_push(b, "    double __p{i};\n")
       elif ptype == "String"
-        buf_push(b, "    char *_p{i};\n")
+        buf_push(b, "    char *__p{i};\n")
       elif ptype == "Bool"
-        buf_push(b, "    int _p{i};\n")
+        buf_push(b, "    int __p{i};\n")
       elif ptype == "Ptr"
-        buf_push(b, "    void *_p{i};\n")
+        buf_push(b, "    void *__p{i};\n")
       elif ptype == "Bytes"
-        buf_push(b, "    uint8_t *_p{i};\n")
-        buf_push(b, "    int64_t _p{i}_len;\n")
+        buf_push(b, "    uint8_t *__p{i};\n")
+        buf_push(b, "    int64_t __p{i}_len;\n")
       elif ptype == "Socket"
-        buf_push(b, "    int _p{i};\n")
+        buf_push(b, "    int __p{i};\n")
       end
     end
     if ret_type == "Int"
@@ -2051,8 +2051,8 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     end
     buf_push(b, "};\n\n")
 
-    buf_push(b, "static void _blk_{name}_worker(void *_a) \{\n")
-    buf_push(b, "    struct _blk_{name}_args *a = (struct _blk_{name}_args *)_a;\n")
+    buf_push(b, "static void _blk_{name}_worker(void *__a) \{\n")
+    buf_push(b, "    struct _blk_{name}_args *__w = (struct _blk_{name}_args *)__a;\n")
 
     let w_args = ""
     let w_first = true
@@ -2061,76 +2061,76 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
         w_args = w_args + ", "
       end
       w_first = false
-      w_args = w_args + if params[i]["type"] == "Bytes" then "a->_p{i}, a->_p{i}_len" else "a->_p{i}" end
+      w_args = w_args + if params[i]["type"] == "Bytes" then "__w->__p{i}, __w->__p{i}_len" else "__w->__p{i}" end
     end
     let w_call = "{c_sym}({w_args})"
 
     if ret_type == "Nil"
       buf_push(b, "    {w_call};\n")
     else
-      buf_push(b, "    a->_result = {w_call};\n")
+      buf_push(b, "    __w->_result = {w_call};\n")
     end
     buf_push(b, "}\n\n")
 
     # called on the last release (gem_io_submit_extern owns the struct): frees copied inputs, a malloc'd result, the struct
-    buf_push(b, "static void _blk_{name}_free(void *_a) \{\n")
-    buf_push(b, "    struct _blk_{name}_args *a = (struct _blk_{name}_args *)_a;\n")
+    buf_push(b, "static void _blk_{name}_free(void *__a) \{\n")
+    buf_push(b, "    struct _blk_{name}_args *__w = (struct _blk_{name}_args *)__a;\n")
     for i = 0, len(params)
       let pt = params[i]["type"]
       if pt == "String" or pt == "Bytes"
-        buf_push(b, "    free(a->_p{i});\n")
+        buf_push(b, "    free(__w->__p{i});\n")
       end
     end
     if ret_type == "String"
-      buf_push(b, "    free(a->_result);\n")
+      buf_push(b, "    free(__w->_result);\n")
     elif ret_type == "Bytes"
-      buf_push(b, "    free((void *)a->_result.data);\n")
+      buf_push(b, "    free((void *)__w->_result.data);\n")
     end
-    buf_push(b, "    free(a);\n")
+    buf_push(b, "    free(__w);\n")
     buf_push(b, "}\n\n")
 
-    buf_push(b, "static GemVal gem_fn_{name}(void *_env, GemVal *args, int argc) \{\n")
+    buf_push(b, "static GemVal gem_fn_{name}(void *__env, GemVal *__args, int __argc) \{\n")
     emit_extern_validation(b, c_sym, params)
 
     for i = 0, len(params)
       let ptype = params[i]["type"]
       if ptype == "Int"
-        buf_push(b, "    int64_t _p{i} = args[{i}].ival;\n")
+        buf_push(b, "    int64_t __p{i} = __args[{i}].ival;\n")
       elif ptype == "Float"
-        buf_push(b, "    double _p{i} = args[{i}].fval;\n")
+        buf_push(b, "    double __p{i} = __args[{i}].fval;\n")
       elif ptype == "String"
-        buf_push(b, "    char* _p{i} = args[{i}].sval;\n")
+        buf_push(b, "    char* __p{i} = __args[{i}].sval;\n")
       elif ptype == "Bool"
-        buf_push(b, "    int _p{i} = args[{i}].bval;\n")
+        buf_push(b, "    int __p{i} = __args[{i}].bval;\n")
       elif ptype == "Ptr"
-        buf_push(b, "    void* _p{i} = (void*)(intptr_t)args[{i}].ival;\n")
+        buf_push(b, "    void* __p{i} = (void*)(intptr_t)__args[{i}].ival;\n")
       elif ptype == "Bytes"
-        buf_push(b, "    const uint8_t* _p{i} = (const uint8_t*)args[{i}].sval;\n")
-        buf_push(b, "    int64_t _p{i}_len = (int64_t)args[{i}].slen;\n")
+        buf_push(b, "    const uint8_t* __p{i} = (const uint8_t*)__args[{i}].sval;\n")
+        buf_push(b, "    int64_t __p{i}_len = (int64_t)__args[{i}].slen;\n")
       elif ptype == "Socket"
-        buf_push(b, "    int _p{i} = gem_extern_socket_fd(args[{i}], \"{c_sym}\", {i});\n")
+        buf_push(b, "    int __p{i} = gem_extern_socket_fd(__args[{i}], \"{c_sym}\", {i});\n")
       end
     end
 
     buf_push(b, "    if (gem_current_pid >= 0) \{\n")
-    buf_push(b, "        struct _blk_{name}_args *_ba = (struct _blk_{name}_args *)gem_xcalloc(1, sizeof(struct _blk_{name}_args));\n")
+    buf_push(b, "        struct _blk_{name}_args *__ba = (struct _blk_{name}_args *)gem_xcalloc(1, sizeof(struct _blk_{name}_args));\n")
 
     # copy String/Bytes out of the arena: a killed caller's arena may be gone while the worker still reads them
     for i = 0, len(params)
       let ptype = params[i]["type"]
       if ptype == "String"
-        buf_push(b, "        _ba->_p{i} = gem_xstrdup(_p{i});\n")
+        buf_push(b, "        __ba->__p{i} = gem_xstrdup(__p{i});\n")
       elif ptype == "Bytes"
-        buf_push(b, "        _ba->_p{i} = (uint8_t*)gem_xmalloc((size_t)_p{i}_len);\n")
-        buf_push(b, "        if (_p{i}_len > 0) memcpy(_ba->_p{i}, _p{i}, (size_t)_p{i}_len);\n")
-        buf_push(b, "        _ba->_p{i}_len = _p{i}_len;\n")
+        buf_push(b, "        __ba->__p{i} = (uint8_t*)gem_xmalloc((size_t)__p{i}_len);\n")
+        buf_push(b, "        if (__p{i}_len > 0) memcpy(__ba->__p{i}, __p{i}, (size_t)__p{i}_len);\n")
+        buf_push(b, "        __ba->__p{i}_len = __p{i}_len;\n")
       else
-        buf_push(b, "        _ba->_p{i} = _p{i};\n")
+        buf_push(b, "        __ba->__p{i} = __p{i};\n")
       end
     end
 
-    buf_push(b, "        GemIORequest *_req = gem_io_submit_extern(_blk_{name}_worker, _ba, _blk_{name}_free);\n")
-    buf_push(b, "        if (!_req) gem_error(\"{c_sym}: I/O queue full\");\n")
+    buf_push(b, "        GemIORequest *__req = gem_io_submit_extern(_blk_{name}_worker, __ba, _blk_{name}_free);\n")
+    buf_push(b, "        if (!__req) gem_error(\"{c_sym}: I/O queue full\");\n")
     # Socket params stay open for the C side until the call returns, even if closed meanwhile (gem_res_busy_begin)
     let sock_idx = ""
     let n_socks = 0
@@ -2141,46 +2141,46 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
       end
     end
     if n_socks > 0
-      buf_push(b, "        static const int _sock_idx[] = \{{sock_idx}};\n")
-      buf_push(b, "        gem_res_busy_begin(_req, args, _sock_idx, {n_socks});\n")
+      buf_push(b, "        static const int __sock_idx[] = \{{sock_idx}};\n")
+      buf_push(b, "        gem_res_busy_begin(__req, __args, __sock_idx, {n_socks});\n")
     end
-    buf_push(b, "        GemProcess *_proc = &gem_proc_table[gem_current_pid];\n")
-    buf_push(b, "        _proc->io_request = _req;\n")
+    buf_push(b, "        GemProcess *__proc = &gem_proc_table[gem_current_pid];\n")
+    buf_push(b, "        __proc->io_request = __req;\n")
     buf_push(b, "        gem_io_pool_yield();\n")
-    buf_push(b, "        _proc->io_request = NULL;\n")
+    buf_push(b, "        __proc->io_request = NULL;\n")
     if n_socks > 0
-      buf_push(b, "        gem_res_busy_end(_req);\n")
+      buf_push(b, "        gem_res_busy_end(__req);\n")
     end
 
     # copy the result out before releasing; the release may free the struct
     if ret_type == "String"
-      buf_push(b, "        GemVal _gv = gem_string(_ba->_result ? _ba->_result : \"\");\n")
-      buf_push(b, "        gem_io_release(_req);\n")
-      buf_push(b, "        return _gv;\n")
+      buf_push(b, "        GemVal __gv = gem_string(__ba->_result ? __ba->_result : \"\");\n")
+      buf_push(b, "        gem_io_release(__req);\n")
+      buf_push(b, "        return __gv;\n")
     elif ret_type == "Bytes"
-      buf_push(b, "        GemBytes _raw = _ba->_result;\n")
-      buf_push(b, "        if (_raw.data && _raw.len > GEM_MAX_STRLEN) \{ gem_io_release(_req); gem_strlen_check((size_t)_raw.len, \"{c_sym}\"); }\n")
-      buf_push(b, "        GemVal _gv = _raw.data ? gem_string_with_len((const char*)_raw.data, _raw.len) : gem_string_with_len(\"\", 0);\n")
-      buf_push(b, "        gem_io_release(_req);\n")
-      buf_push(b, "        return _gv;\n")
+      buf_push(b, "        GemBytes __raw = __ba->_result;\n")
+      buf_push(b, "        if (__raw.data && __raw.len > GEM_MAX_STRLEN) \{ gem_io_release(__req); gem_strlen_check((size_t)__raw.len, \"{c_sym}\"); }\n")
+      buf_push(b, "        GemVal __gv = __raw.data ? gem_string_with_len((const char*)__raw.data, __raw.len) : gem_string_with_len(\"\", 0);\n")
+      buf_push(b, "        gem_io_release(__req);\n")
+      buf_push(b, "        return __gv;\n")
     elif ret_type == "Nil"
-      buf_push(b, "        gem_io_release(_req);\n")
+      buf_push(b, "        gem_io_release(__req);\n")
       buf_push(b, "        return GEM_NIL;\n")
     else
       let c_type = "int64_t"
-      let ret_val = "gem_int(_ret)"
+      let ret_val = "gem_int(__ret)"
       if ret_type == "Float"
         c_type = "double"
-        ret_val = "gem_float(_ret)"
+        ret_val = "gem_float(__ret)"
       elif ret_type == "Bool"
         c_type = "int"
-        ret_val = "gem_bool(_ret)"
+        ret_val = "gem_bool(__ret)"
       elif ret_type == "Ptr"
         c_type = "void *"
-        ret_val = "gem_int((int64_t)(intptr_t)_ret)"
+        ret_val = "gem_int((int64_t)(intptr_t)__ret)"
       end
-      buf_push(b, "        {c_type} _ret = _ba->_result;\n")
-      buf_push(b, "        gem_io_release(_req);\n")
+      buf_push(b, "        {c_type} __ret = __ba->_result;\n")
+      buf_push(b, "        gem_io_release(__req);\n")
       buf_push(b, "        return {ret_val};\n")
     end
     buf_push(b, "    }\n")
@@ -2193,7 +2193,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
         d_args = d_args + ", "
       end
       d_first = false
-      d_args = d_args + if params[i]["type"] == "Bytes" then "_p{i}, _p{i}_len" else "_p{i}" end
+      d_args = d_args + if params[i]["type"] == "Bytes" then "__p{i}, __p{i}_len" else "__p{i}" end
     end
     let d_call = "{c_sym}({d_args})"
 
@@ -2202,28 +2202,28 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
       buf_push(b, "    {d_call};\n")
       buf_push(b, "    return GEM_NIL;\n")
     elif ret_type == "Int"
-      buf_push(b, "    int64_t _ret = {d_call};\n")
-      buf_push(b, "    return gem_int(_ret);\n")
+      buf_push(b, "    int64_t __ret = {d_call};\n")
+      buf_push(b, "    return gem_int(__ret);\n")
     elif ret_type == "Float"
-      buf_push(b, "    double _ret = {d_call};\n")
-      buf_push(b, "    return gem_float(_ret);\n")
+      buf_push(b, "    double __ret = {d_call};\n")
+      buf_push(b, "    return gem_float(__ret);\n")
     elif ret_type == "String"
-      buf_push(b, "    char* _ret = {d_call};\n")
-      buf_push(b, "    GemVal _gv = gem_string(_ret ? _ret : \"\");\n")
-      buf_push(b, "    free(_ret);\n")
-      buf_push(b, "    return _gv;\n")
+      buf_push(b, "    char* __ret = {d_call};\n")
+      buf_push(b, "    GemVal __gv = gem_string(__ret ? __ret : \"\");\n")
+      buf_push(b, "    free(__ret);\n")
+      buf_push(b, "    return __gv;\n")
     elif ret_type == "Bool"
-      buf_push(b, "    int _ret = {d_call};\n")
-      buf_push(b, "    return gem_bool(_ret);\n")
+      buf_push(b, "    int __ret = {d_call};\n")
+      buf_push(b, "    return gem_bool(__ret);\n")
     elif ret_type == "Ptr"
-      buf_push(b, "    void *_ret = {d_call};\n")
-      buf_push(b, "    return gem_int((int64_t)(intptr_t)_ret);\n")
+      buf_push(b, "    void *__ret = {d_call};\n")
+      buf_push(b, "    return gem_int((int64_t)(intptr_t)__ret);\n")
     elif ret_type == "Bytes"
-      buf_push(b, "    GemBytes _ret = {d_call};\n")
-      buf_push(b, "    if (_ret.data && _ret.len > GEM_MAX_STRLEN) \{ free((void*)_ret.data); gem_strlen_check((size_t)_ret.len, \"{c_sym}\"); }\n")
-      buf_push(b, "    GemVal _gv = _ret.data ? gem_string_with_len((const char*)_ret.data, _ret.len) : gem_string_with_len(\"\", 0);\n")
-      buf_push(b, "    if (_ret.data) free((void*)_ret.data);\n")
-      buf_push(b, "    return _gv;\n")
+      buf_push(b, "    GemBytes __ret = {d_call};\n")
+      buf_push(b, "    if (__ret.data && __ret.len > GEM_MAX_STRLEN) \{ free((void*)__ret.data); gem_strlen_check((size_t)__ret.len, \"{c_sym}\"); }\n")
+      buf_push(b, "    GemVal __gv = __ret.data ? gem_string_with_len((const char*)__ret.data, __ret.len) : gem_string_with_len(\"\", 0);\n")
+      buf_push(b, "    if (__ret.data) free((void*)__ret.data);\n")
+      buf_push(b, "    return __gv;\n")
     else
       buf_push(b, "    {d_call};\n")
       buf_push(b, "    return GEM_NIL;\n")
@@ -2231,7 +2231,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
 
     buf_push(b, "}")
 
-    push(forward_decls, "static GemVal gem_fn_{name}(void *_env, GemVal *args, int argc);")
+    push(forward_decls, "static GemVal gem_fn_{name}(void *__env, GemVal *__args, int __argc);")
     emit_extern_c_decl(c_sym, params, ret_type, node)
 
     to_string(b)

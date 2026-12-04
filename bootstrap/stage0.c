@@ -435,23 +435,23 @@ static GemVal gem_fn___mod_handlers_make_dispatcher(void *_env, GemVal *args, in
 static GemVal gem_fn___mod_server_run(void *_env, GemVal *args, int argc);
 static GemVal gem_fn___mod_main_run_lsp(void *_env, GemVal *args, int argc);
 static GemVal gem_fn_shell_quote(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_parser_atof(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_loader_gem_exe_path(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_cache_gem_rmdir(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_cache_gem_hash_hex(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_cache_gem_file_hash(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_cache_gem_mkdirs(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_cache_gem_temp_dir_in(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_cache_gem_rename(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_cache_gem_file_age(void *_env, GemVal *args, int argc);
-static GemVal gem_fn___mod_json_gem_table_braces(void *_env, GemVal *args, int argc);
-static GemVal gem_fn_gem_temp_dir(void *_env, GemVal *args, int argc);
-static GemVal gem_fn_gem_rmdir(void *_env, GemVal *args, int argc);
-static GemVal gem_fn_gem_file_hash(void *_env, GemVal *args, int argc);
-static GemVal gem_fn_gem_mkdirs(void *_env, GemVal *args, int argc);
-static GemVal gem_fn_gem_temp_dir_in(void *_env, GemVal *args, int argc);
-static GemVal gem_fn_gem_link(void *_env, GemVal *args, int argc);
-static GemVal gem_fn_gem_run_program(void *_env, GemVal *args, int argc);
+static GemVal gem_fn___mod_parser_atof(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn___mod_loader_gem_exe_path(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn___mod_cache_gem_rmdir(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn___mod_cache_gem_hash_hex(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn___mod_cache_gem_file_hash(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn___mod_cache_gem_mkdirs(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn___mod_cache_gem_temp_dir_in(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn___mod_cache_gem_rename(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn___mod_cache_gem_file_age(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn___mod_json_gem_table_braces(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn_gem_temp_dir(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn_gem_rmdir(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn_gem_file_hash(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn_gem_mkdirs(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn_gem_temp_dir_in(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn_gem_link(void *__env, GemVal *__args, int __argc);
+static GemVal gem_fn_gem_run_program(void *__env, GemVal *__args, int __argc);
 #define gem_gi___for_i_173 0
 #define gem_g___for_i_173 gem_global_get(0)
 #define gem_gi___for_i_174 1
@@ -1131,162 +1131,162 @@ static GemVal gem_fn_gem_run_program(void *_env, GemVal *args, int argc);
 #define gem_gi_work_dir 338
 #define gem_g_work_dir gem_global_get(338)
 
-static GemVal gem_fn___mod_parser_atof(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "atof: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "atof: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn___mod_parser_atof(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "atof: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "atof: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    double _ret = atof(_p0);
-    return gem_float(_ret);
+    double __ret = atof(__p0);
+    return gem_float(__ret);
 }
 
-static GemVal gem_fn___mod_loader_gem_exe_path(void *_env, GemVal *args, int argc) {
-    if (argc != 0) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_exe_path: expected 0 argument(s), got %d", argc); gem_error(_eb); }
+static GemVal gem_fn___mod_loader_gem_exe_path(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 0) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_exe_path: expected 0 argument(s), got %d", __argc); gem_error(__eb); }
     gem_native_call_fence();
-    const char* _ret = gem_exe_path();
-    return _ret ? gem_string(_ret) : GEM_NIL;
+    const char* __ret = gem_exe_path();
+    return __ret ? gem_string(__ret) : GEM_NIL;
 }
 
-static GemVal gem_fn___mod_cache_gem_rmdir(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_rmdir: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_rmdir: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn___mod_cache_gem_rmdir(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_rmdir: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_rmdir: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    int64_t _ret = gem_rmdir(_p0);
-    return gem_int(_ret);
+    int64_t __ret = gem_rmdir(__p0);
+    return gem_int(__ret);
 }
 
-static GemVal gem_fn___mod_cache_gem_hash_hex(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_hash_hex: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_hash_hex: arg 0 expected Bytes, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    const uint8_t* _p0 = (const uint8_t*)args[0].sval;
-    int64_t _p0_len = (int64_t)args[0].slen;
+static GemVal gem_fn___mod_cache_gem_hash_hex(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_hash_hex: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_hash_hex: arg 0 expected Bytes, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    const uint8_t* __p0 = (const uint8_t*)__args[0].sval;
+    int64_t __p0_len = (int64_t)__args[0].slen;
     gem_native_call_fence();
-    const char* _ret = gem_hash_hex(_p0, _p0_len);
-    return _ret ? gem_string(_ret) : GEM_NIL;
+    const char* __ret = gem_hash_hex(__p0, __p0_len);
+    return __ret ? gem_string(__ret) : GEM_NIL;
 }
 
-static GemVal gem_fn___mod_cache_gem_file_hash(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_file_hash: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_file_hash: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn___mod_cache_gem_file_hash(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_file_hash: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_file_hash: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    const char* _ret = gem_file_hash(_p0);
-    return _ret ? gem_string(_ret) : GEM_NIL;
+    const char* __ret = gem_file_hash(__p0);
+    return __ret ? gem_string(__ret) : GEM_NIL;
 }
 
-static GemVal gem_fn___mod_cache_gem_mkdirs(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_mkdirs: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_mkdirs: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn___mod_cache_gem_mkdirs(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_mkdirs: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_mkdirs: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    int64_t _ret = gem_mkdirs(_p0);
-    return gem_int(_ret);
+    int64_t __ret = gem_mkdirs(__p0);
+    return gem_int(__ret);
 }
 
-static GemVal gem_fn___mod_cache_gem_temp_dir_in(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_temp_dir_in: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_temp_dir_in: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn___mod_cache_gem_temp_dir_in(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_temp_dir_in: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_temp_dir_in: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    const char* _ret = gem_temp_dir_in(_p0);
-    return _ret ? gem_string(_ret) : GEM_NIL;
+    const char* __ret = gem_temp_dir_in(__p0);
+    return __ret ? gem_string(__ret) : GEM_NIL;
 }
 
-static GemVal gem_fn___mod_cache_gem_rename(void *_env, GemVal *args, int argc) {
-    if (argc != 2) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_rename: expected 2 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_rename: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    if (args[1].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_rename: arg 1 expected String, got %s", gem_type_str(args[1])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
-    char* _p1 = args[1].sval;
+static GemVal gem_fn___mod_cache_gem_rename(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 2) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_rename: expected 2 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_rename: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    if (__args[1].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_rename: arg 1 expected String, got %s", gem_type_str(__args[1])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
+    char* __p1 = __args[1].sval;
     gem_native_call_fence();
-    int64_t _ret = gem_rename(_p0, _p1);
-    return gem_int(_ret);
+    int64_t __ret = gem_rename(__p0, __p1);
+    return gem_int(__ret);
 }
 
-static GemVal gem_fn___mod_cache_gem_file_age(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_file_age: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_file_age: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn___mod_cache_gem_file_age(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_file_age: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_file_age: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    int64_t _ret = gem_file_age(_p0);
-    return gem_int(_ret);
+    int64_t __ret = gem_file_age(__p0);
+    return gem_int(__ret);
 }
 
-static GemVal gem_fn___mod_json_gem_table_braces(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_table_braces: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_TABLE) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_table_braces: arg 0 expected Table, got %s", gem_type_str(args[0])); gem_error(_eb); }
+static GemVal gem_fn___mod_json_gem_table_braces(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_table_braces: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_TABLE) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_table_braces: arg 0 expected Table, got %s", gem_type_str(__args[0])); gem_error(__eb); }
     gem_native_call_fence();
-    int _ret = gem_table_braces(args[0]);
-    return gem_bool(_ret);
+    int __ret = gem_table_braces(__args[0]);
+    return gem_bool(__ret);
 }
 
-static GemVal gem_fn_gem_temp_dir(void *_env, GemVal *args, int argc) {
-    if (argc != 0) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_temp_dir: expected 0 argument(s), got %d", argc); gem_error(_eb); }
+static GemVal gem_fn_gem_temp_dir(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 0) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_temp_dir: expected 0 argument(s), got %d", __argc); gem_error(__eb); }
     gem_native_call_fence();
-    const char* _ret = gem_temp_dir();
-    return _ret ? gem_string(_ret) : GEM_NIL;
+    const char* __ret = gem_temp_dir();
+    return __ret ? gem_string(__ret) : GEM_NIL;
 }
 
-static GemVal gem_fn_gem_rmdir(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_rmdir: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_rmdir: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn_gem_rmdir(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_rmdir: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_rmdir: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    int64_t _ret = gem_rmdir(_p0);
-    return gem_int(_ret);
+    int64_t __ret = gem_rmdir(__p0);
+    return gem_int(__ret);
 }
 
-static GemVal gem_fn_gem_file_hash(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_file_hash: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_file_hash: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn_gem_file_hash(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_file_hash: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_file_hash: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    const char* _ret = gem_file_hash(_p0);
-    return _ret ? gem_string(_ret) : GEM_NIL;
+    const char* __ret = gem_file_hash(__p0);
+    return __ret ? gem_string(__ret) : GEM_NIL;
 }
 
-static GemVal gem_fn_gem_mkdirs(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_mkdirs: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_mkdirs: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn_gem_mkdirs(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_mkdirs: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_mkdirs: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    int64_t _ret = gem_mkdirs(_p0);
-    return gem_int(_ret);
+    int64_t __ret = gem_mkdirs(__p0);
+    return gem_int(__ret);
 }
 
-static GemVal gem_fn_gem_temp_dir_in(void *_env, GemVal *args, int argc) {
-    if (argc != 1) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_temp_dir_in: expected 1 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_temp_dir_in: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
+static GemVal gem_fn_gem_temp_dir_in(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 1) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_temp_dir_in: expected 1 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_temp_dir_in: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
     gem_native_call_fence();
-    const char* _ret = gem_temp_dir_in(_p0);
-    return _ret ? gem_string(_ret) : GEM_NIL;
+    const char* __ret = gem_temp_dir_in(__p0);
+    return __ret ? gem_string(__ret) : GEM_NIL;
 }
 
-static GemVal gem_fn_gem_link(void *_env, GemVal *args, int argc) {
-    if (argc != 2) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_link: expected 2 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_link: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    if (args[1].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_link: arg 1 expected String, got %s", gem_type_str(args[1])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
-    char* _p1 = args[1].sval;
+static GemVal gem_fn_gem_link(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 2) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_link: expected 2 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_link: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    if (__args[1].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_link: arg 1 expected String, got %s", gem_type_str(__args[1])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
+    char* __p1 = __args[1].sval;
     gem_native_call_fence();
-    int64_t _ret = gem_link(_p0, _p1);
-    return gem_int(_ret);
+    int64_t __ret = gem_link(__p0, __p1);
+    return gem_int(__ret);
 }
 
-static GemVal gem_fn_gem_run_program(void *_env, GemVal *args, int argc) {
-    if (argc != 3) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_run_program: expected 3 argument(s), got %d", argc); gem_error(_eb); }
-    if (args[0].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_run_program: arg 0 expected String, got %s", gem_type_str(args[0])); gem_error(_eb); }
-    if (args[1].type != VAL_STRING) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_run_program: arg 1 expected Bytes, got %s", gem_type_str(args[1])); gem_error(_eb); }
-    if (args[2].type != VAL_INT) { char _eb[128]; snprintf(_eb, sizeof(_eb), "gem_run_program: arg 2 expected Int, got %s", gem_type_str(args[2])); gem_error(_eb); }
-    char* _p0 = args[0].sval;
-    const uint8_t* _p1 = (const uint8_t*)args[1].sval;
-    int64_t _p1_len = (int64_t)args[1].slen;
-    int64_t _p2 = args[2].ival;
+static GemVal gem_fn_gem_run_program(void *__env, GemVal *__args, int __argc) {
+    if (__argc != 3) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_run_program: expected 3 argument(s), got %d", __argc); gem_error(__eb); }
+    if (__args[0].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_run_program: arg 0 expected String, got %s", gem_type_str(__args[0])); gem_error(__eb); }
+    if (__args[1].type != VAL_STRING) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_run_program: arg 1 expected Bytes, got %s", gem_type_str(__args[1])); gem_error(__eb); }
+    if (__args[2].type != VAL_INT) { char __eb[128]; snprintf(__eb, sizeof(__eb), "gem_run_program: arg 2 expected Int, got %s", gem_type_str(__args[2])); gem_error(__eb); }
+    char* __p0 = __args[0].sval;
+    const uint8_t* __p1 = (const uint8_t*)__args[1].sval;
+    int64_t __p1_len = (int64_t)__args[1].slen;
+    int64_t __p2 = __args[2].ival;
     gem_native_call_fence();
-    int64_t _ret = gem_run_program(_p0, _p1, _p1_len, _p2);
-    return gem_int(_ret);
+    int64_t __ret = gem_run_program(__p0, __p1, __p1_len, __p2);
+    return gem_int(__ret);
 }
 
 static GemVal gem_fn___mod_string_text(void *_env, GemVal *args, int argc) {
@@ -54685,7 +54685,7 @@ static GemVal __anon_188(void *_env, GemVal *args, int argc) {
     GemVal _t12759 = gem_v_b;
     GemVal _t12757 = gem_v_n;
     GemVal _t12756 = gem_v_name;
-    GemVal _t12758[] = {GEM_STR_LIT("    if (argc != ", 16), _t12757, GEM_STR_LIT(") { char _eb[128]; snprintf(_eb, sizeof(_eb), \"", 47), _t12756, GEM_STR_LIT(": expected ", 11), gem_v_n, GEM_STR_LIT(" argument(s), got %d\", argc); gem_error(_eb); }\n", 48)};
+    GemVal _t12758[] = {GEM_STR_LIT("    if (__argc != ", 18), _t12757, GEM_STR_LIT(") { char __eb[128]; snprintf(__eb, sizeof(__eb), \"", 50), _t12756, GEM_STR_LIT(": expected ", 11), gem_v_n, GEM_STR_LIT(" argument(s), got %d\", __argc); gem_error(__eb); }\n", 51)};
     GemVal _t12760[] = {_t12759, gem_interp(7, _t12758)};
     (void)(gem_buf_push_fn(NULL, _t12760, 2));
     {
@@ -54793,7 +54793,7 @@ static GemVal __anon_188(void *_env, GemVal *args, int argc) {
     GemVal _t12765 = gem_v_name;
     GemVal _t12764 = gem_v_i;
     GemVal _t12763 = gem_v_ptype;
-    GemVal _t12768[] = {GEM_STR_LIT("    if (args[", 13), _t12767, GEM_STR_LIT("].type != ", 10), _t12766, GEM_STR_LIT(") { char _eb[128]; snprintf(_eb, sizeof(_eb), \"", 47), _t12765, GEM_STR_LIT(": arg ", 6), _t12764, GEM_STR_LIT(" expected ", 10), _t12763, GEM_STR_LIT(", got %s\", gem_type_str(args[", 29), gem_v_i, GEM_STR_LIT("])); gem_error(_eb); }\n", 23)};
+    GemVal _t12768[] = {GEM_STR_LIT("    if (__args[", 15), _t12767, GEM_STR_LIT("].type != ", 10), _t12766, GEM_STR_LIT(") { char __eb[128]; snprintf(__eb, sizeof(__eb), \"", 50), _t12765, GEM_STR_LIT(": arg ", 6), _t12764, GEM_STR_LIT(" expected ", 10), _t12763, GEM_STR_LIT(", got %s\", gem_type_str(__args[", 31), gem_v_i, GEM_STR_LIT("])); gem_error(__eb); }\n", 24)};
     GemVal _t12770[] = {_t12769, gem_interp(13, _t12768)};
                 (void)(gem_buf_push_fn(NULL, _t12770, 2));
             }
@@ -54881,7 +54881,7 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
 #line 1927 "compiler/codegen.gem"
     gem_set_line(1927);
     GemVal _t12781 = gem_v_b;
-    GemVal _t12780[] = {GEM_STR_LIT("static GemVal gem_fn_", 21), gem_v_name, GEM_STR_LIT("(void *_env, GemVal *args, int argc) {\n", 39)};
+    GemVal _t12780[] = {GEM_STR_LIT("static GemVal gem_fn_", 21), gem_v_name, GEM_STR_LIT("(void *__env, GemVal *__args, int __argc) {\n", 44)};
     GemVal _t12782[] = {_t12781, gem_interp(3, _t12780)};
     (void)(gem_buf_push_fn(NULL, _t12782, 2));
 #line 1928 "compiler/codegen.gem"
@@ -54934,13 +54934,13 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
             gem_set_line(1935);
     GemVal _t12792 = gem_v_b;
     GemVal _t12790 = gem_v_i;
-    GemVal _t12791[] = {GEM_STR_LIT("    int64_t _p", 14), _t12790, GEM_STR_LIT(" = args[", 8), gem_v_i, GEM_STR_LIT("].ival;\n", 8)};
+    GemVal _t12791[] = {GEM_STR_LIT("    int64_t __p", 15), _t12790, GEM_STR_LIT(" = __args[", 10), gem_v_i, GEM_STR_LIT("].ival;\n", 8)};
     GemVal _t12793[] = {_t12792, gem_interp(5, _t12791)};
             (void)(gem_buf_push_fn(NULL, _t12793, 2));
 #line 1936 "compiler/codegen.gem"
             gem_set_line(1936);
     GemVal _t12795 = gem_v_c_args;
-    GemVal _t12794[] = {GEM_STR_LIT("_p", 2), gem_v_i};
+    GemVal _t12794[] = {GEM_STR_LIT("__p", 3), gem_v_i};
     GemVal _t12796[] = {_t12795, gem_interp(2, _t12794)};
             (void)(gem_push_fn(NULL, _t12796, 2));
         } else {
@@ -54951,13 +54951,13 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
                 gem_set_line(1938);
     GemVal _t12799 = gem_v_b;
     GemVal _t12797 = gem_v_i;
-    GemVal _t12798[] = {GEM_STR_LIT("    double _p", 13), _t12797, GEM_STR_LIT(" = args[", 8), gem_v_i, GEM_STR_LIT("].fval;\n", 8)};
+    GemVal _t12798[] = {GEM_STR_LIT("    double __p", 14), _t12797, GEM_STR_LIT(" = __args[", 10), gem_v_i, GEM_STR_LIT("].fval;\n", 8)};
     GemVal _t12800[] = {_t12799, gem_interp(5, _t12798)};
                 (void)(gem_buf_push_fn(NULL, _t12800, 2));
 #line 1939 "compiler/codegen.gem"
                 gem_set_line(1939);
     GemVal _t12802 = gem_v_c_args;
-    GemVal _t12801[] = {GEM_STR_LIT("_p", 2), gem_v_i};
+    GemVal _t12801[] = {GEM_STR_LIT("__p", 3), gem_v_i};
     GemVal _t12803[] = {_t12802, gem_interp(2, _t12801)};
                 (void)(gem_push_fn(NULL, _t12803, 2));
             } else {
@@ -54968,13 +54968,13 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
                     gem_set_line(1941);
     GemVal _t12806 = gem_v_b;
     GemVal _t12804 = gem_v_i;
-    GemVal _t12805[] = {GEM_STR_LIT("    char* _p", 12), _t12804, GEM_STR_LIT(" = args[", 8), gem_v_i, GEM_STR_LIT("].sval;\n", 8)};
+    GemVal _t12805[] = {GEM_STR_LIT("    char* __p", 13), _t12804, GEM_STR_LIT(" = __args[", 10), gem_v_i, GEM_STR_LIT("].sval;\n", 8)};
     GemVal _t12807[] = {_t12806, gem_interp(5, _t12805)};
                     (void)(gem_buf_push_fn(NULL, _t12807, 2));
 #line 1942 "compiler/codegen.gem"
                     gem_set_line(1942);
     GemVal _t12809 = gem_v_c_args;
-    GemVal _t12808[] = {GEM_STR_LIT("_p", 2), gem_v_i};
+    GemVal _t12808[] = {GEM_STR_LIT("__p", 3), gem_v_i};
     GemVal _t12810[] = {_t12809, gem_interp(2, _t12808)};
                     (void)(gem_push_fn(NULL, _t12810, 2));
                 } else {
@@ -54985,13 +54985,13 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
                         gem_set_line(1944);
     GemVal _t12813 = gem_v_b;
     GemVal _t12811 = gem_v_i;
-    GemVal _t12812[] = {GEM_STR_LIT("    int _p", 10), _t12811, GEM_STR_LIT(" = args[", 8), gem_v_i, GEM_STR_LIT("].bval;\n", 8)};
+    GemVal _t12812[] = {GEM_STR_LIT("    int __p", 11), _t12811, GEM_STR_LIT(" = __args[", 10), gem_v_i, GEM_STR_LIT("].bval;\n", 8)};
     GemVal _t12814[] = {_t12813, gem_interp(5, _t12812)};
                         (void)(gem_buf_push_fn(NULL, _t12814, 2));
 #line 1945 "compiler/codegen.gem"
                         gem_set_line(1945);
     GemVal _t12816 = gem_v_c_args;
-    GemVal _t12815[] = {GEM_STR_LIT("_p", 2), gem_v_i};
+    GemVal _t12815[] = {GEM_STR_LIT("__p", 3), gem_v_i};
     GemVal _t12817[] = {_t12816, gem_interp(2, _t12815)};
                         (void)(gem_push_fn(NULL, _t12817, 2));
                     } else {
@@ -55002,13 +55002,13 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
                             gem_set_line(1947);
     GemVal _t12820 = gem_v_b;
     GemVal _t12818 = gem_v_i;
-    GemVal _t12819[] = {GEM_STR_LIT("    void* _p", 12), _t12818, GEM_STR_LIT(" = (void*)(intptr_t)args[", 25), gem_v_i, GEM_STR_LIT("].ival;\n", 8)};
+    GemVal _t12819[] = {GEM_STR_LIT("    void* __p", 13), _t12818, GEM_STR_LIT(" = (void*)(intptr_t)__args[", 27), gem_v_i, GEM_STR_LIT("].ival;\n", 8)};
     GemVal _t12821[] = {_t12820, gem_interp(5, _t12819)};
                             (void)(gem_buf_push_fn(NULL, _t12821, 2));
 #line 1948 "compiler/codegen.gem"
                             gem_set_line(1948);
     GemVal _t12823 = gem_v_c_args;
-    GemVal _t12822[] = {GEM_STR_LIT("_p", 2), gem_v_i};
+    GemVal _t12822[] = {GEM_STR_LIT("__p", 3), gem_v_i};
     GemVal _t12824[] = {_t12823, gem_interp(2, _t12822)};
                             (void)(gem_push_fn(NULL, _t12824, 2));
                         } else {
@@ -55019,26 +55019,26 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
                                 gem_set_line(1950);
     GemVal _t12827 = gem_v_b;
     GemVal _t12825 = gem_v_i;
-    GemVal _t12826[] = {GEM_STR_LIT("    const uint8_t* _p", 21), _t12825, GEM_STR_LIT(" = (const uint8_t*)args[", 24), gem_v_i, GEM_STR_LIT("].sval;\n", 8)};
+    GemVal _t12826[] = {GEM_STR_LIT("    const uint8_t* __p", 22), _t12825, GEM_STR_LIT(" = (const uint8_t*)__args[", 26), gem_v_i, GEM_STR_LIT("].sval;\n", 8)};
     GemVal _t12828[] = {_t12827, gem_interp(5, _t12826)};
                                 (void)(gem_buf_push_fn(NULL, _t12828, 2));
 #line 1951 "compiler/codegen.gem"
                                 gem_set_line(1951);
     GemVal _t12831 = gem_v_b;
     GemVal _t12829 = gem_v_i;
-    GemVal _t12830[] = {GEM_STR_LIT("    int64_t _p", 14), _t12829, GEM_STR_LIT("_len = (int64_t)args[", 21), gem_v_i, GEM_STR_LIT("].slen;\n", 8)};
+    GemVal _t12830[] = {GEM_STR_LIT("    int64_t __p", 15), _t12829, GEM_STR_LIT("_len = (int64_t)__args[", 23), gem_v_i, GEM_STR_LIT("].slen;\n", 8)};
     GemVal _t12832[] = {_t12831, gem_interp(5, _t12830)};
                                 (void)(gem_buf_push_fn(NULL, _t12832, 2));
 #line 1952 "compiler/codegen.gem"
                                 gem_set_line(1952);
     GemVal _t12834 = gem_v_c_args;
-    GemVal _t12833[] = {GEM_STR_LIT("_p", 2), gem_v_i};
+    GemVal _t12833[] = {GEM_STR_LIT("__p", 3), gem_v_i};
     GemVal _t12835[] = {_t12834, gem_interp(2, _t12833)};
                                 (void)(gem_push_fn(NULL, _t12835, 2));
 #line 1953 "compiler/codegen.gem"
                                 gem_set_line(1953);
     GemVal _t12837 = gem_v_c_args;
-    GemVal _t12836[] = {GEM_STR_LIT("_p", 2), gem_v_i, GEM_STR_LIT("_len", 4)};
+    GemVal _t12836[] = {GEM_STR_LIT("__p", 3), gem_v_i, GEM_STR_LIT("_len", 4)};
     GemVal _t12838[] = {_t12837, gem_interp(3, _t12836)};
                                 (void)(gem_push_fn(NULL, _t12838, 2));
                             } else {
@@ -55051,13 +55051,13 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
     GemVal _t12841 = gem_v_i;
     GemVal _t12840 = gem_v_i;
     GemVal _t12839 = gem_v_c_sym;
-    GemVal _t12842[] = {GEM_STR_LIT("    int _p", 10), _t12841, GEM_STR_LIT(" = gem_extern_socket_fd(args[", 29), _t12840, GEM_STR_LIT("], \"", 4), _t12839, GEM_STR_LIT("\", ", 3), gem_v_i, GEM_STR_LIT(");\n", 3)};
+    GemVal _t12842[] = {GEM_STR_LIT("    int __p", 11), _t12841, GEM_STR_LIT(" = gem_extern_socket_fd(__args[", 31), _t12840, GEM_STR_LIT("], \"", 4), _t12839, GEM_STR_LIT("\", ", 3), gem_v_i, GEM_STR_LIT(");\n", 3)};
     GemVal _t12844[] = {_t12843, gem_interp(9, _t12842)};
                                     (void)(gem_buf_push_fn(NULL, _t12844, 2));
 #line 1956 "compiler/codegen.gem"
                                     gem_set_line(1956);
     GemVal _t12846 = gem_v_c_args;
-    GemVal _t12845[] = {GEM_STR_LIT("_p", 2), gem_v_i};
+    GemVal _t12845[] = {GEM_STR_LIT("__p", 3), gem_v_i};
     GemVal _t12847[] = {_t12846, gem_interp(2, _t12845)};
                                     (void)(gem_push_fn(NULL, _t12847, 2));
                                 } else {
@@ -55067,14 +55067,14 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
 #line 1958 "compiler/codegen.gem"
                                         gem_set_line(1958);
     GemVal _t12849 = gem_v_c_args;
-    GemVal _t12848[] = {GEM_STR_LIT("args[", 5), gem_v_i, GEM_STR_LIT("]", 1)};
+    GemVal _t12848[] = {GEM_STR_LIT("__args[", 7), gem_v_i, GEM_STR_LIT("]", 1)};
     GemVal _t12850[] = {_t12849, gem_interp(3, _t12848)};
                                         (void)(gem_push_fn(NULL, _t12850, 2));
                                     } else {
 #line 1960 "compiler/codegen.gem"
                                         gem_set_line(1960);
     GemVal _t12852 = gem_v_c_args;
-    GemVal _t12851[] = {GEM_STR_LIT("args[", 5), gem_v_i, GEM_STR_LIT("]", 1)};
+    GemVal _t12851[] = {GEM_STR_LIT("__args[", 7), gem_v_i, GEM_STR_LIT("]", 1)};
     GemVal _t12853[] = {_t12852, gem_interp(3, _t12851)};
                                         (void)(gem_push_fn(NULL, _t12853, 2));
                                     }
@@ -55170,12 +55170,12 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
 #line 1981 "compiler/codegen.gem"
                 gem_set_line(1981);
     GemVal _t12868 = gem_v_b;
-    GemVal _t12867[] = {GEM_STR_LIT("    int64_t _ret = ", 19), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12867[] = {GEM_STR_LIT("    int64_t __ret = ", 20), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
     GemVal _t12869[] = {_t12868, gem_interp(3, _t12867)};
                 (void)(gem_buf_push_fn(NULL, _t12869, 2));
 #line 1982 "compiler/codegen.gem"
                 gem_set_line(1982);
-    GemVal _t12870[] = {gem_v_b, GEM_STR_LIT("    return gem_int(_ret);\n", 26)};
+    GemVal _t12870[] = {gem_v_b, GEM_STR_LIT("    return gem_int(__ret);\n", 27)};
                 (void)(gem_buf_push_fn(NULL, _t12870, 2));
             } else {
 #line 1983 "compiler/codegen.gem"
@@ -55184,12 +55184,12 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
 #line 1984 "compiler/codegen.gem"
                     gem_set_line(1984);
     GemVal _t12872 = gem_v_b;
-    GemVal _t12871[] = {GEM_STR_LIT("    double _ret = ", 18), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12871[] = {GEM_STR_LIT("    double __ret = ", 19), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
     GemVal _t12873[] = {_t12872, gem_interp(3, _t12871)};
                     (void)(gem_buf_push_fn(NULL, _t12873, 2));
 #line 1985 "compiler/codegen.gem"
                     gem_set_line(1985);
-    GemVal _t12874[] = {gem_v_b, GEM_STR_LIT("    return gem_float(_ret);\n", 28)};
+    GemVal _t12874[] = {gem_v_b, GEM_STR_LIT("    return gem_float(__ret);\n", 29)};
                     (void)(gem_buf_push_fn(NULL, _t12874, 2));
                 } else {
 #line 1986 "compiler/codegen.gem"
@@ -55198,12 +55198,12 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
 #line 1988 "compiler/codegen.gem"
                         gem_set_line(1988);
     GemVal _t12876 = gem_v_b;
-    GemVal _t12875[] = {GEM_STR_LIT("    const char* _ret = ", 23), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12875[] = {GEM_STR_LIT("    const char* __ret = ", 24), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
     GemVal _t12877[] = {_t12876, gem_interp(3, _t12875)};
                         (void)(gem_buf_push_fn(NULL, _t12877, 2));
 #line 1989 "compiler/codegen.gem"
                         gem_set_line(1989);
-    GemVal _t12878[] = {gem_v_b, GEM_STR_LIT("    return _ret ? gem_string(_ret) : GEM_NIL;\n", 46)};
+    GemVal _t12878[] = {gem_v_b, GEM_STR_LIT("    return __ret ? gem_string(__ret) : GEM_NIL;\n", 48)};
                         (void)(gem_buf_push_fn(NULL, _t12878, 2));
                     } else {
 #line 1990 "compiler/codegen.gem"
@@ -55212,12 +55212,12 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
 #line 1991 "compiler/codegen.gem"
                             gem_set_line(1991);
     GemVal _t12880 = gem_v_b;
-    GemVal _t12879[] = {GEM_STR_LIT("    int _ret = ", 15), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12879[] = {GEM_STR_LIT("    int __ret = ", 16), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
     GemVal _t12881[] = {_t12880, gem_interp(3, _t12879)};
                             (void)(gem_buf_push_fn(NULL, _t12881, 2));
 #line 1992 "compiler/codegen.gem"
                             gem_set_line(1992);
-    GemVal _t12882[] = {gem_v_b, GEM_STR_LIT("    return gem_bool(_ret);\n", 27)};
+    GemVal _t12882[] = {gem_v_b, GEM_STR_LIT("    return gem_bool(__ret);\n", 28)};
                             (void)(gem_buf_push_fn(NULL, _t12882, 2));
                         } else {
 #line 1993 "compiler/codegen.gem"
@@ -55226,12 +55226,12 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
 #line 1994 "compiler/codegen.gem"
                                 gem_set_line(1994);
     GemVal _t12884 = gem_v_b;
-    GemVal _t12883[] = {GEM_STR_LIT("    void *_ret = ", 17), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12883[] = {GEM_STR_LIT("    void *__ret = ", 18), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
     GemVal _t12885[] = {_t12884, gem_interp(3, _t12883)};
                                 (void)(gem_buf_push_fn(NULL, _t12885, 2));
 #line 1995 "compiler/codegen.gem"
                                 gem_set_line(1995);
-    GemVal _t12886[] = {gem_v_b, GEM_STR_LIT("    return gem_int((int64_t)(intptr_t)_ret);\n", 45)};
+    GemVal _t12886[] = {gem_v_b, GEM_STR_LIT("    return gem_int((int64_t)(intptr_t)__ret);\n", 46)};
                                 (void)(gem_buf_push_fn(NULL, _t12886, 2));
                             } else {
 #line 1996 "compiler/codegen.gem"
@@ -55240,18 +55240,18 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
 #line 1997 "compiler/codegen.gem"
                                     gem_set_line(1997);
     GemVal _t12888 = gem_v_b;
-    GemVal _t12887[] = {GEM_STR_LIT("    GemBytes _ret = ", 20), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12887[] = {GEM_STR_LIT("    GemBytes __ret = ", 21), gem_v_call_expr, GEM_STR_LIT(";\n", 2)};
     GemVal _t12889[] = {_t12888, gem_interp(3, _t12887)};
                                     (void)(gem_buf_push_fn(NULL, _t12889, 2));
 #line 1998 "compiler/codegen.gem"
                                     gem_set_line(1998);
     GemVal _t12891 = gem_v_b;
-    GemVal _t12890[] = {GEM_STR_LIT("    if (_ret.data && _ret.len > GEM_MAX_STRLEN) gem_strlen_check((size_t)_ret.len, \"", 84), gem_v_c_sym, GEM_STR_LIT("\");\n", 4)};
+    GemVal _t12890[] = {GEM_STR_LIT("    if (__ret.data && __ret.len > GEM_MAX_STRLEN) gem_strlen_check((size_t)__ret.len, \"", 87), gem_v_c_sym, GEM_STR_LIT("\");\n", 4)};
     GemVal _t12892[] = {_t12891, gem_interp(3, _t12890)};
                                     (void)(gem_buf_push_fn(NULL, _t12892, 2));
 #line 1999 "compiler/codegen.gem"
                                     gem_set_line(1999);
-    GemVal _t12893[] = {gem_v_b, GEM_STR_LIT("    return _ret.data ? gem_string_with_len((const char*)_ret.data, _ret.len) : GEM_NIL;\n", 88)};
+    GemVal _t12893[] = {gem_v_b, GEM_STR_LIT("    return __ret.data ? gem_string_with_len((const char*)__ret.data, __ret.len) : GEM_NIL;\n", 91)};
                                     (void)(gem_buf_push_fn(NULL, _t12893, 2));
                                 } else {
 #line 2001 "compiler/codegen.gem"
@@ -55279,7 +55279,7 @@ static GemVal __anon_189(void *_env, GemVal *args, int argc) {
 #line 2007 "compiler/codegen.gem"
     gem_set_line(2007);
     GemVal _t12900 = (*gem_v_forward_decls);
-    GemVal _t12899[] = {GEM_STR_LIT("static GemVal gem_fn_", 21), gem_v_name, GEM_STR_LIT("(void *_env, GemVal *args, int argc);", 37)};
+    GemVal _t12899[] = {GEM_STR_LIT("static GemVal gem_fn_", 21), gem_v_name, GEM_STR_LIT("(void *__env, GemVal *__args, int __argc);", 42)};
     GemVal _t12901[] = {_t12900, gem_interp(3, _t12899)};
     (void)(gem_push_fn(NULL, _t12901, 2));
 #line 2008 "compiler/codegen.gem"
@@ -55398,7 +55398,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2023 "compiler/codegen.gem"
             gem_set_line(2023);
     GemVal _t12924 = gem_v_b;
-    GemVal _t12923[] = {GEM_STR_LIT("    int64_t _p", 14), gem_v_i, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12923[] = {GEM_STR_LIT("    int64_t __p", 15), gem_v_i, GEM_STR_LIT(";\n", 2)};
     GemVal _t12925[] = {_t12924, gem_interp(3, _t12923)};
             (void)(gem_buf_push_fn(NULL, _t12925, 2));
         } else {
@@ -55408,7 +55408,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2025 "compiler/codegen.gem"
                 gem_set_line(2025);
     GemVal _t12927 = gem_v_b;
-    GemVal _t12926[] = {GEM_STR_LIT("    double _p", 13), gem_v_i, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12926[] = {GEM_STR_LIT("    double __p", 14), gem_v_i, GEM_STR_LIT(";\n", 2)};
     GemVal _t12928[] = {_t12927, gem_interp(3, _t12926)};
                 (void)(gem_buf_push_fn(NULL, _t12928, 2));
             } else {
@@ -55418,7 +55418,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2027 "compiler/codegen.gem"
                     gem_set_line(2027);
     GemVal _t12930 = gem_v_b;
-    GemVal _t12929[] = {GEM_STR_LIT("    char *_p", 12), gem_v_i, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12929[] = {GEM_STR_LIT("    char *__p", 13), gem_v_i, GEM_STR_LIT(";\n", 2)};
     GemVal _t12931[] = {_t12930, gem_interp(3, _t12929)};
                     (void)(gem_buf_push_fn(NULL, _t12931, 2));
                 } else {
@@ -55428,7 +55428,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2029 "compiler/codegen.gem"
                         gem_set_line(2029);
     GemVal _t12933 = gem_v_b;
-    GemVal _t12932[] = {GEM_STR_LIT("    int _p", 10), gem_v_i, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12932[] = {GEM_STR_LIT("    int __p", 11), gem_v_i, GEM_STR_LIT(";\n", 2)};
     GemVal _t12934[] = {_t12933, gem_interp(3, _t12932)};
                         (void)(gem_buf_push_fn(NULL, _t12934, 2));
                     } else {
@@ -55438,7 +55438,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2031 "compiler/codegen.gem"
                             gem_set_line(2031);
     GemVal _t12936 = gem_v_b;
-    GemVal _t12935[] = {GEM_STR_LIT("    void *_p", 12), gem_v_i, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12935[] = {GEM_STR_LIT("    void *__p", 13), gem_v_i, GEM_STR_LIT(";\n", 2)};
     GemVal _t12937[] = {_t12936, gem_interp(3, _t12935)};
                             (void)(gem_buf_push_fn(NULL, _t12937, 2));
                         } else {
@@ -55448,13 +55448,13 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2033 "compiler/codegen.gem"
                                 gem_set_line(2033);
     GemVal _t12939 = gem_v_b;
-    GemVal _t12938[] = {GEM_STR_LIT("    uint8_t *_p", 15), gem_v_i, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12938[] = {GEM_STR_LIT("    uint8_t *__p", 16), gem_v_i, GEM_STR_LIT(";\n", 2)};
     GemVal _t12940[] = {_t12939, gem_interp(3, _t12938)};
                                 (void)(gem_buf_push_fn(NULL, _t12940, 2));
 #line 2034 "compiler/codegen.gem"
                                 gem_set_line(2034);
     GemVal _t12942 = gem_v_b;
-    GemVal _t12941[] = {GEM_STR_LIT("    int64_t _p", 14), gem_v_i, GEM_STR_LIT("_len;\n", 6)};
+    GemVal _t12941[] = {GEM_STR_LIT("    int64_t __p", 15), gem_v_i, GEM_STR_LIT("_len;\n", 6)};
     GemVal _t12943[] = {_t12942, gem_interp(3, _t12941)};
                                 (void)(gem_buf_push_fn(NULL, _t12943, 2));
                             } else {
@@ -55464,7 +55464,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2036 "compiler/codegen.gem"
                                     gem_set_line(2036);
     GemVal _t12945 = gem_v_b;
-    GemVal _t12944[] = {GEM_STR_LIT("    int _p", 10), gem_v_i, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12944[] = {GEM_STR_LIT("    int __p", 11), gem_v_i, GEM_STR_LIT(";\n", 2)};
     GemVal _t12946[] = {_t12945, gem_interp(3, _t12944)};
                                     (void)(gem_buf_push_fn(NULL, _t12946, 2));
                                 }
@@ -55536,14 +55536,14 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2054 "compiler/codegen.gem"
     gem_set_line(2054);
     GemVal _t12955 = gem_v_b;
-    GemVal _t12954[] = {GEM_STR_LIT("static void _blk_", 17), gem_v_name, GEM_STR_LIT("_worker(void *_a) {\n", 20)};
+    GemVal _t12954[] = {GEM_STR_LIT("static void _blk_", 17), gem_v_name, GEM_STR_LIT("_worker(void *__a) {\n", 21)};
     GemVal _t12956[] = {_t12955, gem_interp(3, _t12954)};
     (void)(gem_buf_push_fn(NULL, _t12956, 2));
 #line 2055 "compiler/codegen.gem"
     gem_set_line(2055);
     GemVal _t12959 = gem_v_b;
     GemVal _t12957 = gem_v_name;
-    GemVal _t12958[] = {GEM_STR_LIT("    struct _blk_", 16), _t12957, GEM_STR_LIT("_args *a = (struct _blk_", 24), gem_v_name, GEM_STR_LIT("_args *)_a;\n", 12)};
+    GemVal _t12958[] = {GEM_STR_LIT("    struct _blk_", 16), _t12957, GEM_STR_LIT("_args *__w = (struct _blk_", 26), gem_v_name, GEM_STR_LIT("_args *)__a;\n", 13)};
     GemVal _t12960[] = {_t12959, gem_interp(5, _t12958)};
     (void)(gem_buf_push_fn(NULL, _t12960, 2));
 #line 2057 "compiler/codegen.gem"
@@ -55598,12 +55598,12 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2064 "compiler/codegen.gem"
             gem_set_line(2064);
     GemVal _t12964 = gem_v_i;
-    GemVal _t12965[] = {GEM_STR_LIT("a->_p", 5), _t12964, GEM_STR_LIT(", a->_p", 7), gem_v_i, GEM_STR_LIT("_len", 4)};
+    GemVal _t12965[] = {GEM_STR_LIT("__w->__p", 8), _t12964, GEM_STR_LIT(", __w->__p", 10), gem_v_i, GEM_STR_LIT("_len", 4)};
             gem_v___val_319 = gem_interp(5, _t12965);
         } else {
 #line 2064 "compiler/codegen.gem"
             gem_set_line(2064);
-    GemVal _t12966[] = {GEM_STR_LIT("a->_p", 5), gem_v_i};
+    GemVal _t12966[] = {GEM_STR_LIT("__w->__p", 8), gem_v_i};
             gem_v___val_319 = gem_interp(2, _t12966);
         }
 #line 2064 "compiler/codegen.gem"
@@ -55631,7 +55631,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2071 "compiler/codegen.gem"
         gem_set_line(2071);
     GemVal _t12973 = gem_v_b;
-    GemVal _t12972[] = {GEM_STR_LIT("    a->_result = ", 17), gem_v_w_call, GEM_STR_LIT(";\n", 2)};
+    GemVal _t12972[] = {GEM_STR_LIT("    __w->_result = ", 19), gem_v_w_call, GEM_STR_LIT(";\n", 2)};
     GemVal _t12974[] = {_t12973, gem_interp(3, _t12972)};
         (void)(gem_buf_push_fn(NULL, _t12974, 2));
     }
@@ -55642,14 +55642,14 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2076 "compiler/codegen.gem"
     gem_set_line(2076);
     GemVal _t12977 = gem_v_b;
-    GemVal _t12976[] = {GEM_STR_LIT("static void _blk_", 17), gem_v_name, GEM_STR_LIT("_free(void *_a) {\n", 18)};
+    GemVal _t12976[] = {GEM_STR_LIT("static void _blk_", 17), gem_v_name, GEM_STR_LIT("_free(void *__a) {\n", 19)};
     GemVal _t12978[] = {_t12977, gem_interp(3, _t12976)};
     (void)(gem_buf_push_fn(NULL, _t12978, 2));
 #line 2077 "compiler/codegen.gem"
     gem_set_line(2077);
     GemVal _t12981 = gem_v_b;
     GemVal _t12979 = gem_v_name;
-    GemVal _t12980[] = {GEM_STR_LIT("    struct _blk_", 16), _t12979, GEM_STR_LIT("_args *a = (struct _blk_", 24), gem_v_name, GEM_STR_LIT("_args *)_a;\n", 12)};
+    GemVal _t12980[] = {GEM_STR_LIT("    struct _blk_", 16), _t12979, GEM_STR_LIT("_args *__w = (struct _blk_", 26), gem_v_name, GEM_STR_LIT("_args *)__a;\n", 13)};
     GemVal _t12982[] = {_t12981, gem_interp(5, _t12980)};
     (void)(gem_buf_push_fn(NULL, _t12982, 2));
 #line 2078 "compiler/codegen.gem"
@@ -55693,7 +55693,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2081 "compiler/codegen.gem"
             gem_set_line(2081);
     GemVal _t12988 = gem_v_b;
-    GemVal _t12987[] = {GEM_STR_LIT("    free(a->_p", 14), gem_v_i, GEM_STR_LIT(");\n", 3)};
+    GemVal _t12987[] = {GEM_STR_LIT("    free(__w->__p", 17), gem_v_i, GEM_STR_LIT(");\n", 3)};
     GemVal _t12989[] = {_t12988, gem_interp(3, _t12987)};
             (void)(gem_buf_push_fn(NULL, _t12989, 2));
         }
@@ -55704,7 +55704,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_eq(gem_v_ret_type, GEM_STR_LIT("String", 6)))) {
 #line 2085 "compiler/codegen.gem"
         gem_set_line(2085);
-    GemVal _t12990[] = {gem_v_b, GEM_STR_LIT("    free(a->_result);\n", 22)};
+    GemVal _t12990[] = {gem_v_b, GEM_STR_LIT("    free(__w->_result);\n", 24)};
         (void)(gem_buf_push_fn(NULL, _t12990, 2));
     } else {
 #line 2086 "compiler/codegen.gem"
@@ -55712,13 +55712,13 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
         if (gem_truthy(gem_eq(gem_v_ret_type, GEM_STR_LIT("Bytes", 5)))) {
 #line 2087 "compiler/codegen.gem"
             gem_set_line(2087);
-    GemVal _t12991[] = {gem_v_b, GEM_STR_LIT("    free((void *)a->_result.data);\n", 35)};
+    GemVal _t12991[] = {gem_v_b, GEM_STR_LIT("    free((void *)__w->_result.data);\n", 37)};
             (void)(gem_buf_push_fn(NULL, _t12991, 2));
         }
     }
 #line 2089 "compiler/codegen.gem"
     gem_set_line(2089);
-    GemVal _t12992[] = {gem_v_b, GEM_STR_LIT("    free(a);\n", 13)};
+    GemVal _t12992[] = {gem_v_b, GEM_STR_LIT("    free(__w);\n", 15)};
     (void)(gem_buf_push_fn(NULL, _t12992, 2));
 #line 2090 "compiler/codegen.gem"
     gem_set_line(2090);
@@ -55727,7 +55727,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2092 "compiler/codegen.gem"
     gem_set_line(2092);
     GemVal _t12995 = gem_v_b;
-    GemVal _t12994[] = {GEM_STR_LIT("static GemVal gem_fn_", 21), gem_v_name, GEM_STR_LIT("(void *_env, GemVal *args, int argc) {\n", 39)};
+    GemVal _t12994[] = {GEM_STR_LIT("static GemVal gem_fn_", 21), gem_v_name, GEM_STR_LIT("(void *__env, GemVal *__args, int __argc) {\n", 44)};
     GemVal _t12996[] = {_t12995, gem_interp(3, _t12994)};
     (void)(gem_buf_push_fn(NULL, _t12996, 2));
 #line 2093 "compiler/codegen.gem"
@@ -55773,7 +55773,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
             gem_set_line(2098);
     GemVal _t13005 = gem_v_b;
     GemVal _t13003 = gem_v_i;
-    GemVal _t13004[] = {GEM_STR_LIT("    int64_t _p", 14), _t13003, GEM_STR_LIT(" = args[", 8), gem_v_i, GEM_STR_LIT("].ival;\n", 8)};
+    GemVal _t13004[] = {GEM_STR_LIT("    int64_t __p", 15), _t13003, GEM_STR_LIT(" = __args[", 10), gem_v_i, GEM_STR_LIT("].ival;\n", 8)};
     GemVal _t13006[] = {_t13005, gem_interp(5, _t13004)};
             (void)(gem_buf_push_fn(NULL, _t13006, 2));
         } else {
@@ -55784,7 +55784,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                 gem_set_line(2100);
     GemVal _t13009 = gem_v_b;
     GemVal _t13007 = gem_v_i;
-    GemVal _t13008[] = {GEM_STR_LIT("    double _p", 13), _t13007, GEM_STR_LIT(" = args[", 8), gem_v_i, GEM_STR_LIT("].fval;\n", 8)};
+    GemVal _t13008[] = {GEM_STR_LIT("    double __p", 14), _t13007, GEM_STR_LIT(" = __args[", 10), gem_v_i, GEM_STR_LIT("].fval;\n", 8)};
     GemVal _t13010[] = {_t13009, gem_interp(5, _t13008)};
                 (void)(gem_buf_push_fn(NULL, _t13010, 2));
             } else {
@@ -55795,7 +55795,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                     gem_set_line(2102);
     GemVal _t13013 = gem_v_b;
     GemVal _t13011 = gem_v_i;
-    GemVal _t13012[] = {GEM_STR_LIT("    char* _p", 12), _t13011, GEM_STR_LIT(" = args[", 8), gem_v_i, GEM_STR_LIT("].sval;\n", 8)};
+    GemVal _t13012[] = {GEM_STR_LIT("    char* __p", 13), _t13011, GEM_STR_LIT(" = __args[", 10), gem_v_i, GEM_STR_LIT("].sval;\n", 8)};
     GemVal _t13014[] = {_t13013, gem_interp(5, _t13012)};
                     (void)(gem_buf_push_fn(NULL, _t13014, 2));
                 } else {
@@ -55806,7 +55806,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                         gem_set_line(2104);
     GemVal _t13017 = gem_v_b;
     GemVal _t13015 = gem_v_i;
-    GemVal _t13016[] = {GEM_STR_LIT("    int _p", 10), _t13015, GEM_STR_LIT(" = args[", 8), gem_v_i, GEM_STR_LIT("].bval;\n", 8)};
+    GemVal _t13016[] = {GEM_STR_LIT("    int __p", 11), _t13015, GEM_STR_LIT(" = __args[", 10), gem_v_i, GEM_STR_LIT("].bval;\n", 8)};
     GemVal _t13018[] = {_t13017, gem_interp(5, _t13016)};
                         (void)(gem_buf_push_fn(NULL, _t13018, 2));
                     } else {
@@ -55817,7 +55817,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                             gem_set_line(2106);
     GemVal _t13021 = gem_v_b;
     GemVal _t13019 = gem_v_i;
-    GemVal _t13020[] = {GEM_STR_LIT("    void* _p", 12), _t13019, GEM_STR_LIT(" = (void*)(intptr_t)args[", 25), gem_v_i, GEM_STR_LIT("].ival;\n", 8)};
+    GemVal _t13020[] = {GEM_STR_LIT("    void* __p", 13), _t13019, GEM_STR_LIT(" = (void*)(intptr_t)__args[", 27), gem_v_i, GEM_STR_LIT("].ival;\n", 8)};
     GemVal _t13022[] = {_t13021, gem_interp(5, _t13020)};
                             (void)(gem_buf_push_fn(NULL, _t13022, 2));
                         } else {
@@ -55828,14 +55828,14 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                                 gem_set_line(2108);
     GemVal _t13025 = gem_v_b;
     GemVal _t13023 = gem_v_i;
-    GemVal _t13024[] = {GEM_STR_LIT("    const uint8_t* _p", 21), _t13023, GEM_STR_LIT(" = (const uint8_t*)args[", 24), gem_v_i, GEM_STR_LIT("].sval;\n", 8)};
+    GemVal _t13024[] = {GEM_STR_LIT("    const uint8_t* __p", 22), _t13023, GEM_STR_LIT(" = (const uint8_t*)__args[", 26), gem_v_i, GEM_STR_LIT("].sval;\n", 8)};
     GemVal _t13026[] = {_t13025, gem_interp(5, _t13024)};
                                 (void)(gem_buf_push_fn(NULL, _t13026, 2));
 #line 2109 "compiler/codegen.gem"
                                 gem_set_line(2109);
     GemVal _t13029 = gem_v_b;
     GemVal _t13027 = gem_v_i;
-    GemVal _t13028[] = {GEM_STR_LIT("    int64_t _p", 14), _t13027, GEM_STR_LIT("_len = (int64_t)args[", 21), gem_v_i, GEM_STR_LIT("].slen;\n", 8)};
+    GemVal _t13028[] = {GEM_STR_LIT("    int64_t __p", 15), _t13027, GEM_STR_LIT("_len = (int64_t)__args[", 23), gem_v_i, GEM_STR_LIT("].slen;\n", 8)};
     GemVal _t13030[] = {_t13029, gem_interp(5, _t13028)};
                                 (void)(gem_buf_push_fn(NULL, _t13030, 2));
                             } else {
@@ -55848,7 +55848,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
     GemVal _t13033 = gem_v_i;
     GemVal _t13032 = gem_v_i;
     GemVal _t13031 = gem_v_c_sym;
-    GemVal _t13034[] = {GEM_STR_LIT("    int _p", 10), _t13033, GEM_STR_LIT(" = gem_extern_socket_fd(args[", 29), _t13032, GEM_STR_LIT("], \"", 4), _t13031, GEM_STR_LIT("\", ", 3), gem_v_i, GEM_STR_LIT(");\n", 3)};
+    GemVal _t13034[] = {GEM_STR_LIT("    int __p", 11), _t13033, GEM_STR_LIT(" = gem_extern_socket_fd(__args[", 31), _t13032, GEM_STR_LIT("], \"", 4), _t13031, GEM_STR_LIT("\", ", 3), gem_v_i, GEM_STR_LIT(");\n", 3)};
     GemVal _t13036[] = {_t13035, gem_interp(9, _t13034)};
                                     (void)(gem_buf_push_fn(NULL, _t13036, 2));
                                 }
@@ -55869,7 +55869,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
     GemVal _t13041 = gem_v_b;
     GemVal _t13039 = gem_v_name;
     GemVal _t13038 = gem_v_name;
-    GemVal _t13040[] = {GEM_STR_LIT("        struct _blk_", 20), _t13039, GEM_STR_LIT("_args *_ba = (struct _blk_", 26), _t13038, GEM_STR_LIT("_args *)gem_xcalloc(1, sizeof(struct _blk_", 42), gem_v_name, GEM_STR_LIT("_args));\n", 9)};
+    GemVal _t13040[] = {GEM_STR_LIT("        struct _blk_", 20), _t13039, GEM_STR_LIT("_args *__ba = (struct _blk_", 27), _t13038, GEM_STR_LIT("_args *)gem_xcalloc(1, sizeof(struct _blk_", 42), gem_v_name, GEM_STR_LIT("_args));\n", 9)};
     GemVal _t13042[] = {_t13041, gem_interp(7, _t13040)};
     (void)(gem_buf_push_fn(NULL, _t13042, 2));
 #line 2119 "compiler/codegen.gem"
@@ -55907,7 +55907,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
             gem_set_line(2122);
     GemVal _t13047 = gem_v_b;
     GemVal _t13045 = gem_v_i;
-    GemVal _t13046[] = {GEM_STR_LIT("        _ba->_p", 15), _t13045, GEM_STR_LIT(" = gem_xstrdup(_p", 17), gem_v_i, GEM_STR_LIT(");\n", 3)};
+    GemVal _t13046[] = {GEM_STR_LIT("        __ba->__p", 17), _t13045, GEM_STR_LIT(" = gem_xstrdup(__p", 18), gem_v_i, GEM_STR_LIT(");\n", 3)};
     GemVal _t13048[] = {_t13047, gem_interp(5, _t13046)};
             (void)(gem_buf_push_fn(NULL, _t13048, 2));
         } else {
@@ -55918,7 +55918,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                 gem_set_line(2124);
     GemVal _t13051 = gem_v_b;
     GemVal _t13049 = gem_v_i;
-    GemVal _t13050[] = {GEM_STR_LIT("        _ba->_p", 15), _t13049, GEM_STR_LIT(" = (uint8_t*)gem_xmalloc((size_t)_p", 35), gem_v_i, GEM_STR_LIT("_len);\n", 7)};
+    GemVal _t13050[] = {GEM_STR_LIT("        __ba->__p", 17), _t13049, GEM_STR_LIT(" = (uint8_t*)gem_xmalloc((size_t)__p", 36), gem_v_i, GEM_STR_LIT("_len);\n", 7)};
     GemVal _t13052[] = {_t13051, gem_interp(5, _t13050)};
                 (void)(gem_buf_push_fn(NULL, _t13052, 2));
 #line 2125 "compiler/codegen.gem"
@@ -55927,14 +55927,14 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
     GemVal _t13055 = gem_v_i;
     GemVal _t13054 = gem_v_i;
     GemVal _t13053 = gem_v_i;
-    GemVal _t13056[] = {GEM_STR_LIT("        if (_p", 14), _t13055, GEM_STR_LIT("_len > 0) memcpy(_ba->_p", 24), _t13054, GEM_STR_LIT(", _p", 4), _t13053, GEM_STR_LIT(", (size_t)_p", 12), gem_v_i, GEM_STR_LIT("_len);\n", 7)};
+    GemVal _t13056[] = {GEM_STR_LIT("        if (__p", 15), _t13055, GEM_STR_LIT("_len > 0) memcpy(__ba->__p", 26), _t13054, GEM_STR_LIT(", __p", 5), _t13053, GEM_STR_LIT(", (size_t)__p", 13), gem_v_i, GEM_STR_LIT("_len);\n", 7)};
     GemVal _t13058[] = {_t13057, gem_interp(9, _t13056)};
                 (void)(gem_buf_push_fn(NULL, _t13058, 2));
 #line 2126 "compiler/codegen.gem"
                 gem_set_line(2126);
     GemVal _t13061 = gem_v_b;
     GemVal _t13059 = gem_v_i;
-    GemVal _t13060[] = {GEM_STR_LIT("        _ba->_p", 15), _t13059, GEM_STR_LIT("_len = _p", 9), gem_v_i, GEM_STR_LIT("_len;\n", 6)};
+    GemVal _t13060[] = {GEM_STR_LIT("        __ba->__p", 17), _t13059, GEM_STR_LIT("_len = __p", 10), gem_v_i, GEM_STR_LIT("_len;\n", 6)};
     GemVal _t13062[] = {_t13061, gem_interp(5, _t13060)};
                 (void)(gem_buf_push_fn(NULL, _t13062, 2));
             } else {
@@ -55942,7 +55942,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                 gem_set_line(2128);
     GemVal _t13065 = gem_v_b;
     GemVal _t13063 = gem_v_i;
-    GemVal _t13064[] = {GEM_STR_LIT("        _ba->_p", 15), _t13063, GEM_STR_LIT(" = _p", 5), gem_v_i, GEM_STR_LIT(";\n", 2)};
+    GemVal _t13064[] = {GEM_STR_LIT("        __ba->__p", 17), _t13063, GEM_STR_LIT(" = __p", 6), gem_v_i, GEM_STR_LIT(";\n", 2)};
     GemVal _t13066[] = {_t13065, gem_interp(5, _t13064)};
                 (void)(gem_buf_push_fn(NULL, _t13066, 2));
             }
@@ -55953,13 +55953,13 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
     gem_set_line(2132);
     GemVal _t13069 = gem_v_b;
     GemVal _t13067 = gem_v_name;
-    GemVal _t13068[] = {GEM_STR_LIT("        GemIORequest *_req = gem_io_submit_extern(_blk_", 55), _t13067, GEM_STR_LIT("_worker, _ba, _blk_", 19), gem_v_name, GEM_STR_LIT("_free);\n", 8)};
+    GemVal _t13068[] = {GEM_STR_LIT("        GemIORequest *__req = gem_io_submit_extern(_blk_", 56), _t13067, GEM_STR_LIT("_worker, __ba, _blk_", 20), gem_v_name, GEM_STR_LIT("_free);\n", 8)};
     GemVal _t13070[] = {_t13069, gem_interp(5, _t13068)};
     (void)(gem_buf_push_fn(NULL, _t13070, 2));
 #line 2133 "compiler/codegen.gem"
     gem_set_line(2133);
     GemVal _t13072 = gem_v_b;
-    GemVal _t13071[] = {GEM_STR_LIT("        if (!_req) gem_error(\"", 30), gem_v_c_sym, GEM_STR_LIT(": I/O queue full\");\n", 20)};
+    GemVal _t13071[] = {GEM_STR_LIT("        if (!__req) gem_error(\"", 31), gem_v_c_sym, GEM_STR_LIT(": I/O queue full\");\n", 20)};
     GemVal _t13073[] = {_t13072, gem_interp(3, _t13071)};
     (void)(gem_buf_push_fn(NULL, _t13073, 2));
 #line 2135 "compiler/codegen.gem"
@@ -56028,23 +56028,23 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2144 "compiler/codegen.gem"
         gem_set_line(2144);
     GemVal _t13080 = gem_v_b;
-    GemVal _t13079[] = {GEM_STR_LIT("        static const int _sock_idx[] = {", 40), gem_v_sock_idx, GEM_STR_LIT("};\n", 3)};
+    GemVal _t13079[] = {GEM_STR_LIT("        static const int __sock_idx[] = {", 41), gem_v_sock_idx, GEM_STR_LIT("};\n", 3)};
     GemVal _t13081[] = {_t13080, gem_interp(3, _t13079)};
         (void)(gem_buf_push_fn(NULL, _t13081, 2));
 #line 2145 "compiler/codegen.gem"
         gem_set_line(2145);
     GemVal _t13083 = gem_v_b;
-    GemVal _t13082[] = {GEM_STR_LIT("        gem_res_busy_begin(_req, args, _sock_idx, ", 50), gem_v_n_socks, GEM_STR_LIT(");\n", 3)};
+    GemVal _t13082[] = {GEM_STR_LIT("        gem_res_busy_begin(__req, __args, __sock_idx, ", 54), gem_v_n_socks, GEM_STR_LIT(");\n", 3)};
     GemVal _t13084[] = {_t13083, gem_interp(3, _t13082)};
         (void)(gem_buf_push_fn(NULL, _t13084, 2));
     }
 #line 2147 "compiler/codegen.gem"
     gem_set_line(2147);
-    GemVal _t13085[] = {gem_v_b, GEM_STR_LIT("        GemProcess *_proc = &gem_proc_table[gem_current_pid];\n", 62)};
+    GemVal _t13085[] = {gem_v_b, GEM_STR_LIT("        GemProcess *__proc = &gem_proc_table[gem_current_pid];\n", 63)};
     (void)(gem_buf_push_fn(NULL, _t13085, 2));
 #line 2148 "compiler/codegen.gem"
     gem_set_line(2148);
-    GemVal _t13086[] = {gem_v_b, GEM_STR_LIT("        _proc->io_request = _req;\n", 34)};
+    GemVal _t13086[] = {gem_v_b, GEM_STR_LIT("        __proc->io_request = __req;\n", 36)};
     (void)(gem_buf_push_fn(NULL, _t13086, 2));
 #line 2149 "compiler/codegen.gem"
     gem_set_line(2149);
@@ -56052,14 +56052,14 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
     (void)(gem_buf_push_fn(NULL, _t13087, 2));
 #line 2150 "compiler/codegen.gem"
     gem_set_line(2150);
-    GemVal _t13088[] = {gem_v_b, GEM_STR_LIT("        _proc->io_request = NULL;\n", 34)};
+    GemVal _t13088[] = {gem_v_b, GEM_STR_LIT("        __proc->io_request = NULL;\n", 35)};
     (void)(gem_buf_push_fn(NULL, _t13088, 2));
 #line 2151 "compiler/codegen.gem"
     gem_set_line(2151);
     if (gem_truthy(gem_gt(gem_v_n_socks, gem_int(0)))) {
 #line 2152 "compiler/codegen.gem"
         gem_set_line(2152);
-    GemVal _t13089[] = {gem_v_b, GEM_STR_LIT("        gem_res_busy_end(_req);\n", 32)};
+    GemVal _t13089[] = {gem_v_b, GEM_STR_LIT("        gem_res_busy_end(__req);\n", 33)};
         (void)(gem_buf_push_fn(NULL, _t13089, 2));
     }
 #line 2156 "compiler/codegen.gem"
@@ -56067,15 +56067,15 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_eq(gem_v_ret_type, GEM_STR_LIT("String", 6)))) {
 #line 2157 "compiler/codegen.gem"
         gem_set_line(2157);
-    GemVal _t13090[] = {gem_v_b, GEM_STR_LIT("        GemVal _gv = gem_string(_ba->_result ? _ba->_result : \"\");\n", 67)};
+    GemVal _t13090[] = {gem_v_b, GEM_STR_LIT("        GemVal __gv = gem_string(__ba->_result ? __ba->_result : \"\");\n", 70)};
         (void)(gem_buf_push_fn(NULL, _t13090, 2));
 #line 2158 "compiler/codegen.gem"
         gem_set_line(2158);
-    GemVal _t13091[] = {gem_v_b, GEM_STR_LIT("        gem_io_release(_req);\n", 30)};
+    GemVal _t13091[] = {gem_v_b, GEM_STR_LIT("        gem_io_release(__req);\n", 31)};
         (void)(gem_buf_push_fn(NULL, _t13091, 2));
 #line 2159 "compiler/codegen.gem"
         gem_set_line(2159);
-    GemVal _t13092[] = {gem_v_b, GEM_STR_LIT("        return _gv;\n", 20)};
+    GemVal _t13092[] = {gem_v_b, GEM_STR_LIT("        return __gv;\n", 21)};
         (void)(gem_buf_push_fn(NULL, _t13092, 2));
     } else {
 #line 2160 "compiler/codegen.gem"
@@ -56083,25 +56083,25 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
         if (gem_truthy(gem_eq(gem_v_ret_type, GEM_STR_LIT("Bytes", 5)))) {
 #line 2161 "compiler/codegen.gem"
             gem_set_line(2161);
-    GemVal _t13093[] = {gem_v_b, GEM_STR_LIT("        GemBytes _raw = _ba->_result;\n", 38)};
+    GemVal _t13093[] = {gem_v_b, GEM_STR_LIT("        GemBytes __raw = __ba->_result;\n", 40)};
             (void)(gem_buf_push_fn(NULL, _t13093, 2));
 #line 2162 "compiler/codegen.gem"
             gem_set_line(2162);
     GemVal _t13095 = gem_v_b;
-    GemVal _t13094[] = {GEM_STR_LIT("        if (_raw.data && _raw.len > GEM_MAX_STRLEN) { gem_io_release(_req); gem_strlen_check((size_t)_raw.len, \"", 112), gem_v_c_sym, GEM_STR_LIT("\"); }\n", 6)};
+    GemVal _t13094[] = {GEM_STR_LIT("        if (__raw.data && __raw.len > GEM_MAX_STRLEN) { gem_io_release(__req); gem_strlen_check((size_t)__raw.len, \"", 116), gem_v_c_sym, GEM_STR_LIT("\"); }\n", 6)};
     GemVal _t13096[] = {_t13095, gem_interp(3, _t13094)};
             (void)(gem_buf_push_fn(NULL, _t13096, 2));
 #line 2163 "compiler/codegen.gem"
             gem_set_line(2163);
-    GemVal _t13097[] = {gem_v_b, GEM_STR_LIT("        GemVal _gv = _raw.data ? gem_string_with_len((const char*)_raw.data, _raw.len) : gem_string_with_len(\"\", 0);\n", 117)};
+    GemVal _t13097[] = {gem_v_b, GEM_STR_LIT("        GemVal __gv = __raw.data ? gem_string_with_len((const char*)__raw.data, __raw.len) : gem_string_with_len(\"\", 0);\n", 121)};
             (void)(gem_buf_push_fn(NULL, _t13097, 2));
 #line 2164 "compiler/codegen.gem"
             gem_set_line(2164);
-    GemVal _t13098[] = {gem_v_b, GEM_STR_LIT("        gem_io_release(_req);\n", 30)};
+    GemVal _t13098[] = {gem_v_b, GEM_STR_LIT("        gem_io_release(__req);\n", 31)};
             (void)(gem_buf_push_fn(NULL, _t13098, 2));
 #line 2165 "compiler/codegen.gem"
             gem_set_line(2165);
-    GemVal _t13099[] = {gem_v_b, GEM_STR_LIT("        return _gv;\n", 20)};
+    GemVal _t13099[] = {gem_v_b, GEM_STR_LIT("        return __gv;\n", 21)};
             (void)(gem_buf_push_fn(NULL, _t13099, 2));
         } else {
 #line 2166 "compiler/codegen.gem"
@@ -56109,7 +56109,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
             if (gem_truthy(gem_eq(gem_v_ret_type, GEM_STR_LIT("Nil", 3)))) {
 #line 2167 "compiler/codegen.gem"
                 gem_set_line(2167);
-    GemVal _t13100[] = {gem_v_b, GEM_STR_LIT("        gem_io_release(_req);\n", 30)};
+    GemVal _t13100[] = {gem_v_b, GEM_STR_LIT("        gem_io_release(__req);\n", 31)};
                 (void)(gem_buf_push_fn(NULL, _t13100, 2));
 #line 2168 "compiler/codegen.gem"
                 gem_set_line(2168);
@@ -56121,7 +56121,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                 GemVal gem_v_c_type = GEM_STR_LIT("int64_t", 7);
 #line 2171 "compiler/codegen.gem"
                 gem_set_line(2171);
-                GemVal gem_v_ret_val = GEM_STR_LIT("gem_int(_ret)", 13);
+                GemVal gem_v_ret_val = GEM_STR_LIT("gem_int(__ret)", 14);
 #line 2172 "compiler/codegen.gem"
                 gem_set_line(2172);
                 if (gem_truthy(gem_eq(gem_v_ret_type, GEM_STR_LIT("Float", 5)))) {
@@ -56130,7 +56130,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                     gem_v_c_type = GEM_STR_LIT("double", 6);
 #line 2174 "compiler/codegen.gem"
                     gem_set_line(2174);
-                    gem_v_ret_val = GEM_STR_LIT("gem_float(_ret)", 15);
+                    gem_v_ret_val = GEM_STR_LIT("gem_float(__ret)", 16);
                 } else {
 #line 2175 "compiler/codegen.gem"
                     gem_set_line(2175);
@@ -56140,7 +56140,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                         gem_v_c_type = GEM_STR_LIT("int", 3);
 #line 2177 "compiler/codegen.gem"
                         gem_set_line(2177);
-                        gem_v_ret_val = GEM_STR_LIT("gem_bool(_ret)", 14);
+                        gem_v_ret_val = GEM_STR_LIT("gem_bool(__ret)", 15);
                     } else {
 #line 2178 "compiler/codegen.gem"
                         gem_set_line(2178);
@@ -56150,19 +56150,19 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
                             gem_v_c_type = GEM_STR_LIT("void *", 6);
 #line 2180 "compiler/codegen.gem"
                             gem_set_line(2180);
-                            gem_v_ret_val = GEM_STR_LIT("gem_int((int64_t)(intptr_t)_ret)", 32);
+                            gem_v_ret_val = GEM_STR_LIT("gem_int((int64_t)(intptr_t)__ret)", 33);
                         }
                     }
                 }
 #line 2182 "compiler/codegen.gem"
                 gem_set_line(2182);
     GemVal _t13103 = gem_v_b;
-    GemVal _t13102[] = {GEM_STR_LIT("        ", 8), gem_v_c_type, GEM_STR_LIT(" _ret = _ba->_result;\n", 22)};
+    GemVal _t13102[] = {GEM_STR_LIT("        ", 8), gem_v_c_type, GEM_STR_LIT(" __ret = __ba->_result;\n", 24)};
     GemVal _t13104[] = {_t13103, gem_interp(3, _t13102)};
                 (void)(gem_buf_push_fn(NULL, _t13104, 2));
 #line 2183 "compiler/codegen.gem"
                 gem_set_line(2183);
-    GemVal _t13105[] = {gem_v_b, GEM_STR_LIT("        gem_io_release(_req);\n", 30)};
+    GemVal _t13105[] = {gem_v_b, GEM_STR_LIT("        gem_io_release(__req);\n", 31)};
                 (void)(gem_buf_push_fn(NULL, _t13105, 2));
 #line 2184 "compiler/codegen.gem"
                 gem_set_line(2184);
@@ -56229,12 +56229,12 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2196 "compiler/codegen.gem"
             gem_set_line(2196);
     GemVal _t13113 = gem_v_i;
-    GemVal _t13114[] = {GEM_STR_LIT("_p", 2), _t13113, GEM_STR_LIT(", _p", 4), gem_v_i, GEM_STR_LIT("_len", 4)};
+    GemVal _t13114[] = {GEM_STR_LIT("__p", 3), _t13113, GEM_STR_LIT(", __p", 5), gem_v_i, GEM_STR_LIT("_len", 4)};
             gem_v___val_326 = gem_interp(5, _t13114);
         } else {
 #line 2196 "compiler/codegen.gem"
             gem_set_line(2196);
-    GemVal _t13115[] = {GEM_STR_LIT("_p", 2), gem_v_i};
+    GemVal _t13115[] = {GEM_STR_LIT("__p", 3), gem_v_i};
             gem_v___val_326 = gem_interp(2, _t13115);
         }
 #line 2196 "compiler/codegen.gem"
@@ -56273,12 +56273,12 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2205 "compiler/codegen.gem"
             gem_set_line(2205);
     GemVal _t13124 = gem_v_b;
-    GemVal _t13123[] = {GEM_STR_LIT("    int64_t _ret = ", 19), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
+    GemVal _t13123[] = {GEM_STR_LIT("    int64_t __ret = ", 20), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
     GemVal _t13125[] = {_t13124, gem_interp(3, _t13123)};
             (void)(gem_buf_push_fn(NULL, _t13125, 2));
 #line 2206 "compiler/codegen.gem"
             gem_set_line(2206);
-    GemVal _t13126[] = {gem_v_b, GEM_STR_LIT("    return gem_int(_ret);\n", 26)};
+    GemVal _t13126[] = {gem_v_b, GEM_STR_LIT("    return gem_int(__ret);\n", 27)};
             (void)(gem_buf_push_fn(NULL, _t13126, 2));
         } else {
 #line 2207 "compiler/codegen.gem"
@@ -56287,12 +56287,12 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2208 "compiler/codegen.gem"
                 gem_set_line(2208);
     GemVal _t13128 = gem_v_b;
-    GemVal _t13127[] = {GEM_STR_LIT("    double _ret = ", 18), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
+    GemVal _t13127[] = {GEM_STR_LIT("    double __ret = ", 19), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
     GemVal _t13129[] = {_t13128, gem_interp(3, _t13127)};
                 (void)(gem_buf_push_fn(NULL, _t13129, 2));
 #line 2209 "compiler/codegen.gem"
                 gem_set_line(2209);
-    GemVal _t13130[] = {gem_v_b, GEM_STR_LIT("    return gem_float(_ret);\n", 28)};
+    GemVal _t13130[] = {gem_v_b, GEM_STR_LIT("    return gem_float(__ret);\n", 29)};
                 (void)(gem_buf_push_fn(NULL, _t13130, 2));
             } else {
 #line 2210 "compiler/codegen.gem"
@@ -56301,20 +56301,20 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2211 "compiler/codegen.gem"
                     gem_set_line(2211);
     GemVal _t13132 = gem_v_b;
-    GemVal _t13131[] = {GEM_STR_LIT("    char* _ret = ", 17), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
+    GemVal _t13131[] = {GEM_STR_LIT("    char* __ret = ", 18), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
     GemVal _t13133[] = {_t13132, gem_interp(3, _t13131)};
                     (void)(gem_buf_push_fn(NULL, _t13133, 2));
 #line 2212 "compiler/codegen.gem"
                     gem_set_line(2212);
-    GemVal _t13134[] = {gem_v_b, GEM_STR_LIT("    GemVal _gv = gem_string(_ret ? _ret : \"\");\n", 47)};
+    GemVal _t13134[] = {gem_v_b, GEM_STR_LIT("    GemVal __gv = gem_string(__ret ? __ret : \"\");\n", 50)};
                     (void)(gem_buf_push_fn(NULL, _t13134, 2));
 #line 2213 "compiler/codegen.gem"
                     gem_set_line(2213);
-    GemVal _t13135[] = {gem_v_b, GEM_STR_LIT("    free(_ret);\n", 16)};
+    GemVal _t13135[] = {gem_v_b, GEM_STR_LIT("    free(__ret);\n", 17)};
                     (void)(gem_buf_push_fn(NULL, _t13135, 2));
 #line 2214 "compiler/codegen.gem"
                     gem_set_line(2214);
-    GemVal _t13136[] = {gem_v_b, GEM_STR_LIT("    return _gv;\n", 16)};
+    GemVal _t13136[] = {gem_v_b, GEM_STR_LIT("    return __gv;\n", 17)};
                     (void)(gem_buf_push_fn(NULL, _t13136, 2));
                 } else {
 #line 2215 "compiler/codegen.gem"
@@ -56323,12 +56323,12 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2216 "compiler/codegen.gem"
                         gem_set_line(2216);
     GemVal _t13138 = gem_v_b;
-    GemVal _t13137[] = {GEM_STR_LIT("    int _ret = ", 15), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
+    GemVal _t13137[] = {GEM_STR_LIT("    int __ret = ", 16), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
     GemVal _t13139[] = {_t13138, gem_interp(3, _t13137)};
                         (void)(gem_buf_push_fn(NULL, _t13139, 2));
 #line 2217 "compiler/codegen.gem"
                         gem_set_line(2217);
-    GemVal _t13140[] = {gem_v_b, GEM_STR_LIT("    return gem_bool(_ret);\n", 27)};
+    GemVal _t13140[] = {gem_v_b, GEM_STR_LIT("    return gem_bool(__ret);\n", 28)};
                         (void)(gem_buf_push_fn(NULL, _t13140, 2));
                     } else {
 #line 2218 "compiler/codegen.gem"
@@ -56337,12 +56337,12 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2219 "compiler/codegen.gem"
                             gem_set_line(2219);
     GemVal _t13142 = gem_v_b;
-    GemVal _t13141[] = {GEM_STR_LIT("    void *_ret = ", 17), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
+    GemVal _t13141[] = {GEM_STR_LIT("    void *__ret = ", 18), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
     GemVal _t13143[] = {_t13142, gem_interp(3, _t13141)};
                             (void)(gem_buf_push_fn(NULL, _t13143, 2));
 #line 2220 "compiler/codegen.gem"
                             gem_set_line(2220);
-    GemVal _t13144[] = {gem_v_b, GEM_STR_LIT("    return gem_int((int64_t)(intptr_t)_ret);\n", 45)};
+    GemVal _t13144[] = {gem_v_b, GEM_STR_LIT("    return gem_int((int64_t)(intptr_t)__ret);\n", 46)};
                             (void)(gem_buf_push_fn(NULL, _t13144, 2));
                         } else {
 #line 2221 "compiler/codegen.gem"
@@ -56351,26 +56351,26 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2222 "compiler/codegen.gem"
                                 gem_set_line(2222);
     GemVal _t13146 = gem_v_b;
-    GemVal _t13145[] = {GEM_STR_LIT("    GemBytes _ret = ", 20), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
+    GemVal _t13145[] = {GEM_STR_LIT("    GemBytes __ret = ", 21), gem_v_d_call, GEM_STR_LIT(";\n", 2)};
     GemVal _t13147[] = {_t13146, gem_interp(3, _t13145)};
                                 (void)(gem_buf_push_fn(NULL, _t13147, 2));
 #line 2223 "compiler/codegen.gem"
                                 gem_set_line(2223);
     GemVal _t13149 = gem_v_b;
-    GemVal _t13148[] = {GEM_STR_LIT("    if (_ret.data && _ret.len > GEM_MAX_STRLEN) { free((void*)_ret.data); gem_strlen_check((size_t)_ret.len, \"", 110), gem_v_c_sym, GEM_STR_LIT("\"); }\n", 6)};
+    GemVal _t13148[] = {GEM_STR_LIT("    if (__ret.data && __ret.len > GEM_MAX_STRLEN) { free((void*)__ret.data); gem_strlen_check((size_t)__ret.len, \"", 114), gem_v_c_sym, GEM_STR_LIT("\"); }\n", 6)};
     GemVal _t13150[] = {_t13149, gem_interp(3, _t13148)};
                                 (void)(gem_buf_push_fn(NULL, _t13150, 2));
 #line 2224 "compiler/codegen.gem"
                                 gem_set_line(2224);
-    GemVal _t13151[] = {gem_v_b, GEM_STR_LIT("    GemVal _gv = _ret.data ? gem_string_with_len((const char*)_ret.data, _ret.len) : gem_string_with_len(\"\", 0);\n", 113)};
+    GemVal _t13151[] = {gem_v_b, GEM_STR_LIT("    GemVal __gv = __ret.data ? gem_string_with_len((const char*)__ret.data, __ret.len) : gem_string_with_len(\"\", 0);\n", 117)};
                                 (void)(gem_buf_push_fn(NULL, _t13151, 2));
 #line 2225 "compiler/codegen.gem"
                                 gem_set_line(2225);
-    GemVal _t13152[] = {gem_v_b, GEM_STR_LIT("    if (_ret.data) free((void*)_ret.data);\n", 43)};
+    GemVal _t13152[] = {gem_v_b, GEM_STR_LIT("    if (__ret.data) free((void*)__ret.data);\n", 45)};
                                 (void)(gem_buf_push_fn(NULL, _t13152, 2));
 #line 2226 "compiler/codegen.gem"
                                 gem_set_line(2226);
-    GemVal _t13153[] = {gem_v_b, GEM_STR_LIT("    return _gv;\n", 16)};
+    GemVal _t13153[] = {gem_v_b, GEM_STR_LIT("    return __gv;\n", 17)};
                                 (void)(gem_buf_push_fn(NULL, _t13153, 2));
                             } else {
 #line 2228 "compiler/codegen.gem"
@@ -56397,7 +56397,7 @@ static GemVal __anon_190(void *_env, GemVal *args, int argc) {
 #line 2234 "compiler/codegen.gem"
     gem_set_line(2234);
     GemVal _t13160 = (*gem_v_forward_decls);
-    GemVal _t13159[] = {GEM_STR_LIT("static GemVal gem_fn_", 21), gem_v_name, GEM_STR_LIT("(void *_env, GemVal *args, int argc);", 37)};
+    GemVal _t13159[] = {GEM_STR_LIT("static GemVal gem_fn_", 21), gem_v_name, GEM_STR_LIT("(void *__env, GemVal *__args, int __argc);", 42)};
     GemVal _t13161[] = {_t13160, gem_interp(3, _t13159)};
     (void)(gem_push_fn(NULL, _t13161, 2));
 #line 2235 "compiler/codegen.gem"
