@@ -43,10 +43,10 @@ print("counted", counted([1, 2]))
 let k = 0
 let m = 0
 let tag = ""
+let line = "outer"
 
 fn quiet(lines)
   let acc = ""
-  let line = "outer"
   for line in lines
     let line = line + "!"
     let k = 1

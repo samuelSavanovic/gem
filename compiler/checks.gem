@@ -1,5 +1,5 @@
 # Errors for code that runs but quietly does something else:
-#   - a `let` hiding a variable of an enclosing block (an assignment was meant)
+#   - a `let` or `for` variable hiding a variable of an enclosing block (an assignment was meant)
 #   - a bare name in a `when` pattern that's already bound (binds, never compares)
 #   - a statement with no effect, e.g. a `- 2` continued on the next line
 # plus a warning for a receive loop that calls itself in non-tail position. Pre-lower AST, clean parses only.
@@ -192,6 +192,20 @@ fn check_let(ctx, frame, s)
   declare(frame, s.name, if s.line != nil then s.line else 0 end)
 end
 
+fn check_for_var(ctx, frame, name, line)
+  if name == nil or name == "_" or generated(name)
+    return nil
+  end
+  let decl = enclosing_decl(frame, name)
+  if decl != nil
+    let where = if decl > 0 then " (line {decl})" else "" end
+    ctx.report(line, name_col(ctx, line, name, "for"), len(name),
+      "loop variable `{name}` hides the `{name}` of an enclosing block{where}: the loop makes a new variable, and the outer one keeps its value",
+      "pick another name for the loop variable; to keep a value past the loop, assign the outer variable inside it")
+  end
+  declare(frame, name, if line != nil then line else 0 end)
+end
+
 fn check_arm_binds(ctx, frame, arm)
   if arm.binds == nil
     return nil
@@ -284,10 +298,8 @@ fn check_node(ctx, frame, node, used = true)
     check_node(ctx, frame, node.start)
     check_node(ctx, frame, node.end_)
     push_block(frame)
-    declare(frame, node.var_name, node.line)
-    if node.val_name != nil
-      declare(frame, node.val_name, node.line)
-    end
+    check_for_var(ctx, frame, node.var_name, node.line)
+    check_for_var(ctx, frame, node.val_name, node.line)
     check_stmts(ctx, frame, node.body, false)
     pop_block(frame)
   elif tag == "match"

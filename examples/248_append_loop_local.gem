@@ -29,8 +29,8 @@ fn main()
   print(m)
 
   let acc = ""
-  for i = 0, 5
-    acc = acc + "{i}"
+  for d = 0, 5
+    acc = acc + "{d}"
   end
   print(acc)
 end

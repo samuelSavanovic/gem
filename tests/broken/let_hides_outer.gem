@@ -1,7 +1,9 @@
-# A `let` in a nested block that hides a variable of an enclosing block of
-# the same fn (or of the top-level code) is a compile error: it makes a
-# new variable where an assignment was almost always meant. Five errors.
+# A `let` or `for` variable in a nested block that hides a variable of an
+# enclosing block of the same fn (or of the top-level code) is a compile
+# error: it makes a new variable where an assignment was almost always
+# meant. Nine errors.
 # expect: `let total` hides the `total` of an enclosing block
+# expect: loop variable `i` hides the `i` of an enclosing block
 fn sum(xs)
   let total = 0
   for x in xs
@@ -31,18 +33,52 @@ for i in [1]
   let count = count + i
 end
 
-# Not errors: a re-let in the same block, a for variable, a `let` in a
-# closure or a named fn, a re-let next to the for variable.
+fn last_index(items, n)
+  let i = -1
+  for i = 0, len(items)
+    nil
+  end
+  for n in items
+    for k, i in {a: 1}
+      nil
+    end
+  end
+  i
+end
+
+for count in [2]
+  nil
+end
+
+# Not errors: a re-let in the same block, a `let` or `for` in a closure or
+# a named fn, a re-let next to the for variable, `_`, the same name in
+# loops one after another.
 fn fine(n, lines)
   let n = n + 1
-  for n in [1]
-    let n = n * 2
+  for m in [1]
+    let m = m * 2
   end
   let f = fn() let n = 3; n end
+  let g = fn()
+    for n in [4]
+      nil
+    end
+  end
+  for _, a in {x: 1}
+    for _, b in {y: 2}
+      nil
+    end
+  end
+  for j in [1]
+    nil
+  end
+  for j in [2]
+    nil
+  end
   for line in lines
     let line = line + "!"
   end
-  n + f()
+  n + f() + g()
 end
 let count = 1
 fn count_local()

@@ -18,10 +18,13 @@ print("child total: {msg.child_total}, child hits: {msg.child_hits}")
 
 # a `for` variable named like a module binding is a renamed block binding, not module state,
 # so a spawn writing it gets no note
-for local_hits in [1, 2]
-  spawn do
-    local_hits = local_hits + 10
+fn spawn_copies()
+  for local_hits in [1, 2]
+    spawn do
+      local_hits = local_hits + 10
+    end
   end
 end
+spawn_copies()
 
 print("parent total: {counter.total()}, parent hits: {local_hits}")

@@ -13,11 +13,11 @@ let collector = spawn(fn()
     i += 1
   end
   # workers may finish in any order
-  for i = 0, len(results)
-    for j = i + 1, len(results)
-      if results[j] < results[i]
-        let tmp = results[i]
-        results[i] = results[j]
+  for p = 0, len(results)
+    for j = p + 1, len(results)
+      if results[j] < results[p]
+        let tmp = results[p]
+        results[p] = results[j]
         results[j] = tmp
       end
     end

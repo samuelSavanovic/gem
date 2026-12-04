@@ -1,6 +1,6 @@
-# for 123: block-scoped names in module top-level code that reuse a module name (or one the loading
-# program uses at top level) must shadow, not write either slot
-let x = 1
+# for 123: block-scoped names in module top-level code that reuse a name the loading program uses
+# at top level must shadow, not write either slot
+let mx = 1
 let fs = []
 for x in [10, 20]
   push(fs, fn() x end)
@@ -18,7 +18,7 @@ end
 let {a, b} = {a: "mod-a", b: "mod-b"}
 
 fn shadow_report()
-  [fs[0](), fs[1](), fs[2](), fs[3](), x, z, a, b]
+  [fs[0](), fs[1](), fs[2](), fs[3](), mx, z, a, b]
 end
 
 export shadow_report

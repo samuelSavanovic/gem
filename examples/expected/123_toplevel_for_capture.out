@@ -8,7 +8,8 @@
 8: b w=g
 9: 1 2 2 i=100
 10: inner msg name=outer
-11: get_x=5 x=99
+11: call_seven=7 seven=99
+11: 7
 12: 8 8 3
 13: 41 42 x=5
 14: iter 0:0 iter 2:4 msg=global total=4

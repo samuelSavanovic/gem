@@ -104,12 +104,12 @@ fn loops()
     print("w", xw)
     i += 1
   end
-  for x in [10, 20]
-    let x = x + 1
-    print("f", x)
+  for xf in [10, 20]
+    let xf = xf + 1
+    print("f", xf)
   end
-  for i = 0, 3
-    let xr = x * 100 + i
+  for ir = 0, 3
+    let xr = x * 100 + ir
     print("r", xr)
   end
   for k, v in {a: 1}
@@ -214,9 +214,9 @@ if true
   end
   print(fs[0](), fs[1](), fs[2](), y)
 end
-for base in [5, 6]
-  let base = base * 2
-  print("for", base)
+for b5 in [5, 6]
+  let b5 = b5 * 2
+  print("for", b5)
 end
 print("base", base)
 match {base: 7}

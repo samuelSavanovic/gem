@@ -40,9 +40,8 @@ for_loops([1, 2])
 
 fn shadowing(x)
   let _sh1_x = "mine"
-  for x in [2]
-    print(_sh1_x, x)
-  end
+  let x = x + 1
+  print(_sh1_x, x)
 end
 shadowing(1)
 

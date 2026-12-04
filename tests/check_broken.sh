@@ -77,7 +77,7 @@ expected=(
   "extern_c_keyword:1:1"
   "entry_export_undefined:1:1"
   "eof_after_dot:1:1"
-  "let_hides_outer:5:5"
+  "let_hides_outer:9:9"
   "pattern_binds_visible:4:4"
   "effect_free_stmt:13:13"
   "let_named_like_module:2:2"

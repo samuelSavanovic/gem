@@ -1,5 +1,5 @@
-# a loop variable, a `let` in an if/while body or a pattern binding reusing a top-level name gets its
-# own binding, which closures made in the block capture (one per iteration); the module binding stays
+# a loop variable, a `let` in an if/while body or a pattern binding in top-level code gets its own
+# binding, which closures made in the block capture (one per iteration); module bindings stay
 
 let y = "main-y"
 let a = "main-a"
@@ -7,32 +7,32 @@ load "./modules/toplevel_shadow" (shadow_report)
 
 let x = 1
 let fs = []
-for x in [10, 20]
-  push(fs, fn() x end)
+for x1 in [10, 20]
+  push(fs, fn() x1 end)
 end
 print("1: {fs[0]()} {fs[1]()} x={x}")
 
 let i = 100
 let rs = []
-for i = 0, 3
-  push(rs, fn() i end)
+for i2 = 0, 3
+  push(rs, fn() i2 end)
 end
 print("2: {rs[0]()} {rs[1]()} {rs[2]()} i={i}")
 
 let k = "K"
 let v = "V"
 let kvs = []
-for k, v in {p: 1, q: 2}
-  push(kvs, fn() "{k}={v}" end)
+for k3, v3 in {p: 1, q: 2}
+  push(kvs, fn() "{k3}={v3}" end)
 end
 print("3: {kvs[0]()} {kvs[1]()} k={k} v={v}")
 
 let ns = []
-for x in [1, 2]
-  for x in [x * 10, x * 100]
-    push(ns, fn() x end)
+for x4 in [1, 2]
+  for x5 in [x4 * 10, x4 * 100]
+    push(ns, fn() x5 end)
   end
-  push(ns, fn() x end)
+  push(ns, fn() x4 end)
 end
 print("4: {ns[0]()} {ns[1]()} {ns[2]()} {ns[3]()} {ns[4]()} {ns[5]()} x={x}")
 
@@ -79,10 +79,10 @@ print("8: {fs[3]()} w={w}")
 
 # captured and mutated loop variable: one box per iteration
 let cs = []
-for i = 0, 2
+for i9 = 0, 2
   push(cs, fn()
-    i += 1
-    i
+    i9 += 1
+    i9
   end)
 end
 let c1 = cs[0]()
@@ -103,24 +103,26 @@ when {name: got_name}
 end
 print("10: {fs[4]()} {fs[5]()} name={name}")
 
-# named fns read the module binding, not a block shadow
-fn get_x() x end
-for x in [99]
-  print("11: get_x={get_x()} x={x}")
+# a loop variable named like a top-level fn shadows it in the loop only; named fns still see the fn
+fn seven() 7 end
+fn call_seven() seven() end
+for seven in [99]
+  print("11: call_seven={call_seven()} seven={seven}")
 end
+print("11: {seven()}")
 
-for x in [3]
+for x12 in [3]
   let dbl = fn(x) x * 2 end
   let eight = fn()
     let x = 8
     x
   end
-  print("12: {dbl(4)} {eight()} {x}")
+  print("12: {dbl(4)} {eight()} {x12}")
 end
 
 let me = self()
-for x in [41, 42]
-  spawn do send(me, x) end
+for x13 in [41, 42]
+  spawn do send(me, x13) end
 end
 let got = sort([receive(), receive()])
 print("13: {got[0]} {got[1]} x={x}")
