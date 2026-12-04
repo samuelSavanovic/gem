@@ -801,14 +801,17 @@ static void gem_debug_check_reset(GemProcess *proc, const GemArenaMark *mark, co
     for (GemArenaBlock *b = arena->head; b; b = b->next) c.nblocks++;
     c.blocks = (GemDbgBlock *)gem_xmalloc(sizeof(GemDbgBlock) * (size_t)(c.nblocks ? c.nblocks : 1));
     int i = 0;
-    size_t mapped = 0;
+    size_t mapped = 0, used = arena->rem_len * sizeof(GemRemEntry);
     for (GemArenaBlock *b = arena->head; b; b = b->next, i++) {
         GEM_ASSERT(b->used <= b->cap, "an arena block used past its capacity");
         c.blocks[i].lo = b->data;
         c.blocks[i].hi = b->data + b->used;
         mapped += sizeof(GemArenaBlock) + b->cap;
+        used += b->used;
     }
     GEM_ASSERT(mapped == arena->mapped, "the arena's mapped count differs from its blocks");
+    GEM_ASSERT(used == arena->bytes_allocated - arena->bytes_freed,
+               "the arena's live count differs from its blocks and the remembered log");
     qsort(c.blocks, (size_t)c.nblocks, sizeof(GemDbgBlock), gem_dbg_block_cmp);
     GemArenaBlock *bb = mark->base.block;
     gem_region_build(&c.kept, bb->data + mark->base.used, bb->data + bb->used, bb->next);
@@ -1019,6 +1022,7 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
         for (size_t ri = from; ri < w; ri++) arena->rem[ri].t->rem_flag = 0;
         /* charge a cache line per entry, the tables are likely cold */
         scanned += (arena->rem_len - from) * 64;
+        arena->bytes_freed += (arena->rem_len - w) * sizeof(GemRemEntry);
         arena->rem_len = w;
         if (whole) mark->rem_window = w - blo > UINT32_MAX ? UINT32_MAX : (uint32_t)(w - blo);
         free(kept.ranges);
@@ -1143,7 +1147,8 @@ void gem_remember_table(GemTable *t) {
     a->rem[a->rem_len].t = t;
     a->rem[a->rem_len].epoch = gem_mut_clock;
     a->rem_len++;
-    /* counts as allocation so a loop that only writes tables still gets a reset, which compacts the log */
+    /* counts as allocation so a loop that only writes tables still gets a reset, which compacts the log and
+       counts what it drops as freed */
     a->bytes_allocated += sizeof(GemRemEntry);
 }
 
