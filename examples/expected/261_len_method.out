@@ -1,0 +1,7 @@
+42
+2
+20
+5 6
+5
+false field access on non-table: got string (reading .len)
+false attempt to call nil value (field len)

@@ -1134,11 +1134,6 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
   compile_call = fn(node)
     let {func, args} = node
 
-    if func.tag == "dot" and func.field == "len" and len(args) == 0
-      let obj_r = compile_expr(func.object)
-      return {expr: "gem_len_val({obj_r.expr})", setup: obj_r.setup}
-    end
-
     if func.tag == "var"
       let name = func.name
 

@@ -1,0 +1,21 @@
+# `x.len()` calls whatever x.len holds, like any other field call
+load "./modules/len_queue" as queue
+
+let stack = {items: [1, 2, 3], len: fn() 42 end}
+print(stack.len())
+print(len(stack))
+
+queue.add(7)
+queue.add(8)
+print(queue.len())
+
+let counter = {n: 0}
+counter.len = fn(extra = 0) counter.n + extra end
+counter.n = 5
+print(counter.len(), counter.len(1))
+
+print(len("hello"))
+let r = pcall do "hello".len() end
+print(r.ok, r.error)
+let t = pcall do {items: []}.len() end
+print(t.ok, t.error)

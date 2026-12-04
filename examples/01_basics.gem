@@ -13,7 +13,7 @@ print(pi + 1.0)
 
 let name = "world"
 print("hello " + name)
-print(name.len())
+print(len(name))
 print(name[0])
 
 print(true)

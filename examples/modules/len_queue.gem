@@ -1,0 +1,11 @@
+let state = {count: 0}
+
+fn add(x)
+  state.count = state.count + 1
+end
+
+fn len()
+  state.count * 10
+end
+
+export add, len
