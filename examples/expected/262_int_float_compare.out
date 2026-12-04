@@ -1,0 +1,8 @@
+true true false false true
+true true false
+true false true
+true false
+true true true true false false true
+false false true true true
+[-2, -1.5, -1, 2.5, 3, 9007199254740992.0, 9007199254740993, 9007199254740994.0, nan]
+[9007199254740992.0, 9007199254740993] [9007199254740992.0, 9007199254740993]

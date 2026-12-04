@@ -1,5 +1,6 @@
 # Constant folding of literal binops/unops, matching gem_ops.c: division by zero and cross-type ordering
-# stay for the runtime to raise; == and != fold across types (gem_val_eq is false there).
+# stay for the runtime to raise, an int against a float for it to compare; == and != fold across types
+# (gem_val_eq is false there).
 
 load "./ast" (make_int, make_float, make_string, make_bool)
 load "./cgutil" (map_children)
@@ -88,19 +89,19 @@ fn try_fold_binop(node)
     return make_bool(not lit_eq(l, r))
   elif op == "<"
     if is_int_lit(l) and is_int_lit(r) then return make_bool(l.value < r.value) end
-    if is_num_lit(l) and is_num_lit(r) then return make_bool(num_val(l) < num_val(r)) end
+    if is_float_lit(l) and is_float_lit(r) then return make_bool(l.value < r.value) end
     if is_string_lit(l) and is_string_lit(r) then return make_bool(l.value < r.value) end
   elif op == ">"
     if is_int_lit(l) and is_int_lit(r) then return make_bool(l.value > r.value) end
-    if is_num_lit(l) and is_num_lit(r) then return make_bool(num_val(l) > num_val(r)) end
+    if is_float_lit(l) and is_float_lit(r) then return make_bool(l.value > r.value) end
     if is_string_lit(l) and is_string_lit(r) then return make_bool(l.value > r.value) end
   elif op == "<="
     if is_int_lit(l) and is_int_lit(r) then return make_bool(l.value <= r.value) end
-    if is_num_lit(l) and is_num_lit(r) then return make_bool(num_val(l) <= num_val(r)) end
+    if is_float_lit(l) and is_float_lit(r) then return make_bool(l.value <= r.value) end
     if is_string_lit(l) and is_string_lit(r) then return make_bool(l.value <= r.value) end
   elif op == ">="
     if is_int_lit(l) and is_int_lit(r) then return make_bool(l.value >= r.value) end
-    if is_num_lit(l) and is_num_lit(r) then return make_bool(num_val(l) >= num_val(r)) end
+    if is_float_lit(l) and is_float_lit(r) then return make_bool(l.value >= r.value) end
     if is_string_lit(l) and is_string_lit(r) then return make_bool(l.value >= r.value) end
   end
 

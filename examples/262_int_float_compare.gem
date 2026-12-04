@@ -1,0 +1,21 @@
+# an int and a float compare exactly, even where the int has no exact float
+let a = 9007199254740993
+let b = 9007199254740992.0
+print(a > b, a >= b, a < b, a <= b, b < a)
+let max = 9223372036854775807
+let two63 = 9223372036854775808.0
+print(max < two63, two63 > max, max >= two63)
+let min = -9223372036854775807 - 1
+print(min <= -two63, min < -two63, min >= -two63)
+
+# literals fold the same way
+print(9007199254740993 > 9007199254740992.0, 9007199254740993 <= 9007199254740992.0)
+
+print(-1 > -1.5, -1 < -0.5, -2 < -1.5, 2 < 2.5, 3 < 2.5, 0 < 0.0, 0 <= -0.0)
+
+let nan = to_float("nan")
+let inf = to_float("inf")
+print(1 < nan, nan < 1, 1 >= nan, 3 < inf, 3 > 0.0 - inf)
+
+print(sort([a, b, 9007199254740994.0, -1.5, -1, -2, nan, 3, 2.5]))
+print(sort([b, a]), sort([a, b]))

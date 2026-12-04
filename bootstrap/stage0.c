@@ -66425,13 +66425,13 @@ static GemVal gem_fn___mod_lower_pattern_to_cond(void *_env, GemVal *args, int a
 }
 
 static GemVal gem_fn___mod_fold_is_node(void *_env, GemVal *args, int argc) {
-#line 7 "compiler/fold.gem"
+#line 8 "compiler/fold.gem"
     static const GemLeafSite _leaf_site = {"fold.is_node", "compiler/fold.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_tag = (argc > 1) ? args[1] : GEM_NIL;
-#line 8 "compiler/fold.gem"
-    gem_leaf_line = 8;
+#line 9 "compiler/fold.gem"
+    gem_leaf_line = 9;
     GemVal _t15561 = gem_eq(gem_type_1(gem_v_n), GEM_STR_LIT("table", 5));
     GemVal _t15564;
     if (!gem_truthy(_t15561)) {
@@ -66448,11 +66448,11 @@ static GemVal gem_fn___mod_fold_is_node(void *_env, GemVal *args, int argc) {
 }
 
 static GemVal gem_fn___mod_fold_is_int_lit(void *_env, GemVal *args, int argc) {
-#line 11 "compiler/fold.gem"
-    gem_push_frame("fold.is_int_lit", "compiler/fold.gem", 11);
+#line 12 "compiler/fold.gem"
+    gem_push_frame("fold.is_int_lit", "compiler/fold.gem", 12);
     GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
-#line 11 "compiler/fold.gem"
-    gem_set_line(11);
+#line 12 "compiler/fold.gem"
+    gem_set_line(12);
     GemVal _t15566[] = {gem_v_n, GEM_STR_LIT("int", 3)};
     GemVal _t15567 = gem_fn___mod_fold_is_node(NULL, _t15566, 2);
     gem_pop_frame();
@@ -66460,11 +66460,11 @@ static GemVal gem_fn___mod_fold_is_int_lit(void *_env, GemVal *args, int argc) {
 }
 
 static GemVal gem_fn___mod_fold_is_float_lit(void *_env, GemVal *args, int argc) {
-#line 12 "compiler/fold.gem"
-    gem_push_frame("fold.is_float_lit", "compiler/fold.gem", 12);
+#line 13 "compiler/fold.gem"
+    gem_push_frame("fold.is_float_lit", "compiler/fold.gem", 13);
     GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
-#line 12 "compiler/fold.gem"
-    gem_set_line(12);
+#line 13 "compiler/fold.gem"
+    gem_set_line(13);
     GemVal _t15568[] = {gem_v_n, GEM_STR_LIT("float", 5)};
     GemVal _t15569 = gem_fn___mod_fold_is_node(NULL, _t15568, 2);
     gem_pop_frame();
@@ -66472,11 +66472,11 @@ static GemVal gem_fn___mod_fold_is_float_lit(void *_env, GemVal *args, int argc)
 }
 
 static GemVal gem_fn___mod_fold_is_string_lit(void *_env, GemVal *args, int argc) {
-#line 13 "compiler/fold.gem"
-    gem_push_frame("fold.is_string_lit", "compiler/fold.gem", 13);
+#line 14 "compiler/fold.gem"
+    gem_push_frame("fold.is_string_lit", "compiler/fold.gem", 14);
     GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
-#line 13 "compiler/fold.gem"
-    gem_set_line(13);
+#line 14 "compiler/fold.gem"
+    gem_set_line(14);
     GemVal _t15570[] = {gem_v_n, GEM_STR_LIT("string", 6)};
     GemVal _t15571 = gem_fn___mod_fold_is_node(NULL, _t15570, 2);
     gem_pop_frame();
@@ -66484,11 +66484,11 @@ static GemVal gem_fn___mod_fold_is_string_lit(void *_env, GemVal *args, int argc
 }
 
 static GemVal gem_fn___mod_fold_is_bool_lit(void *_env, GemVal *args, int argc) {
-#line 14 "compiler/fold.gem"
-    gem_push_frame("fold.is_bool_lit", "compiler/fold.gem", 14);
+#line 15 "compiler/fold.gem"
+    gem_push_frame("fold.is_bool_lit", "compiler/fold.gem", 15);
     GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
-#line 14 "compiler/fold.gem"
-    gem_set_line(14);
+#line 15 "compiler/fold.gem"
+    gem_set_line(15);
     GemVal _t15572[] = {gem_v_n, GEM_STR_LIT("bool", 4)};
     GemVal _t15573 = gem_fn___mod_fold_is_node(NULL, _t15572, 2);
     gem_pop_frame();
@@ -66496,11 +66496,11 @@ static GemVal gem_fn___mod_fold_is_bool_lit(void *_env, GemVal *args, int argc) 
 }
 
 static GemVal gem_fn___mod_fold_is_nil_lit(void *_env, GemVal *args, int argc) {
-#line 15 "compiler/fold.gem"
-    gem_push_frame("fold.is_nil_lit", "compiler/fold.gem", 15);
+#line 16 "compiler/fold.gem"
+    gem_push_frame("fold.is_nil_lit", "compiler/fold.gem", 16);
     GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
-#line 15 "compiler/fold.gem"
-    gem_set_line(15);
+#line 16 "compiler/fold.gem"
+    gem_set_line(16);
     GemVal _t15574[] = {gem_v_n, GEM_STR_LIT("nil", 3)};
     GemVal _t15575 = gem_fn___mod_fold_is_node(NULL, _t15574, 2);
     gem_pop_frame();
@@ -66508,11 +66508,11 @@ static GemVal gem_fn___mod_fold_is_nil_lit(void *_env, GemVal *args, int argc) {
 }
 
 static GemVal gem_fn___mod_fold_is_num_lit(void *_env, GemVal *args, int argc) {
-#line 16 "compiler/fold.gem"
-    gem_push_frame("fold.is_num_lit", "compiler/fold.gem", 16);
+#line 17 "compiler/fold.gem"
+    gem_push_frame("fold.is_num_lit", "compiler/fold.gem", 17);
     GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
-#line 16 "compiler/fold.gem"
-    gem_set_line(16);
+#line 17 "compiler/fold.gem"
+    gem_set_line(17);
     GemVal _t15576[] = {gem_v_n};
     GemVal _t15577 = gem_fn___mod_fold_is_int_lit(NULL, _t15576, 1);
     GemVal _t15579;
@@ -66528,11 +66528,11 @@ static GemVal gem_fn___mod_fold_is_num_lit(void *_env, GemVal *args, int argc) {
 }
 
 static GemVal gem_fn___mod_fold_is_lit(void *_env, GemVal *args, int argc) {
-#line 17 "compiler/fold.gem"
-    gem_push_frame("fold.is_lit", "compiler/fold.gem", 17);
-    GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
 #line 18 "compiler/fold.gem"
-    gem_set_line(18);
+    gem_push_frame("fold.is_lit", "compiler/fold.gem", 18);
+    GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
+#line 19 "compiler/fold.gem"
+    gem_set_line(19);
     GemVal _t15581[] = {gem_v_n};
     GemVal _t15582 = gem_fn___mod_fold_is_int_lit(NULL, _t15581, 1);
     GemVal _t15584;
@@ -66569,15 +66569,15 @@ static GemVal gem_fn___mod_fold_is_lit(void *_env, GemVal *args, int argc) {
 }
 
 static GemVal gem_fn___mod_fold_num_val(void *_env, GemVal *args, int argc) {
-#line 21 "compiler/fold.gem"
-    gem_push_frame("fold.num_val", "compiler/fold.gem", 21);
-    GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
 #line 22 "compiler/fold.gem"
-    gem_set_line(22);
+    gem_push_frame("fold.num_val", "compiler/fold.gem", 22);
+    GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
+#line 23 "compiler/fold.gem"
+    gem_set_line(23);
     GemVal _t15592[] = {gem_v_n};
     if (gem_truthy(gem_fn___mod_fold_is_int_lit(NULL, _t15592, 1))) {
-#line 22 "compiler/fold.gem"
-        gem_set_line(22);
+#line 23 "compiler/fold.gem"
+        gem_set_line(23);
     GemVal _t15593 = gem_v_n;
     static GemICacheSlot _ic_2462 = {0};
     GemVal _t15594[] = {gem_table_get_cached(_t15593, "value", &_ic_2462)};
@@ -66585,8 +66585,8 @@ static GemVal gem_fn___mod_fold_num_val(void *_env, GemVal *args, int argc) {
         gem_pop_frame();
         return _t15595;
     } else {
-#line 22 "compiler/fold.gem"
-        gem_set_line(22);
+#line 23 "compiler/fold.gem"
+        gem_set_line(23);
     GemVal _t15596 = gem_v_n;
     static GemICacheSlot _ic_2463 = {0};
         GemVal _t15597 = gem_table_get_cached(_t15596, "value", &_ic_2463);
@@ -66596,69 +66596,69 @@ static GemVal gem_fn___mod_fold_num_val(void *_env, GemVal *args, int argc) {
 }
 
 static GemVal gem_fn___mod_fold_lit_truthy(void *_env, GemVal *args, int argc) {
-#line 25 "compiler/fold.gem"
-    gem_push_frame("fold.lit_truthy", "compiler/fold.gem", 25);
-    GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
 #line 26 "compiler/fold.gem"
-    gem_set_line(26);
+    gem_push_frame("fold.lit_truthy", "compiler/fold.gem", 26);
+    GemVal gem_v_n = (argc > 0) ? args[0] : GEM_NIL;
+#line 27 "compiler/fold.gem"
+    gem_set_line(27);
     GemVal _t15598[] = {gem_v_n};
     if (gem_truthy(gem_fn___mod_fold_is_nil_lit(NULL, _t15598, 1))) {
-#line 26 "compiler/fold.gem"
-        gem_set_line(26);
+#line 27 "compiler/fold.gem"
+        gem_set_line(27);
         GemVal _t15599 = gem_bool(0);
         gem_pop_frame();
         return _t15599;
     }
-#line 27 "compiler/fold.gem"
-    gem_set_line(27);
+#line 28 "compiler/fold.gem"
+    gem_set_line(28);
     GemVal _t15600[] = {gem_v_n};
     if (gem_truthy(gem_fn___mod_fold_is_bool_lit(NULL, _t15600, 1))) {
-#line 27 "compiler/fold.gem"
-        gem_set_line(27);
+#line 28 "compiler/fold.gem"
+        gem_set_line(28);
     GemVal _t15601 = gem_v_n;
     static GemICacheSlot _ic_2464 = {0};
         GemVal _t15602 = gem_table_get_cached(_t15601, "value", &_ic_2464);
         gem_pop_frame();
         return _t15602;
     }
-#line 28 "compiler/fold.gem"
-    gem_set_line(28);
+#line 29 "compiler/fold.gem"
+    gem_set_line(29);
     GemVal _t15603 = gem_bool(1);
     gem_pop_frame();
     return _t15603;
 }
 
 static GemVal gem_fn___mod_fold_lit_eq(void *_env, GemVal *args, int argc) {
-#line 31 "compiler/fold.gem"
-    gem_push_frame("fold.lit_eq", "compiler/fold.gem", 31);
+#line 32 "compiler/fold.gem"
+    gem_push_frame("fold.lit_eq", "compiler/fold.gem", 32);
     GemVal gem_v_l = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_r = (argc > 1) ? args[1] : GEM_NIL;
-#line 32 "compiler/fold.gem"
-    gem_set_line(32);
+#line 33 "compiler/fold.gem"
+    gem_set_line(33);
     GemVal _t15604 = gem_v_l;
     static GemICacheSlot _ic_2465 = {0};
     GemVal _t15606 = gem_table_get_cached(_t15604, "tag", &_ic_2465);
     GemVal _t15605 = gem_v_r;
     static GemICacheSlot _ic_2466 = {0};
     if (gem_truthy(gem_neq(_t15606, gem_table_get_cached(_t15605, "tag", &_ic_2466)))) {
-#line 32 "compiler/fold.gem"
-        gem_set_line(32);
+#line 33 "compiler/fold.gem"
+        gem_set_line(33);
         GemVal _t15607 = gem_bool(0);
         gem_pop_frame();
         return _t15607;
     }
-#line 33 "compiler/fold.gem"
-    gem_set_line(33);
+#line 34 "compiler/fold.gem"
+    gem_set_line(34);
     GemVal _t15608[] = {gem_v_l};
     if (gem_truthy(gem_fn___mod_fold_is_nil_lit(NULL, _t15608, 1))) {
-#line 33 "compiler/fold.gem"
-        gem_set_line(33);
+#line 34 "compiler/fold.gem"
+        gem_set_line(34);
         GemVal _t15609 = gem_bool(1);
         gem_pop_frame();
         return _t15609;
     }
-#line 34 "compiler/fold.gem"
-    gem_set_line(34);
+#line 35 "compiler/fold.gem"
+    gem_set_line(35);
     GemVal _t15610 = gem_v_l;
     static GemICacheSlot _ic_2467 = {0};
     GemVal _t15612 = gem_table_get_cached(_t15610, "value", &_ic_2467);
@@ -66670,85 +66670,85 @@ static GemVal gem_fn___mod_fold_lit_eq(void *_env, GemVal *args, int argc) {
 }
 
 static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int argc) {
-#line 37 "compiler/fold.gem"
-    gem_push_frame("fold.try_fold_binop", "compiler/fold.gem", 37);
-    GemVal gem_v_node = (argc > 0) ? args[0] : GEM_NIL;
 #line 38 "compiler/fold.gem"
-    gem_set_line(38);
+    gem_push_frame("fold.try_fold_binop", "compiler/fold.gem", 38);
+    GemVal gem_v_node = (argc > 0) ? args[0] : GEM_NIL;
+#line 39 "compiler/fold.gem"
+    gem_set_line(39);
     GemVal _t15614 = gem_v_node;
     static GemICacheSlot _ic_2469 = {0};
     GemVal gem_v_l = gem_table_get_cached(_t15614, "left", &_ic_2469);
-#line 39 "compiler/fold.gem"
-    gem_set_line(39);
+#line 40 "compiler/fold.gem"
+    gem_set_line(40);
     GemVal _t15615 = gem_v_node;
     static GemICacheSlot _ic_2470 = {0};
     GemVal gem_v_r = gem_table_get_cached(_t15615, "right", &_ic_2470);
-#line 40 "compiler/fold.gem"
-    gem_set_line(40);
+#line 41 "compiler/fold.gem"
+    gem_set_line(41);
     GemVal _t15616 = gem_v_node;
     static GemICacheSlot _ic_2471 = {0};
     GemVal gem_v_op = gem_table_get_cached(_t15616, "op", &_ic_2471);
-#line 42 "compiler/fold.gem"
-    gem_set_line(42);
-    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("and", 3)))) {
 #line 43 "compiler/fold.gem"
-        gem_set_line(43);
+    gem_set_line(43);
+    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("and", 3)))) {
+#line 44 "compiler/fold.gem"
+        gem_set_line(44);
     GemVal _t15617[] = {gem_v_l};
         if (gem_truthy(gem_fn___mod_fold_is_lit(NULL, _t15617, 1))) {
-#line 44 "compiler/fold.gem"
-            gem_set_line(44);
+#line 45 "compiler/fold.gem"
+            gem_set_line(45);
     GemVal _t15618[] = {gem_v_l};
             if (gem_truthy(gem_fn___mod_fold_lit_truthy(NULL, _t15618, 1))) {
-#line 44 "compiler/fold.gem"
-                gem_set_line(44);
+#line 45 "compiler/fold.gem"
+                gem_set_line(45);
                 GemVal _t15619 = gem_v_r;
                 gem_pop_frame();
                 return _t15619;
             }
-#line 45 "compiler/fold.gem"
-            gem_set_line(45);
+#line 46 "compiler/fold.gem"
+            gem_set_line(46);
             GemVal _t15620 = gem_v_l;
             gem_pop_frame();
             return _t15620;
         }
-#line 47 "compiler/fold.gem"
-        gem_set_line(47);
+#line 48 "compiler/fold.gem"
+        gem_set_line(48);
         GemVal _t15621 = gem_v_node;
         gem_pop_frame();
         return _t15621;
     } else {
-#line 48 "compiler/fold.gem"
-        gem_set_line(48);
-        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("or", 2)))) {
 #line 49 "compiler/fold.gem"
-            gem_set_line(49);
+        gem_set_line(49);
+        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("or", 2)))) {
+#line 50 "compiler/fold.gem"
+            gem_set_line(50);
     GemVal _t15622[] = {gem_v_l};
             if (gem_truthy(gem_fn___mod_fold_is_lit(NULL, _t15622, 1))) {
-#line 50 "compiler/fold.gem"
-                gem_set_line(50);
+#line 51 "compiler/fold.gem"
+                gem_set_line(51);
     GemVal _t15623[] = {gem_v_l};
                 if (gem_truthy(gem_fn___mod_fold_lit_truthy(NULL, _t15623, 1))) {
-#line 50 "compiler/fold.gem"
-                    gem_set_line(50);
+#line 51 "compiler/fold.gem"
+                    gem_set_line(51);
                     GemVal _t15624 = gem_v_l;
                     gem_pop_frame();
                     return _t15624;
                 }
-#line 51 "compiler/fold.gem"
-                gem_set_line(51);
+#line 52 "compiler/fold.gem"
+                gem_set_line(52);
                 GemVal _t15625 = gem_v_r;
                 gem_pop_frame();
                 return _t15625;
             }
-#line 53 "compiler/fold.gem"
-            gem_set_line(53);
+#line 54 "compiler/fold.gem"
+            gem_set_line(54);
             GemVal _t15626 = gem_v_node;
             gem_pop_frame();
             return _t15626;
         }
     }
-#line 56 "compiler/fold.gem"
-    gem_set_line(56);
+#line 57 "compiler/fold.gem"
+    gem_set_line(57);
     GemVal _t15627[] = {gem_v_l};
     GemVal _t15628 = gem_not(gem_fn___mod_fold_is_lit(NULL, _t15627, 1));
     GemVal _t15630;
@@ -66759,17 +66759,17 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15630 = gem_not(gem_fn___mod_fold_is_lit(NULL, _t15629, 1));
     }
     if (gem_truthy(_t15630)) {
-#line 57 "compiler/fold.gem"
-        gem_set_line(57);
+#line 58 "compiler/fold.gem"
+        gem_set_line(58);
         GemVal _t15631 = gem_v_node;
         gem_pop_frame();
         return _t15631;
     }
-#line 60 "compiler/fold.gem"
-    gem_set_line(60);
-    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("+", 1)))) {
 #line 61 "compiler/fold.gem"
-        gem_set_line(61);
+    gem_set_line(61);
+    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("+", 1)))) {
+#line 62 "compiler/fold.gem"
+        gem_set_line(62);
     GemVal _t15632[] = {gem_v_l};
     GemVal _t15633 = gem_fn___mod_fold_is_int_lit(NULL, _t15632, 1);
     GemVal _t15635;
@@ -66780,8 +66780,8 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15635 = gem_fn___mod_fold_is_int_lit(NULL, _t15634, 1);
     }
         if (gem_truthy(_t15635)) {
-#line 61 "compiler/fold.gem"
-            gem_set_line(61);
+#line 62 "compiler/fold.gem"
+            gem_set_line(62);
     GemVal _t15640 = gem_g___mod_fold_make_int;
     GemVal _t15636 = gem_v_l;
     static GemICacheSlot _ic_2472 = {0};
@@ -66789,13 +66789,13 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
     GemVal _t15637 = gem_v_r;
     static GemICacheSlot _ic_2473 = {0};
     GemVal _t15639[] = {gem_add(_t15638, gem_table_get_cached(_t15637, "value", &_ic_2473))};
-    gem_check_callable(_t15640, "compiler/fold.gem", 61);
+    gem_check_callable(_t15640, "compiler/fold.gem", 62);
             GemVal _t15641 = _t15640.fn(_t15640.env, _t15639, 1);
             gem_pop_frame();
             return _t15641;
         }
-#line 62 "compiler/fold.gem"
-        gem_set_line(62);
+#line 63 "compiler/fold.gem"
+        gem_set_line(63);
     GemVal _t15642[] = {gem_v_l};
     GemVal _t15643 = gem_fn___mod_fold_is_num_lit(NULL, _t15642, 1);
     GemVal _t15645;
@@ -66806,20 +66806,20 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15645 = gem_fn___mod_fold_is_num_lit(NULL, _t15644, 1);
     }
         if (gem_truthy(_t15645)) {
-#line 62 "compiler/fold.gem"
-            gem_set_line(62);
+#line 63 "compiler/fold.gem"
+            gem_set_line(63);
     GemVal _t15650 = gem_g___mod_fold_make_float;
     GemVal _t15646[] = {gem_v_l};
     GemVal _t15648 = gem_fn___mod_fold_num_val(NULL, _t15646, 1);
     GemVal _t15647[] = {gem_v_r};
     GemVal _t15649[] = {gem_add(_t15648, gem_fn___mod_fold_num_val(NULL, _t15647, 1))};
-    gem_check_callable(_t15650, "compiler/fold.gem", 62);
+    gem_check_callable(_t15650, "compiler/fold.gem", 63);
             GemVal _t15651 = _t15650.fn(_t15650.env, _t15649, 1);
             gem_pop_frame();
             return _t15651;
         }
-#line 63 "compiler/fold.gem"
-        gem_set_line(63);
+#line 64 "compiler/fold.gem"
+        gem_set_line(64);
     GemVal _t15652[] = {gem_v_l};
     GemVal _t15653 = gem_fn___mod_fold_is_string_lit(NULL, _t15652, 1);
     GemVal _t15655;
@@ -66830,8 +66830,8 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15655 = gem_fn___mod_fold_is_string_lit(NULL, _t15654, 1);
     }
         if (gem_truthy(_t15655)) {
-#line 63 "compiler/fold.gem"
-            gem_set_line(63);
+#line 64 "compiler/fold.gem"
+            gem_set_line(64);
     GemVal _t15660 = gem_g___mod_fold_make_string;
     GemVal _t15656 = gem_v_l;
     static GemICacheSlot _ic_2474 = {0};
@@ -66839,17 +66839,17 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
     GemVal _t15657 = gem_v_r;
     static GemICacheSlot _ic_2475 = {0};
     GemVal _t15659[] = {gem_add(_t15658, gem_table_get_cached(_t15657, "value", &_ic_2475))};
-    gem_check_callable(_t15660, "compiler/fold.gem", 63);
+    gem_check_callable(_t15660, "compiler/fold.gem", 64);
             GemVal _t15661 = _t15660.fn(_t15660.env, _t15659, 1);
             gem_pop_frame();
             return _t15661;
         }
     } else {
-#line 64 "compiler/fold.gem"
-        gem_set_line(64);
-        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("-", 1)))) {
 #line 65 "compiler/fold.gem"
-            gem_set_line(65);
+        gem_set_line(65);
+        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("-", 1)))) {
+#line 66 "compiler/fold.gem"
+            gem_set_line(66);
     GemVal _t15662[] = {gem_v_l};
     GemVal _t15663 = gem_fn___mod_fold_is_int_lit(NULL, _t15662, 1);
     GemVal _t15665;
@@ -66860,8 +66860,8 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15665 = gem_fn___mod_fold_is_int_lit(NULL, _t15664, 1);
     }
             if (gem_truthy(_t15665)) {
-#line 65 "compiler/fold.gem"
-                gem_set_line(65);
+#line 66 "compiler/fold.gem"
+                gem_set_line(66);
     GemVal _t15670 = gem_g___mod_fold_make_int;
     GemVal _t15666 = gem_v_l;
     static GemICacheSlot _ic_2476 = {0};
@@ -66869,13 +66869,13 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
     GemVal _t15667 = gem_v_r;
     static GemICacheSlot _ic_2477 = {0};
     GemVal _t15669[] = {gem_sub(_t15668, gem_table_get_cached(_t15667, "value", &_ic_2477))};
-    gem_check_callable(_t15670, "compiler/fold.gem", 65);
+    gem_check_callable(_t15670, "compiler/fold.gem", 66);
                 GemVal _t15671 = _t15670.fn(_t15670.env, _t15669, 1);
                 gem_pop_frame();
                 return _t15671;
             }
-#line 66 "compiler/fold.gem"
-            gem_set_line(66);
+#line 67 "compiler/fold.gem"
+            gem_set_line(67);
     GemVal _t15672[] = {gem_v_l};
     GemVal _t15673 = gem_fn___mod_fold_is_num_lit(NULL, _t15672, 1);
     GemVal _t15675;
@@ -66886,24 +66886,24 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15675 = gem_fn___mod_fold_is_num_lit(NULL, _t15674, 1);
     }
             if (gem_truthy(_t15675)) {
-#line 66 "compiler/fold.gem"
-                gem_set_line(66);
+#line 67 "compiler/fold.gem"
+                gem_set_line(67);
     GemVal _t15680 = gem_g___mod_fold_make_float;
     GemVal _t15676[] = {gem_v_l};
     GemVal _t15678 = gem_fn___mod_fold_num_val(NULL, _t15676, 1);
     GemVal _t15677[] = {gem_v_r};
     GemVal _t15679[] = {gem_sub(_t15678, gem_fn___mod_fold_num_val(NULL, _t15677, 1))};
-    gem_check_callable(_t15680, "compiler/fold.gem", 66);
+    gem_check_callable(_t15680, "compiler/fold.gem", 67);
                 GemVal _t15681 = _t15680.fn(_t15680.env, _t15679, 1);
                 gem_pop_frame();
                 return _t15681;
             }
         } else {
-#line 67 "compiler/fold.gem"
-            gem_set_line(67);
-            if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("*", 1)))) {
 #line 68 "compiler/fold.gem"
-                gem_set_line(68);
+            gem_set_line(68);
+            if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("*", 1)))) {
+#line 69 "compiler/fold.gem"
+                gem_set_line(69);
     GemVal _t15682[] = {gem_v_l};
     GemVal _t15683 = gem_fn___mod_fold_is_int_lit(NULL, _t15682, 1);
     GemVal _t15685;
@@ -66914,8 +66914,8 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15685 = gem_fn___mod_fold_is_int_lit(NULL, _t15684, 1);
     }
                 if (gem_truthy(_t15685)) {
-#line 68 "compiler/fold.gem"
-                    gem_set_line(68);
+#line 69 "compiler/fold.gem"
+                    gem_set_line(69);
     GemVal _t15690 = gem_g___mod_fold_make_int;
     GemVal _t15686 = gem_v_l;
     static GemICacheSlot _ic_2478 = {0};
@@ -66923,13 +66923,13 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
     GemVal _t15687 = gem_v_r;
     static GemICacheSlot _ic_2479 = {0};
     GemVal _t15689[] = {gem_mul(_t15688, gem_table_get_cached(_t15687, "value", &_ic_2479))};
-    gem_check_callable(_t15690, "compiler/fold.gem", 68);
+    gem_check_callable(_t15690, "compiler/fold.gem", 69);
                     GemVal _t15691 = _t15690.fn(_t15690.env, _t15689, 1);
                     gem_pop_frame();
                     return _t15691;
                 }
-#line 69 "compiler/fold.gem"
-                gem_set_line(69);
+#line 70 "compiler/fold.gem"
+                gem_set_line(70);
     GemVal _t15692[] = {gem_v_l};
     GemVal _t15693 = gem_fn___mod_fold_is_num_lit(NULL, _t15692, 1);
     GemVal _t15695;
@@ -66940,24 +66940,24 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15695 = gem_fn___mod_fold_is_num_lit(NULL, _t15694, 1);
     }
                 if (gem_truthy(_t15695)) {
-#line 69 "compiler/fold.gem"
-                    gem_set_line(69);
+#line 70 "compiler/fold.gem"
+                    gem_set_line(70);
     GemVal _t15700 = gem_g___mod_fold_make_float;
     GemVal _t15696[] = {gem_v_l};
     GemVal _t15698 = gem_fn___mod_fold_num_val(NULL, _t15696, 1);
     GemVal _t15697[] = {gem_v_r};
     GemVal _t15699[] = {gem_mul(_t15698, gem_fn___mod_fold_num_val(NULL, _t15697, 1))};
-    gem_check_callable(_t15700, "compiler/fold.gem", 69);
+    gem_check_callable(_t15700, "compiler/fold.gem", 70);
                     GemVal _t15701 = _t15700.fn(_t15700.env, _t15699, 1);
                     gem_pop_frame();
                     return _t15701;
                 }
             } else {
-#line 70 "compiler/fold.gem"
-                gem_set_line(70);
-                if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("/", 1)))) {
 #line 71 "compiler/fold.gem"
-                    gem_set_line(71);
+                gem_set_line(71);
+                if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("/", 1)))) {
+#line 72 "compiler/fold.gem"
+                    gem_set_line(72);
     GemVal _t15702[] = {gem_v_l};
     GemVal _t15703 = gem_fn___mod_fold_is_int_lit(NULL, _t15702, 1);
     GemVal _t15705;
@@ -66968,19 +66968,19 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15705 = gem_fn___mod_fold_is_int_lit(NULL, _t15704, 1);
     }
                     if (gem_truthy(_t15705)) {
-#line 72 "compiler/fold.gem"
-                        gem_set_line(72);
+#line 73 "compiler/fold.gem"
+                        gem_set_line(73);
     GemVal _t15706 = gem_v_r;
     static GemICacheSlot _ic_2480 = {0};
                         if (gem_truthy(gem_eq(gem_table_get_cached(_t15706, "value", &_ic_2480), gem_int(0)))) {
-#line 72 "compiler/fold.gem"
-                            gem_set_line(72);
+#line 73 "compiler/fold.gem"
+                            gem_set_line(73);
                             GemVal _t15707 = gem_v_node;
                             gem_pop_frame();
                             return _t15707;
                         }
-#line 73 "compiler/fold.gem"
-                        gem_set_line(73);
+#line 74 "compiler/fold.gem"
+                        gem_set_line(74);
     GemVal _t15712 = gem_g___mod_fold_make_int;
     GemVal _t15708 = gem_v_l;
     static GemICacheSlot _ic_2481 = {0};
@@ -66988,13 +66988,13 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
     GemVal _t15709 = gem_v_r;
     static GemICacheSlot _ic_2482 = {0};
     GemVal _t15711[] = {gem_div(_t15710, gem_table_get_cached(_t15709, "value", &_ic_2482))};
-    gem_check_callable(_t15712, "compiler/fold.gem", 73);
+    gem_check_callable(_t15712, "compiler/fold.gem", 74);
                         GemVal _t15713 = _t15712.fn(_t15712.env, _t15711, 1);
                         gem_pop_frame();
                         return _t15713;
                     }
-#line 75 "compiler/fold.gem"
-                    gem_set_line(75);
+#line 76 "compiler/fold.gem"
+                    gem_set_line(76);
     GemVal _t15714[] = {gem_v_l};
     GemVal _t15715 = gem_fn___mod_fold_is_num_lit(NULL, _t15714, 1);
     GemVal _t15717;
@@ -67005,36 +67005,36 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15717 = gem_fn___mod_fold_is_num_lit(NULL, _t15716, 1);
     }
                     if (gem_truthy(_t15717)) {
-#line 76 "compiler/fold.gem"
-                        gem_set_line(76);
-    GemVal _t15718[] = {gem_v_r};
-                        GemVal gem_v_fb = gem_fn___mod_fold_num_val(NULL, _t15718, 1);
 #line 77 "compiler/fold.gem"
                         gem_set_line(77);
+    GemVal _t15718[] = {gem_v_r};
+                        GemVal gem_v_fb = gem_fn___mod_fold_num_val(NULL, _t15718, 1);
+#line 78 "compiler/fold.gem"
+                        gem_set_line(78);
                         if (gem_truthy(gem_eq(gem_v_fb, gem_float(0.0)))) {
-#line 77 "compiler/fold.gem"
-                            gem_set_line(77);
+#line 78 "compiler/fold.gem"
+                            gem_set_line(78);
                             GemVal _t15719 = gem_v_node;
                             gem_pop_frame();
                             return _t15719;
                         }
-#line 78 "compiler/fold.gem"
-                        gem_set_line(78);
+#line 79 "compiler/fold.gem"
+                        gem_set_line(79);
     GemVal _t15723 = gem_g___mod_fold_make_float;
     GemVal _t15720[] = {gem_v_l};
     GemVal _t15721 = gem_fn___mod_fold_num_val(NULL, _t15720, 1);
     GemVal _t15722[] = {gem_div(_t15721, gem_v_fb)};
-    gem_check_callable(_t15723, "compiler/fold.gem", 78);
+    gem_check_callable(_t15723, "compiler/fold.gem", 79);
                         GemVal _t15724 = _t15723.fn(_t15723.env, _t15722, 1);
                         gem_pop_frame();
                         return _t15724;
                     }
                 } else {
-#line 80 "compiler/fold.gem"
-                    gem_set_line(80);
-                    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("%", 1)))) {
 #line 81 "compiler/fold.gem"
-                        gem_set_line(81);
+                    gem_set_line(81);
+                    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("%", 1)))) {
+#line 82 "compiler/fold.gem"
+                        gem_set_line(82);
     GemVal _t15725[] = {gem_v_l};
     GemVal _t15726 = gem_fn___mod_fold_is_int_lit(NULL, _t15725, 1);
     GemVal _t15728;
@@ -67045,19 +67045,19 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15728 = gem_fn___mod_fold_is_int_lit(NULL, _t15727, 1);
     }
                         if (gem_truthy(_t15728)) {
-#line 82 "compiler/fold.gem"
-                            gem_set_line(82);
+#line 83 "compiler/fold.gem"
+                            gem_set_line(83);
     GemVal _t15729 = gem_v_r;
     static GemICacheSlot _ic_2483 = {0};
                             if (gem_truthy(gem_eq(gem_table_get_cached(_t15729, "value", &_ic_2483), gem_int(0)))) {
-#line 82 "compiler/fold.gem"
-                                gem_set_line(82);
+#line 83 "compiler/fold.gem"
+                                gem_set_line(83);
                                 GemVal _t15730 = gem_v_node;
                                 gem_pop_frame();
                                 return _t15730;
                             }
-#line 83 "compiler/fold.gem"
-                            gem_set_line(83);
+#line 84 "compiler/fold.gem"
+                            gem_set_line(84);
     GemVal _t15735 = gem_g___mod_fold_make_int;
     GemVal _t15731 = gem_v_l;
     static GemICacheSlot _ic_2484 = {0};
@@ -67065,45 +67065,45 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
     GemVal _t15732 = gem_v_r;
     static GemICacheSlot _ic_2485 = {0};
     GemVal _t15734[] = {gem_mod(_t15733, gem_table_get_cached(_t15732, "value", &_ic_2485))};
-    gem_check_callable(_t15735, "compiler/fold.gem", 83);
+    gem_check_callable(_t15735, "compiler/fold.gem", 84);
                             GemVal _t15736 = _t15735.fn(_t15735.env, _t15734, 1);
                             gem_pop_frame();
                             return _t15736;
                         }
                     } else {
-#line 85 "compiler/fold.gem"
-                        gem_set_line(85);
-                        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("==", 2)))) {
 #line 86 "compiler/fold.gem"
-                            gem_set_line(86);
+                        gem_set_line(86);
+                        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("==", 2)))) {
+#line 87 "compiler/fold.gem"
+                            gem_set_line(87);
     GemVal _t15740 = gem_g___mod_fold_make_bool;
     GemVal _t15737 = gem_v_l;
     GemVal _t15738[] = {_t15737, gem_v_r};
     GemVal _t15739[] = {gem_fn___mod_fold_lit_eq(NULL, _t15738, 2)};
-    gem_check_callable(_t15740, "compiler/fold.gem", 86);
+    gem_check_callable(_t15740, "compiler/fold.gem", 87);
                             GemVal _t15741 = _t15740.fn(_t15740.env, _t15739, 1);
                             gem_pop_frame();
                             return _t15741;
                         } else {
-#line 87 "compiler/fold.gem"
-                            gem_set_line(87);
-                            if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("!=", 2)))) {
 #line 88 "compiler/fold.gem"
-                                gem_set_line(88);
+                            gem_set_line(88);
+                            if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("!=", 2)))) {
+#line 89 "compiler/fold.gem"
+                                gem_set_line(89);
     GemVal _t15745 = gem_g___mod_fold_make_bool;
     GemVal _t15742 = gem_v_l;
     GemVal _t15743[] = {_t15742, gem_v_r};
     GemVal _t15744[] = {gem_not(gem_fn___mod_fold_lit_eq(NULL, _t15743, 2))};
-    gem_check_callable(_t15745, "compiler/fold.gem", 88);
+    gem_check_callable(_t15745, "compiler/fold.gem", 89);
                                 GemVal _t15746 = _t15745.fn(_t15745.env, _t15744, 1);
                                 gem_pop_frame();
                                 return _t15746;
                             } else {
-#line 89 "compiler/fold.gem"
-                                gem_set_line(89);
-                                if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("<", 1)))) {
 #line 90 "compiler/fold.gem"
-                                    gem_set_line(90);
+                                gem_set_line(90);
+                                if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("<", 1)))) {
+#line 91 "compiler/fold.gem"
+                                    gem_set_line(91);
     GemVal _t15747[] = {gem_v_l};
     GemVal _t15748 = gem_fn___mod_fold_is_int_lit(NULL, _t15747, 1);
     GemVal _t15750;
@@ -67114,8 +67114,8 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15750 = gem_fn___mod_fold_is_int_lit(NULL, _t15749, 1);
     }
                                     if (gem_truthy(_t15750)) {
-#line 90 "compiler/fold.gem"
-                                        gem_set_line(90);
+#line 91 "compiler/fold.gem"
+                                        gem_set_line(91);
     GemVal _t15755 = gem_g___mod_fold_make_bool;
     GemVal _t15751 = gem_v_l;
     static GemICacheSlot _ic_2486 = {0};
@@ -67123,37 +67123,39 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
     GemVal _t15752 = gem_v_r;
     static GemICacheSlot _ic_2487 = {0};
     GemVal _t15754[] = {gem_lt(_t15753, gem_table_get_cached(_t15752, "value", &_ic_2487))};
-    gem_check_callable(_t15755, "compiler/fold.gem", 90);
+    gem_check_callable(_t15755, "compiler/fold.gem", 91);
                                         GemVal _t15756 = _t15755.fn(_t15755.env, _t15754, 1);
                                         gem_pop_frame();
                                         return _t15756;
                                     }
-#line 91 "compiler/fold.gem"
-                                    gem_set_line(91);
+#line 92 "compiler/fold.gem"
+                                    gem_set_line(92);
     GemVal _t15757[] = {gem_v_l};
-    GemVal _t15758 = gem_fn___mod_fold_is_num_lit(NULL, _t15757, 1);
+    GemVal _t15758 = gem_fn___mod_fold_is_float_lit(NULL, _t15757, 1);
     GemVal _t15760;
     if (!gem_truthy(_t15758)) {
         _t15760 = _t15758;
     } else {
     GemVal _t15759[] = {gem_v_r};
-        _t15760 = gem_fn___mod_fold_is_num_lit(NULL, _t15759, 1);
+        _t15760 = gem_fn___mod_fold_is_float_lit(NULL, _t15759, 1);
     }
                                     if (gem_truthy(_t15760)) {
-#line 91 "compiler/fold.gem"
-                                        gem_set_line(91);
+#line 92 "compiler/fold.gem"
+                                        gem_set_line(92);
     GemVal _t15765 = gem_g___mod_fold_make_bool;
-    GemVal _t15761[] = {gem_v_l};
-    GemVal _t15763 = gem_fn___mod_fold_num_val(NULL, _t15761, 1);
-    GemVal _t15762[] = {gem_v_r};
-    GemVal _t15764[] = {gem_lt(_t15763, gem_fn___mod_fold_num_val(NULL, _t15762, 1))};
-    gem_check_callable(_t15765, "compiler/fold.gem", 91);
+    GemVal _t15761 = gem_v_l;
+    static GemICacheSlot _ic_2488 = {0};
+    GemVal _t15763 = gem_table_get_cached(_t15761, "value", &_ic_2488);
+    GemVal _t15762 = gem_v_r;
+    static GemICacheSlot _ic_2489 = {0};
+    GemVal _t15764[] = {gem_lt(_t15763, gem_table_get_cached(_t15762, "value", &_ic_2489))};
+    gem_check_callable(_t15765, "compiler/fold.gem", 92);
                                         GemVal _t15766 = _t15765.fn(_t15765.env, _t15764, 1);
                                         gem_pop_frame();
                                         return _t15766;
                                     }
-#line 92 "compiler/fold.gem"
-                                    gem_set_line(92);
+#line 93 "compiler/fold.gem"
+                                    gem_set_line(93);
     GemVal _t15767[] = {gem_v_l};
     GemVal _t15768 = gem_fn___mod_fold_is_string_lit(NULL, _t15767, 1);
     GemVal _t15770;
@@ -67164,26 +67166,26 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15770 = gem_fn___mod_fold_is_string_lit(NULL, _t15769, 1);
     }
                                     if (gem_truthy(_t15770)) {
-#line 92 "compiler/fold.gem"
-                                        gem_set_line(92);
+#line 93 "compiler/fold.gem"
+                                        gem_set_line(93);
     GemVal _t15775 = gem_g___mod_fold_make_bool;
     GemVal _t15771 = gem_v_l;
-    static GemICacheSlot _ic_2488 = {0};
-    GemVal _t15773 = gem_table_get_cached(_t15771, "value", &_ic_2488);
+    static GemICacheSlot _ic_2490 = {0};
+    GemVal _t15773 = gem_table_get_cached(_t15771, "value", &_ic_2490);
     GemVal _t15772 = gem_v_r;
-    static GemICacheSlot _ic_2489 = {0};
-    GemVal _t15774[] = {gem_lt(_t15773, gem_table_get_cached(_t15772, "value", &_ic_2489))};
-    gem_check_callable(_t15775, "compiler/fold.gem", 92);
+    static GemICacheSlot _ic_2491 = {0};
+    GemVal _t15774[] = {gem_lt(_t15773, gem_table_get_cached(_t15772, "value", &_ic_2491))};
+    gem_check_callable(_t15775, "compiler/fold.gem", 93);
                                         GemVal _t15776 = _t15775.fn(_t15775.env, _t15774, 1);
                                         gem_pop_frame();
                                         return _t15776;
                                     }
                                 } else {
-#line 93 "compiler/fold.gem"
-                                    gem_set_line(93);
-                                    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT(">", 1)))) {
 #line 94 "compiler/fold.gem"
-                                        gem_set_line(94);
+                                    gem_set_line(94);
+                                    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT(">", 1)))) {
+#line 95 "compiler/fold.gem"
+                                        gem_set_line(95);
     GemVal _t15777[] = {gem_v_l};
     GemVal _t15778 = gem_fn___mod_fold_is_int_lit(NULL, _t15777, 1);
     GemVal _t15780;
@@ -67194,46 +67196,48 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15780 = gem_fn___mod_fold_is_int_lit(NULL, _t15779, 1);
     }
                                         if (gem_truthy(_t15780)) {
-#line 94 "compiler/fold.gem"
-                                            gem_set_line(94);
+#line 95 "compiler/fold.gem"
+                                            gem_set_line(95);
     GemVal _t15785 = gem_g___mod_fold_make_bool;
     GemVal _t15781 = gem_v_l;
-    static GemICacheSlot _ic_2490 = {0};
-    GemVal _t15783 = gem_table_get_cached(_t15781, "value", &_ic_2490);
+    static GemICacheSlot _ic_2492 = {0};
+    GemVal _t15783 = gem_table_get_cached(_t15781, "value", &_ic_2492);
     GemVal _t15782 = gem_v_r;
-    static GemICacheSlot _ic_2491 = {0};
-    GemVal _t15784[] = {gem_gt(_t15783, gem_table_get_cached(_t15782, "value", &_ic_2491))};
-    gem_check_callable(_t15785, "compiler/fold.gem", 94);
+    static GemICacheSlot _ic_2493 = {0};
+    GemVal _t15784[] = {gem_gt(_t15783, gem_table_get_cached(_t15782, "value", &_ic_2493))};
+    gem_check_callable(_t15785, "compiler/fold.gem", 95);
                                             GemVal _t15786 = _t15785.fn(_t15785.env, _t15784, 1);
                                             gem_pop_frame();
                                             return _t15786;
                                         }
-#line 95 "compiler/fold.gem"
-                                        gem_set_line(95);
+#line 96 "compiler/fold.gem"
+                                        gem_set_line(96);
     GemVal _t15787[] = {gem_v_l};
-    GemVal _t15788 = gem_fn___mod_fold_is_num_lit(NULL, _t15787, 1);
+    GemVal _t15788 = gem_fn___mod_fold_is_float_lit(NULL, _t15787, 1);
     GemVal _t15790;
     if (!gem_truthy(_t15788)) {
         _t15790 = _t15788;
     } else {
     GemVal _t15789[] = {gem_v_r};
-        _t15790 = gem_fn___mod_fold_is_num_lit(NULL, _t15789, 1);
+        _t15790 = gem_fn___mod_fold_is_float_lit(NULL, _t15789, 1);
     }
                                         if (gem_truthy(_t15790)) {
-#line 95 "compiler/fold.gem"
-                                            gem_set_line(95);
+#line 96 "compiler/fold.gem"
+                                            gem_set_line(96);
     GemVal _t15795 = gem_g___mod_fold_make_bool;
-    GemVal _t15791[] = {gem_v_l};
-    GemVal _t15793 = gem_fn___mod_fold_num_val(NULL, _t15791, 1);
-    GemVal _t15792[] = {gem_v_r};
-    GemVal _t15794[] = {gem_gt(_t15793, gem_fn___mod_fold_num_val(NULL, _t15792, 1))};
-    gem_check_callable(_t15795, "compiler/fold.gem", 95);
+    GemVal _t15791 = gem_v_l;
+    static GemICacheSlot _ic_2494 = {0};
+    GemVal _t15793 = gem_table_get_cached(_t15791, "value", &_ic_2494);
+    GemVal _t15792 = gem_v_r;
+    static GemICacheSlot _ic_2495 = {0};
+    GemVal _t15794[] = {gem_gt(_t15793, gem_table_get_cached(_t15792, "value", &_ic_2495))};
+    gem_check_callable(_t15795, "compiler/fold.gem", 96);
                                             GemVal _t15796 = _t15795.fn(_t15795.env, _t15794, 1);
                                             gem_pop_frame();
                                             return _t15796;
                                         }
-#line 96 "compiler/fold.gem"
-                                        gem_set_line(96);
+#line 97 "compiler/fold.gem"
+                                        gem_set_line(97);
     GemVal _t15797[] = {gem_v_l};
     GemVal _t15798 = gem_fn___mod_fold_is_string_lit(NULL, _t15797, 1);
     GemVal _t15800;
@@ -67244,26 +67248,26 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15800 = gem_fn___mod_fold_is_string_lit(NULL, _t15799, 1);
     }
                                         if (gem_truthy(_t15800)) {
-#line 96 "compiler/fold.gem"
-                                            gem_set_line(96);
+#line 97 "compiler/fold.gem"
+                                            gem_set_line(97);
     GemVal _t15805 = gem_g___mod_fold_make_bool;
     GemVal _t15801 = gem_v_l;
-    static GemICacheSlot _ic_2492 = {0};
-    GemVal _t15803 = gem_table_get_cached(_t15801, "value", &_ic_2492);
+    static GemICacheSlot _ic_2496 = {0};
+    GemVal _t15803 = gem_table_get_cached(_t15801, "value", &_ic_2496);
     GemVal _t15802 = gem_v_r;
-    static GemICacheSlot _ic_2493 = {0};
-    GemVal _t15804[] = {gem_gt(_t15803, gem_table_get_cached(_t15802, "value", &_ic_2493))};
-    gem_check_callable(_t15805, "compiler/fold.gem", 96);
+    static GemICacheSlot _ic_2497 = {0};
+    GemVal _t15804[] = {gem_gt(_t15803, gem_table_get_cached(_t15802, "value", &_ic_2497))};
+    gem_check_callable(_t15805, "compiler/fold.gem", 97);
                                             GemVal _t15806 = _t15805.fn(_t15805.env, _t15804, 1);
                                             gem_pop_frame();
                                             return _t15806;
                                         }
                                     } else {
-#line 97 "compiler/fold.gem"
-                                        gem_set_line(97);
-                                        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("<=", 2)))) {
 #line 98 "compiler/fold.gem"
-                                            gem_set_line(98);
+                                        gem_set_line(98);
+                                        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("<=", 2)))) {
+#line 99 "compiler/fold.gem"
+                                            gem_set_line(99);
     GemVal _t15807[] = {gem_v_l};
     GemVal _t15808 = gem_fn___mod_fold_is_int_lit(NULL, _t15807, 1);
     GemVal _t15810;
@@ -67274,46 +67278,48 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15810 = gem_fn___mod_fold_is_int_lit(NULL, _t15809, 1);
     }
                                             if (gem_truthy(_t15810)) {
-#line 98 "compiler/fold.gem"
-                                                gem_set_line(98);
+#line 99 "compiler/fold.gem"
+                                                gem_set_line(99);
     GemVal _t15815 = gem_g___mod_fold_make_bool;
     GemVal _t15811 = gem_v_l;
-    static GemICacheSlot _ic_2494 = {0};
-    GemVal _t15813 = gem_table_get_cached(_t15811, "value", &_ic_2494);
+    static GemICacheSlot _ic_2498 = {0};
+    GemVal _t15813 = gem_table_get_cached(_t15811, "value", &_ic_2498);
     GemVal _t15812 = gem_v_r;
-    static GemICacheSlot _ic_2495 = {0};
-    GemVal _t15814[] = {gem_le(_t15813, gem_table_get_cached(_t15812, "value", &_ic_2495))};
-    gem_check_callable(_t15815, "compiler/fold.gem", 98);
+    static GemICacheSlot _ic_2499 = {0};
+    GemVal _t15814[] = {gem_le(_t15813, gem_table_get_cached(_t15812, "value", &_ic_2499))};
+    gem_check_callable(_t15815, "compiler/fold.gem", 99);
                                                 GemVal _t15816 = _t15815.fn(_t15815.env, _t15814, 1);
                                                 gem_pop_frame();
                                                 return _t15816;
                                             }
-#line 99 "compiler/fold.gem"
-                                            gem_set_line(99);
+#line 100 "compiler/fold.gem"
+                                            gem_set_line(100);
     GemVal _t15817[] = {gem_v_l};
-    GemVal _t15818 = gem_fn___mod_fold_is_num_lit(NULL, _t15817, 1);
+    GemVal _t15818 = gem_fn___mod_fold_is_float_lit(NULL, _t15817, 1);
     GemVal _t15820;
     if (!gem_truthy(_t15818)) {
         _t15820 = _t15818;
     } else {
     GemVal _t15819[] = {gem_v_r};
-        _t15820 = gem_fn___mod_fold_is_num_lit(NULL, _t15819, 1);
+        _t15820 = gem_fn___mod_fold_is_float_lit(NULL, _t15819, 1);
     }
                                             if (gem_truthy(_t15820)) {
-#line 99 "compiler/fold.gem"
-                                                gem_set_line(99);
+#line 100 "compiler/fold.gem"
+                                                gem_set_line(100);
     GemVal _t15825 = gem_g___mod_fold_make_bool;
-    GemVal _t15821[] = {gem_v_l};
-    GemVal _t15823 = gem_fn___mod_fold_num_val(NULL, _t15821, 1);
-    GemVal _t15822[] = {gem_v_r};
-    GemVal _t15824[] = {gem_le(_t15823, gem_fn___mod_fold_num_val(NULL, _t15822, 1))};
-    gem_check_callable(_t15825, "compiler/fold.gem", 99);
+    GemVal _t15821 = gem_v_l;
+    static GemICacheSlot _ic_2500 = {0};
+    GemVal _t15823 = gem_table_get_cached(_t15821, "value", &_ic_2500);
+    GemVal _t15822 = gem_v_r;
+    static GemICacheSlot _ic_2501 = {0};
+    GemVal _t15824[] = {gem_le(_t15823, gem_table_get_cached(_t15822, "value", &_ic_2501))};
+    gem_check_callable(_t15825, "compiler/fold.gem", 100);
                                                 GemVal _t15826 = _t15825.fn(_t15825.env, _t15824, 1);
                                                 gem_pop_frame();
                                                 return _t15826;
                                             }
-#line 100 "compiler/fold.gem"
-                                            gem_set_line(100);
+#line 101 "compiler/fold.gem"
+                                            gem_set_line(101);
     GemVal _t15827[] = {gem_v_l};
     GemVal _t15828 = gem_fn___mod_fold_is_string_lit(NULL, _t15827, 1);
     GemVal _t15830;
@@ -67324,26 +67330,26 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15830 = gem_fn___mod_fold_is_string_lit(NULL, _t15829, 1);
     }
                                             if (gem_truthy(_t15830)) {
-#line 100 "compiler/fold.gem"
-                                                gem_set_line(100);
+#line 101 "compiler/fold.gem"
+                                                gem_set_line(101);
     GemVal _t15835 = gem_g___mod_fold_make_bool;
     GemVal _t15831 = gem_v_l;
-    static GemICacheSlot _ic_2496 = {0};
-    GemVal _t15833 = gem_table_get_cached(_t15831, "value", &_ic_2496);
+    static GemICacheSlot _ic_2502 = {0};
+    GemVal _t15833 = gem_table_get_cached(_t15831, "value", &_ic_2502);
     GemVal _t15832 = gem_v_r;
-    static GemICacheSlot _ic_2497 = {0};
-    GemVal _t15834[] = {gem_le(_t15833, gem_table_get_cached(_t15832, "value", &_ic_2497))};
-    gem_check_callable(_t15835, "compiler/fold.gem", 100);
+    static GemICacheSlot _ic_2503 = {0};
+    GemVal _t15834[] = {gem_le(_t15833, gem_table_get_cached(_t15832, "value", &_ic_2503))};
+    gem_check_callable(_t15835, "compiler/fold.gem", 101);
                                                 GemVal _t15836 = _t15835.fn(_t15835.env, _t15834, 1);
                                                 gem_pop_frame();
                                                 return _t15836;
                                             }
                                         } else {
-#line 101 "compiler/fold.gem"
-                                            gem_set_line(101);
-                                            if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT(">=", 2)))) {
 #line 102 "compiler/fold.gem"
-                                                gem_set_line(102);
+                                            gem_set_line(102);
+                                            if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT(">=", 2)))) {
+#line 103 "compiler/fold.gem"
+                                                gem_set_line(103);
     GemVal _t15837[] = {gem_v_l};
     GemVal _t15838 = gem_fn___mod_fold_is_int_lit(NULL, _t15837, 1);
     GemVal _t15840;
@@ -67354,46 +67360,48 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15840 = gem_fn___mod_fold_is_int_lit(NULL, _t15839, 1);
     }
                                                 if (gem_truthy(_t15840)) {
-#line 102 "compiler/fold.gem"
-                                                    gem_set_line(102);
+#line 103 "compiler/fold.gem"
+                                                    gem_set_line(103);
     GemVal _t15845 = gem_g___mod_fold_make_bool;
     GemVal _t15841 = gem_v_l;
-    static GemICacheSlot _ic_2498 = {0};
-    GemVal _t15843 = gem_table_get_cached(_t15841, "value", &_ic_2498);
+    static GemICacheSlot _ic_2504 = {0};
+    GemVal _t15843 = gem_table_get_cached(_t15841, "value", &_ic_2504);
     GemVal _t15842 = gem_v_r;
-    static GemICacheSlot _ic_2499 = {0};
-    GemVal _t15844[] = {gem_ge(_t15843, gem_table_get_cached(_t15842, "value", &_ic_2499))};
-    gem_check_callable(_t15845, "compiler/fold.gem", 102);
+    static GemICacheSlot _ic_2505 = {0};
+    GemVal _t15844[] = {gem_ge(_t15843, gem_table_get_cached(_t15842, "value", &_ic_2505))};
+    gem_check_callable(_t15845, "compiler/fold.gem", 103);
                                                     GemVal _t15846 = _t15845.fn(_t15845.env, _t15844, 1);
                                                     gem_pop_frame();
                                                     return _t15846;
                                                 }
-#line 103 "compiler/fold.gem"
-                                                gem_set_line(103);
+#line 104 "compiler/fold.gem"
+                                                gem_set_line(104);
     GemVal _t15847[] = {gem_v_l};
-    GemVal _t15848 = gem_fn___mod_fold_is_num_lit(NULL, _t15847, 1);
+    GemVal _t15848 = gem_fn___mod_fold_is_float_lit(NULL, _t15847, 1);
     GemVal _t15850;
     if (!gem_truthy(_t15848)) {
         _t15850 = _t15848;
     } else {
     GemVal _t15849[] = {gem_v_r};
-        _t15850 = gem_fn___mod_fold_is_num_lit(NULL, _t15849, 1);
+        _t15850 = gem_fn___mod_fold_is_float_lit(NULL, _t15849, 1);
     }
                                                 if (gem_truthy(_t15850)) {
-#line 103 "compiler/fold.gem"
-                                                    gem_set_line(103);
+#line 104 "compiler/fold.gem"
+                                                    gem_set_line(104);
     GemVal _t15855 = gem_g___mod_fold_make_bool;
-    GemVal _t15851[] = {gem_v_l};
-    GemVal _t15853 = gem_fn___mod_fold_num_val(NULL, _t15851, 1);
-    GemVal _t15852[] = {gem_v_r};
-    GemVal _t15854[] = {gem_ge(_t15853, gem_fn___mod_fold_num_val(NULL, _t15852, 1))};
-    gem_check_callable(_t15855, "compiler/fold.gem", 103);
+    GemVal _t15851 = gem_v_l;
+    static GemICacheSlot _ic_2506 = {0};
+    GemVal _t15853 = gem_table_get_cached(_t15851, "value", &_ic_2506);
+    GemVal _t15852 = gem_v_r;
+    static GemICacheSlot _ic_2507 = {0};
+    GemVal _t15854[] = {gem_ge(_t15853, gem_table_get_cached(_t15852, "value", &_ic_2507))};
+    gem_check_callable(_t15855, "compiler/fold.gem", 104);
                                                     GemVal _t15856 = _t15855.fn(_t15855.env, _t15854, 1);
                                                     gem_pop_frame();
                                                     return _t15856;
                                                 }
-#line 104 "compiler/fold.gem"
-                                                gem_set_line(104);
+#line 105 "compiler/fold.gem"
+                                                gem_set_line(105);
     GemVal _t15857[] = {gem_v_l};
     GemVal _t15858 = gem_fn___mod_fold_is_string_lit(NULL, _t15857, 1);
     GemVal _t15860;
@@ -67404,16 +67412,16 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
         _t15860 = gem_fn___mod_fold_is_string_lit(NULL, _t15859, 1);
     }
                                                 if (gem_truthy(_t15860)) {
-#line 104 "compiler/fold.gem"
-                                                    gem_set_line(104);
+#line 105 "compiler/fold.gem"
+                                                    gem_set_line(105);
     GemVal _t15865 = gem_g___mod_fold_make_bool;
     GemVal _t15861 = gem_v_l;
-    static GemICacheSlot _ic_2500 = {0};
-    GemVal _t15863 = gem_table_get_cached(_t15861, "value", &_ic_2500);
+    static GemICacheSlot _ic_2508 = {0};
+    GemVal _t15863 = gem_table_get_cached(_t15861, "value", &_ic_2508);
     GemVal _t15862 = gem_v_r;
-    static GemICacheSlot _ic_2501 = {0};
-    GemVal _t15864[] = {gem_ge(_t15863, gem_table_get_cached(_t15862, "value", &_ic_2501))};
-    gem_check_callable(_t15865, "compiler/fold.gem", 104);
+    static GemICacheSlot _ic_2509 = {0};
+    GemVal _t15864[] = {gem_ge(_t15863, gem_table_get_cached(_t15862, "value", &_ic_2509))};
+    gem_check_callable(_t15865, "compiler/fold.gem", 105);
                                                     GemVal _t15866 = _t15865.fn(_t15865.env, _t15864, 1);
                                                     gem_pop_frame();
                                                     return _t15866;
@@ -67429,147 +67437,147 @@ static GemVal gem_fn___mod_fold_try_fold_binop(void *_env, GemVal *args, int arg
             }
         }
     }
-#line 107 "compiler/fold.gem"
-    gem_set_line(107);
+#line 108 "compiler/fold.gem"
+    gem_set_line(108);
     GemVal _t15867 = gem_v_node;
     gem_pop_frame();
     return _t15867;
 }
 
 static GemVal gem_fn___mod_fold_try_fold_unop(void *_env, GemVal *args, int argc) {
-#line 110 "compiler/fold.gem"
-    gem_push_frame("fold.try_fold_unop", "compiler/fold.gem", 110);
-    GemVal gem_v_node = (argc > 0) ? args[0] : GEM_NIL;
 #line 111 "compiler/fold.gem"
-    gem_set_line(111);
-    GemVal _t15868 = gem_v_node;
-    static GemICacheSlot _ic_2502 = {0};
-    GemVal gem_v_e = gem_table_get_cached(_t15868, "expr", &_ic_2502);
+    gem_push_frame("fold.try_fold_unop", "compiler/fold.gem", 111);
+    GemVal gem_v_node = (argc > 0) ? args[0] : GEM_NIL;
 #line 112 "compiler/fold.gem"
     gem_set_line(112);
-    GemVal _t15869 = gem_v_node;
-    static GemICacheSlot _ic_2503 = {0};
-    GemVal gem_v_op = gem_table_get_cached(_t15869, "op", &_ic_2503);
+    GemVal _t15868 = gem_v_node;
+    static GemICacheSlot _ic_2510 = {0};
+    GemVal gem_v_e = gem_table_get_cached(_t15868, "expr", &_ic_2510);
 #line 113 "compiler/fold.gem"
     gem_set_line(113);
-    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("-", 1)))) {
+    GemVal _t15869 = gem_v_node;
+    static GemICacheSlot _ic_2511 = {0};
+    GemVal gem_v_op = gem_table_get_cached(_t15869, "op", &_ic_2511);
 #line 114 "compiler/fold.gem"
-        gem_set_line(114);
+    gem_set_line(114);
+    if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("-", 1)))) {
+#line 115 "compiler/fold.gem"
+        gem_set_line(115);
     GemVal _t15870[] = {gem_v_e};
         if (gem_truthy(gem_fn___mod_fold_is_int_lit(NULL, _t15870, 1))) {
-#line 114 "compiler/fold.gem"
-            gem_set_line(114);
+#line 115 "compiler/fold.gem"
+            gem_set_line(115);
     GemVal _t15873 = gem_g___mod_fold_make_int;
     GemVal _t15871 = gem_v_e;
-    static GemICacheSlot _ic_2504 = {0};
-    GemVal _t15872[] = {gem_sub(gem_int(0), gem_table_get_cached(_t15871, "value", &_ic_2504))};
-    gem_check_callable(_t15873, "compiler/fold.gem", 114);
+    static GemICacheSlot _ic_2512 = {0};
+    GemVal _t15872[] = {gem_sub(gem_int(0), gem_table_get_cached(_t15871, "value", &_ic_2512))};
+    gem_check_callable(_t15873, "compiler/fold.gem", 115);
             GemVal _t15874 = _t15873.fn(_t15873.env, _t15872, 1);
             gem_pop_frame();
             return _t15874;
         }
-#line 115 "compiler/fold.gem"
-        gem_set_line(115);
+#line 116 "compiler/fold.gem"
+        gem_set_line(116);
     GemVal _t15875[] = {gem_v_e};
         if (gem_truthy(gem_fn___mod_fold_is_float_lit(NULL, _t15875, 1))) {
-#line 115 "compiler/fold.gem"
-            gem_set_line(115);
+#line 116 "compiler/fold.gem"
+            gem_set_line(116);
     GemVal _t15878 = gem_g___mod_fold_make_float;
     GemVal _t15876 = gem_v_e;
-    static GemICacheSlot _ic_2505 = {0};
-    GemVal _t15877[] = {gem_mul(gem_table_get_cached(_t15876, "value", &_ic_2505), gem_float(-1.0))};
-    gem_check_callable(_t15878, "compiler/fold.gem", 115);
+    static GemICacheSlot _ic_2513 = {0};
+    GemVal _t15877[] = {gem_mul(gem_table_get_cached(_t15876, "value", &_ic_2513), gem_float(-1.0))};
+    gem_check_callable(_t15878, "compiler/fold.gem", 116);
             GemVal _t15879 = _t15878.fn(_t15878.env, _t15877, 1);
             gem_pop_frame();
             return _t15879;
         }
     } else {
-#line 116 "compiler/fold.gem"
-        gem_set_line(116);
-        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("not", 3)))) {
 #line 117 "compiler/fold.gem"
-            gem_set_line(117);
+        gem_set_line(117);
+        if (gem_truthy(gem_eq(gem_v_op, GEM_STR_LIT("not", 3)))) {
+#line 118 "compiler/fold.gem"
+            gem_set_line(118);
     GemVal _t15880[] = {gem_v_e};
             if (gem_truthy(gem_fn___mod_fold_is_lit(NULL, _t15880, 1))) {
-#line 117 "compiler/fold.gem"
-                gem_set_line(117);
+#line 118 "compiler/fold.gem"
+                gem_set_line(118);
     GemVal _t15883 = gem_g___mod_fold_make_bool;
     GemVal _t15881[] = {gem_v_e};
     GemVal _t15882[] = {gem_not(gem_fn___mod_fold_lit_truthy(NULL, _t15881, 1))};
-    gem_check_callable(_t15883, "compiler/fold.gem", 117);
+    gem_check_callable(_t15883, "compiler/fold.gem", 118);
                 GemVal _t15884 = _t15883.fn(_t15883.env, _t15882, 1);
                 gem_pop_frame();
                 return _t15884;
             }
         }
     }
-#line 119 "compiler/fold.gem"
-    gem_set_line(119);
+#line 120 "compiler/fold.gem"
+    gem_set_line(120);
     GemVal _t15885 = gem_v_node;
     gem_pop_frame();
     return _t15885;
 }
 
 static GemVal gem_fn___mod_fold_fold(void *_env, GemVal *args, int argc) {
-#line 122 "compiler/fold.gem"
-    gem_push_frame("fold.fold", "compiler/fold.gem", 122);
+#line 123 "compiler/fold.gem"
+    gem_push_frame("fold.fold", "compiler/fold.gem", 123);
     GemVal gem_v_node = (argc > 0) ? args[0] : GEM_NIL;
     GemArenaPoint _ret_pt;
     gem_arena_point(&_ret_pt);
-#line 123 "compiler/fold.gem"
-    gem_set_line(123);
+#line 124 "compiler/fold.gem"
+    gem_set_line(124);
     GemVal _t15886 = gem_neq(gem_type_1(gem_v_node), GEM_STR_LIT("table", 5));
     GemVal _t15888;
     if (gem_truthy(_t15886)) {
         _t15888 = _t15886;
     } else {
     GemVal _t15887 = gem_v_node;
-    static GemICacheSlot _ic_2506 = {0};
-        _t15888 = gem_eq(gem_table_get_cached(_t15887, "tag", &_ic_2506), GEM_NIL);
+    static GemICacheSlot _ic_2514 = {0};
+        _t15888 = gem_eq(gem_table_get_cached(_t15887, "tag", &_ic_2514), GEM_NIL);
     }
     if (gem_truthy(_t15888)) {
-#line 123 "compiler/fold.gem"
-        gem_set_line(123);
+#line 124 "compiler/fold.gem"
+        gem_set_line(124);
         GemVal _t15889 = gem_v_node;
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t15889, 1);
         gem_pop_frame();
         return _t15889;
     }
-#line 124 "compiler/fold.gem"
-    gem_set_line(124);
+#line 125 "compiler/fold.gem"
+    gem_set_line(125);
     GemVal _t15892 = gem_g___mod_fold_map_children;
     GemVal _t15890 = gem_v_node;
     GemVal _t15891[] = {_t15890, gem_make_fn(gem_fn___mod_fold_fold, NULL)};
-    gem_check_callable(_t15892, "compiler/fold.gem", 124);
+    gem_check_callable(_t15892, "compiler/fold.gem", 125);
     (void)(_t15892.fn(_t15892.env, _t15891, 2));
-#line 125 "compiler/fold.gem"
-    gem_set_line(125);
+#line 126 "compiler/fold.gem"
+    gem_set_line(126);
     GemVal _t15893 = gem_v_node;
-    static GemICacheSlot _ic_2507 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t15893, "tag", &_ic_2507), GEM_STR_LIT("binop", 5)))) {
-#line 125 "compiler/fold.gem"
-        gem_set_line(125);
+    static GemICacheSlot _ic_2515 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t15893, "tag", &_ic_2515), GEM_STR_LIT("binop", 5)))) {
+#line 126 "compiler/fold.gem"
+        gem_set_line(126);
     GemVal _t15894[] = {gem_v_node};
         GemVal _t15895 = gem_fn___mod_fold_try_fold_binop(NULL, _t15894, 1);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t15895, 1);
         gem_pop_frame();
         return _t15895;
     }
-#line 126 "compiler/fold.gem"
-    gem_set_line(126);
+#line 127 "compiler/fold.gem"
+    gem_set_line(127);
     GemVal _t15896 = gem_v_node;
-    static GemICacheSlot _ic_2508 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t15896, "tag", &_ic_2508), GEM_STR_LIT("unop", 4)))) {
-#line 126 "compiler/fold.gem"
-        gem_set_line(126);
+    static GemICacheSlot _ic_2516 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t15896, "tag", &_ic_2516), GEM_STR_LIT("unop", 4)))) {
+#line 127 "compiler/fold.gem"
+        gem_set_line(127);
     GemVal _t15897[] = {gem_v_node};
         GemVal _t15898 = gem_fn___mod_fold_try_fold_unop(NULL, _t15897, 1);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t15898, 1);
         gem_pop_frame();
         return _t15898;
     }
-#line 127 "compiler/fold.gem"
-    gem_set_line(127);
+#line 128 "compiler/fold.gem"
+    gem_set_line(128);
     GemVal _t15899 = gem_v_node;
     if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t15899, 1);
     gem_pop_frame();
@@ -67577,15 +67585,15 @@ static GemVal gem_fn___mod_fold_fold(void *_env, GemVal *args, int argc) {
 }
 
 static GemVal gem_fn___mod_fold_fold_constants(void *_env, GemVal *args, int argc) {
-#line 130 "compiler/fold.gem"
-    gem_push_frame("fold.fold_constants", "compiler/fold.gem", 130);
-    GemVal gem_v_ast = (argc > 0) ? args[0] : GEM_NIL;
 #line 131 "compiler/fold.gem"
-    gem_set_line(131);
-    GemVal _t15900[] = {gem_v_ast};
-    (void)(gem_fn___mod_fold_fold(NULL, _t15900, 1));
+    gem_push_frame("fold.fold_constants", "compiler/fold.gem", 131);
+    GemVal gem_v_ast = (argc > 0) ? args[0] : GEM_NIL;
 #line 132 "compiler/fold.gem"
     gem_set_line(132);
+    GemVal _t15900[] = {gem_v_ast};
+    (void)(gem_fn___mod_fold_fold(NULL, _t15900, 1));
+#line 133 "compiler/fold.gem"
+    gem_set_line(133);
     GemVal _t15901 = gem_v_ast;
     gem_pop_frame();
     return _t15901;
@@ -67674,8 +67682,8 @@ static GemVal gem_fn___mod_loader_resolve_load_path(void *_env, GemVal *args, in
 #line 21 "compiler/loader.gem"
     gem_set_line(21);
     GemVal _t15923 = gem_g___mod_loader_string;
-    static GemICacheSlot _ic_2509 = {0};
-    GemVal _t15925 = gem_table_get_cached(_t15923, "ends_with", &_ic_2509);
+    static GemICacheSlot _ic_2517 = {0};
+    GemVal _t15925 = gem_table_get_cached(_t15923, "ends_with", &_ic_2517);
     GemVal _t15924[] = {gem_v_path, GEM_STR_LIT(".gem", 4)};
     gem_check_callable_field(_t15925, "ends_with", "compiler/loader.gem", 21);
     if (gem_truthy(gem_not(_t15925.fn(_t15925.env, _t15924, 2)))) {
@@ -67686,8 +67694,8 @@ static GemVal gem_fn___mod_loader_resolve_load_path(void *_env, GemVal *args, in
 #line 25 "compiler/loader.gem"
     gem_set_line(25);
     GemVal _t15926 = gem_g___mod_loader_string;
-    static GemICacheSlot _ic_2510 = {0};
-    GemVal _t15928 = gem_table_get_cached(_t15926, "starts_with", &_ic_2510);
+    static GemICacheSlot _ic_2518 = {0};
+    GemVal _t15928 = gem_table_get_cached(_t15926, "starts_with", &_ic_2518);
     GemVal _t15927[] = {gem_v_raw_path, GEM_STR_LIT("std/", 4)};
     gem_check_callable_field(_t15928, "starts_with", "compiler/loader.gem", 25);
     if (gem_truthy(_t15928.fn(_t15928.env, _t15927, 2))) {
@@ -67711,8 +67719,8 @@ static GemVal gem_fn___mod_loader_resolve_load_path(void *_env, GemVal *args, in
 #line 32 "compiler/loader.gem"
     gem_set_line(32);
     GemVal _t15934 = gem_g___mod_loader_string;
-    static GemICacheSlot _ic_2511 = {0};
-    GemVal _t15936 = gem_table_get_cached(_t15934, "starts_with", &_ic_2511);
+    static GemICacheSlot _ic_2519 = {0};
+    GemVal _t15936 = gem_table_get_cached(_t15934, "starts_with", &_ic_2519);
     GemVal _t15935[] = {gem_v_raw_path, GEM_STR_LIT("./", 2)};
     gem_check_callable_field(_t15936, "starts_with", "compiler/loader.gem", 32);
     GemVal _t15937 = _t15936.fn(_t15936.env, _t15935, 2);
@@ -67721,8 +67729,8 @@ static GemVal gem_fn___mod_loader_resolve_load_path(void *_env, GemVal *args, in
         _t15941 = _t15937;
     } else {
     GemVal _t15938 = gem_g___mod_loader_string;
-    static GemICacheSlot _ic_2512 = {0};
-    GemVal _t15940 = gem_table_get_cached(_t15938, "starts_with", &_ic_2512);
+    static GemICacheSlot _ic_2520 = {0};
+    GemVal _t15940 = gem_table_get_cached(_t15938, "starts_with", &_ic_2520);
     GemVal _t15939[] = {gem_v_raw_path, GEM_STR_LIT("../", 3)};
     gem_check_callable_field(_t15940, "starts_with", "compiler/loader.gem", 32);
         _t15941 = _t15940.fn(_t15940.env, _t15939, 2);
@@ -67805,8 +67813,8 @@ static GemVal gem_fn___mod_loader_load_target_problem(void *_env, GemVal *args, 
 #line 53 "compiler/loader.gem"
     gem_set_line(53);
     GemVal _t15963 = gem_g___mod_loader_string;
-    static GemICacheSlot _ic_2513 = {0};
-    GemVal _t15965 = gem_table_get_cached(_t15963, "ends_with", &_ic_2513);
+    static GemICacheSlot _ic_2521 = {0};
+    GemVal _t15965 = gem_table_get_cached(_t15963, "ends_with", &_ic_2521);
     GemVal _t15964[] = {gem_v_full_path, GEM_STR_LIT(".gem", 4)};
     gem_check_callable_field(_t15965, "ends_with", "compiler/loader.gem", 53);
     if (gem_truthy(_t15965.fn(_t15965.env, _t15964, 2))) {
@@ -68168,16 +68176,16 @@ static GemVal __anon_206(void *_env, GemVal *args, int argc) {
         _t16038 = _t16036;
     } else {
     GemVal _t16037 = gem_v_v;
-    static GemICacheSlot _ic_2514 = {0};
-        _t16038 = gem_eq(gem_table_get_cached(_t16037, "tag", &_ic_2514), GEM_STR_LIT("fn_def", 6));
+    static GemICacheSlot _ic_2522 = {0};
+        _t16038 = gem_eq(gem_table_get_cached(_t16037, "tag", &_ic_2522), GEM_STR_LIT("fn_def", 6));
     }
     GemVal _t16040;
     if (gem_truthy(_t16038)) {
         _t16040 = _t16038;
     } else {
     GemVal _t16039 = gem_v_v;
-    static GemICacheSlot _ic_2515 = {0};
-        _t16040 = gem_eq(gem_table_get_cached(_t16039, "tag", &_ic_2515), GEM_STR_LIT("anon_fn", 7));
+    static GemICacheSlot _ic_2523 = {0};
+        _t16040 = gem_eq(gem_table_get_cached(_t16039, "tag", &_ic_2523), GEM_STR_LIT("anon_fn", 7));
     }
     GemVal gem_v_child_in_fn = _t16040;
 #line 9 "compiler/warnings.gem"
@@ -68242,15 +68250,15 @@ static GemVal __anon_207(void *_env, GemVal *args, int argc) {
 #line 19 "compiler/warnings.gem"
     gem_leaf_line = 19;
     GemVal _t16056 = gem_v_n;
-    static GemICacheSlot _ic_2516 = {0};
-    GemVal _t16057 = gem_eq(gem_table_get_cached(_t16056, "tag", &_ic_2516), GEM_STR_LIT("var", 3));
+    static GemICacheSlot _ic_2524 = {0};
+    GemVal _t16057 = gem_eq(gem_table_get_cached(_t16056, "tag", &_ic_2524), GEM_STR_LIT("var", 3));
     GemVal _t16060;
     if (!gem_truthy(_t16057)) {
         _t16060 = _t16057;
     } else {
     GemVal _t16058 = gem_v_n;
-    static GemICacheSlot _ic_2517 = {0};
-    GemVal _t16059 = gem_table_get_cached(_t16058, "name", &_ic_2517);
+    static GemICacheSlot _ic_2525 = {0};
+    GemVal _t16059 = gem_table_get_cached(_t16058, "name", &_ic_2525);
         _t16060 = gem_eq(_t16059, (*gem_v_name));
     }
     if (gem_truthy(_t16060)) {
@@ -68321,32 +68329,32 @@ static GemVal __anon_208(void *_env, GemVal *args, int argc) {
         _t16071 = _t16069;
     } else {
     GemVal _t16070 = gem_v_n;
-    static GemICacheSlot _ic_2518 = {0};
-        _t16071 = gem_eq(gem_table_get_cached(_t16070, "tag", &_ic_2518), GEM_STR_LIT("var", 3));
+    static GemICacheSlot _ic_2526 = {0};
+        _t16071 = gem_eq(gem_table_get_cached(_t16070, "tag", &_ic_2526), GEM_STR_LIT("var", 3));
     }
     GemVal _t16074;
     if (!gem_truthy(_t16071)) {
         _t16074 = _t16071;
     } else {
     GemVal _t16072 = gem_v_n;
-    static GemICacheSlot _ic_2519 = {0};
-    GemVal _t16073 = gem_table_get_cached(_t16072, "name", &_ic_2519);
+    static GemICacheSlot _ic_2527 = {0};
+    GemVal _t16073 = gem_table_get_cached(_t16072, "name", &_ic_2527);
         _t16074 = gem_eq(_t16073, (*gem_v_name));
     }
     if (gem_truthy(_t16074)) {
 #line 31 "compiler/warnings.gem"
         gem_leaf_line = 31;
     GemVal _t16075 = gem_v_n;
-    static GemICacheSlot _ic_2520 = {0};
-        (*gem_v_line) = gem_table_get_cached(_t16075, "line", &_ic_2520);
+    static GemICacheSlot _ic_2528 = {0};
+        (*gem_v_line) = gem_table_get_cached(_t16075, "line", &_ic_2528);
 #line 32 "compiler/warnings.gem"
         gem_leaf_line = 32;
         if (gem_truthy(gem_eq((*gem_v_line), GEM_NIL))) {
 #line 33 "compiler/warnings.gem"
             gem_leaf_line = 33;
     GemVal _t16076 = (*gem_v_st);
-    static GemICacheSlot _ic_2521 = {0};
-            GemVal _t16077 = gem_table_get_cached(_t16076, "line", &_ic_2521);
+    static GemICacheSlot _ic_2529 = {0};
+            GemVal _t16077 = gem_table_get_cached(_t16076, "line", &_ic_2529);
             (*gem_v_line) = _t16077;
             gem_leaf_site = NULL;
             return GEM_NIL;
@@ -68446,14 +68454,14 @@ static GemVal __anon_209(void *_env, GemVal *args, int argc) {
 #line 52 "compiler/warnings.gem"
     gem_leaf_line = 52;
     GemVal _t16089 = gem_v_n;
-    static GemICacheSlot _ic_2524 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t16089, "tag", &_ic_2524), GEM_STR_LIT("pat_name", 8)))) {
+    static GemICacheSlot _ic_2532 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t16089, "tag", &_ic_2532), GEM_STR_LIT("pat_name", 8)))) {
 #line 53 "compiler/warnings.gem"
         gem_leaf_line = 53;
     GemVal _t16091 = (*gem_v_declared);
     GemVal _t16090 = gem_v_n;
-    static GemICacheSlot _ic_2525 = {0};
-        gem_table_set(_t16091, gem_table_get_cached(_t16090, "name", &_ic_2525), gem_bool(1));
+    static GemICacheSlot _ic_2533 = {0};
+        gem_table_set(_t16091, gem_table_get_cached(_t16090, "name", &_ic_2533), gem_bool(1));
         gem_leaf_site = NULL;
         return GEM_NIL;
     } else {
@@ -68482,14 +68490,14 @@ static GemVal gem_fn___mod_warnings_add_pattern_names(void *_env, GemVal *args, 
 #line 48 "compiler/warnings.gem"
     gem_set_line(48);
     GemVal _t16085 = gem_v_pat;
-    static GemICacheSlot _ic_2522 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t16085, "tag", &_ic_2522), GEM_STR_LIT("pat_name", 8)))) {
+    static GemICacheSlot _ic_2530 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t16085, "tag", &_ic_2530), GEM_STR_LIT("pat_name", 8)))) {
 #line 49 "compiler/warnings.gem"
         gem_set_line(49);
     GemVal _t16087 = gem_v_declared;
     GemVal _t16086 = gem_v_pat;
-    static GemICacheSlot _ic_2523 = {0};
-        gem_table_set(_t16087, gem_table_get_cached(_t16086, "name", &_ic_2523), gem_bool(1));
+    static GemICacheSlot _ic_2531 = {0};
+        gem_table_set(_t16087, gem_table_get_cached(_t16086, "name", &_ic_2531), gem_bool(1));
     }
 #line 51 "compiler/warnings.gem"
     gem_set_line(51);
@@ -68524,18 +68532,18 @@ static GemVal __anon_211(void *_env, GemVal *args, int argc) {
 #line 74 "compiler/warnings.gem"
     gem_leaf_line = 74;
     GemVal _t16123 = gem_v_n;
-    static GemICacheSlot _ic_2534 = {0};
-    GemVal _t16124 = gem_eq(gem_table_get_cached(_t16123, "tag", &_ic_2534), GEM_STR_LIT("assign", 6));
+    static GemICacheSlot _ic_2542 = {0};
+    GemVal _t16124 = gem_eq(gem_table_get_cached(_t16123, "tag", &_ic_2542), GEM_STR_LIT("assign", 6));
     GemVal _t16128;
     if (!gem_truthy(_t16124)) {
         _t16128 = _t16124;
     } else {
     GemVal _t16125 = gem_v_n;
-    static GemICacheSlot _ic_2535 = {0};
-    GemVal _t16127 = gem_table_get_cached(_t16125, "name", &_ic_2535);
+    static GemICacheSlot _ic_2543 = {0};
+    GemVal _t16127 = gem_table_get_cached(_t16125, "name", &_ic_2543);
     GemVal _t16126 = (*gem_v_st);
-    static GemICacheSlot _ic_2536 = {0};
-        _t16128 = gem_eq(_t16127, gem_table_get_cached(_t16126, "name", &_ic_2536));
+    static GemICacheSlot _ic_2544 = {0};
+        _t16128 = gem_eq(_t16127, gem_table_get_cached(_t16126, "name", &_ic_2544));
     }
     if (gem_truthy(_t16128)) {
 #line 75 "compiler/warnings.gem"
@@ -68644,8 +68652,8 @@ static GemVal __anon_210(void *_env, GemVal *args, int argc) {
         _t16105 = _t16103;
     } else {
     GemVal _t16104 = gem_v_st;
-    static GemICacheSlot _ic_2526 = {0};
-        _t16105 = gem_eq(gem_table_get_cached(_t16104, "tag", &_ic_2526), GEM_NIL);
+    static GemICacheSlot _ic_2534 = {0};
+        _t16105 = gem_eq(gem_table_get_cached(_t16104, "tag", &_ic_2534), GEM_NIL);
     }
             if (gem_truthy(_t16105)) {
                 continue;
@@ -68653,35 +68661,35 @@ static GemVal __anon_210(void *_env, GemVal *args, int argc) {
 #line 71 "compiler/warnings.gem"
             gem_set_line(71);
     GemVal _t16106 = gem_v_st;
-    static GemICacheSlot _ic_2527 = {0};
-    GemVal _t16107 = gem_eq(gem_table_get_cached(_t16106, "tag", &_ic_2527), GEM_STR_LIT("let", 3));
+    static GemICacheSlot _ic_2535 = {0};
+    GemVal _t16107 = gem_eq(gem_table_get_cached(_t16106, "tag", &_ic_2535), GEM_STR_LIT("let", 3));
     GemVal _t16110;
     if (!gem_truthy(_t16107)) {
         _t16110 = _t16107;
     } else {
     GemVal _t16109 = gem_v_d;
     GemVal _t16108 = gem_v_st;
-    static GemICacheSlot _ic_2528 = {0};
-        _t16110 = gem_eq(gem_table_get(_t16109, gem_table_get_cached(_t16108, "name", &_ic_2528)), GEM_NIL);
+    static GemICacheSlot _ic_2536 = {0};
+        _t16110 = gem_eq(gem_table_get(_t16109, gem_table_get_cached(_t16108, "name", &_ic_2536)), GEM_NIL);
     }
     GemVal _t16112;
     if (!gem_truthy(_t16110)) {
         _t16112 = _t16110;
     } else {
     GemVal _t16111 = gem_v_st;
-    static GemICacheSlot _ic_2529 = {0};
-        _t16112 = gem_neq(gem_table_get_cached(_t16111, "value", &_ic_2529), GEM_NIL);
+    static GemICacheSlot _ic_2537 = {0};
+        _t16112 = gem_neq(gem_table_get_cached(_t16111, "value", &_ic_2537), GEM_NIL);
     }
     GemVal _t16117;
     if (!gem_truthy(_t16112)) {
         _t16117 = _t16112;
     } else {
     GemVal _t16113 = gem_v_st;
-    static GemICacheSlot _ic_2530 = {0};
-    GemVal _t16115 = gem_table_get_cached(_t16113, "value", &_ic_2530);
+    static GemICacheSlot _ic_2538 = {0};
+    GemVal _t16115 = gem_table_get_cached(_t16113, "value", &_ic_2538);
     GemVal _t16114 = gem_v_st;
-    static GemICacheSlot _ic_2531 = {0};
-    GemVal _t16116[] = {_t16115, gem_table_get_cached(_t16114, "name", &_ic_2531)};
+    static GemICacheSlot _ic_2539 = {0};
+    GemVal _t16116[] = {_t16115, gem_table_get_cached(_t16114, "name", &_ic_2539)};
         _t16117 = gem_fn___mod_warnings_reads_name(NULL, _t16116, 2);
     }
     GemVal _t16120;
@@ -68690,8 +68698,8 @@ static GemVal __anon_210(void *_env, GemVal *args, int argc) {
     } else {
     GemVal _t16119 = (*gem_v_changed_by_fns);
     GemVal _t16118 = gem_v_st;
-    static GemICacheSlot _ic_2532 = {0};
-        _t16120 = gem_eq(gem_table_get(_t16119, gem_table_get_cached(_t16118, "name", &_ic_2532)), GEM_NIL);
+    static GemICacheSlot _ic_2540 = {0};
+        _t16120 = gem_eq(gem_table_get(_t16119, gem_table_get_cached(_t16118, "name", &_ic_2540)), GEM_NIL);
     }
             if (gem_truthy(_t16120)) {
 #line 72 "compiler/warnings.gem"
@@ -68703,8 +68711,8 @@ static GemVal __anon_210(void *_env, GemVal *args, int argc) {
     GemVal _t16121 = gem_table_new_braces();
     gem_table_set(_t16121, GEM_STR_LIT("tag", 3), GEM_STR_LIT("wrap", 4));
     GemVal _t16122 = gem_v_loop;
-    static GemICacheSlot _ic_2533 = {0};
-    gem_table_set(_t16121, GEM_STR_LIT("n", 1), gem_table_get_cached(_t16122, "body", &_ic_2533));
+    static GemICacheSlot _ic_2541 = {0};
+    gem_table_set(_t16121, GEM_STR_LIT("n", 1), gem_table_get_cached(_t16122, "body", &_ic_2541));
     struct _closure___anon_211 *_t16130 = gem_alloc(sizeof(struct _closure___anon_211));
     _t16130->_num_captures = 2;
     _t16130->gem_v_assigned = gem_v_assigned;
@@ -68716,18 +68724,18 @@ static GemVal __anon_210(void *_env, GemVal *args, int argc) {
 #line 78 "compiler/warnings.gem"
                 gem_set_line(78);
     GemVal _t16133 = gem_v_loop;
-    static GemICacheSlot _ic_2537 = {0};
-    GemVal _t16134 = gem_eq(gem_table_get_cached(_t16133, "tag", &_ic_2537), GEM_STR_LIT("while", 5));
+    static GemICacheSlot _ic_2545 = {0};
+    GemVal _t16134 = gem_eq(gem_table_get_cached(_t16133, "tag", &_ic_2545), GEM_STR_LIT("while", 5));
     GemVal _t16139;
     if (!gem_truthy(_t16134)) {
         _t16139 = _t16134;
     } else {
     GemVal _t16135 = gem_v_loop;
-    static GemICacheSlot _ic_2538 = {0};
-    GemVal _t16137 = gem_table_get_cached(_t16135, "cond", &_ic_2538);
+    static GemICacheSlot _ic_2546 = {0};
+    GemVal _t16137 = gem_table_get_cached(_t16135, "cond", &_ic_2546);
     GemVal _t16136 = gem_v_st;
-    static GemICacheSlot _ic_2539 = {0};
-    GemVal _t16138[] = {_t16137, gem_table_get_cached(_t16136, "name", &_ic_2539)};
+    static GemICacheSlot _ic_2547 = {0};
+    GemVal _t16138[] = {_t16137, gem_table_get_cached(_t16136, "name", &_ic_2547)};
         _t16139 = gem_fn___mod_warnings_reads_name(NULL, _t16138, 2);
     }
                 GemVal gem_v_in_cond = _t16139;
@@ -68735,8 +68743,8 @@ static GemVal __anon_210(void *_env, GemVal *args, int argc) {
                 gem_set_line(79);
     GemVal _t16141 = gem_v_following;
     GemVal _t16140 = gem_v_st;
-    static GemICacheSlot _ic_2540 = {0};
-    GemVal _t16142[] = {_t16141, gem_table_get_cached(_t16140, "name", &_ic_2540)};
+    static GemICacheSlot _ic_2548 = {0};
+    GemVal _t16142[] = {_t16141, gem_table_get_cached(_t16140, "name", &_ic_2548)};
                 GemVal gem_v_use_line = gem_fn___mod_warnings_first_read_line(NULL, _t16142, 2);
 #line 80 "compiler/warnings.gem"
                 gem_set_line(80);
@@ -68760,8 +68768,8 @@ static GemVal __anon_210(void *_env, GemVal *args, int argc) {
     GemVal _t16149 = gem_v_st;
     GemVal _t16148 = gem_v_loop;
     GemVal _t16146 = gem_v_st;
-    static GemICacheSlot _ic_2541 = {0};
-    GemVal _t16147 = gem_table_get_cached(_t16146, "name", &_ic_2541);
+    static GemICacheSlot _ic_2549 = {0};
+    GemVal _t16147 = gem_table_get_cached(_t16146, "name", &_ic_2549);
     GemVal _t16150[] = {_t16149, _t16148, _t16147, gem_v_use_line};
     gem_check_callable(_t16151, "compiler/warnings.gem", 81);
                     (void)(_t16151.fn(_t16151.env, _t16150, 4));
@@ -68779,14 +68787,14 @@ static GemVal __anon_210(void *_env, GemVal *args, int argc) {
 #line 85 "compiler/warnings.gem"
             gem_set_line(85);
     GemVal _t16157 = gem_v_st;
-    static GemICacheSlot _ic_2542 = {0};
-            if (gem_truthy(gem_eq(gem_table_get_cached(_t16157, "tag", &_ic_2542), GEM_STR_LIT("let", 3)))) {
+    static GemICacheSlot _ic_2550 = {0};
+            if (gem_truthy(gem_eq(gem_table_get_cached(_t16157, "tag", &_ic_2550), GEM_STR_LIT("let", 3)))) {
 #line 86 "compiler/warnings.gem"
                 gem_set_line(86);
     GemVal _t16159 = gem_v_d;
     GemVal _t16158 = gem_v_st;
-    static GemICacheSlot _ic_2543 = {0};
-                gem_table_set(_t16159, gem_table_get_cached(_t16158, "name", &_ic_2543), gem_bool(1));
+    static GemICacheSlot _ic_2551 = {0};
+                gem_table_set(_t16159, gem_table_get_cached(_t16158, "name", &_ic_2551), gem_bool(1));
             }
         }
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
@@ -68814,8 +68822,8 @@ static GemVal __anon_212(void *_env, GemVal *args, int argc) {
 #line 91 "compiler/warnings.gem"
     gem_set_line(91);
     GemVal _t16163 = gem_v_node;
-    static GemICacheSlot _ic_2544 = {0};
-    GemVal gem_v_tag = gem_table_get_cached(_t16163, "tag", &_ic_2544);
+    static GemICacheSlot _ic_2552 = {0};
+    GemVal gem_v_tag = gem_table_get_cached(_t16163, "tag", &_ic_2552);
 #line 92 "compiler/warnings.gem"
     gem_set_line(92);
     GemVal _t16164 = gem_eq(gem_v_tag, GEM_STR_LIT("fn_def", 6));
@@ -68889,26 +68897,26 @@ static GemVal __anon_212(void *_env, GemVal *args, int argc) {
         gem_set_line(100);
     GemVal _t16175 = gem_v_d;
     GemVal _t16174 = gem_v_node;
-    static GemICacheSlot _ic_2545 = {0};
-        gem_table_set(_t16175, gem_table_get_cached(_t16174, "var_name", &_ic_2545), gem_bool(1));
+    static GemICacheSlot _ic_2553 = {0};
+        gem_table_set(_t16175, gem_table_get_cached(_t16174, "var_name", &_ic_2553), gem_bool(1));
 #line 101 "compiler/warnings.gem"
         gem_set_line(101);
     GemVal _t16176 = gem_v_node;
-    static GemICacheSlot _ic_2546 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t16176, "val_name", &_ic_2546), GEM_NIL))) {
+    static GemICacheSlot _ic_2554 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t16176, "val_name", &_ic_2554), GEM_NIL))) {
 #line 102 "compiler/warnings.gem"
             gem_set_line(102);
     GemVal _t16178 = gem_v_d;
     GemVal _t16177 = gem_v_node;
-    static GemICacheSlot _ic_2547 = {0};
-            gem_table_set(_t16178, gem_table_get_cached(_t16177, "val_name", &_ic_2547), gem_bool(1));
+    static GemICacheSlot _ic_2555 = {0};
+            gem_table_set(_t16178, gem_table_get_cached(_t16177, "val_name", &_ic_2555), gem_bool(1));
         }
 #line 104 "compiler/warnings.gem"
         gem_set_line(104);
     GemVal _t16184 = (*gem_v_check_body);
     GemVal _t16179 = gem_v_node;
-    static GemICacheSlot _ic_2548 = {0};
-    GemVal _t16182 = gem_table_get_cached(_t16179, "body", &_ic_2548);
+    static GemICacheSlot _ic_2556 = {0};
+    GemVal _t16182 = gem_table_get_cached(_t16179, "body", &_ic_2556);
     GemVal _t16181 = gem_v_d;
     GemVal _t16180 = gem_v_loop;
     GemVal _t16183[] = {_t16182, _t16181, _t16180, gem_v_following};
@@ -68969,16 +68977,16 @@ static GemVal __anon_212(void *_env, GemVal *args, int argc) {
 #line 112 "compiler/warnings.gem"
         gem_set_line(112);
     GemVal _t16191 = gem_v_node;
-    static GemICacheSlot _ic_2549 = {0};
-    GemVal _t16192 = gem_table_get_cached(_t16191, "pattern", &_ic_2549);
+    static GemICacheSlot _ic_2557 = {0};
+    GemVal _t16192 = gem_table_get_cached(_t16191, "pattern", &_ic_2557);
     GemVal _t16193[] = {_t16192, gem_v_d};
         (void)(gem_fn___mod_warnings_add_pattern_names(NULL, _t16193, 2));
 #line 113 "compiler/warnings.gem"
         gem_set_line(113);
     GemVal _t16199 = (*gem_v_check_body);
     GemVal _t16194 = gem_v_node;
-    static GemICacheSlot _ic_2550 = {0};
-    GemVal _t16197 = gem_table_get_cached(_t16194, "body", &_ic_2550);
+    static GemICacheSlot _ic_2558 = {0};
+    GemVal _t16197 = gem_table_get_cached(_t16194, "body", &_ic_2558);
     GemVal _t16196 = gem_v_d;
     GemVal _t16195 = gem_v_loop;
     GemVal _t16198[] = {_t16197, _t16196, _t16195, gem_v_following};
@@ -69030,8 +69038,8 @@ static GemVal __anon_212(void *_env, GemVal *args, int argc) {
 #line 118 "compiler/warnings.gem"
                 gem_set_line(118);
     GemVal _t16204 = gem_v_v;
-    static GemICacheSlot _ic_2551 = {0};
-    GemVal _t16205 = gem_eq(gem_table_get_cached(_t16204, "tag", &_ic_2551), GEM_NIL);
+    static GemICacheSlot _ic_2559 = {0};
+    GemVal _t16205 = gem_eq(gem_table_get_cached(_t16204, "tag", &_ic_2559), GEM_NIL);
     GemVal _t16206;
     if (!gem_truthy(_t16205)) {
         _t16206 = _t16205;
@@ -69049,8 +69057,8 @@ static GemVal __anon_212(void *_env, GemVal *args, int argc) {
         _t16209 = _t16207;
     } else {
     GemVal _t16208 = gem_table_get(gem_v_v, gem_int(0));
-    static GemICacheSlot _ic_2552 = {0};
-        _t16209 = gem_neq(gem_table_get_cached(_t16208, "tag", &_ic_2552), GEM_NIL);
+    static GemICacheSlot _ic_2560 = {0};
+        _t16209 = gem_neq(gem_table_get_cached(_t16208, "tag", &_ic_2560), GEM_NIL);
     }
                 if (gem_truthy(_t16209)) {
 #line 119 "compiler/warnings.gem"
@@ -69132,8 +69140,8 @@ static GemVal __anon_213(void *_env, GemVal *args, int argc) {
         _t16225 = _t16223;
     } else {
     GemVal _t16224 = gem_v_st;
-    static GemICacheSlot _ic_2553 = {0};
-        _t16225 = gem_eq(gem_table_get_cached(_t16224, "tag", &_ic_2553), GEM_NIL);
+    static GemICacheSlot _ic_2561 = {0};
+        _t16225 = gem_eq(gem_table_get_cached(_t16224, "tag", &_ic_2561), GEM_NIL);
     }
             if (gem_truthy(_t16225)) {
                 continue;
@@ -69209,23 +69217,23 @@ static GemVal __anon_213(void *_env, GemVal *args, int argc) {
 #line 141 "compiler/warnings.gem"
             gem_set_line(141);
     GemVal _t16235 = gem_v_st;
-    static GemICacheSlot _ic_2554 = {0};
-    GemVal _t16236 = gem_eq(gem_table_get_cached(_t16235, "tag", &_ic_2554), GEM_STR_LIT("while", 5));
+    static GemICacheSlot _ic_2562 = {0};
+    GemVal _t16236 = gem_eq(gem_table_get_cached(_t16235, "tag", &_ic_2562), GEM_STR_LIT("while", 5));
     GemVal _t16238;
     if (gem_truthy(_t16236)) {
         _t16238 = _t16236;
     } else {
     GemVal _t16237 = gem_v_st;
-    static GemICacheSlot _ic_2555 = {0};
-        _t16238 = gem_eq(gem_table_get_cached(_t16237, "tag", &_ic_2555), GEM_STR_LIT("for_in", 6));
+    static GemICacheSlot _ic_2563 = {0};
+        _t16238 = gem_eq(gem_table_get_cached(_t16237, "tag", &_ic_2563), GEM_STR_LIT("for_in", 6));
     }
     GemVal _t16240;
     if (gem_truthy(_t16238)) {
         _t16240 = _t16238;
     } else {
     GemVal _t16239 = gem_v_st;
-    static GemICacheSlot _ic_2556 = {0};
-        _t16240 = gem_eq(gem_table_get_cached(_t16239, "tag", &_ic_2556), GEM_STR_LIT("for_range", 9));
+    static GemICacheSlot _ic_2564 = {0};
+        _t16240 = gem_eq(gem_table_get_cached(_t16239, "tag", &_ic_2564), GEM_STR_LIT("for_range", 9));
     }
             if (gem_truthy(_t16240)) {
 #line 142 "compiler/warnings.gem"
@@ -69235,33 +69243,33 @@ static GemVal __anon_213(void *_env, GemVal *args, int argc) {
 #line 143 "compiler/warnings.gem"
                 gem_set_line(143);
     GemVal _t16242 = gem_v_st;
-    static GemICacheSlot _ic_2557 = {0};
-                if (gem_truthy(gem_neq(gem_table_get_cached(_t16242, "tag", &_ic_2557), GEM_STR_LIT("while", 5)))) {
+    static GemICacheSlot _ic_2565 = {0};
+                if (gem_truthy(gem_neq(gem_table_get_cached(_t16242, "tag", &_ic_2565), GEM_STR_LIT("while", 5)))) {
 #line 144 "compiler/warnings.gem"
                     gem_set_line(144);
     GemVal _t16244 = gem_v_d;
     GemVal _t16243 = gem_v_st;
-    static GemICacheSlot _ic_2558 = {0};
-                    gem_table_set(_t16244, gem_table_get_cached(_t16243, "var_name", &_ic_2558), gem_bool(1));
+    static GemICacheSlot _ic_2566 = {0};
+                    gem_table_set(_t16244, gem_table_get_cached(_t16243, "var_name", &_ic_2566), gem_bool(1));
 #line 145 "compiler/warnings.gem"
                     gem_set_line(145);
     GemVal _t16245 = gem_v_st;
-    static GemICacheSlot _ic_2559 = {0};
-                    if (gem_truthy(gem_neq(gem_table_get_cached(_t16245, "val_name", &_ic_2559), GEM_NIL))) {
+    static GemICacheSlot _ic_2567 = {0};
+                    if (gem_truthy(gem_neq(gem_table_get_cached(_t16245, "val_name", &_ic_2567), GEM_NIL))) {
 #line 146 "compiler/warnings.gem"
                         gem_set_line(146);
     GemVal _t16247 = gem_v_d;
     GemVal _t16246 = gem_v_st;
-    static GemICacheSlot _ic_2560 = {0};
-                        gem_table_set(_t16247, gem_table_get_cached(_t16246, "val_name", &_ic_2560), gem_bool(1));
+    static GemICacheSlot _ic_2568 = {0};
+                        gem_table_set(_t16247, gem_table_get_cached(_t16246, "val_name", &_ic_2568), gem_bool(1));
                     }
                 }
 #line 149 "compiler/warnings.gem"
                 gem_set_line(149);
     GemVal _t16253 = (*gem_v_check_body);
     GemVal _t16248 = gem_v_st;
-    static GemICacheSlot _ic_2561 = {0};
-    GemVal _t16251 = gem_table_get_cached(_t16248, "body", &_ic_2561);
+    static GemICacheSlot _ic_2569 = {0};
+    GemVal _t16251 = gem_table_get_cached(_t16248, "body", &_ic_2569);
     GemVal _t16250 = gem_v_d;
     GemVal _t16249 = gem_v_st;
     GemVal _t16252[] = {_t16251, _t16250, _t16249, gem_v_following};
@@ -69335,15 +69343,15 @@ static GemVal __anon_214(void *_env, GemVal *args, int argc) {
 #line 157 "compiler/warnings.gem"
                 gem_set_line(157);
     GemVal _t16261 = gem_v_v;
-    static GemICacheSlot _ic_2562 = {0};
-    GemVal _t16262 = gem_eq(gem_table_get_cached(_t16261, "tag", &_ic_2562), GEM_STR_LIT("fn_def", 6));
+    static GemICacheSlot _ic_2570 = {0};
+    GemVal _t16262 = gem_eq(gem_table_get_cached(_t16261, "tag", &_ic_2570), GEM_STR_LIT("fn_def", 6));
     GemVal _t16264;
     if (gem_truthy(_t16262)) {
         _t16264 = _t16262;
     } else {
     GemVal _t16263 = gem_v_v;
-    static GemICacheSlot _ic_2563 = {0};
-        _t16264 = gem_eq(gem_table_get_cached(_t16263, "tag", &_ic_2563), GEM_STR_LIT("anon_fn", 7));
+    static GemICacheSlot _ic_2571 = {0};
+        _t16264 = gem_eq(gem_table_get_cached(_t16263, "tag", &_ic_2571), GEM_STR_LIT("anon_fn", 7));
     }
                 if (gem_truthy(_t16264)) {
 #line 158 "compiler/warnings.gem"
@@ -69358,8 +69366,8 @@ static GemVal __anon_214(void *_env, GemVal *args, int argc) {
 #line 159 "compiler/warnings.gem"
                     gem_set_line(159);
     GemVal _t16269 = gem_v_v;
-    static GemICacheSlot _ic_2564 = {0};
-    GemVal _t16270 = gem_eq(gem_table_get_cached(_t16269, "tag", &_ic_2564), GEM_NIL);
+    static GemICacheSlot _ic_2572 = {0};
+    GemVal _t16270 = gem_eq(gem_table_get_cached(_t16269, "tag", &_ic_2572), GEM_NIL);
     GemVal _t16271;
     if (!gem_truthy(_t16270)) {
         _t16271 = _t16270;
@@ -69377,8 +69385,8 @@ static GemVal __anon_214(void *_env, GemVal *args, int argc) {
         _t16274 = _t16272;
     } else {
     GemVal _t16273 = gem_table_get(gem_v_v, gem_int(0));
-    static GemICacheSlot _ic_2565 = {0};
-        _t16274 = gem_neq(gem_table_get_cached(_t16273, "tag", &_ic_2565), GEM_NIL);
+    static GemICacheSlot _ic_2573 = {0};
+        _t16274 = gem_neq(gem_table_get_cached(_t16273, "tag", &_ic_2573), GEM_NIL);
     }
                     if (gem_truthy(_t16274)) {
 #line 160 "compiler/warnings.gem"
@@ -69387,15 +69395,15 @@ static GemVal __anon_214(void *_env, GemVal *args, int argc) {
 #line 160 "compiler/warnings.gem"
                         gem_set_line(160);
     GemVal _t16275 = gem_v_node;
-    static GemICacheSlot _ic_2566 = {0};
-    GemVal _t16276 = gem_eq(gem_table_get_cached(_t16275, "tag", &_ic_2566), GEM_STR_LIT("fn_def", 6));
+    static GemICacheSlot _ic_2574 = {0};
+    GemVal _t16276 = gem_eq(gem_table_get_cached(_t16275, "tag", &_ic_2574), GEM_STR_LIT("fn_def", 6));
     GemVal _t16278;
     if (gem_truthy(_t16276)) {
         _t16278 = _t16276;
     } else {
     GemVal _t16277 = gem_v_node;
-    static GemICacheSlot _ic_2567 = {0};
-        _t16278 = gem_eq(gem_table_get_cached(_t16277, "tag", &_ic_2567), GEM_STR_LIT("anon_fn", 7));
+    static GemICacheSlot _ic_2575 = {0};
+        _t16278 = gem_eq(gem_table_get_cached(_t16277, "tag", &_ic_2575), GEM_STR_LIT("anon_fn", 7));
     }
                         if (gem_truthy(_t16278)) {
 #line 160 "compiler/warnings.gem"
@@ -69492,8 +69500,8 @@ static GemVal gem_fn___mod_warnings_find_shadowed_accumulators(void *_env, GemVa
     gem_set_line(168);
     GemVal _t16292 = gem_v_scan_block;
     GemVal _t16288 = gem_v_ast;
-    static GemICacheSlot _ic_2568 = {0};
-    GemVal _t16290 = gem_table_get_cached(_t16288, "stmts", &_ic_2568);
+    static GemICacheSlot _ic_2576 = {0};
+    GemVal _t16290 = gem_table_get_cached(_t16288, "stmts", &_ic_2576);
     GemVal _t16289 = gem_table_new();
     GemVal _t16291[] = {_t16290, _t16289};
     gem_check_callable(_t16292, "compiler/warnings.gem", 168);
@@ -69518,8 +69526,8 @@ static GemVal __anon_215(void *_env, GemVal *args, int argc) {
 #line 196 "compiler/warnings.gem"
     gem_leaf_line = 196;
     GemVal _t16338 = gem_v_n;
-    static GemICacheSlot _ic_2583 = {0};
-    GemVal _t16339 = gem_eq(gem_table_get_cached(_t16338, "tag", &_ic_2583), GEM_STR_LIT("assign", 6));
+    static GemICacheSlot _ic_2591 = {0};
+    GemVal _t16339 = gem_eq(gem_table_get_cached(_t16338, "tag", &_ic_2591), GEM_STR_LIT("assign", 6));
     GemVal _t16340;
     if (!gem_truthy(_t16339)) {
         _t16340 = _t16339;
@@ -69532,16 +69540,16 @@ static GemVal __anon_215(void *_env, GemVal *args, int argc) {
     } else {
     GemVal _t16342 = (*gem_v_module_lets);
     GemVal _t16341 = gem_v_n;
-    static GemICacheSlot _ic_2584 = {0};
-        _t16343 = gem_eq(gem_table_get(_t16342, gem_table_get_cached(_t16341, "name", &_ic_2584)), gem_bool(1));
+    static GemICacheSlot _ic_2592 = {0};
+        _t16343 = gem_eq(gem_table_get(_t16342, gem_table_get_cached(_t16341, "name", &_ic_2592)), gem_bool(1));
     }
     if (gem_truthy(_t16343)) {
 #line 197 "compiler/warnings.gem"
         gem_leaf_line = 197;
     GemVal _t16345 = (*gem_v_changed_by_fns);
     GemVal _t16344 = gem_v_n;
-    static GemICacheSlot _ic_2585 = {0};
-        gem_table_set(_t16345, gem_table_get_cached(_t16344, "name", &_ic_2585), gem_bool(1));
+    static GemICacheSlot _ic_2593 = {0};
+        gem_table_set(_t16345, gem_table_get_cached(_t16344, "name", &_ic_2593), gem_bool(1));
         gem_leaf_site = NULL;
         return GEM_NIL;
     } else {
@@ -69564,14 +69572,14 @@ static GemVal __anon_217(void *_env, GemVal *args, int argc) {
 #line 203 "compiler/warnings.gem"
     gem_leaf_line = 203;
     GemVal _t16354 = gem_v_n;
-    static GemICacheSlot _ic_2587 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t16354, "tag", &_ic_2587), GEM_STR_LIT("var", 3)))) {
+    static GemICacheSlot _ic_2595 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t16354, "tag", &_ic_2595), GEM_STR_LIT("var", 3)))) {
 #line 204 "compiler/warnings.gem"
         gem_leaf_line = 204;
     GemVal _t16356 = (*gem_v_reads);
     GemVal _t16355 = gem_v_n;
-    static GemICacheSlot _ic_2588 = {0};
-        gem_table_set(_t16356, gem_table_get_cached(_t16355, "name", &_ic_2588), gem_bool(1));
+    static GemICacheSlot _ic_2596 = {0};
+        gem_table_set(_t16356, gem_table_get_cached(_t16355, "name", &_ic_2596), gem_bool(1));
         gem_leaf_site = NULL;
         return GEM_NIL;
     } else {
@@ -69598,22 +69606,22 @@ static GemVal __anon_218(void *_env, GemVal *args, int argc) {
 #line 210 "compiler/warnings.gem"
     gem_leaf_line = 210;
     GemVal _t16364 = gem_v_n;
-    static GemICacheSlot _ic_2590 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t16364, "tag", &_ic_2590), GEM_STR_LIT("assign", 6)))) {
+    static GemICacheSlot _ic_2598 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t16364, "tag", &_ic_2598), GEM_STR_LIT("assign", 6)))) {
 #line 211 "compiler/warnings.gem"
         gem_leaf_line = 211;
     GemVal _t16366 = (*gem_v_assigned);
     GemVal _t16365 = gem_v_n;
-    static GemICacheSlot _ic_2591 = {0};
-        gem_table_set(_t16366, gem_table_get_cached(_t16365, "name", &_ic_2591), gem_bool(1));
+    static GemICacheSlot _ic_2599 = {0};
+        gem_table_set(_t16366, gem_table_get_cached(_t16365, "name", &_ic_2599), gem_bool(1));
         gem_leaf_site = NULL;
         return GEM_NIL;
     } else {
 #line 212 "compiler/warnings.gem"
         gem_leaf_line = 212;
     GemVal _t16367 = gem_v_n;
-    static GemICacheSlot _ic_2592 = {0};
-    GemVal _t16368 = gem_eq(gem_table_get_cached(_t16367, "tag", &_ic_2592), GEM_STR_LIT("let", 3));
+    static GemICacheSlot _ic_2600 = {0};
+    GemVal _t16368 = gem_eq(gem_table_get_cached(_t16367, "tag", &_ic_2600), GEM_STR_LIT("let", 3));
     GemVal _t16369;
     if (!gem_truthy(_t16368)) {
         _t16369 = _t16368;
@@ -69626,16 +69634,16 @@ static GemVal __anon_218(void *_env, GemVal *args, int argc) {
     } else {
     GemVal _t16371 = (*gem_v_reads);
     GemVal _t16370 = gem_v_n;
-    static GemICacheSlot _ic_2593 = {0};
-        _t16372 = gem_eq(gem_table_get(_t16371, gem_table_get_cached(_t16370, "name", &_ic_2593)), gem_bool(1));
+    static GemICacheSlot _ic_2601 = {0};
+        _t16372 = gem_eq(gem_table_get(_t16371, gem_table_get_cached(_t16370, "name", &_ic_2601)), gem_bool(1));
     }
         if (gem_truthy(_t16372)) {
 #line 213 "compiler/warnings.gem"
             gem_leaf_line = 213;
     GemVal _t16374 = (*gem_v_shadows);
     GemVal _t16373 = gem_v_n;
-    static GemICacheSlot _ic_2594 = {0};
-            GemVal gem_v_prev = gem_table_get(_t16374, gem_table_get_cached(_t16373, "name", &_ic_2594));
+    static GemICacheSlot _ic_2602 = {0};
+            GemVal gem_v_prev = gem_table_get(_t16374, gem_table_get_cached(_t16373, "name", &_ic_2602));
 #line 214 "compiler/warnings.gem"
             gem_leaf_line = 214;
     GemVal _t16375 = gem_eq(gem_v_prev, GEM_NIL);
@@ -69644,26 +69652,26 @@ static GemVal __anon_218(void *_env, GemVal *args, int argc) {
         _t16384 = _t16375;
     } else {
     GemVal _t16376 = gem_v_n;
-    static GemICacheSlot _ic_2595 = {0};
-    GemVal _t16377 = gem_neq(gem_table_get_cached(_t16376, "line", &_ic_2595), GEM_NIL);
+    static GemICacheSlot _ic_2603 = {0};
+    GemVal _t16377 = gem_neq(gem_table_get_cached(_t16376, "line", &_ic_2603), GEM_NIL);
     GemVal _t16379;
     if (!gem_truthy(_t16377)) {
         _t16379 = _t16377;
     } else {
     GemVal _t16378 = gem_v_prev;
-    static GemICacheSlot _ic_2596 = {0};
-        _t16379 = gem_neq(gem_table_get_cached(_t16378, "line", &_ic_2596), GEM_NIL);
+    static GemICacheSlot _ic_2604 = {0};
+        _t16379 = gem_neq(gem_table_get_cached(_t16378, "line", &_ic_2604), GEM_NIL);
     }
     GemVal _t16383;
     if (!gem_truthy(_t16379)) {
         _t16383 = _t16379;
     } else {
     GemVal _t16380 = gem_v_n;
-    static GemICacheSlot _ic_2597 = {0};
-    GemVal _t16382 = gem_table_get_cached(_t16380, "line", &_ic_2597);
+    static GemICacheSlot _ic_2605 = {0};
+    GemVal _t16382 = gem_table_get_cached(_t16380, "line", &_ic_2605);
     GemVal _t16381 = gem_v_prev;
-    static GemICacheSlot _ic_2598 = {0};
-        _t16383 = gem_lt(_t16382, gem_table_get_cached(_t16381, "line", &_ic_2598));
+    static GemICacheSlot _ic_2606 = {0};
+        _t16383 = gem_lt(_t16382, gem_table_get_cached(_t16381, "line", &_ic_2606));
     }
         _t16384 = _t16383;
     }
@@ -69672,8 +69680,8 @@ static GemVal __anon_218(void *_env, GemVal *args, int argc) {
                 gem_leaf_line = 215;
     GemVal _t16387 = (*gem_v_shadows);
     GemVal _t16385 = gem_v_n;
-    static GemICacheSlot _ic_2599 = {0};
-    GemVal _t16386 = gem_table_get_cached(_t16385, "name", &_ic_2599);
+    static GemICacheSlot _ic_2607 = {0};
+    GemVal _t16386 = gem_table_get_cached(_t16385, "name", &_ic_2607);
                 gem_table_set(_t16387, _t16386, gem_v_n);
                 gem_leaf_site = NULL;
                 return GEM_NIL;
@@ -69718,8 +69726,8 @@ static GemVal __anon_216(void *_env, GemVal *args, int argc) {
     GemVal _t16352 = gem_table_new_braces();
     gem_table_set(_t16352, GEM_STR_LIT("tag", 3), GEM_STR_LIT("wrap", 4));
     GemVal _t16353 = gem_v_w;
-    static GemICacheSlot _ic_2586 = {0};
-    gem_table_set(_t16352, GEM_STR_LIT("cond", 4), gem_table_get_cached(_t16353, "cond", &_ic_2586));
+    static GemICacheSlot _ic_2594 = {0};
+    gem_table_set(_t16352, GEM_STR_LIT("cond", 4), gem_table_get_cached(_t16353, "cond", &_ic_2594));
     struct _closure___anon_217 *_t16357 = gem_alloc(sizeof(struct _closure___anon_217));
     _t16357->_num_captures = 1;
     GemVal *_t16358 = gem_alloc(sizeof(GemVal));
@@ -69740,8 +69748,8 @@ static GemVal __anon_216(void *_env, GemVal *args, int argc) {
     GemVal _t16362 = gem_table_new_braces();
     gem_table_set(_t16362, GEM_STR_LIT("tag", 3), GEM_STR_LIT("wrap", 4));
     GemVal _t16363 = gem_v_w;
-    static GemICacheSlot _ic_2589 = {0};
-    gem_table_set(_t16362, GEM_STR_LIT("body", 4), gem_table_get_cached(_t16363, "body", &_ic_2589));
+    static GemICacheSlot _ic_2597 = {0};
+    gem_table_set(_t16362, GEM_STR_LIT("body", 4), gem_table_get_cached(_t16363, "body", &_ic_2597));
     struct _closure___anon_218 *_t16388 = gem_alloc(sizeof(struct _closure___anon_218));
     _t16388->_num_captures = 3;
     GemVal *_t16389 = gem_alloc(sizeof(GemVal));
@@ -69790,8 +69798,8 @@ static GemVal __anon_216(void *_env, GemVal *args, int argc) {
 #line 221 "compiler/warnings.gem"
             gem_set_line(221);
     GemVal _t16398 = gem_v_l;
-    static GemICacheSlot _ic_2600 = {0};
-    GemVal _t16399 = gem_table_get_cached(_t16398, "line", &_ic_2600);
+    static GemICacheSlot _ic_2608 = {0};
+    GemVal _t16399 = gem_table_get_cached(_t16398, "line", &_ic_2608);
     GemVal _t16400[] = {_t16399, GEM_STR_LIT(":", 1), gem_v_name};
             GemVal gem_v_key = gem_interp(3, _t16400);
 #line 222 "compiler/warnings.gem"
@@ -69821,42 +69829,42 @@ static GemVal __anon_216(void *_env, GemVal *args, int argc) {
                 gem_set_line(224);
     GemVal _t16409 = (*gem_v_by_line);
     GemVal _t16408 = gem_v_l;
-    static GemICacheSlot _ic_2601 = {0};
-                if (gem_truthy(gem_eq(gem_table_get(_t16409, gem_table_get_cached(_t16408, "line", &_ic_2601)), GEM_NIL))) {
+    static GemICacheSlot _ic_2609 = {0};
+                if (gem_truthy(gem_eq(gem_table_get(_t16409, gem_table_get_cached(_t16408, "line", &_ic_2609)), GEM_NIL))) {
 #line 225 "compiler/warnings.gem"
                     gem_set_line(225);
     GemVal _t16413 = (*gem_v_by_line);
     GemVal _t16410 = gem_v_l;
-    static GemICacheSlot _ic_2602 = {0};
-    GemVal _t16412 = gem_table_get_cached(_t16410, "line", &_ic_2602);
+    static GemICacheSlot _ic_2610 = {0};
+    GemVal _t16412 = gem_table_get_cached(_t16410, "line", &_ic_2610);
     GemVal _t16411 = gem_table_new();
                     gem_table_set(_t16413, _t16412, _t16411);
 #line 226 "compiler/warnings.gem"
                     gem_set_line(226);
     GemVal _t16415 = (*gem_v_lines);
     GemVal _t16414 = gem_v_l;
-    static GemICacheSlot _ic_2603 = {0};
-    GemVal _t16416[] = {_t16415, gem_table_get_cached(_t16414, "line", &_ic_2603)};
+    static GemICacheSlot _ic_2611 = {0};
+    GemVal _t16416[] = {_t16415, gem_table_get_cached(_t16414, "line", &_ic_2611)};
                     (void)(gem_push_fn(NULL, _t16416, 2));
                 }
 #line 228 "compiler/warnings.gem"
                 gem_set_line(228);
     GemVal _t16418 = (*gem_v_by_line);
     GemVal _t16417 = gem_v_l;
-    static GemICacheSlot _ic_2604 = {0};
-    GemVal _t16430 = gem_table_get(_t16418, gem_table_get_cached(_t16417, "line", &_ic_2604));
+    static GemICacheSlot _ic_2612 = {0};
+    GemVal _t16430 = gem_table_get(_t16418, gem_table_get_cached(_t16417, "line", &_ic_2612));
     GemVal _t16420 = (*gem_v_show_path);
     GemVal _t16419[] = {(*gem_v_file)};
     gem_check_callable(_t16420, "compiler/warnings.gem", 228);
     GemVal _t16428 = _t16420.fn(_t16420.env, _t16419, 1);
     GemVal _t16421 = gem_v_l;
-    static GemICacheSlot _ic_2605 = {0};
-    GemVal _t16427 = gem_table_get_cached(_t16421, "line", &_ic_2605);
+    static GemICacheSlot _ic_2613 = {0};
+    GemVal _t16427 = gem_table_get_cached(_t16421, "line", &_ic_2613);
     GemVal _t16426 = gem_v_name;
     GemVal _t16425 = gem_v_name;
     GemVal _t16422 = gem_v_w;
-    static GemICacheSlot _ic_2606 = {0};
-    GemVal _t16424 = gem_table_get_cached(_t16422, "line", &_ic_2606);
+    static GemICacheSlot _ic_2614 = {0};
+    GemVal _t16424 = gem_table_get_cached(_t16422, "line", &_ic_2614);
     GemVal _t16423 = gem_v_name;
     GemVal _t16429[] = {GEM_STR_LIT("warning: ", 9), _t16428, GEM_STR_LIT(":", 1), _t16427, GEM_STR_LIT(": `let ", 7), _t16426, GEM_STR_LIT("` declares a new `", 18), _t16425, GEM_STR_LIT("` that hides the one this loop's condition reads (while at line ", 64), _t16424, GEM_STR_LIT("); nothing in the loop assigns the outer `", 42), _t16423, GEM_STR_LIT("`, so the condition can't change through it. To update it, write `", 66), gem_v_name, GEM_STR_LIT(" = ...` without `let`.", 22)};
     GemVal _t16431[] = {_t16430, gem_interp(15, _t16429)};
@@ -69884,8 +69892,8 @@ static GemVal __anon_219(void *_env, GemVal *args, int argc) {
 #line 233 "compiler/warnings.gem"
     gem_set_line(233);
     GemVal _t16439 = gem_v_n;
-    static GemICacheSlot _ic_2607 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t16439, "tag", &_ic_2607), GEM_STR_LIT("while", 5)))) {
+    static GemICacheSlot _ic_2615 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t16439, "tag", &_ic_2615), GEM_STR_LIT("while", 5)))) {
 #line 234 "compiler/warnings.gem"
         gem_set_line(234);
     GemVal _t16441 = (*gem_v_check_while);
@@ -69927,8 +69935,8 @@ static GemVal __anon_220(void *_env, GemVal *args, int argc) {
 #line 238 "compiler/warnings.gem"
     gem_set_line(238);
     GemVal _t16447 = gem_v_l;
-    static GemICacheSlot _ic_2608 = {0};
-    GemVal _t16448 = gem_table_get_cached(_t16447, "line", &_ic_2608);
+    static GemICacheSlot _ic_2616 = {0};
+    GemVal _t16448 = gem_table_get_cached(_t16447, "line", &_ic_2616);
     GemVal _t16449[] = {_t16448, GEM_STR_LIT(":", 1), gem_v_name};
     GemVal gem_v_key = gem_interp(3, _t16449);
 #line 239 "compiler/warnings.gem"
@@ -69943,42 +69951,42 @@ static GemVal __anon_220(void *_env, GemVal *args, int argc) {
         gem_set_line(241);
     GemVal _t16453 = (*gem_v_by_line);
     GemVal _t16452 = gem_v_l;
-    static GemICacheSlot _ic_2609 = {0};
-        if (gem_truthy(gem_eq(gem_table_get(_t16453, gem_table_get_cached(_t16452, "line", &_ic_2609)), GEM_NIL))) {
+    static GemICacheSlot _ic_2617 = {0};
+        if (gem_truthy(gem_eq(gem_table_get(_t16453, gem_table_get_cached(_t16452, "line", &_ic_2617)), GEM_NIL))) {
 #line 242 "compiler/warnings.gem"
             gem_set_line(242);
     GemVal _t16457 = (*gem_v_by_line);
     GemVal _t16454 = gem_v_l;
-    static GemICacheSlot _ic_2610 = {0};
-    GemVal _t16456 = gem_table_get_cached(_t16454, "line", &_ic_2610);
+    static GemICacheSlot _ic_2618 = {0};
+    GemVal _t16456 = gem_table_get_cached(_t16454, "line", &_ic_2618);
     GemVal _t16455 = gem_table_new();
             gem_table_set(_t16457, _t16456, _t16455);
 #line 243 "compiler/warnings.gem"
             gem_set_line(243);
     GemVal _t16459 = (*gem_v_lines);
     GemVal _t16458 = gem_v_l;
-    static GemICacheSlot _ic_2611 = {0};
-    GemVal _t16460[] = {_t16459, gem_table_get_cached(_t16458, "line", &_ic_2611)};
+    static GemICacheSlot _ic_2619 = {0};
+    GemVal _t16460[] = {_t16459, gem_table_get_cached(_t16458, "line", &_ic_2619)};
             (void)(gem_push_fn(NULL, _t16460, 2));
         }
 #line 245 "compiler/warnings.gem"
         gem_set_line(245);
     GemVal _t16462 = (*gem_v_by_line);
     GemVal _t16461 = gem_v_l;
-    static GemICacheSlot _ic_2612 = {0};
-    GemVal _t16476 = gem_table_get(_t16462, gem_table_get_cached(_t16461, "line", &_ic_2612));
+    static GemICacheSlot _ic_2620 = {0};
+    GemVal _t16476 = gem_table_get(_t16462, gem_table_get_cached(_t16461, "line", &_ic_2620));
     GemVal _t16464 = (*gem_v_show_path);
     GemVal _t16463[] = {(*gem_v_file)};
     gem_check_callable(_t16464, "compiler/warnings.gem", 245);
     GemVal _t16474 = _t16464.fn(_t16464.env, _t16463, 1);
     GemVal _t16465 = gem_v_l;
-    static GemICacheSlot _ic_2613 = {0};
-    GemVal _t16473 = gem_table_get_cached(_t16465, "line", &_ic_2613);
+    static GemICacheSlot _ic_2621 = {0};
+    GemVal _t16473 = gem_table_get_cached(_t16465, "line", &_ic_2621);
     GemVal _t16472 = gem_v_name;
     GemVal _t16471 = gem_v_name;
     GemVal _t16466 = gem_v_loop;
-    static GemICacheSlot _ic_2614 = {0};
-    GemVal _t16470 = gem_table_get_cached(_t16466, "line", &_ic_2614);
+    static GemICacheSlot _ic_2622 = {0};
+    GemVal _t16470 = gem_table_get_cached(_t16466, "line", &_ic_2622);
     GemVal _t16469 = gem_v_name;
     GemVal _t16468 = gem_v_name;
     GemVal _t16467 = gem_v_use_line;
@@ -70017,8 +70025,8 @@ static GemVal gem_fn___mod_warnings_print_file_warnings(void *_env, GemVal *args
 #line 177 "compiler/warnings.gem"
     gem_set_line(177);
     GemVal _t16297 = gem_v_sink;
-    static GemICacheSlot _ic_2569 = {0};
-    GemVal _t16298 = gem_table_get_cached(_t16297, "warnings", &_ic_2569);
+    static GemICacheSlot _ic_2577 = {0};
+    GemVal _t16298 = gem_table_get_cached(_t16297, "warnings", &_ic_2577);
     gem_check_callable_field(_t16298, "warnings", "compiler/warnings.gem", 177);
     GemVal gem_v___for_items_416 = gem_for_items_1(_t16298.fn(_t16298.env, NULL, 0));
 #line 177 "compiler/warnings.gem"
@@ -70046,38 +70054,38 @@ static GemVal gem_fn___mod_warnings_print_file_warnings(void *_env, GemVal *args
 #line 178 "compiler/warnings.gem"
         gem_set_line(178);
     GemVal _t16301 = gem_v_e;
-    static GemICacheSlot _ic_2570 = {0};
-    GemVal _t16302 = gem_table_get_cached(_t16301, "file", &_ic_2570);
+    static GemICacheSlot _ic_2578 = {0};
+    GemVal _t16302 = gem_table_get_cached(_t16301, "file", &_ic_2578);
     GemVal _t16303 = gem_eq(_t16302, gem_v_file);
     GemVal _t16305;
     if (!gem_truthy(_t16303)) {
         _t16305 = _t16303;
     } else {
     GemVal _t16304 = gem_v_e;
-    static GemICacheSlot _ic_2571 = {0};
-        _t16305 = gem_neq(gem_table_get_cached(_t16304, "line", &_ic_2571), GEM_NIL);
+    static GemICacheSlot _ic_2579 = {0};
+        _t16305 = gem_neq(gem_table_get_cached(_t16304, "line", &_ic_2579), GEM_NIL);
     }
         if (gem_truthy(_t16305)) {
 #line 179 "compiler/warnings.gem"
             gem_set_line(179);
     GemVal _t16307 = gem_v_by_line;
     GemVal _t16306 = gem_v_e;
-    static GemICacheSlot _ic_2572 = {0};
-            if (gem_truthy(gem_eq(gem_table_get(_t16307, gem_table_get_cached(_t16306, "line", &_ic_2572)), GEM_NIL))) {
+    static GemICacheSlot _ic_2580 = {0};
+            if (gem_truthy(gem_eq(gem_table_get(_t16307, gem_table_get_cached(_t16306, "line", &_ic_2580)), GEM_NIL))) {
 #line 180 "compiler/warnings.gem"
                 gem_set_line(180);
     GemVal _t16311 = gem_v_by_line;
     GemVal _t16308 = gem_v_e;
-    static GemICacheSlot _ic_2573 = {0};
-    GemVal _t16310 = gem_table_get_cached(_t16308, "line", &_ic_2573);
+    static GemICacheSlot _ic_2581 = {0};
+    GemVal _t16310 = gem_table_get_cached(_t16308, "line", &_ic_2581);
     GemVal _t16309 = gem_table_new();
                 gem_table_set(_t16311, _t16310, _t16309);
 #line 181 "compiler/warnings.gem"
                 gem_set_line(181);
     GemVal _t16313 = gem_v_lines;
     GemVal _t16312 = gem_v_e;
-    static GemICacheSlot _ic_2574 = {0};
-    GemVal _t16314[] = {_t16313, gem_table_get_cached(_t16312, "line", &_ic_2574)};
+    static GemICacheSlot _ic_2582 = {0};
+    GemVal _t16314[] = {_t16313, gem_table_get_cached(_t16312, "line", &_ic_2582)};
                 (void)(gem_push_fn(NULL, _t16314, 2));
             }
 #line 183 "compiler/warnings.gem"
@@ -70086,13 +70094,13 @@ static GemVal gem_fn___mod_warnings_print_file_warnings(void *_env, GemVal *args
 #line 183 "compiler/warnings.gem"
             gem_set_line(183);
     GemVal _t16315 = gem_v_e;
-    static GemICacheSlot _ic_2575 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t16315, "hint", &_ic_2575), GEM_NIL))) {
+    static GemICacheSlot _ic_2583 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t16315, "hint", &_ic_2583), GEM_NIL))) {
 #line 183 "compiler/warnings.gem"
                 gem_set_line(183);
     GemVal _t16316 = gem_v_e;
-    static GemICacheSlot _ic_2576 = {0};
-    GemVal _t16317[] = {GEM_STR_LIT(". Hint: ", 8), gem_table_get_cached(_t16316, "hint", &_ic_2576), GEM_STR_LIT(".", 1)};
+    static GemICacheSlot _ic_2584 = {0};
+    GemVal _t16317[] = {GEM_STR_LIT(". Hint: ", 8), gem_table_get_cached(_t16316, "hint", &_ic_2584), GEM_STR_LIT(".", 1)};
                 gem_v___val_415 = gem_interp(3, _t16317);
             } else {
 #line 183 "compiler/warnings.gem"
@@ -70106,18 +70114,18 @@ static GemVal gem_fn___mod_warnings_print_file_warnings(void *_env, GemVal *args
             gem_set_line(184);
     GemVal _t16319 = gem_v_by_line;
     GemVal _t16318 = gem_v_e;
-    static GemICacheSlot _ic_2577 = {0};
-    GemVal _t16328 = gem_table_get(_t16319, gem_table_get_cached(_t16318, "line", &_ic_2577));
+    static GemICacheSlot _ic_2585 = {0};
+    GemVal _t16328 = gem_table_get(_t16319, gem_table_get_cached(_t16318, "line", &_ic_2585));
     GemVal _t16321 = gem_v_show_path;
     GemVal _t16320[] = {gem_v_file};
     gem_check_callable(_t16321, "compiler/warnings.gem", 184);
     GemVal _t16326 = _t16321.fn(_t16321.env, _t16320, 1);
     GemVal _t16322 = gem_v_e;
-    static GemICacheSlot _ic_2578 = {0};
-    GemVal _t16325 = gem_table_get_cached(_t16322, "line", &_ic_2578);
+    static GemICacheSlot _ic_2586 = {0};
+    GemVal _t16325 = gem_table_get_cached(_t16322, "line", &_ic_2586);
     GemVal _t16323 = gem_v_e;
-    static GemICacheSlot _ic_2579 = {0};
-    GemVal _t16324 = gem_table_get_cached(_t16323, "msg", &_ic_2579);
+    static GemICacheSlot _ic_2587 = {0};
+    GemVal _t16324 = gem_table_get_cached(_t16323, "msg", &_ic_2587);
     GemVal _t16327[] = {GEM_STR_LIT("warning: ", 9), _t16326, GEM_STR_LIT(":", 1), _t16325, GEM_STR_LIT(": ", 2), _t16324, gem_v_hint};
     GemVal _t16329[] = {_t16328, gem_interp(7, _t16327)};
             (void)(gem_push_fn(NULL, _t16329, 2));
@@ -70135,8 +70143,8 @@ static GemVal gem_fn___mod_warnings_print_file_warnings(void *_env, GemVal *args
 #line 190 "compiler/warnings.gem"
     gem_set_line(190);
     GemVal _t16332 = gem_v_ast;
-    static GemICacheSlot _ic_2580 = {0};
-    GemVal gem_v___for_items_417 = gem_for_items_1(gem_table_get_cached(_t16332, "stmts", &_ic_2580));
+    static GemICacheSlot _ic_2588 = {0};
+    GemVal gem_v___for_items_417 = gem_for_items_1(gem_table_get_cached(_t16332, "stmts", &_ic_2588));
 #line 190 "compiler/warnings.gem"
     gem_set_line(190);
     GemVal gem_v___for_i_417 = gem_int(0);
@@ -70162,14 +70170,14 @@ static GemVal gem_fn___mod_warnings_print_file_warnings(void *_env, GemVal *args
 #line 191 "compiler/warnings.gem"
         gem_set_line(191);
     GemVal _t16335 = gem_v_st;
-    static GemICacheSlot _ic_2581 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t16335, "tag", &_ic_2581), GEM_STR_LIT("let", 3)))) {
+    static GemICacheSlot _ic_2589 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t16335, "tag", &_ic_2589), GEM_STR_LIT("let", 3)))) {
 #line 192 "compiler/warnings.gem"
             gem_set_line(192);
     GemVal _t16337 = gem_v_module_lets;
     GemVal _t16336 = gem_v_st;
-    static GemICacheSlot _ic_2582 = {0};
-            gem_table_set(_t16337, gem_table_get_cached(_t16336, "name", &_ic_2582), gem_bool(1));
+    static GemICacheSlot _ic_2590 = {0};
+            gem_table_set(_t16337, gem_table_get_cached(_t16336, "name", &_ic_2590), gem_bool(1));
         }
     }
 
@@ -70360,8 +70368,8 @@ static GemVal gem_fn___mod_modules_module_name_from_path(void *_env, GemVal *arg
 #line 29 "compiler/modules.gem"
         gem_set_line(29);
     GemVal _t16501 = gem_g___mod_modules_string;
-    static GemICacheSlot _ic_2615 = {0};
-    GemVal _t16503 = gem_table_get_cached(_t16501, "ends_with", &_ic_2615);
+    static GemICacheSlot _ic_2623 = {0};
+    GemVal _t16503 = gem_table_get_cached(_t16501, "ends_with", &_ic_2623);
     GemVal _t16502[] = {gem_v_name, GEM_STR_LIT(".gem", 4)};
     gem_check_callable_field(_t16503, "ends_with", "compiler/modules.gem", 29);
         if (gem_truthy(_t16503.fn(_t16503.env, _t16502, 2))) {
@@ -70584,8 +70592,8 @@ static GemVal gem_fn___mod_modules_c_safe_name(void *_env, GemVal *args, int arg
 #line 63 "compiler/modules.gem"
     gem_set_line(63);
     GemVal _t16542 = gem_g___mod_modules_string;
-    static GemICacheSlot _ic_2616 = {0};
-    GemVal _t16544 = gem_table_get_cached(_t16542, "join", &_ic_2616);
+    static GemICacheSlot _ic_2624 = {0};
+    GemVal _t16544 = gem_table_get_cached(_t16542, "join", &_ic_2624);
     GemVal _t16543[] = {gem_v_parts, GEM_STR_LIT("", 0)};
     gem_check_callable_field(_t16544, "join", "compiler/modules.gem", 63);
     GemVal _t16545 = _t16544.fn(_t16544.env, _t16543, 2);
@@ -70631,8 +70639,8 @@ static GemVal gem_fn___mod_modules_module_mangle(void *_env, GemVal *args, int a
 #line 77 "compiler/modules.gem"
         gem_set_line(77);
     GemVal _t16547 = gem_v_registry;
-    static GemICacheSlot _ic_2617 = {0};
-    GemVal _t16548 = gem_table_get_cached(_t16547, "prefixes", &_ic_2617);
+    static GemICacheSlot _ic_2625 = {0};
+    GemVal _t16548 = gem_table_get_cached(_t16547, "prefixes", &_ic_2625);
         GemVal gem_v_ok = gem_eq(gem_table_get(_t16548, gem_v_cand), GEM_NIL);
 #line 78 "compiler/modules.gem"
         gem_set_line(78);
@@ -70672,8 +70680,8 @@ static GemVal gem_fn___mod_modules_module_mangle(void *_env, GemVal *args, int a
 #line 80 "compiler/modules.gem"
                 gem_set_line(80);
     GemVal _t16552 = gem_v_registry;
-    static GemICacheSlot _ic_2618 = {0};
-    GemVal _t16554 = gem_table_get_cached(_t16552, "symbols", &_ic_2618);
+    static GemICacheSlot _ic_2626 = {0};
+    GemVal _t16554 = gem_table_get_cached(_t16552, "symbols", &_ic_2626);
     GemVal _t16553 = gem_add(gem_add(GEM_STR_LIT("__mod_", 6), gem_v_cand), GEM_STR_LIT("_", 1));
                 GemVal gem_v_owner = gem_table_get(_t16554, gem_add(_t16553, gem_v_name));
 #line 81 "compiler/modules.gem"
@@ -70712,8 +70720,8 @@ static GemVal gem_fn___mod_modules_module_mangle(void *_env, GemVal *args, int a
 #line 93 "compiler/modules.gem"
     gem_set_line(93);
     GemVal _t16560 = gem_v_registry;
-    static GemICacheSlot _ic_2619 = {0};
-    GemVal _t16562 = gem_table_get_cached(_t16560, "prefixes", &_ic_2619);
+    static GemICacheSlot _ic_2627 = {0};
+    GemVal _t16562 = gem_table_get_cached(_t16560, "prefixes", &_ic_2627);
     GemVal _t16561 = gem_v_cand;
     gem_table_set(_t16562, _t16561, gem_v_full_path);
 #line 94 "compiler/modules.gem"
@@ -70751,8 +70759,8 @@ static GemVal gem_fn___mod_modules_module_mangle(void *_env, GemVal *args, int a
 #line 95 "compiler/modules.gem"
         gem_set_line(95);
     GemVal _t16566 = gem_v_registry;
-    static GemICacheSlot _ic_2620 = {0};
-    GemVal _t16569 = gem_table_get_cached(_t16566, "symbols", &_ic_2620);
+    static GemICacheSlot _ic_2628 = {0};
+    GemVal _t16569 = gem_table_get_cached(_t16566, "symbols", &_ic_2628);
     GemVal _t16567 = gem_add(gem_add(GEM_STR_LIT("__mod_", 6), gem_v_cand), GEM_STR_LIT("_", 1));
     GemVal _t16568 = gem_add(_t16567, gem_v_name);
         gem_table_set(_t16569, _t16568, gem_v_full_path);
@@ -70840,11 +70848,11 @@ static GemVal gem_fn___mod_modules_find_export_node(void *_env, GemVal *args, in
     GemVal _t16582 = gem_table_new();
     gem_table_set(_t16580, GEM_STR_LIT("name_pos", 8), _t16582);
     GemVal _t16583 = gem_table_get(gem_v_found, gem_int(0));
-    static GemICacheSlot _ic_2621 = {0};
-    gem_table_set(_t16580, GEM_STR_LIT("line", 4), gem_table_get_cached(_t16583, "line", &_ic_2621));
+    static GemICacheSlot _ic_2629 = {0};
+    gem_table_set(_t16580, GEM_STR_LIT("line", 4), gem_table_get_cached(_t16583, "line", &_ic_2629));
     GemVal _t16584 = gem_table_get(gem_v_found, gem_int(0));
-    static GemICacheSlot _ic_2622 = {0};
-    gem_table_set(_t16580, GEM_STR_LIT("col", 3), gem_table_get_cached(_t16584, "col", &_ic_2622));
+    static GemICacheSlot _ic_2630 = {0};
+    gem_table_set(_t16580, GEM_STR_LIT("col", 3), gem_table_get_cached(_t16584, "col", &_ic_2630));
     GemVal gem_v_merged = _t16580;
 #line 114 "compiler/modules.gem"
     gem_set_line(114);
@@ -70874,8 +70882,8 @@ static GemVal gem_fn___mod_modules_find_export_node(void *_env, GemVal *args, in
 #line 115 "compiler/modules.gem"
         gem_set_line(115);
     GemVal _t16587 = gem_v_node;
-    static GemICacheSlot _ic_2623 = {0};
-        GemVal gem_v___for_items_425 = gem_for_items_1(gem_table_get_cached(_t16587, "names", &_ic_2623));
+    static GemICacheSlot _ic_2631 = {0};
+        GemVal gem_v___for_items_425 = gem_for_items_1(gem_table_get_cached(_t16587, "names", &_ic_2631));
 #line 115 "compiler/modules.gem"
         gem_set_line(115);
         GemVal gem_v___for_i_425 = gem_int(0);
@@ -70901,8 +70909,8 @@ static GemVal gem_fn___mod_modules_find_export_node(void *_env, GemVal *args, in
 #line 116 "compiler/modules.gem"
             gem_set_line(116);
     GemVal _t16590 = gem_v_merged;
-    static GemICacheSlot _ic_2624 = {0};
-    GemVal _t16591 = gem_table_get_cached(_t16590, "names", &_ic_2624);
+    static GemICacheSlot _ic_2632 = {0};
+    GemVal _t16591 = gem_table_get_cached(_t16590, "names", &_ic_2632);
     GemVal _t16592[] = {_t16591, gem_v_name};
             (void)(gem_push_fn(NULL, _t16592, 2));
         }
@@ -70910,8 +70918,8 @@ static GemVal gem_fn___mod_modules_find_export_node(void *_env, GemVal *args, in
 #line 118 "compiler/modules.gem"
         gem_set_line(118);
     GemVal _t16593 = gem_v_node;
-    static GemICacheSlot _ic_2625 = {0};
-        GemVal gem_v___for_items_426 = gem_for_items_1(gem_table_get_cached(_t16593, "name_pos", &_ic_2625));
+    static GemICacheSlot _ic_2633 = {0};
+        GemVal gem_v___for_items_426 = gem_for_items_1(gem_table_get_cached(_t16593, "name_pos", &_ic_2633));
 #line 118 "compiler/modules.gem"
         gem_set_line(118);
         GemVal gem_v___for_i_426 = gem_int(0);
@@ -70937,8 +70945,8 @@ static GemVal gem_fn___mod_modules_find_export_node(void *_env, GemVal *args, in
 #line 119 "compiler/modules.gem"
             gem_set_line(119);
     GemVal _t16596 = gem_v_merged;
-    static GemICacheSlot _ic_2626 = {0};
-    GemVal _t16597 = gem_table_get_cached(_t16596, "name_pos", &_ic_2626);
+    static GemICacheSlot _ic_2634 = {0};
+    GemVal _t16597 = gem_table_get_cached(_t16596, "name_pos", &_ic_2634);
     GemVal _t16598[] = {_t16597, gem_v_pos};
             (void)(gem_push_fn(NULL, _t16598, 2));
         }
@@ -71004,19 +71012,19 @@ static GemVal gem_fn___mod_modules_collect_module_top_names(void *_env, GemVal *
 #line 129 "compiler/modules.gem"
             gem_set_line(129);
     GemVal _t16609 = gem_g___mod_modules_string;
-    static GemICacheSlot _ic_2627 = {0};
-    GemVal _t16612 = gem_table_get_cached(_t16609, "starts_with", &_ic_2627);
+    static GemICacheSlot _ic_2635 = {0};
+    GemVal _t16612 = gem_table_get_cached(_t16609, "starts_with", &_ic_2635);
     GemVal _t16610 = gem_v_stmt;
-    static GemICacheSlot _ic_2628 = {0};
-    GemVal _t16611[] = {gem_table_get_cached(_t16610, "name", &_ic_2628), GEM_STR_LIT("__mod_", 6)};
+    static GemICacheSlot _ic_2636 = {0};
+    GemVal _t16611[] = {gem_table_get_cached(_t16610, "name", &_ic_2636), GEM_STR_LIT("__mod_", 6)};
     gem_check_callable_field(_t16612, "starts_with", "compiler/modules.gem", 129);
             if (gem_truthy(gem_not(_t16612.fn(_t16612.env, _t16611, 2)))) {
 #line 130 "compiler/modules.gem"
                 gem_set_line(130);
     GemVal _t16614 = gem_v_names;
     GemVal _t16613 = gem_v_stmt;
-    static GemICacheSlot _ic_2629 = {0};
-                gem_table_set(_t16614, gem_table_get_cached(_t16613, "name", &_ic_2629), gem_bool(1));
+    static GemICacheSlot _ic_2637 = {0};
+                gem_table_set(_t16614, gem_table_get_cached(_t16613, "name", &_ic_2637), gem_bool(1));
             }
         } else {
 #line 132 "compiler/modules.gem"
@@ -71028,19 +71036,19 @@ static GemVal gem_fn___mod_modules_collect_module_top_names(void *_env, GemVal *
 #line 133 "compiler/modules.gem"
                 gem_set_line(133);
     GemVal _t16617 = gem_g___mod_modules_string;
-    static GemICacheSlot _ic_2630 = {0};
-    GemVal _t16620 = gem_table_get_cached(_t16617, "starts_with", &_ic_2630);
+    static GemICacheSlot _ic_2638 = {0};
+    GemVal _t16620 = gem_table_get_cached(_t16617, "starts_with", &_ic_2638);
     GemVal _t16618 = gem_v_stmt;
-    static GemICacheSlot _ic_2631 = {0};
-    GemVal _t16619[] = {gem_table_get_cached(_t16618, "name", &_ic_2631), GEM_STR_LIT("__mod_", 6)};
+    static GemICacheSlot _ic_2639 = {0};
+    GemVal _t16619[] = {gem_table_get_cached(_t16618, "name", &_ic_2639), GEM_STR_LIT("__mod_", 6)};
     gem_check_callable_field(_t16620, "starts_with", "compiler/modules.gem", 133);
                 if (gem_truthy(gem_not(_t16620.fn(_t16620.env, _t16619, 2)))) {
 #line 134 "compiler/modules.gem"
                     gem_set_line(134);
     GemVal _t16622 = gem_v_names;
     GemVal _t16621 = gem_v_stmt;
-    static GemICacheSlot _ic_2632 = {0};
-                    gem_table_set(_t16622, gem_table_get_cached(_t16621, "name", &_ic_2632), gem_bool(1));
+    static GemICacheSlot _ic_2640 = {0};
+                    gem_table_set(_t16622, gem_table_get_cached(_t16621, "name", &_ic_2640), gem_bool(1));
                 }
             } else {
 #line 136 "compiler/modules.gem"
@@ -71052,8 +71060,8 @@ static GemVal gem_fn___mod_modules_collect_module_top_names(void *_env, GemVal *
 #line 138 "compiler/modules.gem"
                     gem_set_line(138);
     GemVal _t16625 = gem_v_stmt;
-    static GemICacheSlot _ic_2633 = {0};
-                    GemVal gem_v___for_items_428 = gem_for_items_1(gem_table_get_cached(_t16625, "stmts", &_ic_2633));
+    static GemICacheSlot _ic_2641 = {0};
+                    GemVal gem_v___for_items_428 = gem_for_items_1(gem_table_get_cached(_t16625, "stmts", &_ic_2641));
 #line 138 "compiler/modules.gem"
                     gem_set_line(138);
                     GemVal gem_v___for_i_428 = gem_int(0);
@@ -71087,11 +71095,11 @@ static GemVal gem_fn___mod_modules_collect_module_top_names(void *_env, GemVal *
         _t16635 = _t16630;
     } else {
     GemVal _t16631 = gem_g___mod_modules_string;
-    static GemICacheSlot _ic_2634 = {0};
-    GemVal _t16634 = gem_table_get_cached(_t16631, "starts_with", &_ic_2634);
+    static GemICacheSlot _ic_2642 = {0};
+    GemVal _t16634 = gem_table_get_cached(_t16631, "starts_with", &_ic_2642);
     GemVal _t16632 = gem_v_s;
-    static GemICacheSlot _ic_2635 = {0};
-    GemVal _t16633[] = {gem_table_get_cached(_t16632, "name", &_ic_2635), GEM_STR_LIT("__mod_", 6)};
+    static GemICacheSlot _ic_2643 = {0};
+    GemVal _t16633[] = {gem_table_get_cached(_t16632, "name", &_ic_2643), GEM_STR_LIT("__mod_", 6)};
     gem_check_callable_field(_t16634, "starts_with", "compiler/modules.gem", 139);
         _t16635 = gem_not(_t16634.fn(_t16634.env, _t16633, 2));
     }
@@ -71100,8 +71108,8 @@ static GemVal gem_fn___mod_modules_collect_module_top_names(void *_env, GemVal *
                             gem_set_line(140);
     GemVal _t16637 = gem_v_names;
     GemVal _t16636 = gem_v_s;
-    static GemICacheSlot _ic_2636 = {0};
-                            gem_table_set(_t16637, gem_table_get_cached(_t16636, "name", &_ic_2636), gem_bool(1));
+    static GemICacheSlot _ic_2644 = {0};
+                            gem_table_set(_t16637, gem_table_get_cached(_t16636, "name", &_ic_2644), gem_bool(1));
                         }
                     }
 
@@ -71459,8 +71467,8 @@ static GemVal gem_fn___mod_modules_rename_pattern(void *_env, GemVal *args, int 
 #line 196 "compiler/modules.gem"
                 gem_set_line(196);
     GemVal _t16686 = gem_v_e;
-    static GemICacheSlot _ic_2637 = {0};
-    GemVal _t16688 = gem_table_get_cached(_t16686, "value", &_ic_2637);
+    static GemICacheSlot _ic_2645 = {0};
+    GemVal _t16688 = gem_table_get_cached(_t16686, "value", &_ic_2645);
     GemVal _t16687 = gem_v_rmap;
     GemVal _t16689[] = {_t16688, _t16687, gem_v_shadowed};
                 (void)(gem_fn___mod_modules_rename_pattern(NULL, _t16689, 3));
@@ -71552,8 +71560,8 @@ static GemVal gem_fn___mod_modules_arm_shadowed(void *_env, GemVal *args, int ar
 #line 208 "compiler/modules.gem"
     gem_set_line(208);
     GemVal _t16702 = gem_v_arm;
-    static GemICacheSlot _ic_2638 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t16702, "pattern", &_ic_2638), GEM_NIL))) {
+    static GemICacheSlot _ic_2646 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t16702, "pattern", &_ic_2646), GEM_NIL))) {
 #line 209 "compiler/modules.gem"
         gem_set_line(209);
         GemVal _t16703 = gem_v_shadowed;
@@ -71568,8 +71576,8 @@ static GemVal gem_fn___mod_modules_arm_shadowed(void *_env, GemVal *args, int ar
     gem_set_line(212);
     GemVal _t16710 = gem_g___mod_modules_collect_pattern_names;
     GemVal _t16705 = gem_v_arm;
-    static GemICacheSlot _ic_2639 = {0};
-    GemVal _t16708 = gem_table_get_cached(_t16705, "pattern", &_ic_2639);
+    static GemICacheSlot _ic_2647 = {0};
+    GemVal _t16708 = gem_table_get_cached(_t16705, "pattern", &_ic_2647);
     GemVal _t16707 = gem_v_bound;
     GemVal _t16706 = gem_table_new();
     GemVal _t16709[] = {_t16708, _t16707, _t16706};
@@ -71679,8 +71687,8 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 227 "compiler/modules.gem"
     gem_set_line(227);
     GemVal _t16719 = gem_v_node;
-    static GemICacheSlot _ic_2640 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t16719, "tag", &_ic_2640), GEM_NIL))) {
+    static GemICacheSlot _ic_2648 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t16719, "tag", &_ic_2648), GEM_NIL))) {
 #line 228 "compiler/modules.gem"
         gem_set_line(228);
         GemVal _t16720 = GEM_NIL;
@@ -71838,20 +71846,20 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 244 "compiler/modules.gem"
         gem_set_line(244);
     GemVal _t16753 = gem_v_node;
-    static GemICacheSlot _ic_2641 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t16753, "rest_param", &_ic_2641), GEM_NIL))) {
+    static GemICacheSlot _ic_2649 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t16753, "rest_param", &_ic_2649), GEM_NIL))) {
 #line 245 "compiler/modules.gem"
             gem_set_line(245);
     GemVal _t16755 = gem_v_inner;
     GemVal _t16754 = gem_v_node;
-    static GemICacheSlot _ic_2642 = {0};
-            gem_table_set(_t16755, gem_table_get_cached(_t16754, "rest_param", &_ic_2642), gem_bool(1));
+    static GemICacheSlot _ic_2650 = {0};
+            gem_table_set(_t16755, gem_table_get_cached(_t16754, "rest_param", &_ic_2650), gem_bool(1));
         }
 #line 247 "compiler/modules.gem"
         gem_set_line(247);
     GemVal _t16756 = gem_v_node;
-    static GemICacheSlot _ic_2643 = {0};
-    GemVal _t16758 = gem_table_get_cached(_t16756, "defaults", &_ic_2643);
+    static GemICacheSlot _ic_2651 = {0};
+    GemVal _t16758 = gem_table_get_cached(_t16756, "defaults", &_ic_2651);
     GemVal _t16757 = gem_v_rmap;
     GemVal _t16759[] = {_t16758, _t16757, gem_v_inner};
         (void)(gem_fn___mod_modules_rename_defaults(NULL, _t16759, 3));
@@ -71898,8 +71906,8 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 252 "compiler/modules.gem"
             gem_set_line(252);
     GemVal _t16772 = gem_v_node;
-    static GemICacheSlot _ic_2644 = {0};
-            if (gem_truthy(gem_eq(gem_table_get_cached(_t16772, "c_name", &_ic_2644), GEM_NIL))) {
+    static GemICacheSlot _ic_2652 = {0};
+            if (gem_truthy(gem_eq(gem_table_get_cached(_t16772, "c_name", &_ic_2652), GEM_NIL))) {
 #line 253 "compiler/modules.gem"
                 gem_set_line(253);
     GemVal _t16773 = gem_v_node;
@@ -71992,20 +72000,20 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 262 "compiler/modules.gem"
         gem_set_line(262);
     GemVal _t16788 = gem_v_node;
-    static GemICacheSlot _ic_2645 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t16788, "rest_param", &_ic_2645), GEM_NIL))) {
+    static GemICacheSlot _ic_2653 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t16788, "rest_param", &_ic_2653), GEM_NIL))) {
 #line 263 "compiler/modules.gem"
             gem_set_line(263);
     GemVal _t16790 = gem_v_inner;
     GemVal _t16789 = gem_v_node;
-    static GemICacheSlot _ic_2646 = {0};
-            gem_table_set(_t16790, gem_table_get_cached(_t16789, "rest_param", &_ic_2646), gem_bool(1));
+    static GemICacheSlot _ic_2654 = {0};
+            gem_table_set(_t16790, gem_table_get_cached(_t16789, "rest_param", &_ic_2654), gem_bool(1));
         }
 #line 265 "compiler/modules.gem"
         gem_set_line(265);
     GemVal _t16791 = gem_v_node;
-    static GemICacheSlot _ic_2647 = {0};
-    GemVal _t16793 = gem_table_get_cached(_t16791, "defaults", &_ic_2647);
+    static GemICacheSlot _ic_2655 = {0};
+    GemVal _t16793 = gem_table_get_cached(_t16791, "defaults", &_ic_2655);
     GemVal _t16792 = gem_v_rmap;
     GemVal _t16794[] = {_t16793, _t16792, gem_v_inner};
         (void)(gem_fn___mod_modules_rename_defaults(NULL, _t16794, 3));
@@ -72191,21 +72199,21 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 279 "compiler/modules.gem"
         gem_set_line(279);
     GemVal _t16846 = gem_v_node;
-    static GemICacheSlot _ic_2648 = {0};
-    GemVal _t16848 = gem_table_get_cached(_t16846, "then", &_ic_2648);
+    static GemICacheSlot _ic_2656 = {0};
+    GemVal _t16848 = gem_table_get_cached(_t16846, "then", &_ic_2656);
     GemVal _t16847 = gem_v_rmap;
     GemVal _t16849[] = {_t16848, _t16847, gem_v_shadowed};
         (void)(gem_fn___mod_modules_rename_stmts(NULL, _t16849, 3));
 #line 280 "compiler/modules.gem"
         gem_set_line(280);
     GemVal _t16850 = gem_v_node;
-    static GemICacheSlot _ic_2649 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t16850, "else", &_ic_2649), GEM_NIL))) {
+    static GemICacheSlot _ic_2657 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t16850, "else", &_ic_2657), GEM_NIL))) {
 #line 281 "compiler/modules.gem"
             gem_set_line(281);
     GemVal _t16851 = gem_v_node;
-    static GemICacheSlot _ic_2650 = {0};
-    GemVal _t16853 = gem_table_get_cached(_t16851, "else", &_ic_2650);
+    static GemICacheSlot _ic_2658 = {0};
+    GemVal _t16853 = gem_table_get_cached(_t16851, "else", &_ic_2658);
     GemVal _t16852 = gem_v_rmap;
     GemVal _t16854[] = {_t16853, _t16852, gem_v_shadowed};
             GemVal _t16855 = gem_fn___mod_modules_rename_stmts(NULL, _t16854, 3);
@@ -72338,21 +72346,21 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 290 "compiler/modules.gem"
             gem_set_line(290);
     GemVal _t16884 = gem_v_arm;
-    static GemICacheSlot _ic_2651 = {0};
-    GemVal _t16886 = gem_table_get_cached(_t16884, "pattern", &_ic_2651);
+    static GemICacheSlot _ic_2659 = {0};
+    GemVal _t16886 = gem_table_get_cached(_t16884, "pattern", &_ic_2659);
     GemVal _t16885 = gem_v_rmap;
     GemVal _t16887[] = {_t16886, _t16885, gem_v_shadowed};
             (void)(gem_fn___mod_modules_rename_pattern(NULL, _t16887, 3));
 #line 291 "compiler/modules.gem"
             gem_set_line(291);
     GemVal _t16888 = gem_v_arm;
-    static GemICacheSlot _ic_2652 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t16888, "expr", &_ic_2652), GEM_NIL))) {
+    static GemICacheSlot _ic_2660 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t16888, "expr", &_ic_2660), GEM_NIL))) {
 #line 292 "compiler/modules.gem"
                 gem_set_line(292);
     GemVal _t16889 = gem_v_arm;
-    static GemICacheSlot _ic_2653 = {0};
-    GemVal _t16891 = gem_table_get_cached(_t16889, "expr", &_ic_2653);
+    static GemICacheSlot _ic_2661 = {0};
+    GemVal _t16891 = gem_table_get_cached(_t16889, "expr", &_ic_2661);
     GemVal _t16890 = gem_v_rmap;
     GemVal _t16892[] = {_t16891, _t16890, gem_v_shadowed};
                 (void)(gem_fn___mod_modules_rename_node(NULL, _t16892, 3));
@@ -72360,8 +72368,8 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 294 "compiler/modules.gem"
             gem_set_line(294);
     GemVal _t16893 = gem_v_arm;
-    static GemICacheSlot _ic_2654 = {0};
-    GemVal _t16897 = gem_table_get_cached(_t16893, "body", &_ic_2654);
+    static GemICacheSlot _ic_2662 = {0};
+    GemVal _t16897 = gem_table_get_cached(_t16893, "body", &_ic_2662);
     GemVal _t16896 = gem_v_rmap;
     GemVal _t16894 = gem_v_arm;
     GemVal _t16895[] = {_t16894, gem_v_shadowed};
@@ -72372,13 +72380,13 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 296 "compiler/modules.gem"
         gem_set_line(296);
     GemVal _t16899 = gem_v_node;
-    static GemICacheSlot _ic_2655 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t16899, "else", &_ic_2655), GEM_NIL))) {
+    static GemICacheSlot _ic_2663 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t16899, "else", &_ic_2663), GEM_NIL))) {
 #line 297 "compiler/modules.gem"
             gem_set_line(297);
     GemVal _t16900 = gem_v_node;
-    static GemICacheSlot _ic_2656 = {0};
-    GemVal _t16902 = gem_table_get_cached(_t16900, "else", &_ic_2656);
+    static GemICacheSlot _ic_2664 = {0};
+    GemVal _t16902 = gem_table_get_cached(_t16900, "else", &_ic_2664);
     GemVal _t16901 = gem_v_rmap;
     GemVal _t16903[] = {_t16902, _t16901, gem_v_shadowed};
             GemVal _t16904 = gem_fn___mod_modules_rename_stmts(NULL, _t16903, 3);
@@ -72444,21 +72452,21 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 301 "compiler/modules.gem"
             gem_set_line(301);
     GemVal _t16913 = gem_v_arm;
-    static GemICacheSlot _ic_2657 = {0};
-    GemVal _t16915 = gem_table_get_cached(_t16913, "pattern", &_ic_2657);
+    static GemICacheSlot _ic_2665 = {0};
+    GemVal _t16915 = gem_table_get_cached(_t16913, "pattern", &_ic_2665);
     GemVal _t16914 = gem_v_rmap;
     GemVal _t16916[] = {_t16915, _t16914, gem_v_shadowed};
             (void)(gem_fn___mod_modules_rename_pattern(NULL, _t16916, 3));
 #line 302 "compiler/modules.gem"
             gem_set_line(302);
     GemVal _t16917 = gem_v_arm;
-    static GemICacheSlot _ic_2658 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t16917, "expr", &_ic_2658), GEM_NIL))) {
+    static GemICacheSlot _ic_2666 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t16917, "expr", &_ic_2666), GEM_NIL))) {
 #line 303 "compiler/modules.gem"
                 gem_set_line(303);
     GemVal _t16918 = gem_v_arm;
-    static GemICacheSlot _ic_2659 = {0};
-    GemVal _t16920 = gem_table_get_cached(_t16918, "expr", &_ic_2659);
+    static GemICacheSlot _ic_2667 = {0};
+    GemVal _t16920 = gem_table_get_cached(_t16918, "expr", &_ic_2667);
     GemVal _t16919 = gem_v_rmap;
     GemVal _t16921[] = {_t16920, _t16919, gem_v_shadowed};
                 (void)(gem_fn___mod_modules_rename_node(NULL, _t16921, 3));
@@ -72466,8 +72474,8 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 305 "compiler/modules.gem"
             gem_set_line(305);
     GemVal _t16922 = gem_v_arm;
-    static GemICacheSlot _ic_2660 = {0};
-    GemVal _t16926 = gem_table_get_cached(_t16922, "body", &_ic_2660);
+    static GemICacheSlot _ic_2668 = {0};
+    GemVal _t16926 = gem_table_get_cached(_t16922, "body", &_ic_2668);
     GemVal _t16925 = gem_v_rmap;
     GemVal _t16923 = gem_v_arm;
     GemVal _t16924[] = {_t16923, gem_v_shadowed};
@@ -72478,13 +72486,13 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 307 "compiler/modules.gem"
         gem_set_line(307);
     GemVal _t16928 = gem_v_node;
-    static GemICacheSlot _ic_2661 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t16928, "after_ms", &_ic_2661), GEM_NIL))) {
+    static GemICacheSlot _ic_2669 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t16928, "after_ms", &_ic_2669), GEM_NIL))) {
 #line 308 "compiler/modules.gem"
             gem_set_line(308);
     GemVal _t16929 = gem_v_node;
-    static GemICacheSlot _ic_2662 = {0};
-    GemVal _t16931 = gem_table_get_cached(_t16929, "after_ms", &_ic_2662);
+    static GemICacheSlot _ic_2670 = {0};
+    GemVal _t16931 = gem_table_get_cached(_t16929, "after_ms", &_ic_2670);
     GemVal _t16930 = gem_v_rmap;
     GemVal _t16932[] = {_t16931, _t16930, gem_v_shadowed};
             (void)(gem_fn___mod_modules_rename_node(NULL, _t16932, 3));
@@ -72492,13 +72500,13 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
 #line 310 "compiler/modules.gem"
         gem_set_line(310);
     GemVal _t16933 = gem_v_node;
-    static GemICacheSlot _ic_2663 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t16933, "after_body", &_ic_2663), GEM_NIL))) {
+    static GemICacheSlot _ic_2671 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t16933, "after_body", &_ic_2671), GEM_NIL))) {
 #line 311 "compiler/modules.gem"
             gem_set_line(311);
     GemVal _t16934 = gem_v_node;
-    static GemICacheSlot _ic_2664 = {0};
-    GemVal _t16936 = gem_table_get_cached(_t16934, "after_body", &_ic_2664);
+    static GemICacheSlot _ic_2672 = {0};
+    GemVal _t16936 = gem_table_get_cached(_t16934, "after_body", &_ic_2672);
     GemVal _t16935 = gem_v_rmap;
     GemVal _t16937[] = {_t16936, _t16935, gem_v_shadowed};
             GemVal _t16938 = gem_fn___mod_modules_rename_stmts(NULL, _t16937, 3);
@@ -72560,19 +72568,19 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
         gem_set_line(316);
     GemVal _t16952 = gem_v_inner;
     GemVal _t16951 = gem_v_node;
-    static GemICacheSlot _ic_2665 = {0};
-        gem_table_set(_t16952, gem_table_get_cached(_t16951, "var_name", &_ic_2665), gem_bool(1));
+    static GemICacheSlot _ic_2673 = {0};
+        gem_table_set(_t16952, gem_table_get_cached(_t16951, "var_name", &_ic_2673), gem_bool(1));
 #line 317 "compiler/modules.gem"
         gem_set_line(317);
     GemVal _t16953 = gem_v_node;
-    static GemICacheSlot _ic_2666 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t16953, "val_name", &_ic_2666), GEM_NIL))) {
+    static GemICacheSlot _ic_2674 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t16953, "val_name", &_ic_2674), GEM_NIL))) {
 #line 318 "compiler/modules.gem"
             gem_set_line(318);
     GemVal _t16955 = gem_v_inner;
     GemVal _t16954 = gem_v_node;
-    static GemICacheSlot _ic_2667 = {0};
-            gem_table_set(_t16955, gem_table_get_cached(_t16954, "val_name", &_ic_2667), gem_bool(1));
+    static GemICacheSlot _ic_2675 = {0};
+            gem_table_set(_t16955, gem_table_get_cached(_t16954, "val_name", &_ic_2675), gem_bool(1));
         }
 #line 320 "compiler/modules.gem"
         gem_set_line(320);
@@ -72649,8 +72657,8 @@ static GemVal gem_fn___mod_modules_rename_node(void *_env, GemVal *args, int arg
         gem_set_line(325);
     GemVal _t16978 = gem_v_inner;
     GemVal _t16977 = gem_v_node;
-    static GemICacheSlot _ic_2668 = {0};
-        gem_table_set(_t16978, gem_table_get_cached(_t16977, "var_name", &_ic_2668), gem_bool(1));
+    static GemICacheSlot _ic_2676 = {0};
+        gem_table_set(_t16978, gem_table_get_cached(_t16977, "var_name", &_ic_2676), gem_bool(1));
 #line 326 "compiler/modules.gem"
         gem_set_line(326);
     GemVal _t16980 = gem_v_body;
@@ -72758,8 +72766,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
 #line 340 "compiler/modules.gem"
         gem_set_line(340);
     GemVal _t17009 = gem_v_stmt;
-    static GemICacheSlot _ic_2669 = {0};
-        GemVal gem_v___for_items_443 = gem_for_items_1(gem_table_get_cached(_t17009, "stmts", &_ic_2669));
+    static GemICacheSlot _ic_2677 = {0};
+        GemVal gem_v___for_items_443 = gem_for_items_1(gem_table_get_cached(_t17009, "stmts", &_ic_2677));
 #line 340 "compiler/modules.gem"
         gem_set_line(340);
         GemVal gem_v___for_i_443 = gem_int(0);
@@ -72794,24 +72802,24 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
     } else {
     GemVal _t17016 = gem_v_current;
     GemVal _t17015 = gem_v_s;
-    static GemICacheSlot _ic_2670 = {0};
-        _t17017 = gem_eq(gem_table_get(_t17016, gem_table_get_cached(_t17015, "name", &_ic_2670)), GEM_STR_LIT("pending", 7));
+    static GemICacheSlot _ic_2678 = {0};
+        _t17017 = gem_eq(gem_table_get(_t17016, gem_table_get_cached(_t17015, "name", &_ic_2678)), GEM_STR_LIT("pending", 7));
     }
             if (gem_truthy(_t17017)) {
 #line 342 "compiler/modules.gem"
                 gem_set_line(342);
     GemVal _t17019 = gem_v_init_scope;
     GemVal _t17018 = gem_v_s;
-    static GemICacheSlot _ic_2671 = {0};
-                gem_table_set(_t17019, gem_table_get_cached(_t17018, "name", &_ic_2671), gem_bool(1));
+    static GemICacheSlot _ic_2679 = {0};
+                gem_table_set(_t17019, gem_table_get_cached(_t17018, "name", &_ic_2679), gem_bool(1));
             }
         }
 
 #line 347 "compiler/modules.gem"
         gem_set_line(347);
     GemVal _t17020 = gem_v_stmt;
-    static GemICacheSlot _ic_2672 = {0};
-        GemVal gem_v_stmts = gem_table_get_cached(_t17020, "stmts", &_ic_2672);
+    static GemICacheSlot _ic_2680 = {0};
+        GemVal gem_v_stmts = gem_table_get_cached(_t17020, "stmts", &_ic_2680);
         {
 #line 348 "compiler/modules.gem"
             gem_set_line(348);
@@ -72864,8 +72872,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
     } else {
     GemVal _t17031 = gem_v_current;
     GemVal _t17030 = gem_v_s;
-    static GemICacheSlot _ic_2673 = {0};
-        _t17032 = gem_eq(gem_table_get(_t17031, gem_table_get_cached(_t17030, "name", &_ic_2673)), GEM_STR_LIT("pending", 7));
+    static GemICacheSlot _ic_2681 = {0};
+        _t17032 = gem_eq(gem_table_get(_t17031, gem_table_get_cached(_t17030, "name", &_ic_2681)), GEM_STR_LIT("pending", 7));
     }
                     if (gem_truthy(_t17032)) {
 #line 353 "compiler/modules.gem"
@@ -72910,8 +72918,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
     } else {
     GemVal _t17044 = gem_g___mod_modules_is_node;
     GemVal _t17042 = gem_v_f;
-    static GemICacheSlot _ic_2674 = {0};
-    GemVal _t17043[] = {gem_table_get_cached(_t17042, "value", &_ic_2674), GEM_STR_LIT("var", 3)};
+    static GemICacheSlot _ic_2682 = {0};
+    GemVal _t17043[] = {gem_table_get_cached(_t17042, "value", &_ic_2682), GEM_STR_LIT("var", 3)};
     gem_check_callable(_t17044, "compiler/modules.gem", 360);
         _t17045 = _t17044.fn(_t17044.env, _t17043, 2);
     }
@@ -72920,8 +72928,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
                                 gem_set_line(361);
     GemVal _t17047 = gem_v_current;
     GemVal _t17046 = gem_v_f;
-    static GemICacheSlot _ic_2675 = {0};
-                                if (gem_truthy(gem_eq(gem_table_get(_t17047, gem_table_get_cached(_t17046, "name", &_ic_2675)), GEM_STR_LIT("pending", 7)))) {
+    static GemICacheSlot _ic_2683 = {0};
+                                if (gem_truthy(gem_eq(gem_table_get(_t17047, gem_table_get_cached(_t17046, "name", &_ic_2683)), GEM_STR_LIT("pending", 7)))) {
 #line 362 "compiler/modules.gem"
                                     gem_set_line(362);
     GemVal _t17048[] = {gem_v_current};
@@ -72930,8 +72938,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
                                     gem_set_line(363);
     GemVal _t17050 = gem_v_scope;
     GemVal _t17049 = gem_v_f;
-    static GemICacheSlot _ic_2676 = {0};
-                                    gem_table_set(_t17050, gem_table_get_cached(_t17049, "name", &_ic_2676), gem_bool(1));
+    static GemICacheSlot _ic_2684 = {0};
+                                    gem_table_set(_t17050, gem_table_get_cached(_t17049, "name", &_ic_2684), gem_bool(1));
                                 }
                                 break;
                             }
@@ -72964,8 +72972,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
 #line 373 "compiler/modules.gem"
                 gem_set_line(373);
     GemVal _t17057 = gem_v_stmt;
-    static GemICacheSlot _ic_2677 = {0};
-                GemVal gem_v___for_items_445 = gem_for_items_1(gem_table_get_cached(_t17057, "stmts", &_ic_2677));
+    static GemICacheSlot _ic_2685 = {0};
+                GemVal gem_v___for_items_445 = gem_for_items_1(gem_table_get_cached(_t17057, "stmts", &_ic_2685));
 #line 373 "compiler/modules.gem"
                 gem_set_line(373);
                 GemVal gem_v___for_i_445 = gem_int(0);
@@ -73017,8 +73025,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
 #line 377 "compiler/modules.gem"
                 gem_set_line(377);
     GemVal _t17068 = gem_v_stmt;
-    static GemICacheSlot _ic_2678 = {0};
-    GemVal _t17070 = gem_table_get_cached(_t17068, "value", &_ic_2678);
+    static GemICacheSlot _ic_2686 = {0};
+    GemVal _t17070 = gem_table_get_cached(_t17068, "value", &_ic_2686);
     GemVal _t17069 = gem_v_rmap;
     GemVal _t17071[] = {_t17070, _t17069, gem_v_current};
                 (void)(gem_fn___mod_modules_rename_node(NULL, _t17071, 3));
@@ -73026,8 +73034,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
                 gem_set_line(378);
     GemVal _t17073 = gem_v_current;
     GemVal _t17072 = gem_v_stmt;
-    static GemICacheSlot _ic_2679 = {0};
-                gem_table_set(_t17073, gem_table_get_cached(_t17072, "name", &_ic_2679), gem_bool(1));
+    static GemICacheSlot _ic_2687 = {0};
+                gem_table_set(_t17073, gem_table_get_cached(_t17072, "name", &_ic_2687), gem_bool(1));
                 if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
@@ -73044,8 +73052,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
     } else {
     GemVal _t17078 = gem_v_current;
     GemVal _t17077 = gem_v_stmt;
-    static GemICacheSlot _ic_2680 = {0};
-        _t17079 = gem_eq(gem_table_get(_t17078, gem_table_get_cached(_t17077, "name", &_ic_2680)), GEM_STR_LIT("pending", 7));
+    static GemICacheSlot _ic_2688 = {0};
+        _t17079 = gem_eq(gem_table_get(_t17078, gem_table_get_cached(_t17077, "name", &_ic_2688)), GEM_STR_LIT("pending", 7));
     }
                 if (gem_truthy(_t17079)) {
 #line 381 "compiler/modules.gem"
@@ -73056,13 +73064,13 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
                     gem_set_line(382);
     GemVal _t17082 = gem_v_init_scope;
     GemVal _t17081 = gem_v_stmt;
-    static GemICacheSlot _ic_2681 = {0};
-                    gem_table_set(_t17082, gem_table_get_cached(_t17081, "name", &_ic_2681), gem_bool(1));
+    static GemICacheSlot _ic_2689 = {0};
+                    gem_table_set(_t17082, gem_table_get_cached(_t17081, "name", &_ic_2689), gem_bool(1));
 #line 383 "compiler/modules.gem"
                     gem_set_line(383);
     GemVal _t17083 = gem_v_stmt;
-    static GemICacheSlot _ic_2682 = {0};
-    GemVal _t17085 = gem_table_get_cached(_t17083, "value", &_ic_2682);
+    static GemICacheSlot _ic_2690 = {0};
+    GemVal _t17085 = gem_table_get_cached(_t17083, "value", &_ic_2690);
     GemVal _t17084 = gem_v_rmap;
     GemVal _t17086[] = {_t17085, _t17084, gem_v_init_scope};
                     (void)(gem_fn___mod_modules_rename_node(NULL, _t17086, 3));
@@ -73070,16 +73078,16 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
                     gem_set_line(384);
     GemVal _t17088 = gem_v_current;
     GemVal _t17087 = gem_v_stmt;
-    static GemICacheSlot _ic_2683 = {0};
-    GemVal _t17089[] = {_t17088, gem_table_get_cached(_t17087, "name", &_ic_2683)};
+    static GemICacheSlot _ic_2691 = {0};
+    GemVal _t17089[] = {_t17088, gem_table_get_cached(_t17087, "name", &_ic_2691)};
                     (void)(gem_delete_fn(NULL, _t17089, 2));
 #line 385 "compiler/modules.gem"
                     gem_set_line(385);
     GemVal _t17092 = gem_v_stmt;
     GemVal _t17091 = gem_v_rmap;
     GemVal _t17090 = gem_v_stmt;
-    static GemICacheSlot _ic_2684 = {0};
-                    gem_table_set(_t17092, GEM_STR_LIT("name", 4), gem_table_get(_t17091, gem_table_get_cached(_t17090, "name", &_ic_2684)));
+    static GemICacheSlot _ic_2692 = {0};
+                    gem_table_set(_t17092, GEM_STR_LIT("name", 4), gem_table_get(_t17091, gem_table_get_cached(_t17090, "name", &_ic_2692)));
                     if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
                     gem_pop_frame();
                     return GEM_NIL;
@@ -73102,8 +73110,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
     } else {
     GemVal _t17100 = gem_v_rmap;
     GemVal _t17099 = gem_v_stmt;
-    static GemICacheSlot _ic_2685 = {0};
-    GemVal _t17101[] = {_t17100, gem_table_get_cached(_t17099, "name", &_ic_2685)};
+    static GemICacheSlot _ic_2693 = {0};
+    GemVal _t17101[] = {_t17100, gem_table_get_cached(_t17099, "name", &_ic_2693)};
         _t17102 = gem_not(gem_has_key_fn(NULL, _t17101, 2));
     }
                     if (gem_truthy(_t17102)) {
@@ -73111,8 +73119,8 @@ static GemVal gem_fn___mod_modules_rename_stmt_in_scope(void *_env, GemVal *args
                         gem_set_line(389);
     GemVal _t17104 = gem_v_current;
     GemVal _t17103 = gem_v_stmt;
-    static GemICacheSlot _ic_2686 = {0};
-                        gem_table_set(_t17104, gem_table_get_cached(_t17103, "name", &_ic_2686), gem_bool(1));
+    static GemICacheSlot _ic_2694 = {0};
+                        gem_table_set(_t17104, gem_table_get_cached(_t17103, "name", &_ic_2694), gem_bool(1));
                         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
                         gem_pop_frame();
                         return GEM_NIL;
@@ -73185,8 +73193,8 @@ static GemVal gem_fn___mod_modules_pending_builtin_lets(void *_env, GemVal *args
             gem_set_line(400);
     GemVal _t17116 = gem_v_fns;
     GemVal _t17115 = gem_v_stmt;
-    static GemICacheSlot _ic_2687 = {0};
-            gem_table_set(_t17116, gem_table_get_cached(_t17115, "name", &_ic_2687), gem_bool(1));
+    static GemICacheSlot _ic_2695 = {0};
+            gem_table_set(_t17116, gem_table_get_cached(_t17115, "name", &_ic_2695), gem_bool(1));
         } else {
 #line 401 "compiler/modules.gem"
             gem_set_line(401);
@@ -73198,8 +73206,8 @@ static GemVal gem_fn___mod_modules_pending_builtin_lets(void *_env, GemVal *args
                 gem_set_line(402);
     GemVal _t17120 = gem_v_lets;
     GemVal _t17119 = gem_v_stmt;
-    static GemICacheSlot _ic_2688 = {0};
-                gem_table_set(_t17120, gem_table_get_cached(_t17119, "name", &_ic_2688), gem_bool(1));
+    static GemICacheSlot _ic_2696 = {0};
+                gem_table_set(_t17120, gem_table_get_cached(_t17119, "name", &_ic_2696), gem_bool(1));
             } else {
 #line 403 "compiler/modules.gem"
                 gem_set_line(403);
@@ -73210,8 +73218,8 @@ static GemVal gem_fn___mod_modules_pending_builtin_lets(void *_env, GemVal *args
 #line 404 "compiler/modules.gem"
                     gem_set_line(404);
     GemVal _t17123 = gem_v_stmt;
-    static GemICacheSlot _ic_2689 = {0};
-                    GemVal gem_v___for_items_446 = gem_for_items_1(gem_table_get_cached(_t17123, "stmts", &_ic_2689));
+    static GemICacheSlot _ic_2697 = {0};
+                    GemVal gem_v___for_items_446 = gem_for_items_1(gem_table_get_cached(_t17123, "stmts", &_ic_2697));
 #line 404 "compiler/modules.gem"
                     gem_set_line(404);
                     GemVal gem_v___for_i_446 = gem_int(0);
@@ -73244,8 +73252,8 @@ static GemVal gem_fn___mod_modules_pending_builtin_lets(void *_env, GemVal *args
                             gem_set_line(406);
     GemVal _t17129 = gem_v_lets;
     GemVal _t17128 = gem_v_s;
-    static GemICacheSlot _ic_2690 = {0};
-                            gem_table_set(_t17129, gem_table_get_cached(_t17128, "name", &_ic_2690), gem_bool(1));
+    static GemICacheSlot _ic_2698 = {0};
+                            gem_table_set(_t17129, gem_table_get_cached(_t17128, "name", &_ic_2698), gem_bool(1));
                         }
                     }
 
@@ -73390,8 +73398,8 @@ static GemVal gem_fn___mod_modules_is_from_load(void *_env, GemVal *args, int ar
         _t17153 = _t17151;
     } else {
     GemVal _t17152 = gem_v_stmt;
-    static GemICacheSlot _ic_2691 = {0};
-        _t17153 = gem_eq(gem_table_get_cached(_t17152, "from_load", &_ic_2691), gem_bool(1));
+    static GemICacheSlot _ic_2699 = {0};
+        _t17153 = gem_eq(gem_table_get_cached(_t17152, "from_load", &_ic_2699), gem_bool(1));
     }
     GemVal _t17154 = _t17153;
     gem_leaf_site = NULL;
@@ -73779,8 +73787,8 @@ static GemVal gem_fn___mod_modules_checked_exports(void *_env, GemVal *args, int
 #line 497 "compiler/modules.gem"
     gem_set_line(497);
     GemVal _t17214 = gem_v_export_node;
-    static GemICacheSlot _ic_2692 = {0};
-    GemVal gem_v___for_items_457 = gem_for_items_1(gem_table_get_cached(_t17214, "names", &_ic_2692));
+    static GemICacheSlot _ic_2700 = {0};
+    GemVal gem_v___for_items_457 = gem_for_items_1(gem_table_get_cached(_t17214, "names", &_ic_2700));
 #line 497 "compiler/modules.gem"
     gem_set_line(497);
     GemVal gem_v___for_i_457 = gem_int(0);
@@ -73806,8 +73814,8 @@ static GemVal gem_fn___mod_modules_checked_exports(void *_env, GemVal *args, int
 #line 498 "compiler/modules.gem"
         gem_set_line(498);
     GemVal _t17217 = gem_v_export_node;
-    static GemICacheSlot _ic_2693 = {0};
-    GemVal _t17218 = gem_table_get_cached(_t17217, "name_pos", &_ic_2693);
+    static GemICacheSlot _ic_2701 = {0};
+    GemVal _t17218 = gem_table_get_cached(_t17217, "name_pos", &_ic_2701);
         GemVal gem_v_pos = gem_table_get(_t17218, gem_v_i);
 #line 499 "compiler/modules.gem"
         gem_set_line(499);
@@ -73819,17 +73827,17 @@ static GemVal gem_fn___mod_modules_checked_exports(void *_env, GemVal *args, int
 #line 501 "compiler/modules.gem"
             gem_set_line(501);
     GemVal _t17220 = gem_v_sink;
-    static GemICacheSlot _ic_2694 = {0};
-    GemVal _t17234 = gem_table_get_cached(_t17220, "report", &_ic_2694);
+    static GemICacheSlot _ic_2702 = {0};
+    GemVal _t17234 = gem_table_get_cached(_t17220, "report", &_ic_2702);
     GemVal _t17221 = gem_v_sources_by_file;
     GemVal _t17232 = gem_table_get(_t17221, gem_v_file);
     GemVal _t17231 = gem_v_file;
     GemVal _t17222 = gem_v_pos;
-    static GemICacheSlot _ic_2695 = {0};
-    GemVal _t17230 = gem_table_get_cached(_t17222, "line", &_ic_2695);
+    static GemICacheSlot _ic_2703 = {0};
+    GemVal _t17230 = gem_table_get_cached(_t17222, "line", &_ic_2703);
     GemVal _t17223 = gem_v_pos;
-    static GemICacheSlot _ic_2696 = {0};
-    GemVal _t17229 = gem_table_get_cached(_t17223, "col", &_ic_2696);
+    static GemICacheSlot _ic_2704 = {0};
+    GemVal _t17229 = gem_table_get_cached(_t17223, "col", &_ic_2704);
     GemVal _t17228 = gem_len_1(gem_v_name);
     GemVal _t17224 = gem_v_mod_name;
     GemVal _t17225[] = {GEM_STR_LIT("module `", 8), _t17224, GEM_STR_LIT("` exports `", 11), gem_v_name, GEM_STR_LIT("` twice", 7)};
@@ -73849,17 +73857,17 @@ static GemVal gem_fn___mod_modules_checked_exports(void *_env, GemVal *args, int
 #line 504 "compiler/modules.gem"
                     gem_set_line(504);
     GemVal _t17236 = gem_v_sink;
-    static GemICacheSlot _ic_2697 = {0};
-    GemVal _t17250 = gem_table_get_cached(_t17236, "report", &_ic_2697);
+    static GemICacheSlot _ic_2705 = {0};
+    GemVal _t17250 = gem_table_get_cached(_t17236, "report", &_ic_2705);
     GemVal _t17237 = gem_v_sources_by_file;
     GemVal _t17248 = gem_table_get(_t17237, gem_v_file);
     GemVal _t17247 = gem_v_file;
     GemVal _t17238 = gem_v_pos;
-    static GemICacheSlot _ic_2698 = {0};
-    GemVal _t17246 = gem_table_get_cached(_t17238, "line", &_ic_2698);
+    static GemICacheSlot _ic_2706 = {0};
+    GemVal _t17246 = gem_table_get_cached(_t17238, "line", &_ic_2706);
     GemVal _t17239 = gem_v_pos;
-    static GemICacheSlot _ic_2699 = {0};
-    GemVal _t17245 = gem_table_get_cached(_t17239, "col", &_ic_2699);
+    static GemICacheSlot _ic_2707 = {0};
+    GemVal _t17245 = gem_table_get_cached(_t17239, "col", &_ic_2707);
     GemVal _t17244 = gem_len_1(gem_v_name);
     GemVal _t17240 = gem_v_mod_name;
     GemVal _t17241[] = {GEM_STR_LIT("module `", 8), _t17240, GEM_STR_LIT("` exports `", 11), gem_v_name, GEM_STR_LIT("`, which it doesn't define", 26)};
@@ -73915,8 +73923,8 @@ static GemVal gem_fn___mod_modules_import_bindings(void *_env, GemVal *args, int
 #line 520 "compiler/modules.gem"
     gem_set_line(520);
     GemVal _t17257 = gem_v_load_node;
-    static GemICacheSlot _ic_2700 = {0};
-    if (gem_truthy(gem_neq(gem_table_get_cached(_t17257, "selective", &_ic_2700), GEM_NIL))) {
+    static GemICacheSlot _ic_2708 = {0};
+    if (gem_truthy(gem_neq(gem_table_get_cached(_t17257, "selective", &_ic_2708), GEM_NIL))) {
 #line 521 "compiler/modules.gem"
         gem_set_line(521);
     GemVal _t17258 = gem_table_new_braces();
@@ -73958,8 +73966,8 @@ static GemVal gem_fn___mod_modules_import_bindings(void *_env, GemVal *args, int
 #line 526 "compiler/modules.gem"
         gem_set_line(526);
     GemVal _t17262 = gem_v_load_node;
-    static GemICacheSlot _ic_2701 = {0};
-        GemVal gem_v___for_items_460 = gem_for_items_1(gem_table_get_cached(_t17262, "selective", &_ic_2701));
+    static GemICacheSlot _ic_2709 = {0};
+        GemVal gem_v___for_items_460 = gem_for_items_1(gem_table_get_cached(_t17262, "selective", &_ic_2709));
 #line 526 "compiler/modules.gem"
         gem_set_line(526);
         GemVal gem_v___for_i_460 = gem_int(0);
@@ -73985,8 +73993,8 @@ static GemVal gem_fn___mod_modules_import_bindings(void *_env, GemVal *args, int
 #line 527 "compiler/modules.gem"
             gem_set_line(527);
     GemVal _t17265 = gem_v_load_node;
-    static GemICacheSlot _ic_2702 = {0};
-    GemVal _t17266 = gem_table_get_cached(_t17265, "selective_pos", &_ic_2702);
+    static GemICacheSlot _ic_2710 = {0};
+    GemVal _t17266 = gem_table_get_cached(_t17265, "selective_pos", &_ic_2710);
             GemVal gem_v_pos = gem_table_get(_t17266, gem_v_i);
 #line 528 "compiler/modules.gem"
             gem_set_line(528);
@@ -74005,8 +74013,8 @@ static GemVal gem_fn___mod_modules_import_bindings(void *_env, GemVal *args, int
     gem_check_callable(_t17270, "compiler/modules.gem", 530);
     GemVal _t17272 = _t17270.fn(_t17270.env, _t17269, 1);
     GemVal _t17271 = gem_v_pos;
-    static GemICacheSlot _ic_2703 = {0};
-    GemVal _t17274[] = {_t17273, _t17272, gem_table_get_cached(_t17271, "line", &_ic_2703)};
+    static GemICacheSlot _ic_2711 = {0};
+    GemVal _t17274[] = {_t17273, _t17272, gem_table_get_cached(_t17271, "line", &_ic_2711)};
     gem_check_callable(_t17275, "compiler/modules.gem", 530);
                 GemVal gem_v_imported = _t17275.fn(_t17275.env, _t17274, 3);
 #line 531 "compiler/modules.gem"
@@ -74031,8 +74039,8 @@ static GemVal gem_fn___mod_modules_import_bindings(void *_env, GemVal *args, int
 #line 536 "compiler/modules.gem"
                         gem_set_line(536);
     GemVal _t17279 = gem_g___mod_modules_string;
-    static GemICacheSlot _ic_2704 = {0};
-    GemVal _t17281 = gem_table_get_cached(_t17279, "join", &_ic_2704);
+    static GemICacheSlot _ic_2712 = {0};
+    GemVal _t17281 = gem_table_get_cached(_t17279, "join", &_ic_2712);
     GemVal _t17280[] = {gem_v_exported, GEM_STR_LIT(", ", 2)};
     gem_check_callable_field(_t17281, "join", "compiler/modules.gem", 536);
                         gem_v___val_459 = gem_add(GEM_STR_LIT("the module exports: ", 20), _t17281.fn(_t17281.env, _t17280, 2));
@@ -74047,21 +74055,21 @@ static GemVal gem_fn___mod_modules_import_bindings(void *_env, GemVal *args, int
 #line 538 "compiler/modules.gem"
                     gem_set_line(538);
     GemVal _t17282 = gem_v_sink;
-    static GemICacheSlot _ic_2705 = {0};
-    GemVal _t17297 = gem_table_get_cached(_t17282, "report", &_ic_2705);
+    static GemICacheSlot _ic_2713 = {0};
+    GemVal _t17297 = gem_table_get_cached(_t17282, "report", &_ic_2713);
     GemVal _t17284 = gem_v_sources_by_file;
     GemVal _t17283 = gem_v_load_node;
-    static GemICacheSlot _ic_2706 = {0};
-    GemVal _t17295 = gem_table_get(_t17284, gem_table_get_cached(_t17283, "file", &_ic_2706));
+    static GemICacheSlot _ic_2714 = {0};
+    GemVal _t17295 = gem_table_get(_t17284, gem_table_get_cached(_t17283, "file", &_ic_2714));
     GemVal _t17285 = gem_v_load_node;
-    static GemICacheSlot _ic_2707 = {0};
-    GemVal _t17294 = gem_table_get_cached(_t17285, "file", &_ic_2707);
+    static GemICacheSlot _ic_2715 = {0};
+    GemVal _t17294 = gem_table_get_cached(_t17285, "file", &_ic_2715);
     GemVal _t17286 = gem_v_pos;
-    static GemICacheSlot _ic_2708 = {0};
-    GemVal _t17293 = gem_table_get_cached(_t17286, "line", &_ic_2708);
+    static GemICacheSlot _ic_2716 = {0};
+    GemVal _t17293 = gem_table_get_cached(_t17286, "line", &_ic_2716);
     GemVal _t17287 = gem_v_pos;
-    static GemICacheSlot _ic_2709 = {0};
-    GemVal _t17292 = gem_table_get_cached(_t17287, "col", &_ic_2709);
+    static GemICacheSlot _ic_2717 = {0};
+    GemVal _t17292 = gem_table_get_cached(_t17287, "col", &_ic_2717);
     GemVal _t17291 = gem_len_1(gem_v_sel_name);
     GemVal _t17288 = gem_v_mod_name;
     GemVal _t17289[] = {GEM_STR_LIT("module `", 8), _t17288, GEM_STR_LIT("` has no export `", 17), gem_v_sel_name, GEM_STR_LIT("`", 1)};
@@ -74079,8 +74087,8 @@ static GemVal gem_fn___mod_modules_import_bindings(void *_env, GemVal *args, int
     gem_check_callable(_t17298, "compiler/modules.gem", 540);
     GemVal _t17300 = _t17298.fn(_t17298.env, NULL, 0);
     GemVal _t17299 = gem_v_pos;
-    static GemICacheSlot _ic_2710 = {0};
-    GemVal _t17302[] = {_t17301, _t17300, gem_table_get_cached(_t17299, "line", &_ic_2710)};
+    static GemICacheSlot _ic_2718 = {0};
+    GemVal _t17302[] = {_t17301, _t17300, gem_table_get_cached(_t17299, "line", &_ic_2718)};
     gem_check_callable(_t17303, "compiler/modules.gem", 540);
     GemVal _t17305[] = {_t17304, _t17303.fn(_t17303.env, _t17302, 3)};
                 (void)(gem_push_fn(NULL, _t17305, 2));
@@ -74094,13 +74102,13 @@ static GemVal gem_fn___mod_modules_import_bindings(void *_env, GemVal *args, int
 #line 544 "compiler/modules.gem"
         gem_set_line(544);
     GemVal _t17306 = gem_v_load_node;
-    static GemICacheSlot _ic_2711 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t17306, "alias", &_ic_2711), GEM_NIL))) {
+    static GemICacheSlot _ic_2719 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t17306, "alias", &_ic_2719), GEM_NIL))) {
 #line 544 "compiler/modules.gem"
             gem_set_line(544);
     GemVal _t17307 = gem_v_load_node;
-    static GemICacheSlot _ic_2712 = {0};
-            gem_v___val_461 = gem_table_get_cached(_t17307, "alias", &_ic_2712);
+    static GemICacheSlot _ic_2720 = {0};
+            gem_v___val_461 = gem_table_get_cached(_t17307, "alias", &_ic_2720);
         } else {
 #line 544 "compiler/modules.gem"
             gem_set_line(544);
@@ -74169,8 +74177,8 @@ static GemVal gem_fn___mod_modules_import_bindings(void *_env, GemVal *args, int
     GemVal _t17323 = gem_v_binding_name;
     GemVal _t17322 = gem_v_mod_tbl;
     GemVal _t17321 = gem_v_load_node;
-    static GemICacheSlot _ic_2713 = {0};
-    GemVal _t17324[] = {_t17323, _t17322, gem_table_get_cached(_t17321, "line", &_ic_2713)};
+    static GemICacheSlot _ic_2721 = {0};
+    GemVal _t17324[] = {_t17323, _t17322, gem_table_get_cached(_t17321, "line", &_ic_2721)};
     gem_check_callable(_t17325, "compiler/modules.gem", 551);
     GemVal _t17327[] = {_t17326, _t17325.fn(_t17325.env, _t17324, 3)};
         (void)(gem_push_fn(NULL, _t17327, 2));
@@ -74204,8 +74212,8 @@ static GemVal gem_fn___mod_modules_report_load_cycle(void *_env, GemVal *args, i
 #line 560 "compiler/modules.gem"
     gem_set_line(560);
     GemVal _t17332 = gem_v_stmt;
-    static GemICacheSlot _ic_2714 = {0};
-    GemVal _t17333[] = {gem_table_get_cached(_t17332, "file", &_ic_2714)};
+    static GemICacheSlot _ic_2722 = {0};
+    GemVal _t17333[] = {gem_table_get_cached(_t17332, "file", &_ic_2722)};
     GemVal gem_v_cur = gem_normalize_path_fn(NULL, _t17333, 1);
 #line 561 "compiler/modules.gem"
     gem_set_line(561);
@@ -74235,8 +74243,8 @@ static GemVal gem_fn___mod_modules_report_load_cycle(void *_env, GemVal *args, i
         gem_set_line(563);
     GemVal _t17339 = gem_v_loaded;
     GemVal _t17340 = gem_table_get(_t17339, gem_v_cur);
-    static GemICacheSlot _ic_2715 = {0};
-        gem_v_cur = gem_table_get_cached(_t17340, "parent", &_ic_2715);
+    static GemICacheSlot _ic_2723 = {0};
+        gem_v_cur = gem_table_get_cached(_t17340, "parent", &_ic_2723);
     }
 #line 565 "compiler/modules.gem"
     gem_set_line(565);
@@ -74305,21 +74313,21 @@ static GemVal gem_fn___mod_modules_report_load_cycle(void *_env, GemVal *args, i
 #line 575 "compiler/modules.gem"
     gem_set_line(575);
     GemVal _t17349 = gem_v_sink;
-    static GemICacheSlot _ic_2716 = {0};
-    GemVal _t17362 = gem_table_get_cached(_t17349, "report", &_ic_2716);
+    static GemICacheSlot _ic_2724 = {0};
+    GemVal _t17362 = gem_table_get_cached(_t17349, "report", &_ic_2724);
     GemVal _t17351 = gem_v_sources_by_file;
     GemVal _t17350 = gem_v_stmt;
-    static GemICacheSlot _ic_2717 = {0};
-    GemVal _t17360 = gem_table_get(_t17351, gem_table_get_cached(_t17350, "file", &_ic_2717));
+    static GemICacheSlot _ic_2725 = {0};
+    GemVal _t17360 = gem_table_get(_t17351, gem_table_get_cached(_t17350, "file", &_ic_2725));
     GemVal _t17352 = gem_v_stmt;
-    static GemICacheSlot _ic_2718 = {0};
-    GemVal _t17359 = gem_table_get_cached(_t17352, "file", &_ic_2718);
+    static GemICacheSlot _ic_2726 = {0};
+    GemVal _t17359 = gem_table_get_cached(_t17352, "file", &_ic_2726);
     GemVal _t17353 = gem_v_stmt;
-    static GemICacheSlot _ic_2719 = {0};
-    GemVal _t17358 = gem_table_get_cached(_t17353, "line", &_ic_2719);
+    static GemICacheSlot _ic_2727 = {0};
+    GemVal _t17358 = gem_table_get_cached(_t17353, "line", &_ic_2727);
     GemVal _t17354 = gem_v_stmt;
-    static GemICacheSlot _ic_2720 = {0};
-    GemVal _t17357 = gem_table_get_cached(_t17354, "col", &_ic_2720);
+    static GemICacheSlot _ic_2728 = {0};
+    GemVal _t17357 = gem_table_get_cached(_t17354, "col", &_ic_2728);
     GemVal _t17356 = gem_len_1(GEM_STR_LIT("load", 4));
     GemVal _t17355 = gem_v_msg;
     GemVal _t17361[] = {_t17360, _t17359, _t17358, _t17357, _t17356, _t17355, gem_v_hint};
@@ -74340,8 +74348,8 @@ static GemVal gem_fn___mod_modules_check_namespace_name(void *_env, GemVal *args
 #line 580 "compiler/modules.gem"
     gem_set_line(580);
     GemVal _t17364 = gem_v_stmt;
-    static GemICacheSlot _ic_2721 = {0};
-    if (gem_truthy(gem_neq(gem_table_get_cached(_t17364, "selective", &_ic_2721), GEM_NIL))) {
+    static GemICacheSlot _ic_2729 = {0};
+    if (gem_truthy(gem_neq(gem_table_get_cached(_t17364, "selective", &_ic_2729), GEM_NIL))) {
 #line 581 "compiler/modules.gem"
         gem_set_line(581);
         GemVal _t17365 = gem_bool(1);
@@ -74351,16 +74359,16 @@ static GemVal gem_fn___mod_modules_check_namespace_name(void *_env, GemVal *args
 #line 583 "compiler/modules.gem"
     gem_set_line(583);
     GemVal _t17366 = gem_v_stmt;
-    static GemICacheSlot _ic_2722 = {0};
-    GemVal gem_v_ns = gem_table_get_cached(_t17366, "alias", &_ic_2722);
+    static GemICacheSlot _ic_2730 = {0};
+    GemVal gem_v_ns = gem_table_get_cached(_t17366, "alias", &_ic_2730);
 #line 584 "compiler/modules.gem"
     gem_set_line(584);
     if (gem_truthy(gem_eq(gem_v_ns, GEM_NIL))) {
 #line 585 "compiler/modules.gem"
         gem_set_line(585);
     GemVal _t17367 = gem_v_stmt;
-    static GemICacheSlot _ic_2723 = {0};
-    GemVal _t17368[] = {gem_table_get_cached(_t17367, "path", &_ic_2723)};
+    static GemICacheSlot _ic_2731 = {0};
+    GemVal _t17368[] = {gem_table_get_cached(_t17367, "path", &_ic_2731)};
         gem_v_ns = gem_fn___mod_modules_module_name_from_path(NULL, _t17368, 1);
 #line 586 "compiler/modules.gem"
         gem_set_line(586);
@@ -74375,8 +74383,8 @@ static GemVal gem_fn___mod_modules_check_namespace_name(void *_env, GemVal *args
     GemVal _t17371[] = {gem_v_ns};
     GemVal _t17373 = gem_fn___mod_modules_c_safe_name(NULL, _t17371, 1);
     GemVal _t17372 = gem_v_stmt;
-    static GemICacheSlot _ic_2724 = {0};
-    GemVal _t17374[] = {GEM_STR_LIT("rename it to ", 13), _t17373, GEM_STR_LIT(".gem, or load it with `load \"", 29), gem_table_get_cached(_t17372, "path", &_ic_2724), GEM_STR_LIT("\" as name`", 10)};
+    static GemICacheSlot _ic_2732 = {0};
+    GemVal _t17374[] = {GEM_STR_LIT("rename it to ", 13), _t17373, GEM_STR_LIT(".gem, or load it with `load \"", 29), gem_table_get_cached(_t17372, "path", &_ic_2732), GEM_STR_LIT("\" as name`", 10)};
             GemVal gem_v_hint = gem_interp(5, _t17374);
 #line 589 "compiler/modules.gem"
             gem_set_line(589);
@@ -74389,28 +74397,28 @@ static GemVal gem_fn___mod_modules_check_namespace_name(void *_env, GemVal *args
 #line 591 "compiler/modules.gem"
                 gem_set_line(591);
     GemVal _t17377 = gem_v_stmt;
-    static GemICacheSlot _ic_2725 = {0};
-    GemVal _t17378[] = {GEM_STR_LIT("rename the file, or load it with `load \"", 40), gem_table_get_cached(_t17377, "path", &_ic_2725), GEM_STR_LIT("\" as name`", 10)};
+    static GemICacheSlot _ic_2733 = {0};
+    GemVal _t17378[] = {GEM_STR_LIT("rename the file, or load it with `load \"", 40), gem_table_get_cached(_t17377, "path", &_ic_2733), GEM_STR_LIT("\" as name`", 10)};
                 gem_v_hint = gem_interp(3, _t17378);
             }
 #line 593 "compiler/modules.gem"
             gem_set_line(593);
     GemVal _t17379 = gem_v_sink;
-    static GemICacheSlot _ic_2726 = {0};
-    GemVal _t17392 = gem_table_get_cached(_t17379, "report", &_ic_2726);
+    static GemICacheSlot _ic_2734 = {0};
+    GemVal _t17392 = gem_table_get_cached(_t17379, "report", &_ic_2734);
     GemVal _t17381 = gem_v_sources_by_file;
     GemVal _t17380 = gem_v_stmt;
-    static GemICacheSlot _ic_2727 = {0};
-    GemVal _t17390 = gem_table_get(_t17381, gem_table_get_cached(_t17380, "file", &_ic_2727));
+    static GemICacheSlot _ic_2735 = {0};
+    GemVal _t17390 = gem_table_get(_t17381, gem_table_get_cached(_t17380, "file", &_ic_2735));
     GemVal _t17382 = gem_v_stmt;
-    static GemICacheSlot _ic_2728 = {0};
-    GemVal _t17389 = gem_table_get_cached(_t17382, "file", &_ic_2728);
+    static GemICacheSlot _ic_2736 = {0};
+    GemVal _t17389 = gem_table_get_cached(_t17382, "file", &_ic_2736);
     GemVal _t17383 = gem_v_stmt;
-    static GemICacheSlot _ic_2729 = {0};
-    GemVal _t17388 = gem_table_get_cached(_t17383, "line", &_ic_2729);
+    static GemICacheSlot _ic_2737 = {0};
+    GemVal _t17388 = gem_table_get_cached(_t17383, "line", &_ic_2737);
     GemVal _t17384 = gem_v_stmt;
-    static GemICacheSlot _ic_2730 = {0};
-    GemVal _t17387 = gem_table_get_cached(_t17384, "col", &_ic_2730);
+    static GemICacheSlot _ic_2738 = {0};
+    GemVal _t17387 = gem_table_get_cached(_t17384, "col", &_ic_2738);
     GemVal _t17386 = gem_len_1(GEM_STR_LIT("load", 4));
     GemVal _t17385 = gem_v_msg;
     GemVal _t17391[] = {_t17390, _t17389, _t17388, _t17387, _t17386, _t17385, gem_v_hint};
@@ -74435,45 +74443,45 @@ static GemVal gem_fn___mod_modules_check_namespace_name(void *_env, GemVal *args
         _t17398 = _t17395;
     } else {
     GemVal _t17396 = gem_v_prev;
-    static GemICacheSlot _ic_2731 = {0};
-    GemVal _t17397 = gem_table_get_cached(_t17396, "path", &_ic_2731);
+    static GemICacheSlot _ic_2739 = {0};
+    GemVal _t17397 = gem_table_get_cached(_t17396, "path", &_ic_2739);
         _t17398 = gem_neq(_t17397, gem_v_full_path);
     }
     if (gem_truthy(_t17398)) {
 #line 599 "compiler/modules.gem"
         gem_set_line(599);
     GemVal _t17399 = gem_v_sink;
-    static GemICacheSlot _ic_2732 = {0};
-    GemVal _t17421 = gem_table_get_cached(_t17399, "report", &_ic_2732);
+    static GemICacheSlot _ic_2740 = {0};
+    GemVal _t17421 = gem_table_get_cached(_t17399, "report", &_ic_2740);
     GemVal _t17401 = gem_v_sources_by_file;
     GemVal _t17400 = gem_v_stmt;
-    static GemICacheSlot _ic_2733 = {0};
-    GemVal _t17419 = gem_table_get(_t17401, gem_table_get_cached(_t17400, "file", &_ic_2733));
+    static GemICacheSlot _ic_2741 = {0};
+    GemVal _t17419 = gem_table_get(_t17401, gem_table_get_cached(_t17400, "file", &_ic_2741));
     GemVal _t17402 = gem_v_stmt;
-    static GemICacheSlot _ic_2734 = {0};
-    GemVal _t17418 = gem_table_get_cached(_t17402, "file", &_ic_2734);
+    static GemICacheSlot _ic_2742 = {0};
+    GemVal _t17418 = gem_table_get_cached(_t17402, "file", &_ic_2742);
     GemVal _t17403 = gem_v_stmt;
-    static GemICacheSlot _ic_2735 = {0};
-    GemVal _t17417 = gem_table_get_cached(_t17403, "line", &_ic_2735);
+    static GemICacheSlot _ic_2743 = {0};
+    GemVal _t17417 = gem_table_get_cached(_t17403, "line", &_ic_2743);
     GemVal _t17404 = gem_v_stmt;
-    static GemICacheSlot _ic_2736 = {0};
-    GemVal _t17416 = gem_table_get_cached(_t17404, "col", &_ic_2736);
+    static GemICacheSlot _ic_2744 = {0};
+    GemVal _t17416 = gem_table_get_cached(_t17404, "col", &_ic_2744);
     GemVal _t17415 = gem_len_1(GEM_STR_LIT("load", 4));
     GemVal _t17410 = gem_v_ns;
     GemVal _t17405 = gem_v_prev;
-    static GemICacheSlot _ic_2737 = {0};
-    GemVal _t17406 = gem_table_get_cached(_t17405, "stmt", &_ic_2737);
-    static GemICacheSlot _ic_2738 = {0};
-    GemVal _t17409 = gem_table_get_cached(_t17406, "path", &_ic_2738);
+    static GemICacheSlot _ic_2745 = {0};
+    GemVal _t17406 = gem_table_get_cached(_t17405, "stmt", &_ic_2745);
+    static GemICacheSlot _ic_2746 = {0};
+    GemVal _t17409 = gem_table_get_cached(_t17406, "path", &_ic_2746);
     GemVal _t17407 = gem_v_prev;
-    static GemICacheSlot _ic_2739 = {0};
-    GemVal _t17408 = gem_table_get_cached(_t17407, "stmt", &_ic_2739);
-    static GemICacheSlot _ic_2740 = {0};
-    GemVal _t17411[] = {GEM_STR_LIT("module name `", 13), _t17410, GEM_STR_LIT("` is already used by `load \"", 28), _t17409, GEM_STR_LIT("\"` at line ", 11), gem_table_get_cached(_t17408, "line", &_ic_2740)};
+    static GemICacheSlot _ic_2747 = {0};
+    GemVal _t17408 = gem_table_get_cached(_t17407, "stmt", &_ic_2747);
+    static GemICacheSlot _ic_2748 = {0};
+    GemVal _t17411[] = {GEM_STR_LIT("module name `", 13), _t17410, GEM_STR_LIT("` is already used by `load \"", 28), _t17409, GEM_STR_LIT("\"` at line ", 11), gem_table_get_cached(_t17408, "line", &_ic_2748)};
     GemVal _t17414 = gem_interp(6, _t17411);
     GemVal _t17412 = gem_v_stmt;
-    static GemICacheSlot _ic_2741 = {0};
-    GemVal _t17413[] = {GEM_STR_LIT("rename one of the files, or load one with `load \"", 49), gem_table_get_cached(_t17412, "path", &_ic_2741), GEM_STR_LIT("\" as name`", 10)};
+    static GemICacheSlot _ic_2749 = {0};
+    GemVal _t17413[] = {GEM_STR_LIT("rename one of the files, or load one with `load \"", 49), gem_table_get_cached(_t17412, "path", &_ic_2749), GEM_STR_LIT("\" as name`", 10)};
     GemVal _t17420[] = {_t17419, _t17418, _t17417, _t17416, _t17415, _t17414, gem_interp(3, _t17413)};
     gem_check_callable_field(_t17421, "report", "compiler/modules.gem", 599);
         (void)(_t17421.fn(_t17421.env, _t17420, 7));
@@ -74547,8 +74555,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 612 "compiler/modules.gem"
     gem_set_line(612);
     GemVal _t17429 = gem_v_ast;
-    static GemICacheSlot _ic_2742 = {0};
-    GemVal gem_v___for_items_468 = gem_for_items_1(gem_table_get_cached(_t17429, "stmts", &_ic_2742));
+    static GemICacheSlot _ic_2750 = {0};
+    GemVal gem_v___for_items_468 = gem_for_items_1(gem_table_get_cached(_t17429, "stmts", &_ic_2750));
 #line 612 "compiler/modules.gem"
     gem_set_line(612);
     GemVal gem_v___for_i_468 = gem_int(0);
@@ -74581,8 +74589,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
             gem_set_line(614);
     GemVal _t17439 = gem_g___mod_modules_resolve_load_path;
     GemVal _t17434 = gem_v_stmt;
-    static GemICacheSlot _ic_2743 = {0};
-    GemVal _t17437 = gem_table_get_cached(_t17434, "path", &_ic_2743);
+    static GemICacheSlot _ic_2751 = {0};
+    GemVal _t17437 = gem_table_get_cached(_t17434, "path", &_ic_2751);
     GemVal _t17436 = gem_v_base_dir;
     GemVal _t17435 = gem_v_project_root;
     GemVal _t17438[] = {_t17437, _t17436, _t17435, gem_v_stdlib_root};
@@ -74600,8 +74608,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
         _t17443 = _t17441;
     } else {
     GemVal _t17442 = gem_v_cached;
-    static GemICacheSlot _ic_2744 = {0};
-        _t17443 = gem_table_get_cached(_t17442, "loading", &_ic_2744);
+    static GemICacheSlot _ic_2752 = {0};
+        _t17443 = gem_table_get_cached(_t17442, "loading", &_ic_2752);
     }
             if (gem_truthy(_t17443)) {
 #line 618 "compiler/modules.gem"
@@ -74622,8 +74630,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
                 gem_set_line(623);
     GemVal _t17454 = gem_g___mod_modules_load_target_problem;
     GemVal _t17450 = gem_v_stmt;
-    static GemICacheSlot _ic_2745 = {0};
-    GemVal _t17452 = gem_table_get_cached(_t17450, "path", &_ic_2745);
+    static GemICacheSlot _ic_2753 = {0};
+    GemVal _t17452 = gem_table_get_cached(_t17450, "path", &_ic_2753);
     GemVal _t17451 = gem_v_full_path;
     GemVal _t17453[] = {_t17452, _t17451, gem_v_show_path};
     gem_check_callable(_t17454, "compiler/modules.gem", 623);
@@ -74634,28 +74642,28 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 625 "compiler/modules.gem"
                     gem_set_line(625);
     GemVal _t17455 = gem_v_sink;
-    static GemICacheSlot _ic_2746 = {0};
-    GemVal _t17470 = gem_table_get_cached(_t17455, "report", &_ic_2746);
+    static GemICacheSlot _ic_2754 = {0};
+    GemVal _t17470 = gem_table_get_cached(_t17455, "report", &_ic_2754);
     GemVal _t17457 = gem_v_sources_by_file;
     GemVal _t17456 = gem_v_stmt;
-    static GemICacheSlot _ic_2747 = {0};
-    GemVal _t17468 = gem_table_get(_t17457, gem_table_get_cached(_t17456, "file", &_ic_2747));
+    static GemICacheSlot _ic_2755 = {0};
+    GemVal _t17468 = gem_table_get(_t17457, gem_table_get_cached(_t17456, "file", &_ic_2755));
     GemVal _t17458 = gem_v_stmt;
-    static GemICacheSlot _ic_2748 = {0};
-    GemVal _t17467 = gem_table_get_cached(_t17458, "file", &_ic_2748);
+    static GemICacheSlot _ic_2756 = {0};
+    GemVal _t17467 = gem_table_get_cached(_t17458, "file", &_ic_2756);
     GemVal _t17459 = gem_v_stmt;
-    static GemICacheSlot _ic_2749 = {0};
-    GemVal _t17466 = gem_table_get_cached(_t17459, "line", &_ic_2749);
+    static GemICacheSlot _ic_2757 = {0};
+    GemVal _t17466 = gem_table_get_cached(_t17459, "line", &_ic_2757);
     GemVal _t17460 = gem_v_stmt;
-    static GemICacheSlot _ic_2750 = {0};
-    GemVal _t17465 = gem_table_get_cached(_t17460, "col", &_ic_2750);
+    static GemICacheSlot _ic_2758 = {0};
+    GemVal _t17465 = gem_table_get_cached(_t17460, "col", &_ic_2758);
     GemVal _t17464 = gem_len_1(GEM_STR_LIT("load", 4));
     GemVal _t17461 = gem_v_problem;
-    static GemICacheSlot _ic_2751 = {0};
-    GemVal _t17463 = gem_table_get_cached(_t17461, "msg", &_ic_2751);
+    static GemICacheSlot _ic_2759 = {0};
+    GemVal _t17463 = gem_table_get_cached(_t17461, "msg", &_ic_2759);
     GemVal _t17462 = gem_v_problem;
-    static GemICacheSlot _ic_2752 = {0};
-    GemVal _t17469[] = {_t17468, _t17467, _t17466, _t17465, _t17464, _t17463, gem_table_get_cached(_t17462, "hint", &_ic_2752)};
+    static GemICacheSlot _ic_2760 = {0};
+    GemVal _t17469[] = {_t17468, _t17467, _t17466, _t17465, _t17464, _t17463, gem_table_get_cached(_t17462, "hint", &_ic_2760)};
     gem_check_callable_field(_t17470, "report", "compiler/modules.gem", 625);
                     (void)(_t17470.fn(_t17470.env, _t17469, 7));
                     continue;
@@ -74677,23 +74685,23 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 633 "compiler/modules.gem"
                 gem_set_line(633);
     GemVal _t17476 = gem_v_cached;
-    static GemICacheSlot _ic_2753 = {0};
-                if (gem_truthy(gem_neq(gem_table_get_cached(_t17476, "exported", &_ic_2753), GEM_NIL))) {
+    static GemICacheSlot _ic_2761 = {0};
+                if (gem_truthy(gem_neq(gem_table_get_cached(_t17476, "exported", &_ic_2761), GEM_NIL))) {
 #line 634 "compiler/modules.gem"
                     gem_set_line(634);
     GemVal _t17487 = gem_v_stmt;
     GemVal _t17477 = gem_v_cached;
-    static GemICacheSlot _ic_2754 = {0};
-    GemVal _t17486 = gem_table_get_cached(_t17477, "mod_name", &_ic_2754);
+    static GemICacheSlot _ic_2762 = {0};
+    GemVal _t17486 = gem_table_get_cached(_t17477, "mod_name", &_ic_2762);
     GemVal _t17478 = gem_v_cached;
-    static GemICacheSlot _ic_2755 = {0};
-    GemVal _t17485 = gem_table_get_cached(_t17478, "mangle", &_ic_2755);
+    static GemICacheSlot _ic_2763 = {0};
+    GemVal _t17485 = gem_table_get_cached(_t17478, "mangle", &_ic_2763);
     GemVal _t17479 = gem_v_cached;
-    static GemICacheSlot _ic_2756 = {0};
-    GemVal _t17484 = gem_table_get_cached(_t17479, "exported", &_ic_2756);
+    static GemICacheSlot _ic_2764 = {0};
+    GemVal _t17484 = gem_table_get_cached(_t17479, "exported", &_ic_2764);
     GemVal _t17480 = gem_v_cached;
-    static GemICacheSlot _ic_2757 = {0};
-    GemVal _t17483 = gem_table_get_cached(_t17480, "bad_exports", &_ic_2757);
+    static GemICacheSlot _ic_2765 = {0};
+    GemVal _t17483 = gem_table_get_cached(_t17480, "bad_exports", &_ic_2765);
     GemVal _t17482 = gem_v_module_bindings;
     GemVal _t17481 = gem_v_sources_by_file;
     GemVal _t17488[] = {_t17487, _t17486, _t17485, _t17484, _t17483, _t17482, _t17481, gem_v_sink};
@@ -74739,8 +74747,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
     gem_table_set(_t17493, GEM_STR_LIT("exported", 8), GEM_NIL);
     gem_table_set(_t17493, GEM_STR_LIT("loading", 7), gem_bool(1));
     GemVal _t17494 = gem_v_stmt;
-    static GemICacheSlot _ic_2758 = {0};
-    GemVal _t17495[] = {gem_table_get_cached(_t17494, "file", &_ic_2758)};
+    static GemICacheSlot _ic_2766 = {0};
+    GemVal _t17495[] = {gem_table_get_cached(_t17494, "file", &_ic_2766)};
     gem_table_set(_t17493, GEM_STR_LIT("parent", 6), gem_normalize_path_fn(NULL, _t17495, 1));
             GemVal gem_v_entry = _t17493;
 #line 644 "compiler/modules.gem"
@@ -74758,33 +74766,33 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 648 "compiler/modules.gem"
             gem_set_line(648);
     GemVal _t17502 = gem_v_read_res;
-    static GemICacheSlot _ic_2759 = {0};
-            if (gem_truthy(gem_not(gem_table_get_cached(_t17502, "ok", &_ic_2759)))) {
+    static GemICacheSlot _ic_2767 = {0};
+            if (gem_truthy(gem_not(gem_table_get_cached(_t17502, "ok", &_ic_2767)))) {
 #line 649 "compiler/modules.gem"
                 gem_set_line(649);
                 gem_table_set(gem_v_entry, GEM_STR_LIT("loading", 7), gem_bool(0));
 #line 650 "compiler/modules.gem"
                 gem_set_line(650);
     GemVal _t17503 = gem_v_sink;
-    static GemICacheSlot _ic_2760 = {0};
-    GemVal _t17520 = gem_table_get_cached(_t17503, "report", &_ic_2760);
+    static GemICacheSlot _ic_2768 = {0};
+    GemVal _t17520 = gem_table_get_cached(_t17503, "report", &_ic_2768);
     GemVal _t17505 = gem_v_sources_by_file;
     GemVal _t17504 = gem_v_stmt;
-    static GemICacheSlot _ic_2761 = {0};
-    GemVal _t17518 = gem_table_get(_t17505, gem_table_get_cached(_t17504, "file", &_ic_2761));
+    static GemICacheSlot _ic_2769 = {0};
+    GemVal _t17518 = gem_table_get(_t17505, gem_table_get_cached(_t17504, "file", &_ic_2769));
     GemVal _t17506 = gem_v_stmt;
-    static GemICacheSlot _ic_2762 = {0};
-    GemVal _t17517 = gem_table_get_cached(_t17506, "file", &_ic_2762);
+    static GemICacheSlot _ic_2770 = {0};
+    GemVal _t17517 = gem_table_get_cached(_t17506, "file", &_ic_2770);
     GemVal _t17507 = gem_v_stmt;
-    static GemICacheSlot _ic_2763 = {0};
-    GemVal _t17516 = gem_table_get_cached(_t17507, "line", &_ic_2763);
+    static GemICacheSlot _ic_2771 = {0};
+    GemVal _t17516 = gem_table_get_cached(_t17507, "line", &_ic_2771);
     GemVal _t17508 = gem_v_stmt;
-    static GemICacheSlot _ic_2764 = {0};
-    GemVal _t17515 = gem_table_get_cached(_t17508, "col", &_ic_2764);
+    static GemICacheSlot _ic_2772 = {0};
+    GemVal _t17515 = gem_table_get_cached(_t17508, "col", &_ic_2772);
     GemVal _t17514 = gem_len_1(GEM_STR_LIT("load", 4));
     GemVal _t17509 = gem_v_stmt;
-    static GemICacheSlot _ic_2765 = {0};
-    GemVal _t17512 = gem_table_get_cached(_t17509, "path", &_ic_2765);
+    static GemICacheSlot _ic_2773 = {0};
+    GemVal _t17512 = gem_table_get_cached(_t17509, "path", &_ic_2773);
     GemVal _t17511 = gem_v_show_path;
     GemVal _t17510[] = {gem_v_full_path};
     gem_check_callable(_t17511, "compiler/modules.gem", 650);
@@ -74798,8 +74806,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
             gem_set_line(653);
     GemVal _t17523 = gem_g___mod_modules_normalize_newlines;
     GemVal _t17521 = gem_v_read_res;
-    static GemICacheSlot _ic_2766 = {0};
-    GemVal _t17522[] = {gem_table_get_cached(_t17521, "value", &_ic_2766)};
+    static GemICacheSlot _ic_2774 = {0};
+    GemVal _t17522[] = {gem_table_get_cached(_t17521, "value", &_ic_2774)};
     gem_check_callable(_t17523, "compiler/modules.gem", 653);
             GemVal gem_v___sh4_source = _t17523.fn(_t17523.env, _t17522, 1);
 #line 654 "compiler/modules.gem"
@@ -74810,8 +74818,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 655 "compiler/modules.gem"
             gem_set_line(655);
     GemVal _t17526 = gem_v_sink;
-    static GemICacheSlot _ic_2767 = {0};
-    GemVal _t17527 = gem_table_get_cached(_t17526, "count", &_ic_2767);
+    static GemICacheSlot _ic_2775 = {0};
+    GemVal _t17527 = gem_table_get_cached(_t17526, "count", &_ic_2775);
     gem_check_callable_field(_t17527, "count", "compiler/modules.gem", 655);
             GemVal gem_v_errors_before = _t17527.fn(_t17527.env, NULL, 0);
 #line 656 "compiler/modules.gem"
@@ -74825,8 +74833,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 657 "compiler/modules.gem"
             gem_set_line(657);
     GemVal _t17532 = gem_v_sink;
-    static GemICacheSlot _ic_2768 = {0};
-    GemVal _t17533 = gem_table_get_cached(_t17532, "count", &_ic_2768);
+    static GemICacheSlot _ic_2776 = {0};
+    GemVal _t17533 = gem_table_get_cached(_t17532, "count", &_ic_2776);
     gem_check_callable_field(_t17533, "count", "compiler/modules.gem", 657);
     GemVal _t17534 = _t17533.fn(_t17533.env, NULL, 0);
     GemVal _t17535 = gem_gt(_t17534, gem_v_errors_before);
@@ -74835,8 +74843,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
         _t17538 = _t17535;
     } else {
     GemVal _t17536 = gem_v_sink;
-    static GemICacheSlot _ic_2769 = {0};
-    GemVal _t17537 = gem_table_get_cached(_t17536, "suppressed", &_ic_2769);
+    static GemICacheSlot _ic_2777 = {0};
+    GemVal _t17537 = gem_table_get_cached(_t17536, "suppressed", &_ic_2777);
     gem_check_callable_field(_t17537, "suppressed", "compiler/modules.gem", 657);
         _t17538 = _t17537.fn(_t17537.env, NULL, 0);
     }
@@ -74884,8 +74892,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 667 "compiler/modules.gem"
             gem_set_line(667);
     GemVal _t17558 = gem_v_resolved;
-    static GemICacheSlot _ic_2770 = {0};
-    GemVal _t17559[] = {gem_table_get_cached(_t17558, "stmts", &_ic_2770)};
+    static GemICacheSlot _ic_2778 = {0};
+    GemVal _t17559[] = {gem_table_get_cached(_t17558, "stmts", &_ic_2778)};
             GemVal gem_v_export_node = gem_fn___mod_modules_find_export_node(NULL, _t17559, 1);
 #line 668 "compiler/modules.gem"
             gem_set_line(668);
@@ -74896,25 +74904,25 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 671 "compiler/modules.gem"
                     gem_set_line(671);
     GemVal _t17560 = gem_v_sink;
-    static GemICacheSlot _ic_2771 = {0};
-    GemVal _t17574 = gem_table_get_cached(_t17560, "report", &_ic_2771);
+    static GemICacheSlot _ic_2779 = {0};
+    GemVal _t17574 = gem_table_get_cached(_t17560, "report", &_ic_2779);
     GemVal _t17562 = gem_v_sources_by_file;
     GemVal _t17561 = gem_v_stmt;
-    static GemICacheSlot _ic_2772 = {0};
-    GemVal _t17572 = gem_table_get(_t17562, gem_table_get_cached(_t17561, "file", &_ic_2772));
+    static GemICacheSlot _ic_2780 = {0};
+    GemVal _t17572 = gem_table_get(_t17562, gem_table_get_cached(_t17561, "file", &_ic_2780));
     GemVal _t17563 = gem_v_stmt;
-    static GemICacheSlot _ic_2773 = {0};
-    GemVal _t17571 = gem_table_get_cached(_t17563, "file", &_ic_2773);
+    static GemICacheSlot _ic_2781 = {0};
+    GemVal _t17571 = gem_table_get_cached(_t17563, "file", &_ic_2781);
     GemVal _t17564 = gem_v_stmt;
-    static GemICacheSlot _ic_2774 = {0};
-    GemVal _t17570 = gem_table_get_cached(_t17564, "line", &_ic_2774);
+    static GemICacheSlot _ic_2782 = {0};
+    GemVal _t17570 = gem_table_get_cached(_t17564, "line", &_ic_2782);
     GemVal _t17565 = gem_v_stmt;
-    static GemICacheSlot _ic_2775 = {0};
-    GemVal _t17569 = gem_table_get_cached(_t17565, "col", &_ic_2775);
+    static GemICacheSlot _ic_2783 = {0};
+    GemVal _t17569 = gem_table_get_cached(_t17565, "col", &_ic_2783);
     GemVal _t17568 = gem_len_1(GEM_STR_LIT("load", 4));
     GemVal _t17566 = gem_v_stmt;
-    static GemICacheSlot _ic_2776 = {0};
-    GemVal _t17567[] = {GEM_STR_LIT("loaded file has no export statement: ", 37), gem_table_get_cached(_t17566, "path", &_ic_2776)};
+    static GemICacheSlot _ic_2784 = {0};
+    GemVal _t17567[] = {GEM_STR_LIT("loaded file has no export statement: ", 37), gem_table_get_cached(_t17566, "path", &_ic_2784)};
     GemVal _t17573[] = {_t17572, _t17571, _t17570, _t17569, _t17568, gem_interp(2, _t17567), GEM_STR_LIT("end the module with `export name, ...`", 38)};
     gem_check_callable_field(_t17574, "report", "compiler/modules.gem", 671);
                     (void)(_t17574.fn(_t17574.env, _t17573, 7));
@@ -74924,14 +74932,14 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 676 "compiler/modules.gem"
             gem_set_line(676);
     GemVal _t17575 = gem_v_stmt;
-    static GemICacheSlot _ic_2777 = {0};
-    GemVal _t17576[] = {gem_table_get_cached(_t17575, "path", &_ic_2777)};
+    static GemICacheSlot _ic_2785 = {0};
+    GemVal _t17576[] = {gem_table_get_cached(_t17575, "path", &_ic_2785)};
             GemVal gem_v_mod_name = gem_fn___mod_modules_module_name_from_path(NULL, _t17576, 1);
 #line 677 "compiler/modules.gem"
             gem_set_line(677);
     GemVal _t17577 = gem_v_resolved;
-    static GemICacheSlot _ic_2778 = {0};
-    GemVal _t17578[] = {gem_table_get_cached(_t17577, "stmts", &_ic_2778)};
+    static GemICacheSlot _ic_2786 = {0};
+    GemVal _t17578[] = {gem_table_get_cached(_t17577, "stmts", &_ic_2786)};
             GemVal gem_v_top_names = gem_fn___mod_modules_collect_module_top_names(NULL, _t17578, 1);
 #line 678 "compiler/modules.gem"
             gem_set_line(678);
@@ -74969,8 +74977,8 @@ static GemVal gem_fn___mod_modules_resolve_loads(void *_env, GemVal *args, int a
 #line 682 "compiler/modules.gem"
             gem_set_line(682);
     GemVal _t17595 = gem_v_resolved;
-    static GemICacheSlot _ic_2779 = {0};
-    GemVal _t17597 = gem_table_get_cached(_t17595, "stmts", &_ic_2779);
+    static GemICacheSlot _ic_2787 = {0};
+    GemVal _t17597 = gem_table_get_cached(_t17595, "stmts", &_ic_2787);
     GemVal _t17596 = gem_v_mangle;
     GemVal _t17598[] = {_t17597, _t17596, gem_v_top_names};
             GemVal gem_v_mod_stmts = gem_fn___mod_modules_transform_module(NULL, _t17598, 3);
@@ -75116,13 +75124,13 @@ static GemVal gem_fn___mod_modules_build_global_display(void *_env, GemVal *args
 #line 702 "compiler/modules.gem"
         gem_leaf_line = 702;
     GemVal _t17624 = gem_v_info;
-    static GemICacheSlot _ic_2780 = {0};
-        if (gem_truthy(gem_neq(gem_table_get_cached(_t17624, "top_names", &_ic_2780), GEM_NIL))) {
+    static GemICacheSlot _ic_2788 = {0};
+        if (gem_truthy(gem_neq(gem_table_get_cached(_t17624, "top_names", &_ic_2788), GEM_NIL))) {
 #line 703 "compiler/modules.gem"
             gem_leaf_line = 703;
     GemVal _t17625 = gem_v_info;
-    static GemICacheSlot _ic_2781 = {0};
-            GemVal gem_v___for_tbl_469 = gem_table_get_cached(_t17625, "top_names", &_ic_2781);
+    static GemICacheSlot _ic_2789 = {0};
+            GemVal gem_v___for_tbl_469 = gem_table_get_cached(_t17625, "top_names", &_ic_2789);
 #line 703 "compiler/modules.gem"
             gem_leaf_line = 703;
             GemVal gem_v___for_len_469 = gem_for_len_1(gem_v___for_tbl_469);
@@ -75156,12 +75164,12 @@ static GemVal gem_fn___mod_modules_build_global_display(void *_env, GemVal *args
                 gem_leaf_line = 704;
     GemVal _t17634 = gem_v_display;
     GemVal _t17629 = gem_v_info;
-    static GemICacheSlot _ic_2782 = {0};
-    GemVal _t17630 = gem_add(gem_add(GEM_STR_LIT("__mod_", 6), gem_table_get_cached(_t17629, "mangle", &_ic_2782)), GEM_STR_LIT("_", 1));
+    static GemICacheSlot _ic_2790 = {0};
+    GemVal _t17630 = gem_add(gem_add(GEM_STR_LIT("__mod_", 6), gem_table_get_cached(_t17629, "mangle", &_ic_2790)), GEM_STR_LIT("_", 1));
     GemVal _t17633 = gem_add(_t17630, gem_v_name);
     GemVal _t17631 = gem_v_info;
-    static GemICacheSlot _ic_2783 = {0};
-    GemVal _t17632 = gem_add(gem_table_get_cached(_t17631, "mod_name", &_ic_2783), GEM_STR_LIT(".", 1));
+    static GemICacheSlot _ic_2791 = {0};
+    GemVal _t17632 = gem_add(gem_table_get_cached(_t17631, "mod_name", &_ic_2791), GEM_STR_LIT(".", 1));
                 gem_table_set(_t17634, _t17633, gem_add(_t17632, gem_v_name));
             }
 
@@ -75291,8 +75299,8 @@ static GemVal __anon_223(void *_env, GemVal *args, int argc) {
 #line 47 "compiler/cache.gem"
             gem_set_line(47);
     GemVal _t17657 = gem_g___mod_cache_string;
-    static GemICacheSlot _ic_2784 = {0};
-    GemVal _t17659 = gem_table_get_cached(_t17657, "ends_with", &_ic_2784);
+    static GemICacheSlot _ic_2792 = {0};
+    GemVal _t17659 = gem_table_get_cached(_t17657, "ends_with", &_ic_2792);
     GemVal _t17658[] = {gem_v_name, GEM_STR_LIT(".h", 2)};
     gem_check_callable_field(_t17659, "ends_with", "compiler/cache.gem", 47);
     GemVal _t17660 = _t17659.fn(_t17659.env, _t17658, 2);
@@ -75306,8 +75314,8 @@ static GemVal __anon_223(void *_env, GemVal *args, int argc) {
         _t17665 = _t17661;
     } else {
     GemVal _t17662 = gem_g___mod_cache_string;
-    static GemICacheSlot _ic_2785 = {0};
-    GemVal _t17664 = gem_table_get_cached(_t17662, "ends_with", &_ic_2785);
+    static GemICacheSlot _ic_2793 = {0};
+    GemVal _t17664 = gem_table_get_cached(_t17662, "ends_with", &_ic_2793);
     GemVal _t17663[] = {gem_v_name, GEM_STR_LIT(".c", 2)};
     gem_check_callable_field(_t17664, "ends_with", "compiler/cache.gem", 47);
         _t17665 = _t17664.fn(_t17664.env, _t17663, 2);
@@ -75445,8 +75453,8 @@ static GemVal __anon_224(void *_env, GemVal *args, int argc) {
 #line 70 "compiler/cache.gem"
         gem_set_line(70);
     GemVal _t17692 = gem_g___mod_cache_string;
-    static GemICacheSlot _ic_2786 = {0};
-    GemVal _t17694 = gem_table_get_cached(_t17692, "split", &_ic_2786);
+    static GemICacheSlot _ic_2794 = {0};
+    GemVal _t17694 = gem_table_get_cached(_t17692, "split", &_ic_2794);
     GemVal _t17693[] = {(*gem_v_c_code), GEM_STR_LIT("\n", 1)};
     gem_check_callable_field(_t17694, "split", "compiler/cache.gem", 70);
         GemVal gem_v___for_items_474 = gem_for_items_1(_t17694.fn(_t17694.env, _t17693, 2));
@@ -75475,8 +75483,8 @@ static GemVal __anon_224(void *_env, GemVal *args, int argc) {
 #line 71 "compiler/cache.gem"
             gem_set_line(71);
     GemVal _t17697 = gem_g___mod_cache_string;
-    static GemICacheSlot _ic_2787 = {0};
-    GemVal _t17699 = gem_table_get_cached(_t17697, "starts_with", &_ic_2787);
+    static GemICacheSlot _ic_2795 = {0};
+    GemVal _t17699 = gem_table_get_cached(_t17697, "starts_with", &_ic_2795);
     GemVal _t17698[] = {gem_v_line, GEM_STR_LIT("#include \"/", 11)};
     gem_check_callable_field(_t17699, "starts_with", "compiler/cache.gem", 71);
             if (gem_truthy(_t17699.fn(_t17699.env, _t17698, 2))) {
@@ -75624,8 +75632,8 @@ static GemVal gem_fn___mod_cache_remove_flat_dir(void *_env, GemVal *args, int a
 #line 92 "compiler/cache.gem"
     gem_set_line(92);
     GemVal _t17732 = gem_v_listed;
-    static GemICacheSlot _ic_2788 = {0};
-    if (gem_truthy(gem_not(gem_table_get_cached(_t17732, "ok", &_ic_2788)))) {
+    static GemICacheSlot _ic_2796 = {0};
+    if (gem_truthy(gem_not(gem_table_get_cached(_t17732, "ok", &_ic_2796)))) {
 #line 93 "compiler/cache.gem"
         gem_set_line(93);
         GemVal _t17733 = GEM_NIL;
@@ -75635,8 +75643,8 @@ static GemVal gem_fn___mod_cache_remove_flat_dir(void *_env, GemVal *args, int a
 #line 95 "compiler/cache.gem"
     gem_set_line(95);
     GemVal _t17734 = gem_v_listed;
-    static GemICacheSlot _ic_2789 = {0};
-    GemVal gem_v___for_items_475 = gem_for_items_1(gem_table_get_cached(_t17734, "value", &_ic_2789));
+    static GemICacheSlot _ic_2797 = {0};
+    GemVal gem_v___for_items_475 = gem_for_items_1(gem_table_get_cached(_t17734, "value", &_ic_2797));
 #line 95 "compiler/cache.gem"
     gem_set_line(95);
     GemVal gem_v___for_i_475 = gem_int(0);
@@ -75723,8 +75731,8 @@ static GemVal gem_fn___mod_cache_prune_cache(void *_env, GemVal *args, int argc)
 #line 109 "compiler/cache.gem"
         gem_set_line(109);
     GemVal _t17748 = gem_g___mod_cache_string;
-    static GemICacheSlot _ic_2790 = {0};
-    GemVal _t17750 = gem_table_get_cached(_t17748, "starts_with", &_ic_2790);
+    static GemICacheSlot _ic_2798 = {0};
+    GemVal _t17750 = gem_table_get_cached(_t17748, "starts_with", &_ic_2798);
     GemVal _t17749[] = {gem_v_e, GEM_STR_LIT(".", 1)};
     gem_check_callable_field(_t17750, "starts_with", "compiler/cache.gem", 109);
         if (gem_truthy(gem_not(_t17750.fn(_t17750.env, _t17749, 2)))) {
@@ -75869,8 +75877,8 @@ static GemVal gem_fn___mod_cache_remove_stale_runs(void *_env, GemVal *args, int
 #line 136 "compiler/cache.gem"
             gem_set_line(136);
     GemVal _t17778 = gem_g___mod_cache_string;
-    static GemICacheSlot _ic_2791 = {0};
-    GemVal _t17780 = gem_table_get_cached(_t17778, "starts_with", &_ic_2791);
+    static GemICacheSlot _ic_2799 = {0};
+    GemVal _t17780 = gem_table_get_cached(_t17778, "starts_with", &_ic_2799);
     GemVal _t17779[] = {gem_v_d, GEM_STR_LIT("gem-", 4)};
     gem_check_callable_field(_t17780, "starts_with", "compiler/cache.gem", 136);
             if (gem_truthy(_t17780.fn(_t17780.env, _t17779, 2))) {
@@ -75972,8 +75980,8 @@ static GemVal gem_fn___mod_cli_parse_args(void *_env, GemVal *args, int argc) {
 #line 69 "compiler/cli.gem"
         gem_set_line(69);
     GemVal _t17796 = gem_v_result;
-    static GemICacheSlot _ic_2792 = {0};
-    GemVal _t17797 = gem_neq(gem_table_get_cached(_t17796, "src_path", &_ic_2792), GEM_NIL);
+    static GemICacheSlot _ic_2800 = {0};
+    GemVal _t17797 = gem_neq(gem_table_get_cached(_t17796, "src_path", &_ic_2800), GEM_NIL);
     GemVal _t17798;
     if (!gem_truthy(_t17797)) {
         _t17798 = _t17797;
@@ -75999,8 +76007,8 @@ static GemVal gem_fn___mod_cli_parse_args(void *_env, GemVal *args, int argc) {
 #line 72 "compiler/cli.gem"
                 gem_set_line(72);
     GemVal _t17800 = gem_v_result;
-    static GemICacheSlot _ic_2793 = {0};
-    GemVal _t17802 = gem_table_get_cached(_t17800, "run_args", &_ic_2793);
+    static GemICacheSlot _ic_2801 = {0};
+    GemVal _t17802 = gem_table_get_cached(_t17800, "run_args", &_ic_2801);
     GemVal _t17801 = gem_v_args;
     GemVal _t17803[] = {_t17802, gem_table_get(_t17801, gem_v_i)};
                 (void)(gem_push_fn(NULL, _t17803, 2));
@@ -76066,8 +76074,8 @@ static GemVal gem_fn___mod_cli_parse_args(void *_env, GemVal *args, int argc) {
 #line 90 "compiler/cli.gem"
                                 gem_set_line(90);
     GemVal _t17810 = gem_v_result;
-    static GemICacheSlot _ic_2794 = {0};
-    GemVal _t17811 = gem_eq(gem_table_get_cached(_t17810, "src_path", &_ic_2794), GEM_NIL);
+    static GemICacheSlot _ic_2802 = {0};
+    GemVal _t17811 = gem_eq(gem_table_get_cached(_t17810, "src_path", &_ic_2802), GEM_NIL);
     GemVal _t17814;
     if (!gem_truthy(_t17811)) {
         _t17814 = _t17811;
@@ -76094,8 +76102,8 @@ static GemVal gem_fn___mod_cli_parse_args(void *_env, GemVal *args, int argc) {
 #line 93 "compiler/cli.gem"
                                     gem_set_line(93);
     GemVal _t17817 = gem_v_result;
-    static GemICacheSlot _ic_2795 = {0};
-    GemVal _t17818 = gem_eq(gem_table_get_cached(_t17817, "src_path", &_ic_2795), GEM_NIL);
+    static GemICacheSlot _ic_2803 = {0};
+    GemVal _t17818 = gem_eq(gem_table_get_cached(_t17817, "src_path", &_ic_2803), GEM_NIL);
     GemVal _t17819;
     if (!gem_truthy(_t17818)) {
         _t17819 = _t17818;
@@ -76164,8 +76172,8 @@ static GemVal gem_fn___mod_cli_parse_args(void *_env, GemVal *args, int argc) {
 #line 104 "compiler/cli.gem"
                                         gem_set_line(104);
     GemVal _t17835 = gem_v_result;
-    static GemICacheSlot _ic_2796 = {0};
-    GemVal _t17837 = gem_table_get_cached(_t17835, "cc_flags", &_ic_2796);
+    static GemICacheSlot _ic_2804 = {0};
+    GemVal _t17837 = gem_table_get_cached(_t17835, "cc_flags", &_ic_2804);
     GemVal _t17836 = gem_v_flag;
     GemVal _t17838[] = {_t17837, gem_add(_t17836, gem_v_value)};
                                         (void)(gem_push_fn(NULL, _t17838, 2));
@@ -76173,8 +76181,8 @@ static GemVal gem_fn___mod_cli_parse_args(void *_env, GemVal *args, int argc) {
 #line 105 "compiler/cli.gem"
                                         gem_set_line(105);
     GemVal _t17839 = gem_v_result;
-    static GemICacheSlot _ic_2797 = {0};
-    GemVal _t17840 = gem_eq(gem_table_get_cached(_t17839, "src_path", &_ic_2797), GEM_NIL);
+    static GemICacheSlot _ic_2805 = {0};
+    GemVal _t17840 = gem_eq(gem_table_get_cached(_t17839, "src_path", &_ic_2805), GEM_NIL);
     GemVal _t17841;
     if (!gem_truthy(_t17840)) {
         _t17841 = _t17840;
@@ -76197,8 +76205,8 @@ static GemVal gem_fn___mod_cli_parse_args(void *_env, GemVal *args, int argc) {
 #line 107 "compiler/cli.gem"
                                             gem_set_line(107);
     GemVal _t17845 = gem_v_result;
-    static GemICacheSlot _ic_2798 = {0};
-                                            if (gem_truthy(gem_eq(gem_table_get_cached(_t17845, "src_path", &_ic_2798), GEM_NIL))) {
+    static GemICacheSlot _ic_2806 = {0};
+                                            if (gem_truthy(gem_eq(gem_table_get_cached(_t17845, "src_path", &_ic_2806), GEM_NIL))) {
 #line 108 "compiler/cli.gem"
                                                 gem_set_line(108);
     GemVal _t17846 = gem_v_result;
@@ -76207,8 +76215,8 @@ static GemVal gem_fn___mod_cli_parse_args(void *_env, GemVal *args, int argc) {
 #line 110 "compiler/cli.gem"
                                                 gem_set_line(110);
     GemVal _t17847 = gem_v_result;
-    static GemICacheSlot _ic_2799 = {0};
-    GemVal _t17848 = gem_table_get_cached(_t17847, "run_args", &_ic_2799);
+    static GemICacheSlot _ic_2807 = {0};
+    GemVal _t17848 = gem_table_get_cached(_t17847, "run_args", &_ic_2807);
     GemVal _t17849[] = {_t17848, gem_v_arg};
                                                 (void)(gem_push_fn(NULL, _t17849, 2));
                                             }
@@ -76228,31 +76236,31 @@ static GemVal gem_fn___mod_cli_parse_args(void *_env, GemVal *args, int argc) {
 #line 115 "compiler/cli.gem"
     gem_set_line(115);
     GemVal _t17850 = gem_v_result;
-    static GemICacheSlot _ic_2800 = {0};
-    GemVal _t17851 = gem_table_get_cached(_t17850, "compile_only", &_ic_2800);
+    static GemICacheSlot _ic_2808 = {0};
+    GemVal _t17851 = gem_table_get_cached(_t17850, "compile_only", &_ic_2808);
     GemVal _t17853;
     if (gem_truthy(_t17851)) {
         _t17853 = _t17851;
     } else {
     GemVal _t17852 = gem_v_result;
-    static GemICacheSlot _ic_2801 = {0};
-        _t17853 = gem_neq(gem_table_get_cached(_t17852, "out_name", &_ic_2801), GEM_NIL);
+    static GemICacheSlot _ic_2809 = {0};
+        _t17853 = gem_neq(gem_table_get_cached(_t17852, "out_name", &_ic_2809), GEM_NIL);
     }
     GemVal _t17855;
     if (gem_truthy(_t17853)) {
         _t17855 = _t17853;
     } else {
     GemVal _t17854 = gem_v_result;
-    static GemICacheSlot _ic_2802 = {0};
-        _t17855 = gem_table_get_cached(_t17854, "emit_c", &_ic_2802);
+    static GemICacheSlot _ic_2810 = {0};
+        _t17855 = gem_table_get_cached(_t17854, "emit_c", &_ic_2810);
     }
     GemVal _t17857;
     if (gem_truthy(_t17855)) {
         _t17857 = _t17855;
     } else {
     GemVal _t17856 = gem_v_result;
-    static GemICacheSlot _ic_2803 = {0};
-        _t17857 = gem_table_get_cached(_t17856, "check", &_ic_2803);
+    static GemICacheSlot _ic_2811 = {0};
+        _t17857 = gem_table_get_cached(_t17856, "check", &_ic_2811);
     }
     if (gem_truthy(_t17857)) {
 #line 116 "compiler/cli.gem"
@@ -76360,8 +76368,8 @@ static GemVal gem_fn___mod_cli_read_toml(void *_env, GemVal *args, int argc) {
 #line 149 "compiler/cli.gem"
     gem_set_line(149);
     GemVal _t17873 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2804 = {0};
-    GemVal _t17876 = gem_table_get_cached(_t17873, "split", &_ic_2804);
+    static GemICacheSlot _ic_2812 = {0};
+    GemVal _t17876 = gem_table_get_cached(_t17873, "split", &_ic_2812);
     GemVal _t17874[] = {gem_v_path};
     GemVal _t17875[] = {gem_read_file_fn(NULL, _t17874, 1), GEM_STR_LIT("\n", 1)};
     gem_check_callable_field(_t17876, "split", "compiler/cli.gem", 149);
@@ -76391,8 +76399,8 @@ static GemVal gem_fn___mod_cli_read_toml(void *_env, GemVal *args, int argc) {
 #line 150 "compiler/cli.gem"
         gem_set_line(150);
     GemVal _t17879 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2805 = {0};
-    GemVal _t17881 = gem_table_get_cached(_t17879, "trim", &_ic_2805);
+    static GemICacheSlot _ic_2813 = {0};
+    GemVal _t17881 = gem_table_get_cached(_t17879, "trim", &_ic_2813);
     GemVal _t17880[] = {gem_v_raw};
     gem_check_callable_field(_t17881, "trim", "compiler/cli.gem", 150);
         GemVal gem_v_line = _t17881.fn(_t17881.env, _t17880, 1);
@@ -76408,8 +76416,8 @@ static GemVal gem_fn___mod_cli_read_toml(void *_env, GemVal *args, int argc) {
         _t17887 = _t17883;
     } else {
     GemVal _t17884 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2806 = {0};
-    GemVal _t17886 = gem_table_get_cached(_t17884, "starts_with", &_ic_2806);
+    static GemICacheSlot _ic_2814 = {0};
+    GemVal _t17886 = gem_table_get_cached(_t17884, "starts_with", &_ic_2814);
     GemVal _t17885[] = {gem_v_line, GEM_STR_LIT("#", 1)};
     gem_check_callable_field(_t17886, "starts_with", "compiler/cli.gem", 152);
         _t17887 = gem_not(_t17886.fn(_t17886.env, _t17885, 2));
@@ -76424,8 +76432,8 @@ static GemVal gem_fn___mod_cli_read_toml(void *_env, GemVal *args, int argc) {
 #line 153 "compiler/cli.gem"
             gem_set_line(153);
     GemVal _t17889 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2807 = {0};
-    GemVal _t17893 = gem_table_get_cached(_t17889, "trim", &_ic_2807);
+    static GemICacheSlot _ic_2815 = {0};
+    GemVal _t17893 = gem_table_get_cached(_t17889, "trim", &_ic_2815);
     GemVal _t17890 = gem_v_line;
     GemVal _t17891[] = {_t17890, gem_int(0), gem_v_eq};
     GemVal _t17892[] = {gem_substr_fn(NULL, _t17891, 3)};
@@ -76434,8 +76442,8 @@ static GemVal gem_fn___mod_cli_read_toml(void *_env, GemVal *args, int argc) {
 #line 154 "compiler/cli.gem"
             gem_set_line(154);
     GemVal _t17894 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2808 = {0};
-    GemVal _t17898 = gem_table_get_cached(_t17894, "trim", &_ic_2808);
+    static GemICacheSlot _ic_2816 = {0};
+    GemVal _t17898 = gem_table_get_cached(_t17894, "trim", &_ic_2816);
     GemVal _t17895 = gem_v_line;
     GemVal _t17896[] = {_t17895, gem_add(gem_v_eq, gem_int(1))};
     GemVal _t17897[] = {gem_substr_fn(NULL, _t17896, 2)};
@@ -76447,8 +76455,8 @@ static GemVal gem_fn___mod_cli_read_toml(void *_env, GemVal *args, int argc) {
 #line 155 "compiler/cli.gem"
             gem_set_line(155);
     GemVal _t17899 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2809 = {0};
-    GemVal _t17901 = gem_table_get_cached(_t17899, "starts_with", &_ic_2809);
+    static GemICacheSlot _ic_2817 = {0};
+    GemVal _t17901 = gem_table_get_cached(_t17899, "starts_with", &_ic_2817);
     GemVal _t17900[] = {gem_v_value, GEM_STR_LIT("\"", 1)};
     gem_check_callable_field(_t17901, "starts_with", "compiler/cli.gem", 155);
             if (gem_truthy(_t17901.fn(_t17901.env, _t17900, 2))) {
@@ -76480,8 +76488,8 @@ static GemVal gem_fn___mod_cli_read_toml(void *_env, GemVal *args, int argc) {
 #line 159 "compiler/cli.gem"
                     gem_set_line(159);
     GemVal _t17906 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2810 = {0};
-    GemVal _t17911 = gem_table_get_cached(_t17906, "trim", &_ic_2810);
+    static GemICacheSlot _ic_2818 = {0};
+    GemVal _t17911 = gem_table_get_cached(_t17906, "trim", &_ic_2818);
     GemVal _t17908 = gem_v_value;
     GemVal _t17907[] = {gem_v_value, GEM_STR_LIT("#", 1)};
     GemVal _t17909[] = {_t17908, gem_int(0), gem_find_fn(NULL, _t17907, 2)};
@@ -76569,8 +76577,8 @@ static GemVal gem_fn___mod_cli_project_name_problem(void *_env, GemVal *args, in
 #line 184 "compiler/cli.gem"
     gem_set_line(184);
     GemVal _t17927 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2811 = {0};
-    GemVal _t17929 = gem_table_get_cached(_t17927, "starts_with", &_ic_2811);
+    static GemICacheSlot _ic_2819 = {0};
+    GemVal _t17929 = gem_table_get_cached(_t17927, "starts_with", &_ic_2819);
     GemVal _t17928[] = {gem_v_name, GEM_STR_LIT(".", 1)};
     gem_check_callable_field(_t17929, "starts_with", "compiler/cli.gem", 184);
     GemVal _t17930 = _t17929.fn(_t17929.env, _t17928, 2);
@@ -76579,8 +76587,8 @@ static GemVal gem_fn___mod_cli_project_name_problem(void *_env, GemVal *args, in
         _t17934 = _t17930;
     } else {
     GemVal _t17931 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2812 = {0};
-    GemVal _t17933 = gem_table_get_cached(_t17931, "starts_with", &_ic_2812);
+    static GemICacheSlot _ic_2820 = {0};
+    GemVal _t17933 = gem_table_get_cached(_t17931, "starts_with", &_ic_2820);
     GemVal _t17932[] = {gem_v_name, GEM_STR_LIT("-", 1)};
     gem_check_callable_field(_t17933, "starts_with", "compiler/cli.gem", 184);
         _t17934 = _t17933.fn(_t17933.env, _t17932, 2);
@@ -76617,8 +76625,8 @@ static GemVal gem_fn___mod_cli_new_project(void *_env, GemVal *args, int argc) {
         _t17942 = _t17938;
     } else {
     GemVal _t17939 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2813 = {0};
-    GemVal _t17941 = gem_table_get_cached(_t17939, "starts_with", &_ic_2813);
+    static GemICacheSlot _ic_2821 = {0};
+    GemVal _t17941 = gem_table_get_cached(_t17939, "starts_with", &_ic_2821);
     GemVal _t17940[] = {gem_v_name, GEM_STR_LIT("-", 1)};
     gem_check_callable_field(_t17941, "starts_with", "compiler/cli.gem", 191);
         _t17942 = _t17941.fn(_t17941.env, _t17940, 2);
@@ -76645,8 +76653,8 @@ static GemVal gem_fn___mod_cli_new_project(void *_env, GemVal *args, int argc) {
         _t17948 = _t17944;
     } else {
     GemVal _t17945 = gem_g___mod_cli_string;
-    static GemICacheSlot _ic_2814 = {0};
-    GemVal _t17947 = gem_table_get_cached(_t17945, "ends_with", &_ic_2814);
+    static GemICacheSlot _ic_2822 = {0};
+    GemVal _t17947 = gem_table_get_cached(_t17945, "ends_with", &_ic_2822);
     GemVal _t17946[] = {gem_v_name, GEM_STR_LIT("/", 1)};
     gem_check_callable_field(_t17947, "ends_with", "compiler/cli.gem", 194);
         _t17948 = _t17947.fn(_t17947.env, _t17946, 2);
@@ -76886,22 +76894,22 @@ static GemVal gem_fn___mod_cli_project_command_args(void *_env, GemVal *args, in
 #line 247 "compiler/cli.gem"
         gem_set_line(247);
     GemVal _t18004 = gem_v_conf;
-    static GemICacheSlot _ic_2815 = {0};
-    GemVal _t18005 = gem_neq(gem_table_get_cached(_t18004, "name", &_ic_2815), GEM_NIL);
+    static GemICacheSlot _ic_2823 = {0};
+    GemVal _t18005 = gem_neq(gem_table_get_cached(_t18004, "name", &_ic_2823), GEM_NIL);
     GemVal _t18007;
     if (!gem_truthy(_t18005)) {
         _t18007 = _t18005;
     } else {
     GemVal _t18006 = gem_v_conf;
-    static GemICacheSlot _ic_2816 = {0};
-        _t18007 = gem_neq(gem_table_get_cached(_t18006, "name", &_ic_2816), GEM_STR_LIT("", 0));
+    static GemICacheSlot _ic_2824 = {0};
+        _t18007 = gem_neq(gem_table_get_cached(_t18006, "name", &_ic_2824), GEM_STR_LIT("", 0));
     }
         if (gem_truthy(_t18007)) {
 #line 247 "compiler/cli.gem"
             gem_set_line(247);
     GemVal _t18008 = gem_v_conf;
-    static GemICacheSlot _ic_2817 = {0};
-            gem_v___val_484 = gem_table_get_cached(_t18008, "name", &_ic_2817);
+    static GemICacheSlot _ic_2825 = {0};
+            gem_v___val_484 = gem_table_get_cached(_t18008, "name", &_ic_2825);
         } else {
 #line 247 "compiler/cli.gem"
             gem_set_line(247);
@@ -76935,22 +76943,22 @@ static GemVal gem_fn___mod_cli_project_command_args(void *_env, GemVal *args, in
 #line 253 "compiler/cli.gem"
         gem_set_line(253);
     GemVal _t18015 = gem_v_conf;
-    static GemICacheSlot _ic_2818 = {0};
-    GemVal _t18016 = gem_neq(gem_table_get_cached(_t18015, "main", &_ic_2818), GEM_NIL);
+    static GemICacheSlot _ic_2826 = {0};
+    GemVal _t18016 = gem_neq(gem_table_get_cached(_t18015, "main", &_ic_2826), GEM_NIL);
     GemVal _t18018;
     if (!gem_truthy(_t18016)) {
         _t18018 = _t18016;
     } else {
     GemVal _t18017 = gem_v_conf;
-    static GemICacheSlot _ic_2819 = {0};
-        _t18018 = gem_neq(gem_table_get_cached(_t18017, "main", &_ic_2819), GEM_STR_LIT("", 0));
+    static GemICacheSlot _ic_2827 = {0};
+        _t18018 = gem_neq(gem_table_get_cached(_t18017, "main", &_ic_2827), GEM_STR_LIT("", 0));
     }
         if (gem_truthy(_t18018)) {
 #line 253 "compiler/cli.gem"
             gem_set_line(253);
     GemVal _t18019 = gem_v_conf;
-    static GemICacheSlot _ic_2820 = {0};
-            gem_v___val_485 = gem_table_get_cached(_t18019, "main", &_ic_2820);
+    static GemICacheSlot _ic_2828 = {0};
+            gem_v___val_485 = gem_table_get_cached(_t18019, "main", &_ic_2828);
         } else {
 #line 253 "compiler/cli.gem"
             gem_set_line(253);
@@ -78583,15 +78591,15 @@ static GemVal gem_fn___mod_json_parse_value(void *_env, GemVal *args, int argc) 
 #line 321 "std/json.gem"
     gem_set_line(321);
     GemVal _t18296 = gem_v_s;
-    static GemICacheSlot _ic_2821 = {0};
-    GemVal _t18297 = gem_table_get_cached(_t18296, "skip_ws", &_ic_2821);
+    static GemICacheSlot _ic_2829 = {0};
+    GemVal _t18297 = gem_table_get_cached(_t18296, "skip_ws", &_ic_2829);
     gem_check_callable_field(_t18297, "skip_ws", "std/json.gem", 321);
     (void)(_t18297.fn(_t18297.env, NULL, 0));
 #line 322 "std/json.gem"
     gem_set_line(322);
     GemVal _t18298 = gem_v_s;
-    static GemICacheSlot _ic_2822 = {0};
-    GemVal _t18299 = gem_table_get_cached(_t18298, "peek", &_ic_2822);
+    static GemICacheSlot _ic_2830 = {0};
+    GemVal _t18299 = gem_table_get_cached(_t18298, "peek", &_ic_2830);
     gem_check_callable_field(_t18299, "peek", "std/json.gem", 322);
     GemVal gem_v_c = _t18299.fn(_t18299.env, NULL, 0);
 #line 323 "std/json.gem"
@@ -78600,8 +78608,8 @@ static GemVal gem_fn___mod_json_parse_value(void *_env, GemVal *args, int argc) 
 #line 324 "std/json.gem"
         gem_set_line(324);
     GemVal _t18300 = gem_v_s;
-    static GemICacheSlot _ic_2823 = {0};
-    GemVal _t18301 = gem_table_get_cached(_t18300, "read_string", &_ic_2823);
+    static GemICacheSlot _ic_2831 = {0};
+    GemVal _t18301 = gem_table_get_cached(_t18300, "read_string", &_ic_2831);
     gem_check_callable_field(_t18301, "read_string", "std/json.gem", 324);
         GemVal _t18302 = _t18301.fn(_t18301.env, NULL, 0);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t18302, 1);
@@ -78652,8 +78660,8 @@ static GemVal gem_fn___mod_json_parse_value(void *_env, GemVal *args, int argc) 
 #line 333 "std/json.gem"
         gem_set_line(333);
     GemVal _t18313 = gem_v_s;
-    static GemICacheSlot _ic_2824 = {0};
-    GemVal _t18314 = gem_table_get_cached(_t18313, "read_number", &_ic_2824);
+    static GemICacheSlot _ic_2832 = {0};
+    GemVal _t18314 = gem_table_get_cached(_t18313, "read_number", &_ic_2832);
     gem_check_callable_field(_t18314, "read_number", "std/json.gem", 333);
         GemVal _t18315 = _t18314.fn(_t18314.env, NULL, 0);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t18315, 1);
@@ -78666,8 +78674,8 @@ static GemVal gem_fn___mod_json_parse_value(void *_env, GemVal *args, int argc) 
 #line 336 "std/json.gem"
         gem_set_line(336);
     GemVal _t18316 = gem_v_s;
-    static GemICacheSlot _ic_2825 = {0};
-    GemVal _t18318 = gem_table_get_cached(_t18316, "literal", &_ic_2825);
+    static GemICacheSlot _ic_2833 = {0};
+    GemVal _t18318 = gem_table_get_cached(_t18316, "literal", &_ic_2833);
     GemVal _t18317[] = {GEM_STR_LIT("true", 4), gem_bool(1)};
     gem_check_callable_field(_t18318, "literal", "std/json.gem", 336);
         GemVal _t18319 = _t18318.fn(_t18318.env, _t18317, 2);
@@ -78681,8 +78689,8 @@ static GemVal gem_fn___mod_json_parse_value(void *_env, GemVal *args, int argc) 
 #line 339 "std/json.gem"
         gem_set_line(339);
     GemVal _t18320 = gem_v_s;
-    static GemICacheSlot _ic_2826 = {0};
-    GemVal _t18322 = gem_table_get_cached(_t18320, "literal", &_ic_2826);
+    static GemICacheSlot _ic_2834 = {0};
+    GemVal _t18322 = gem_table_get_cached(_t18320, "literal", &_ic_2834);
     GemVal _t18321[] = {GEM_STR_LIT("false", 5), gem_bool(0)};
     gem_check_callable_field(_t18322, "literal", "std/json.gem", 339);
         GemVal _t18323 = _t18322.fn(_t18322.env, _t18321, 2);
@@ -78696,8 +78704,8 @@ static GemVal gem_fn___mod_json_parse_value(void *_env, GemVal *args, int argc) 
 #line 342 "std/json.gem"
         gem_set_line(342);
     GemVal _t18324 = gem_v_s;
-    static GemICacheSlot _ic_2827 = {0};
-    GemVal _t18326 = gem_table_get_cached(_t18324, "literal", &_ic_2827);
+    static GemICacheSlot _ic_2835 = {0};
+    GemVal _t18326 = gem_table_get_cached(_t18324, "literal", &_ic_2835);
     GemVal _t18325[] = {GEM_STR_LIT("null", 4), GEM_NIL};
     gem_check_callable_field(_t18326, "literal", "std/json.gem", 342);
         GemVal _t18327 = _t18326.fn(_t18326.env, _t18325, 2);
@@ -78711,8 +78719,8 @@ static GemVal gem_fn___mod_json_parse_value(void *_env, GemVal *args, int argc) 
 #line 345 "std/json.gem"
         gem_set_line(345);
     GemVal _t18328 = gem_v_s;
-    static GemICacheSlot _ic_2828 = {0};
-    GemVal _t18330 = gem_table_get_cached(_t18328, "fail", &_ic_2828);
+    static GemICacheSlot _ic_2836 = {0};
+    GemVal _t18330 = gem_table_get_cached(_t18328, "fail", &_ic_2836);
     GemVal _t18329[] = {GEM_STR_LIT("unexpected end of input", 23)};
     gem_check_callable_field(_t18330, "fail", "std/json.gem", 345);
         (void)(_t18330.fn(_t18330.env, _t18329, 1));
@@ -78720,8 +78728,8 @@ static GemVal gem_fn___mod_json_parse_value(void *_env, GemVal *args, int argc) 
 #line 347 "std/json.gem"
     gem_set_line(347);
     GemVal _t18331 = gem_v_s;
-    static GemICacheSlot _ic_2829 = {0};
-    GemVal _t18335 = gem_table_get_cached(_t18331, "fail", &_ic_2829);
+    static GemICacheSlot _ic_2837 = {0};
+    GemVal _t18335 = gem_table_get_cached(_t18331, "fail", &_ic_2837);
     GemVal _t18332[] = {gem_v_c};
     GemVal _t18333[] = {GEM_STR_LIT("unexpected character '", 22), gem_chr_fn(NULL, _t18332, 1), GEM_STR_LIT("'", 1)};
     GemVal _t18334[] = {gem_interp(3, _t18333)};
@@ -78746,8 +78754,8 @@ static GemVal gem_fn___mod_json_check_depth(void *_env, GemVal *args, int argc) 
 #line 353 "std/json.gem"
         gem_set_line(353);
     GemVal _t18338 = gem_v_s;
-    static GemICacheSlot _ic_2830 = {0};
-    GemVal _t18341 = gem_table_get_cached(_t18338, "fail", &_ic_2830);
+    static GemICacheSlot _ic_2838 = {0};
+    GemVal _t18341 = gem_table_get_cached(_t18338, "fail", &_ic_2838);
     GemVal _t18339[] = {GEM_STR_LIT("nesting deeper than ", 20), gem_g___mod_json_max_parse_depth, GEM_STR_LIT(" levels", 7)};
     GemVal _t18340[] = {gem_interp(3, _t18339)};
     gem_check_callable_field(_t18341, "fail", "std/json.gem", 353);
@@ -78777,15 +78785,15 @@ static GemVal gem_fn___mod_json_parse_object(void *_env, GemVal *args, int argc)
 #line 359 "std/json.gem"
     gem_set_line(359);
     GemVal _t18345 = gem_v_s;
-    static GemICacheSlot _ic_2831 = {0};
-    GemVal _t18346 = gem_table_get_cached(_t18345, "advance", &_ic_2831);
+    static GemICacheSlot _ic_2839 = {0};
+    GemVal _t18346 = gem_table_get_cached(_t18345, "advance", &_ic_2839);
     gem_check_callable_field(_t18346, "advance", "std/json.gem", 359);
     (void)(_t18346.fn(_t18346.env, NULL, 0));
 #line 360 "std/json.gem"
     gem_set_line(360);
     GemVal _t18347 = gem_v_s;
-    static GemICacheSlot _ic_2832 = {0};
-    GemVal _t18348 = gem_table_get_cached(_t18347, "skip_ws", &_ic_2832);
+    static GemICacheSlot _ic_2840 = {0};
+    GemVal _t18348 = gem_table_get_cached(_t18347, "skip_ws", &_ic_2840);
     gem_check_callable_field(_t18348, "skip_ws", "std/json.gem", 360);
     (void)(_t18348.fn(_t18348.env, NULL, 0));
 #line 361 "std/json.gem"
@@ -78795,15 +78803,15 @@ static GemVal gem_fn___mod_json_parse_object(void *_env, GemVal *args, int argc)
 #line 362 "std/json.gem"
     gem_set_line(362);
     GemVal _t18350 = gem_v_s;
-    static GemICacheSlot _ic_2833 = {0};
-    GemVal _t18351 = gem_table_get_cached(_t18350, "peek", &_ic_2833);
+    static GemICacheSlot _ic_2841 = {0};
+    GemVal _t18351 = gem_table_get_cached(_t18350, "peek", &_ic_2841);
     gem_check_callable_field(_t18351, "peek", "std/json.gem", 362);
     if (gem_truthy(gem_eq(_t18351.fn(_t18351.env, NULL, 0), gem_int(125)))) {
 #line 363 "std/json.gem"
         gem_set_line(363);
     GemVal _t18352 = gem_v_s;
-    static GemICacheSlot _ic_2834 = {0};
-    GemVal _t18353 = gem_table_get_cached(_t18352, "advance", &_ic_2834);
+    static GemICacheSlot _ic_2842 = {0};
+    GemVal _t18353 = gem_table_get_cached(_t18352, "advance", &_ic_2842);
     gem_check_callable_field(_t18353, "advance", "std/json.gem", 363);
         (void)(_t18353.fn(_t18353.env, NULL, 0));
 #line 364 "std/json.gem"
@@ -78827,22 +78835,22 @@ static GemVal gem_fn___mod_json_parse_object(void *_env, GemVal *args, int argc)
 #line 367 "std/json.gem"
         gem_set_line(367);
     GemVal _t18355 = gem_v_s;
-    static GemICacheSlot _ic_2835 = {0};
-    GemVal _t18356 = gem_table_get_cached(_t18355, "skip_ws", &_ic_2835);
+    static GemICacheSlot _ic_2843 = {0};
+    GemVal _t18356 = gem_table_get_cached(_t18355, "skip_ws", &_ic_2843);
     gem_check_callable_field(_t18356, "skip_ws", "std/json.gem", 367);
         (void)(_t18356.fn(_t18356.env, NULL, 0));
 #line 368 "std/json.gem"
         gem_set_line(368);
     GemVal _t18357 = gem_v_s;
-    static GemICacheSlot _ic_2836 = {0};
-    GemVal _t18358 = gem_table_get_cached(_t18357, "peek", &_ic_2836);
+    static GemICacheSlot _ic_2844 = {0};
+    GemVal _t18358 = gem_table_get_cached(_t18357, "peek", &_ic_2844);
     gem_check_callable_field(_t18358, "peek", "std/json.gem", 368);
         if (gem_truthy(gem_neq(_t18358.fn(_t18358.env, NULL, 0), gem_int(34)))) {
 #line 369 "std/json.gem"
             gem_set_line(369);
     GemVal _t18359 = gem_v_s;
-    static GemICacheSlot _ic_2837 = {0};
-    GemVal _t18361 = gem_table_get_cached(_t18359, "fail", &_ic_2837);
+    static GemICacheSlot _ic_2845 = {0};
+    GemVal _t18361 = gem_table_get_cached(_t18359, "fail", &_ic_2845);
     GemVal _t18360[] = {GEM_STR_LIT("expected string key in object", 29)};
     gem_check_callable_field(_t18361, "fail", "std/json.gem", 369);
             (void)(_t18361.fn(_t18361.env, _t18360, 1));
@@ -78850,29 +78858,29 @@ static GemVal gem_fn___mod_json_parse_object(void *_env, GemVal *args, int argc)
 #line 371 "std/json.gem"
         gem_set_line(371);
     GemVal _t18362 = gem_v_s;
-    static GemICacheSlot _ic_2838 = {0};
-    GemVal _t18363 = gem_table_get_cached(_t18362, "read_string", &_ic_2838);
+    static GemICacheSlot _ic_2846 = {0};
+    GemVal _t18363 = gem_table_get_cached(_t18362, "read_string", &_ic_2846);
     gem_check_callable_field(_t18363, "read_string", "std/json.gem", 371);
         GemVal gem_v_key = _t18363.fn(_t18363.env, NULL, 0);
 #line 372 "std/json.gem"
         gem_set_line(372);
     GemVal _t18364 = gem_v_s;
-    static GemICacheSlot _ic_2839 = {0};
-    GemVal _t18365 = gem_table_get_cached(_t18364, "skip_ws", &_ic_2839);
+    static GemICacheSlot _ic_2847 = {0};
+    GemVal _t18365 = gem_table_get_cached(_t18364, "skip_ws", &_ic_2847);
     gem_check_callable_field(_t18365, "skip_ws", "std/json.gem", 372);
         (void)(_t18365.fn(_t18365.env, NULL, 0));
 #line 373 "std/json.gem"
         gem_set_line(373);
     GemVal _t18366 = gem_v_s;
-    static GemICacheSlot _ic_2840 = {0};
-    GemVal _t18367 = gem_table_get_cached(_t18366, "peek", &_ic_2840);
+    static GemICacheSlot _ic_2848 = {0};
+    GemVal _t18367 = gem_table_get_cached(_t18366, "peek", &_ic_2848);
     gem_check_callable_field(_t18367, "peek", "std/json.gem", 373);
         if (gem_truthy(gem_neq(_t18367.fn(_t18367.env, NULL, 0), gem_int(58)))) {
 #line 374 "std/json.gem"
             gem_set_line(374);
     GemVal _t18368 = gem_v_s;
-    static GemICacheSlot _ic_2841 = {0};
-    GemVal _t18370 = gem_table_get_cached(_t18368, "fail", &_ic_2841);
+    static GemICacheSlot _ic_2849 = {0};
+    GemVal _t18370 = gem_table_get_cached(_t18368, "fail", &_ic_2849);
     GemVal _t18369[] = {GEM_STR_LIT("expected ':' in object", 22)};
     gem_check_callable_field(_t18370, "fail", "std/json.gem", 374);
             (void)(_t18370.fn(_t18370.env, _t18369, 1));
@@ -78880,8 +78888,8 @@ static GemVal gem_fn___mod_json_parse_object(void *_env, GemVal *args, int argc)
 #line 376 "std/json.gem"
         gem_set_line(376);
     GemVal _t18371 = gem_v_s;
-    static GemICacheSlot _ic_2842 = {0};
-    GemVal _t18372 = gem_table_get_cached(_t18371, "advance", &_ic_2842);
+    static GemICacheSlot _ic_2850 = {0};
+    GemVal _t18372 = gem_table_get_cached(_t18371, "advance", &_ic_2850);
     gem_check_callable_field(_t18372, "advance", "std/json.gem", 376);
         (void)(_t18372.fn(_t18372.env, NULL, 0));
 #line 377 "std/json.gem"
@@ -78894,15 +78902,15 @@ static GemVal gem_fn___mod_json_parse_object(void *_env, GemVal *args, int argc)
 #line 378 "std/json.gem"
         gem_set_line(378);
     GemVal _t18377 = gem_v_s;
-    static GemICacheSlot _ic_2843 = {0};
-    GemVal _t18378 = gem_table_get_cached(_t18377, "skip_ws", &_ic_2843);
+    static GemICacheSlot _ic_2851 = {0};
+    GemVal _t18378 = gem_table_get_cached(_t18377, "skip_ws", &_ic_2851);
     gem_check_callable_field(_t18378, "skip_ws", "std/json.gem", 378);
         (void)(_t18378.fn(_t18378.env, NULL, 0));
 #line 379 "std/json.gem"
         gem_set_line(379);
     GemVal _t18379 = gem_v_s;
-    static GemICacheSlot _ic_2844 = {0};
-    GemVal _t18380 = gem_table_get_cached(_t18379, "peek", &_ic_2844);
+    static GemICacheSlot _ic_2852 = {0};
+    GemVal _t18380 = gem_table_get_cached(_t18379, "peek", &_ic_2852);
     gem_check_callable_field(_t18380, "peek", "std/json.gem", 379);
         GemVal gem_v_next = _t18380.fn(_t18380.env, NULL, 0);
 #line 380 "std/json.gem"
@@ -78918,8 +78926,8 @@ static GemVal gem_fn___mod_json_parse_object(void *_env, GemVal *args, int argc)
 #line 381 "std/json.gem"
             gem_set_line(381);
     GemVal _t18383 = gem_v_s;
-    static GemICacheSlot _ic_2845 = {0};
-    GemVal _t18385 = gem_table_get_cached(_t18383, "fail", &_ic_2845);
+    static GemICacheSlot _ic_2853 = {0};
+    GemVal _t18385 = gem_table_get_cached(_t18383, "fail", &_ic_2853);
     GemVal _t18384[] = {GEM_STR_LIT("expected ',' or '}' in object", 29)};
     gem_check_callable_field(_t18385, "fail", "std/json.gem", 381);
             (void)(_t18385.fn(_t18385.env, _t18384, 1));
@@ -78927,8 +78935,8 @@ static GemVal gem_fn___mod_json_parse_object(void *_env, GemVal *args, int argc)
 #line 383 "std/json.gem"
         gem_set_line(383);
     GemVal _t18386 = gem_v_s;
-    static GemICacheSlot _ic_2846 = {0};
-    GemVal _t18387 = gem_table_get_cached(_t18386, "advance", &_ic_2846);
+    static GemICacheSlot _ic_2854 = {0};
+    GemVal _t18387 = gem_table_get_cached(_t18386, "advance", &_ic_2854);
     gem_check_callable_field(_t18387, "advance", "std/json.gem", 383);
         (void)(_t18387.fn(_t18387.env, NULL, 0));
 #line 384 "std/json.gem"
@@ -78960,15 +78968,15 @@ static GemVal gem_fn___mod_json_parse_array(void *_env, GemVal *args, int argc) 
 #line 393 "std/json.gem"
     gem_set_line(393);
     GemVal _t18391 = gem_v_s;
-    static GemICacheSlot _ic_2847 = {0};
-    GemVal _t18392 = gem_table_get_cached(_t18391, "advance", &_ic_2847);
+    static GemICacheSlot _ic_2855 = {0};
+    GemVal _t18392 = gem_table_get_cached(_t18391, "advance", &_ic_2855);
     gem_check_callable_field(_t18392, "advance", "std/json.gem", 393);
     (void)(_t18392.fn(_t18392.env, NULL, 0));
 #line 394 "std/json.gem"
     gem_set_line(394);
     GemVal _t18393 = gem_v_s;
-    static GemICacheSlot _ic_2848 = {0};
-    GemVal _t18394 = gem_table_get_cached(_t18393, "skip_ws", &_ic_2848);
+    static GemICacheSlot _ic_2856 = {0};
+    GemVal _t18394 = gem_table_get_cached(_t18393, "skip_ws", &_ic_2856);
     gem_check_callable_field(_t18394, "skip_ws", "std/json.gem", 394);
     (void)(_t18394.fn(_t18394.env, NULL, 0));
 #line 395 "std/json.gem"
@@ -78978,15 +78986,15 @@ static GemVal gem_fn___mod_json_parse_array(void *_env, GemVal *args, int argc) 
 #line 396 "std/json.gem"
     gem_set_line(396);
     GemVal _t18396 = gem_v_s;
-    static GemICacheSlot _ic_2849 = {0};
-    GemVal _t18397 = gem_table_get_cached(_t18396, "peek", &_ic_2849);
+    static GemICacheSlot _ic_2857 = {0};
+    GemVal _t18397 = gem_table_get_cached(_t18396, "peek", &_ic_2857);
     gem_check_callable_field(_t18397, "peek", "std/json.gem", 396);
     if (gem_truthy(gem_eq(_t18397.fn(_t18397.env, NULL, 0), gem_int(93)))) {
 #line 397 "std/json.gem"
         gem_set_line(397);
     GemVal _t18398 = gem_v_s;
-    static GemICacheSlot _ic_2850 = {0};
-    GemVal _t18399 = gem_table_get_cached(_t18398, "advance", &_ic_2850);
+    static GemICacheSlot _ic_2858 = {0};
+    GemVal _t18399 = gem_table_get_cached(_t18398, "advance", &_ic_2858);
     gem_check_callable_field(_t18399, "advance", "std/json.gem", 397);
         (void)(_t18399.fn(_t18399.env, NULL, 0));
 #line 398 "std/json.gem"
@@ -79017,15 +79025,15 @@ static GemVal gem_fn___mod_json_parse_array(void *_env, GemVal *args, int argc) 
 #line 402 "std/json.gem"
         gem_set_line(402);
     GemVal _t18405 = gem_v_s;
-    static GemICacheSlot _ic_2851 = {0};
-    GemVal _t18406 = gem_table_get_cached(_t18405, "skip_ws", &_ic_2851);
+    static GemICacheSlot _ic_2859 = {0};
+    GemVal _t18406 = gem_table_get_cached(_t18405, "skip_ws", &_ic_2859);
     gem_check_callable_field(_t18406, "skip_ws", "std/json.gem", 402);
         (void)(_t18406.fn(_t18406.env, NULL, 0));
 #line 403 "std/json.gem"
         gem_set_line(403);
     GemVal _t18407 = gem_v_s;
-    static GemICacheSlot _ic_2852 = {0};
-    GemVal _t18408 = gem_table_get_cached(_t18407, "peek", &_ic_2852);
+    static GemICacheSlot _ic_2860 = {0};
+    GemVal _t18408 = gem_table_get_cached(_t18407, "peek", &_ic_2860);
     gem_check_callable_field(_t18408, "peek", "std/json.gem", 403);
         GemVal gem_v_next = _t18408.fn(_t18408.env, NULL, 0);
 #line 404 "std/json.gem"
@@ -79041,8 +79049,8 @@ static GemVal gem_fn___mod_json_parse_array(void *_env, GemVal *args, int argc) 
 #line 405 "std/json.gem"
             gem_set_line(405);
     GemVal _t18411 = gem_v_s;
-    static GemICacheSlot _ic_2853 = {0};
-    GemVal _t18413 = gem_table_get_cached(_t18411, "fail", &_ic_2853);
+    static GemICacheSlot _ic_2861 = {0};
+    GemVal _t18413 = gem_table_get_cached(_t18411, "fail", &_ic_2861);
     GemVal _t18412[] = {GEM_STR_LIT("expected ',' or ']' in array", 28)};
     gem_check_callable_field(_t18413, "fail", "std/json.gem", 405);
             (void)(_t18413.fn(_t18413.env, _t18412, 1));
@@ -79050,8 +79058,8 @@ static GemVal gem_fn___mod_json_parse_array(void *_env, GemVal *args, int argc) 
 #line 407 "std/json.gem"
         gem_set_line(407);
     GemVal _t18414 = gem_v_s;
-    static GemICacheSlot _ic_2854 = {0};
-    GemVal _t18415 = gem_table_get_cached(_t18414, "advance", &_ic_2854);
+    static GemICacheSlot _ic_2862 = {0};
+    GemVal _t18415 = gem_table_get_cached(_t18414, "advance", &_ic_2862);
     gem_check_callable_field(_t18415, "advance", "std/json.gem", 407);
         (void)(_t18415.fn(_t18415.env, NULL, 0));
 #line 408 "std/json.gem"
@@ -79094,22 +79102,22 @@ static GemVal gem_fn___mod_json_parse(void *_env, GemVal *args, int argc) {
 #line 423 "std/json.gem"
     gem_set_line(423);
     GemVal _t18421 = gem_v_s;
-    static GemICacheSlot _ic_2855 = {0};
-    GemVal _t18422 = gem_table_get_cached(_t18421, "skip_ws", &_ic_2855);
+    static GemICacheSlot _ic_2863 = {0};
+    GemVal _t18422 = gem_table_get_cached(_t18421, "skip_ws", &_ic_2863);
     gem_check_callable_field(_t18422, "skip_ws", "std/json.gem", 423);
     (void)(_t18422.fn(_t18422.env, NULL, 0));
 #line 424 "std/json.gem"
     gem_set_line(424);
     GemVal _t18423 = gem_v_s;
-    static GemICacheSlot _ic_2856 = {0};
-    GemVal _t18424 = gem_table_get_cached(_t18423, "at_end", &_ic_2856);
+    static GemICacheSlot _ic_2864 = {0};
+    GemVal _t18424 = gem_table_get_cached(_t18423, "at_end", &_ic_2864);
     gem_check_callable_field(_t18424, "at_end", "std/json.gem", 424);
     if (gem_truthy(gem_not(_t18424.fn(_t18424.env, NULL, 0)))) {
 #line 425 "std/json.gem"
         gem_set_line(425);
     GemVal _t18425 = gem_v_s;
-    static GemICacheSlot _ic_2857 = {0};
-    GemVal _t18427 = gem_table_get_cached(_t18425, "fail", &_ic_2857);
+    static GemICacheSlot _ic_2865 = {0};
+    GemVal _t18427 = gem_table_get_cached(_t18425, "fail", &_ic_2865);
     GemVal _t18426[] = {GEM_STR_LIT("unexpected data after JSON value", 32)};
     gem_check_callable_field(_t18427, "fail", "std/json.gem", 425);
         (void)(_t18427.fn(_t18427.env, _t18426, 1));
@@ -80006,8 +80014,8 @@ static GemVal gem_fn___mod_json_encode(void *_env, GemVal *args, int argc) {
 #line 598 "std/json.gem"
     gem_set_line(598);
     GemVal _t18573 = gem_v___pdestr1;
-    static GemICacheSlot _ic_2858 = {0};
-    GemVal gem_v___d2v = gem_table_get_cached(_t18573, "indent", &_ic_2858);
+    static GemICacheSlot _ic_2866 = {0};
+    GemVal gem_v___d2v = gem_table_get_cached(_t18573, "indent", &_ic_2866);
 #line 598 "std/json.gem"
     gem_set_line(598);
     GemVal _t18574 = gem_eq(gem_v___d2v, GEM_NIL);
@@ -80105,8 +80113,8 @@ static GemVal __anon_238(void *_env, GemVal *args, int argc) {
 #line 33 "lsp/rpc.gem"
     gem_set_line(33);
     GemVal _t18612 = gem_g___mod_rpc_json;
-    static GemICacheSlot _ic_2861 = {0};
-    GemVal _t18614 = gem_table_get_cached(_t18612, "parse", &_ic_2861);
+    static GemICacheSlot _ic_2869 = {0};
+    GemVal _t18614 = gem_table_get_cached(_t18612, "parse", &_ic_2869);
     GemVal _t18613[] = {(*gem_v_body)};
     gem_check_callable_field(_t18614, "parse", "lsp/rpc.gem", 33);
     GemVal _t18615 = _t18614.fn(_t18614.env, _t18613, 1);
@@ -80151,16 +80159,16 @@ static GemVal gem_fn___mod_rpc_read_message(void *_env, GemVal *args, int argc) 
 #line 19 "lsp/rpc.gem"
         gem_set_line(19);
     GemVal _t18597 = gem_g___mod_rpc_string;
-    static GemICacheSlot _ic_2859 = {0};
-    GemVal _t18599 = gem_table_get_cached(_t18597, "starts_with", &_ic_2859);
+    static GemICacheSlot _ic_2867 = {0};
+    GemVal _t18599 = gem_table_get_cached(_t18597, "starts_with", &_ic_2867);
     GemVal _t18598[] = {gem_v_line, GEM_STR_LIT("Content-Length:", 15)};
     gem_check_callable_field(_t18599, "starts_with", "lsp/rpc.gem", 19);
         if (gem_truthy(_t18599.fn(_t18599.env, _t18598, 2))) {
 #line 20 "lsp/rpc.gem"
             gem_set_line(20);
     GemVal _t18600 = gem_g___mod_rpc_string;
-    static GemICacheSlot _ic_2860 = {0};
-    GemVal _t18604 = gem_table_get_cached(_t18600, "trim", &_ic_2860);
+    static GemICacheSlot _ic_2868 = {0};
+    GemVal _t18604 = gem_table_get_cached(_t18600, "trim", &_ic_2868);
     GemVal _t18601 = gem_v_line;
     GemVal _t18602[] = {_t18601, gem_int(15), gem_sub(gem_len_1(gem_v_line), gem_int(15))};
     GemVal _t18603[] = {gem_substr_fn(NULL, _t18602, 3)};
@@ -80213,8 +80221,8 @@ static GemVal gem_fn___mod_rpc_read_message(void *_env, GemVal *args, int argc) 
 #line 34 "lsp/rpc.gem"
     gem_set_line(34);
     GemVal _t18618 = gem_v_parsed;
-    static GemICacheSlot _ic_2862 = {0};
-    if (gem_truthy(gem_not(gem_table_get_cached(_t18618, "ok", &_ic_2862)))) {
+    static GemICacheSlot _ic_2870 = {0};
+    if (gem_truthy(gem_not(gem_table_get_cached(_t18618, "ok", &_ic_2870)))) {
 #line 35 "lsp/rpc.gem"
         gem_set_line(35);
     GemVal _t18619 = gem_table_new_braces();
@@ -80222,8 +80230,8 @@ static GemVal gem_fn___mod_rpc_read_message(void *_env, GemVal *args, int argc) 
     gem_table_set(_t18619, GEM_STR_LIT("id", 2), GEM_NIL);
     gem_table_set(_t18619, GEM_STR_LIT("code", 4), gem_g___mod_rpc_ERR_PARSE);
     GemVal _t18620 = gem_v_parsed;
-    static GemICacheSlot _ic_2863 = {0};
-    gem_table_set(_t18619, GEM_STR_LIT("message", 7), gem_table_get_cached(_t18620, "error", &_ic_2863));
+    static GemICacheSlot _ic_2871 = {0};
+    gem_table_set(_t18619, GEM_STR_LIT("message", 7), gem_table_get_cached(_t18620, "error", &_ic_2871));
         GemVal _t18621 = _t18619;
         gem_pop_frame();
         return _t18621;
@@ -80231,8 +80239,8 @@ static GemVal gem_fn___mod_rpc_read_message(void *_env, GemVal *args, int argc) 
 #line 37 "lsp/rpc.gem"
     gem_set_line(37);
     GemVal _t18622 = gem_v_parsed;
-    static GemICacheSlot _ic_2864 = {0};
-    GemVal gem_v_msg = gem_table_get_cached(_t18622, "value", &_ic_2864);
+    static GemICacheSlot _ic_2872 = {0};
+    GemVal gem_v_msg = gem_table_get_cached(_t18622, "value", &_ic_2872);
 #line 38 "lsp/rpc.gem"
     gem_set_line(38);
     if (gem_truthy(gem_neq(gem_type_1(gem_v_msg), GEM_STR_LIT("table", 5)))) {
@@ -80250,8 +80258,8 @@ static GemVal gem_fn___mod_rpc_read_message(void *_env, GemVal *args, int argc) 
 #line 41 "lsp/rpc.gem"
     gem_set_line(41);
     GemVal _t18625 = gem_v_msg;
-    static GemICacheSlot _ic_2865 = {0};
-    if (gem_truthy(gem_neq(gem_type_1(gem_table_get_cached(_t18625, "method", &_ic_2865)), GEM_STR_LIT("string", 6)))) {
+    static GemICacheSlot _ic_2873 = {0};
+    if (gem_truthy(gem_neq(gem_type_1(gem_table_get_cached(_t18625, "method", &_ic_2873)), GEM_STR_LIT("string", 6)))) {
 #line 42 "lsp/rpc.gem"
         gem_set_line(42);
     GemVal _t18626[] = {gem_v_msg, GEM_STR_LIT("result", 6)};
@@ -80280,8 +80288,8 @@ static GemVal gem_fn___mod_rpc_read_message(void *_env, GemVal *args, int argc) 
     GemVal _t18632 = gem_table_new_braces();
     gem_table_set(_t18632, GEM_STR_LIT("ok", 2), gem_bool(0));
     GemVal _t18633 = gem_v_msg;
-    static GemICacheSlot _ic_2866 = {0};
-    gem_table_set(_t18632, GEM_STR_LIT("id", 2), gem_table_get_cached(_t18633, "id", &_ic_2866));
+    static GemICacheSlot _ic_2874 = {0};
+    gem_table_set(_t18632, GEM_STR_LIT("id", 2), gem_table_get_cached(_t18633, "id", &_ic_2874));
     gem_table_set(_t18632, GEM_STR_LIT("code", 4), gem_g___mod_rpc_ERR_INVALID_REQUEST);
     gem_table_set(_t18632, GEM_STR_LIT("message", 7), GEM_STR_LIT("a request must have a string method", 35));
         GemVal _t18634 = _t18632;
@@ -80307,8 +80315,8 @@ static GemVal gem_fn___mod_rpc_write_message(void *_env, GemVal *args, int argc)
 #line 52 "lsp/rpc.gem"
     gem_set_line(52);
     GemVal _t18637 = gem_g___mod_rpc_json;
-    static GemICacheSlot _ic_2867 = {0};
-    GemVal _t18639 = gem_table_get_cached(_t18637, "encode", &_ic_2867);
+    static GemICacheSlot _ic_2875 = {0};
+    GemVal _t18639 = gem_table_get_cached(_t18637, "encode", &_ic_2875);
     GemVal _t18638[] = {gem_v_msg};
     gem_check_callable_field(_t18639, "encode", "lsp/rpc.gem", 52);
     GemVal gem_v_body = _t18639.fn(_t18639.env, _t18638, 1);
@@ -80675,8 +80683,8 @@ static GemVal gem_fn___mod_symbols_is_gensym(void *_env, GemVal *args, int argc)
 #line 11 "lsp/symbols.gem"
     gem_set_line(11);
     GemVal _t18674 = gem_g___mod_symbols_string;
-    static GemICacheSlot _ic_2868 = {0};
-    GemVal _t18676 = gem_table_get_cached(_t18674, "starts_with", &_ic_2868);
+    static GemICacheSlot _ic_2876 = {0};
+    GemVal _t18676 = gem_table_get_cached(_t18674, "starts_with", &_ic_2876);
     GemVal _t18675[] = {gem_v_name, GEM_STR_LIT("__", 2)};
     gem_check_callable_field(_t18676, "starts_with", "lsp/symbols.gem", 11);
     GemVal _t18677 = _t18676.fn(_t18676.env, _t18675, 2);
@@ -80847,22 +80855,22 @@ static GemVal gem_fn___mod_symbols_build_symbols(void *_env, GemVal *args, int a
         _t18703 = _t18701;
     } else {
     GemVal _t18702 = gem_v_ast;
-    static GemICacheSlot _ic_2869 = {0};
-        _t18703 = gem_neq(gem_table_get_cached(_t18702, "tag", &_ic_2869), GEM_STR_LIT("program", 7));
+    static GemICacheSlot _ic_2877 = {0};
+        _t18703 = gem_neq(gem_table_get_cached(_t18702, "tag", &_ic_2877), GEM_STR_LIT("program", 7));
     }
     if (gem_truthy(_t18703)) {
 #line 57 "lsp/symbols.gem"
         gem_set_line(57);
     GemVal _t18704 = gem_table_new_braces();
     GemVal _t18705 = gem_v_acc;
-    static GemICacheSlot _ic_2870 = {0};
-    gem_table_set(_t18704, GEM_STR_LIT("functions", 9), gem_table_get_cached(_t18705, "functions", &_ic_2870));
+    static GemICacheSlot _ic_2878 = {0};
+    gem_table_set(_t18704, GEM_STR_LIT("functions", 9), gem_table_get_cached(_t18705, "functions", &_ic_2878));
     GemVal _t18706 = gem_v_acc;
-    static GemICacheSlot _ic_2871 = {0};
-    gem_table_set(_t18704, GEM_STR_LIT("vars", 4), gem_table_get_cached(_t18706, "vars", &_ic_2871));
+    static GemICacheSlot _ic_2879 = {0};
+    gem_table_set(_t18704, GEM_STR_LIT("vars", 4), gem_table_get_cached(_t18706, "vars", &_ic_2879));
     GemVal _t18707 = gem_v_acc;
-    static GemICacheSlot _ic_2872 = {0};
-    gem_table_set(_t18704, GEM_STR_LIT("imports", 7), gem_table_get_cached(_t18707, "imports", &_ic_2872));
+    static GemICacheSlot _ic_2880 = {0};
+    gem_table_set(_t18704, GEM_STR_LIT("imports", 7), gem_table_get_cached(_t18707, "imports", &_ic_2880));
         GemVal _t18708 = _t18704;
         gem_pop_frame();
         return _t18708;
@@ -80870,8 +80878,8 @@ static GemVal gem_fn___mod_symbols_build_symbols(void *_env, GemVal *args, int a
 #line 59 "lsp/symbols.gem"
     gem_set_line(59);
     GemVal _t18709 = gem_v_ast;
-    static GemICacheSlot _ic_2873 = {0};
-    GemVal _t18711 = gem_table_get_cached(_t18709, "stmts", &_ic_2873);
+    static GemICacheSlot _ic_2881 = {0};
+    GemVal _t18711 = gem_table_get_cached(_t18709, "stmts", &_ic_2881);
     GemVal _t18710 = gem_table_new();
     gem_table_set(_t18710, gem_int(0), GEM_STR_LIT("top-level", 9));
     GemVal _t18712[] = {_t18711, _t18710, gem_v_acc};
@@ -80880,14 +80888,14 @@ static GemVal gem_fn___mod_symbols_build_symbols(void *_env, GemVal *args, int a
     gem_set_line(60);
     GemVal _t18713 = gem_table_new_braces();
     GemVal _t18714 = gem_v_acc;
-    static GemICacheSlot _ic_2874 = {0};
-    gem_table_set(_t18713, GEM_STR_LIT("functions", 9), gem_table_get_cached(_t18714, "functions", &_ic_2874));
+    static GemICacheSlot _ic_2882 = {0};
+    gem_table_set(_t18713, GEM_STR_LIT("functions", 9), gem_table_get_cached(_t18714, "functions", &_ic_2882));
     GemVal _t18715 = gem_v_acc;
-    static GemICacheSlot _ic_2875 = {0};
-    gem_table_set(_t18713, GEM_STR_LIT("vars", 4), gem_table_get_cached(_t18715, "vars", &_ic_2875));
+    static GemICacheSlot _ic_2883 = {0};
+    gem_table_set(_t18713, GEM_STR_LIT("vars", 4), gem_table_get_cached(_t18715, "vars", &_ic_2883));
     GemVal _t18716 = gem_v_acc;
-    static GemICacheSlot _ic_2876 = {0};
-    gem_table_set(_t18713, GEM_STR_LIT("imports", 7), gem_table_get_cached(_t18716, "imports", &_ic_2876));
+    static GemICacheSlot _ic_2884 = {0};
+    gem_table_set(_t18713, GEM_STR_LIT("imports", 7), gem_table_get_cached(_t18716, "imports", &_ic_2884));
     GemVal _t18717 = _t18713;
     gem_pop_frame();
     return _t18717;
@@ -80977,21 +80985,21 @@ static GemVal gem_fn___mod_symbols_walk_arms(void *_env, GemVal *args, int argc)
 #line 71 "lsp/symbols.gem"
             gem_set_line(71);
     GemVal _t18725 = gem_v_w;
-    static GemICacheSlot _ic_2877 = {0};
-    GemVal _t18727 = gem_table_get_cached(_t18725, "value", &_ic_2877);
+    static GemICacheSlot _ic_2885 = {0};
+    GemVal _t18727 = gem_table_get_cached(_t18725, "value", &_ic_2885);
     GemVal _t18726 = gem_v_scope;
     GemVal _t18728[] = {_t18727, _t18726, gem_v_acc};
             (void)(gem_fn___mod_symbols_walk_node(NULL, _t18728, 3));
 #line 72 "lsp/symbols.gem"
             gem_set_line(72);
     GemVal _t18729 = gem_v_w;
-    static GemICacheSlot _ic_2878 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t18729, "bindings", &_ic_2878), GEM_NIL))) {
+    static GemICacheSlot _ic_2886 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t18729, "bindings", &_ic_2886), GEM_NIL))) {
 #line 73 "lsp/symbols.gem"
                 gem_set_line(73);
     GemVal _t18730 = gem_v_w;
-    static GemICacheSlot _ic_2879 = {0};
-                GemVal gem_v___for_items_502 = gem_for_items_1(gem_table_get_cached(_t18730, "bindings", &_ic_2879));
+    static GemICacheSlot _ic_2887 = {0};
+                GemVal gem_v___for_items_502 = gem_for_items_1(gem_table_get_cached(_t18730, "bindings", &_ic_2887));
 #line 73 "lsp/symbols.gem"
                 gem_set_line(73);
                 GemVal gem_v___for_i_502 = gem_int(0);
@@ -81026,8 +81034,8 @@ static GemVal gem_fn___mod_symbols_walk_arms(void *_env, GemVal *args, int argc)
 #line 77 "lsp/symbols.gem"
             gem_set_line(77);
     GemVal _t18736 = gem_v_w;
-    static GemICacheSlot _ic_2880 = {0};
-    GemVal _t18738 = gem_table_get_cached(_t18736, "body", &_ic_2880);
+    static GemICacheSlot _ic_2888 = {0};
+    GemVal _t18738 = gem_table_get_cached(_t18736, "body", &_ic_2888);
     GemVal _t18737 = gem_v_scope;
     GemVal _t18739[] = {_t18738, _t18737, gem_v_acc};
             (void)(gem_fn___mod_symbols_walk_stmts(NULL, _t18739, 3));
@@ -81055,14 +81063,14 @@ static GemVal __anon_239(void *_env, GemVal *args, int argc) {
     GemVal _t19066 = gem_g___mod_symbols_resolve_load_path;
     GemVal _t19064 = (*gem_v_path);
     GemVal _t19059 = (*gem_v_acc);
-    static GemICacheSlot _ic_2901 = {0};
-    GemVal _t19063 = gem_table_get_cached(_t19059, "base_dir", &_ic_2901);
+    static GemICacheSlot _ic_2909 = {0};
+    GemVal _t19063 = gem_table_get_cached(_t19059, "base_dir", &_ic_2909);
     GemVal _t19060 = (*gem_v_acc);
-    static GemICacheSlot _ic_2902 = {0};
-    GemVal _t19062 = gem_table_get_cached(_t19060, "project_root", &_ic_2902);
+    static GemICacheSlot _ic_2910 = {0};
+    GemVal _t19062 = gem_table_get_cached(_t19060, "project_root", &_ic_2910);
     GemVal _t19061 = (*gem_v_acc);
-    static GemICacheSlot _ic_2903 = {0};
-    GemVal _t19065[] = {_t19064, _t19063, _t19062, gem_table_get_cached(_t19061, "stdlib_root", &_ic_2903)};
+    static GemICacheSlot _ic_2911 = {0};
+    GemVal _t19065[] = {_t19064, _t19063, _t19062, gem_table_get_cached(_t19061, "stdlib_root", &_ic_2911)};
     gem_check_callable(_t19066, "lsp/symbols.gem", 218);
     GemVal _t19067 = _t19066.fn(_t19066.env, _t19065, 4);
     (*gem_v_resolved) = _t19067;
@@ -81101,8 +81109,8 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 84 "lsp/symbols.gem"
         gem_set_line(84);
     GemVal _t18740 = gem_v_node;
-    static GemICacheSlot _ic_2881 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t18740, "tag", &_ic_2881), GEM_NIL))) {
+    static GemICacheSlot _ic_2889 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t18740, "tag", &_ic_2889), GEM_NIL))) {
 #line 84 "lsp/symbols.gem"
             gem_set_line(84);
             if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
@@ -81170,20 +81178,20 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 88 "lsp/symbols.gem"
             gem_set_line(88);
     GemVal _t18753 = gem_v_acc;
-    static GemICacheSlot _ic_2882 = {0};
-    GemVal _t18757 = gem_table_get_cached(_t18753, "functions", &_ic_2882);
+    static GemICacheSlot _ic_2890 = {0};
+    GemVal _t18757 = gem_table_get_cached(_t18753, "functions", &_ic_2890);
     GemVal _t18754 = gem_table_new_braces();
     gem_table_set(_t18754, GEM_STR_LIT("name", 4), gem_v_name);
     GemVal _t18755 = gem_v_acc;
-    static GemICacheSlot _ic_2883 = {0};
-    gem_table_set(_t18754, GEM_STR_LIT("file", 4), gem_table_get_cached(_t18755, "file", &_ic_2883));
+    static GemICacheSlot _ic_2891 = {0};
+    gem_table_set(_t18754, GEM_STR_LIT("file", 4), gem_table_get_cached(_t18755, "file", &_ic_2891));
     gem_table_set(_t18754, GEM_STR_LIT("line", 4), gem_v_line);
     gem_table_set(_t18754, GEM_STR_LIT("col", 3), gem_int(0));
     gem_table_set(_t18754, GEM_STR_LIT("scope", 5), gem_v_scope);
     gem_table_set(_t18754, GEM_STR_LIT("params", 6), gem_v_params);
     GemVal _t18756 = gem_v_node;
-    static GemICacheSlot _ic_2884 = {0};
-    gem_table_set(_t18754, GEM_STR_LIT("rest_param", 10), gem_table_get_cached(_t18756, "rest_param", &_ic_2884));
+    static GemICacheSlot _ic_2892 = {0};
+    gem_table_set(_t18754, GEM_STR_LIT("rest_param", 10), gem_table_get_cached(_t18756, "rest_param", &_ic_2892));
     gem_table_set(_t18754, GEM_STR_LIT("kind", 4), GEM_STR_LIT("fn", 2));
     GemVal _t18758[] = {_t18757, _t18754};
             (void)(gem_push_fn(NULL, _t18758, 2));
@@ -81196,8 +81204,8 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             gem_set_line(99);
     GemVal _t18765 = gem_v_params;
     GemVal _t18761 = gem_v_node;
-    static GemICacheSlot _ic_2885 = {0};
-    GemVal _t18764 = gem_table_get_cached(_t18761, "rest_param", &_ic_2885);
+    static GemICacheSlot _ic_2893 = {0};
+    GemVal _t18764 = gem_table_get_cached(_t18761, "rest_param", &_ic_2893);
     GemVal _t18763 = gem_v_line;
     GemVal _t18762 = gem_v_inner;
     GemVal _t18766[] = {_t18765, _t18764, _t18763, _t18762, gem_v_acc};
@@ -81255,8 +81263,8 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             gem_set_line(104);
     GemVal _t18783 = gem_v_params;
     GemVal _t18780 = gem_v_node;
-    static GemICacheSlot _ic_2886 = {0};
-    GemVal _t18782 = gem_table_get_cached(_t18780, "rest_param", &_ic_2886);
+    static GemICacheSlot _ic_2894 = {0};
+    GemVal _t18782 = gem_table_get_cached(_t18780, "rest_param", &_ic_2894);
     GemVal _t18781 = gem_v_inner;
     GemVal _t18784[] = {_t18783, _t18782, GEM_NIL, _t18781, gem_v_acc};
             (void)(gem_fn___mod_symbols_record_params(NULL, _t18784, 5));
@@ -81308,13 +81316,13 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 108 "lsp/symbols.gem"
             gem_set_line(108);
     GemVal _t18797 = gem_v_acc;
-    static GemICacheSlot _ic_2887 = {0};
-    GemVal _t18800 = gem_table_get_cached(_t18797, "functions", &_ic_2887);
+    static GemICacheSlot _ic_2895 = {0};
+    GemVal _t18800 = gem_table_get_cached(_t18797, "functions", &_ic_2895);
     GemVal _t18798 = gem_table_new_braces();
     gem_table_set(_t18798, GEM_STR_LIT("name", 4), gem_v_name);
     GemVal _t18799 = gem_v_acc;
-    static GemICacheSlot _ic_2888 = {0};
-    gem_table_set(_t18798, GEM_STR_LIT("file", 4), gem_table_get_cached(_t18799, "file", &_ic_2888));
+    static GemICacheSlot _ic_2896 = {0};
+    gem_table_set(_t18798, GEM_STR_LIT("file", 4), gem_table_get_cached(_t18799, "file", &_ic_2896));
     gem_table_set(_t18798, GEM_STR_LIT("line", 4), GEM_NIL);
     gem_table_set(_t18798, GEM_STR_LIT("col", 3), gem_int(0));
     gem_table_set(_t18798, GEM_STR_LIT("scope", 5), gem_v_scope);
@@ -81379,13 +81387,13 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 121 "lsp/symbols.gem"
                 gem_set_line(121);
     GemVal _t18814 = gem_v_acc;
-    static GemICacheSlot _ic_2889 = {0};
-    GemVal _t18817 = gem_table_get_cached(_t18814, "vars", &_ic_2889);
+    static GemICacheSlot _ic_2897 = {0};
+    GemVal _t18817 = gem_table_get_cached(_t18814, "vars", &_ic_2897);
     GemVal _t18815 = gem_table_new_braces();
     gem_table_set(_t18815, GEM_STR_LIT("name", 4), gem_v_name);
     GemVal _t18816 = gem_v_acc;
-    static GemICacheSlot _ic_2890 = {0};
-    gem_table_set(_t18815, GEM_STR_LIT("file", 4), gem_table_get_cached(_t18816, "file", &_ic_2890));
+    static GemICacheSlot _ic_2898 = {0};
+    gem_table_set(_t18815, GEM_STR_LIT("file", 4), gem_table_get_cached(_t18816, "file", &_ic_2898));
     gem_table_set(_t18815, GEM_STR_LIT("line", 4), gem_v_line);
     gem_table_set(_t18815, GEM_STR_LIT("col", 3), gem_int(0));
     gem_table_set(_t18815, GEM_STR_LIT("scope", 5), gem_v_scope);
@@ -81606,21 +81614,21 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 146 "lsp/symbols.gem"
             gem_set_line(146);
     GemVal _t18873 = gem_v_node;
-    static GemICacheSlot _ic_2891 = {0};
-    GemVal _t18875 = gem_table_get_cached(_t18873, "then", &_ic_2891);
+    static GemICacheSlot _ic_2899 = {0};
+    GemVal _t18875 = gem_table_get_cached(_t18873, "then", &_ic_2899);
     GemVal _t18874 = gem_v_scope;
     GemVal _t18876[] = {_t18875, _t18874, gem_v_acc};
             (void)(gem_fn___mod_symbols_walk_stmts(NULL, _t18876, 3));
 #line 147 "lsp/symbols.gem"
             gem_set_line(147);
     GemVal _t18877 = gem_v_node;
-    static GemICacheSlot _ic_2892 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t18877, "else", &_ic_2892), GEM_NIL))) {
+    static GemICacheSlot _ic_2900 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t18877, "else", &_ic_2900), GEM_NIL))) {
 #line 148 "lsp/symbols.gem"
                 gem_set_line(148);
     GemVal _t18878 = gem_v_node;
-    static GemICacheSlot _ic_2893 = {0};
-    GemVal _t18880 = gem_table_get_cached(_t18878, "else", &_ic_2893);
+    static GemICacheSlot _ic_2901 = {0};
+    GemVal _t18880 = gem_table_get_cached(_t18878, "else", &_ic_2901);
     GemVal _t18879 = gem_v_scope;
     GemVal _t18881[] = {_t18880, _t18879, gem_v_acc};
                 GemVal _t18882 = gem_fn___mod_symbols_walk_stmts(NULL, _t18881, 3);
@@ -81734,13 +81742,13 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 158 "lsp/symbols.gem"
             gem_set_line(158);
     GemVal _t18912 = gem_v_node;
-    static GemICacheSlot _ic_2894 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t18912, "else", &_ic_2894), GEM_NIL))) {
+    static GemICacheSlot _ic_2902 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t18912, "else", &_ic_2902), GEM_NIL))) {
 #line 159 "lsp/symbols.gem"
                 gem_set_line(159);
     GemVal _t18913 = gem_v_node;
-    static GemICacheSlot _ic_2895 = {0};
-    GemVal _t18915 = gem_table_get_cached(_t18913, "else", &_ic_2895);
+    static GemICacheSlot _ic_2903 = {0};
+    GemVal _t18915 = gem_table_get_cached(_t18913, "else", &_ic_2903);
     GemVal _t18914 = gem_v_scope;
     GemVal _t18916[] = {_t18915, _t18914, gem_v_acc};
                 GemVal _t18917 = gem_fn___mod_symbols_walk_stmts(NULL, _t18916, 3);
@@ -81787,13 +81795,13 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 164 "lsp/symbols.gem"
             gem_set_line(164);
     GemVal _t18927 = gem_v_node;
-    static GemICacheSlot _ic_2896 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t18927, "after_ms", &_ic_2896), GEM_NIL))) {
+    static GemICacheSlot _ic_2904 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t18927, "after_ms", &_ic_2904), GEM_NIL))) {
 #line 165 "lsp/symbols.gem"
                 gem_set_line(165);
     GemVal _t18928 = gem_v_node;
-    static GemICacheSlot _ic_2897 = {0};
-    GemVal _t18930 = gem_table_get_cached(_t18928, "after_ms", &_ic_2897);
+    static GemICacheSlot _ic_2905 = {0};
+    GemVal _t18930 = gem_table_get_cached(_t18928, "after_ms", &_ic_2905);
     GemVal _t18929 = gem_v_scope;
     GemVal _t18931[] = {_t18930, _t18929, gem_v_acc};
                 (void)(gem_fn___mod_symbols_walk_node(NULL, _t18931, 3));
@@ -81801,13 +81809,13 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 167 "lsp/symbols.gem"
             gem_set_line(167);
     GemVal _t18932 = gem_v_node;
-    static GemICacheSlot _ic_2898 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t18932, "after_body", &_ic_2898), GEM_NIL))) {
+    static GemICacheSlot _ic_2906 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t18932, "after_body", &_ic_2906), GEM_NIL))) {
 #line 168 "lsp/symbols.gem"
                 gem_set_line(168);
     GemVal _t18933 = gem_v_node;
-    static GemICacheSlot _ic_2899 = {0};
-    GemVal _t18935 = gem_table_get_cached(_t18933, "after_body", &_ic_2899);
+    static GemICacheSlot _ic_2907 = {0};
+    GemVal _t18935 = gem_table_get_cached(_t18933, "after_body", &_ic_2907);
     GemVal _t18934 = gem_v_scope;
     GemVal _t18936[] = {_t18935, _t18934, gem_v_acc};
                 GemVal _t18937 = gem_fn___mod_symbols_walk_stmts(NULL, _t18936, 3);
@@ -82188,8 +82196,8 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 198 "lsp/symbols.gem"
                     gem_set_line(198);
     GemVal _t19017 = gem_v_e;
-    static GemICacheSlot _ic_2900 = {0};
-    GemVal _t19019 = gem_table_get_cached(_t19017, "value", &_ic_2900);
+    static GemICacheSlot _ic_2908 = {0};
+    GemVal _t19019 = gem_table_get_cached(_t19017, "value", &_ic_2908);
     GemVal _t19018 = gem_v_scope;
     GemVal _t19020[] = {_t19019, _t19018, gem_v_acc};
                     (void)(gem_fn___mod_symbols_walk_node(NULL, _t19020, 3));
@@ -82400,14 +82408,14 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 220 "lsp/symbols.gem"
             gem_set_line(220);
     GemVal _t19070 = gem_v_node;
-    static GemICacheSlot _ic_2904 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t19070, "selective", &_ic_2904), GEM_NIL))) {
+    static GemICacheSlot _ic_2912 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t19070, "selective", &_ic_2912), GEM_NIL))) {
                 {
 #line 222 "lsp/symbols.gem"
                     gem_set_line(222);
     GemVal _t19071 = gem_v_node;
-    static GemICacheSlot _ic_2905 = {0};
-                    GemVal gem_v___for_items_509 = gem_for_items_1(gem_table_get_cached(_t19071, "selective", &_ic_2905));
+    static GemICacheSlot _ic_2913 = {0};
+                    GemVal gem_v___for_items_509 = gem_for_items_1(gem_table_get_cached(_t19071, "selective", &_ic_2913));
 #line 222 "lsp/symbols.gem"
                     gem_set_line(222);
                     GemVal gem_v___for_i_509 = gem_int(0);
@@ -82433,13 +82441,13 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 223 "lsp/symbols.gem"
                         gem_set_line(223);
     GemVal _t19074 = gem_v_acc;
-    static GemICacheSlot _ic_2906 = {0};
-    GemVal _t19077 = gem_table_get_cached(_t19074, "imports", &_ic_2906);
+    static GemICacheSlot _ic_2914 = {0};
+    GemVal _t19077 = gem_table_get_cached(_t19074, "imports", &_ic_2914);
     GemVal _t19075 = gem_table_new_braces();
     gem_table_set(_t19075, GEM_STR_LIT("name", 4), gem_v_sel_name);
     GemVal _t19076 = gem_v_acc;
-    static GemICacheSlot _ic_2907 = {0};
-    gem_table_set(_t19075, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19076, "file", &_ic_2907));
+    static GemICacheSlot _ic_2915 = {0};
+    gem_table_set(_t19075, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19076, "file", &_ic_2915));
     gem_table_set(_t19075, GEM_STR_LIT("line", 4), GEM_NIL);
     gem_table_set(_t19075, GEM_STR_LIT("col", 3), gem_int(0));
     gem_table_set(_t19075, GEM_STR_LIT("scope", 5), gem_v_scope);
@@ -82458,8 +82466,8 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 237 "lsp/symbols.gem"
                 gem_set_line(237);
     GemVal _t19079 = gem_v_node;
-    static GemICacheSlot _ic_2908 = {0};
-                GemVal gem_v_binding_name = gem_table_get_cached(_t19079, "alias", &_ic_2908);
+    static GemICacheSlot _ic_2916 = {0};
+                GemVal gem_v_binding_name = gem_table_get_cached(_t19079, "alias", &_ic_2916);
 #line 238 "lsp/symbols.gem"
                 gem_set_line(238);
                 if (gem_truthy(gem_eq(gem_v_binding_name, GEM_NIL))) {
@@ -82471,13 +82479,13 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 241 "lsp/symbols.gem"
                 gem_set_line(241);
     GemVal _t19081 = gem_v_acc;
-    static GemICacheSlot _ic_2909 = {0};
-    GemVal _t19085 = gem_table_get_cached(_t19081, "imports", &_ic_2909);
+    static GemICacheSlot _ic_2917 = {0};
+    GemVal _t19085 = gem_table_get_cached(_t19081, "imports", &_ic_2917);
     GemVal _t19082 = gem_table_new_braces();
     gem_table_set(_t19082, GEM_STR_LIT("name", 4), gem_v_binding_name);
     GemVal _t19083 = gem_v_acc;
-    static GemICacheSlot _ic_2910 = {0};
-    gem_table_set(_t19082, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19083, "file", &_ic_2910));
+    static GemICacheSlot _ic_2918 = {0};
+    gem_table_set(_t19082, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19083, "file", &_ic_2918));
     gem_table_set(_t19082, GEM_STR_LIT("line", 4), GEM_NIL);
     gem_table_set(_t19082, GEM_STR_LIT("col", 3), gem_int(0));
     gem_table_set(_t19082, GEM_STR_LIT("scope", 5), gem_v_scope);
@@ -82485,8 +82493,8 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
     gem_table_set(_t19082, GEM_STR_LIT("resolved_path", 13), gem_v_resolved);
     gem_table_set(_t19082, GEM_STR_LIT("kind", 4), GEM_STR_LIT("module", 6));
     GemVal _t19084 = gem_v_node;
-    static GemICacheSlot _ic_2911 = {0};
-    gem_table_set(_t19082, GEM_STR_LIT("alias", 5), gem_table_get_cached(_t19084, "alias", &_ic_2911));
+    static GemICacheSlot _ic_2919 = {0};
+    gem_table_set(_t19082, GEM_STR_LIT("alias", 5), gem_table_get_cached(_t19084, "alias", &_ic_2919));
     GemVal _t19086[] = {_t19085, _t19082};
                 GemVal _t19087 = gem_push_fn(NULL, _t19086, 2);
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t19087, 1);
@@ -82565,13 +82573,13 @@ static GemVal gem_fn___mod_symbols_record_params(void *_env, GemVal *args, int a
 #line 261 "lsp/symbols.gem"
             gem_set_line(261);
     GemVal _t19092 = gem_v_acc;
-    static GemICacheSlot _ic_2912 = {0};
-    GemVal _t19095 = gem_table_get_cached(_t19092, "vars", &_ic_2912);
+    static GemICacheSlot _ic_2920 = {0};
+    GemVal _t19095 = gem_table_get_cached(_t19092, "vars", &_ic_2920);
     GemVal _t19093 = gem_table_new_braces();
     gem_table_set(_t19093, GEM_STR_LIT("name", 4), gem_v_p);
     GemVal _t19094 = gem_v_acc;
-    static GemICacheSlot _ic_2913 = {0};
-    gem_table_set(_t19093, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19094, "file", &_ic_2913));
+    static GemICacheSlot _ic_2921 = {0};
+    gem_table_set(_t19093, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19094, "file", &_ic_2921));
     gem_table_set(_t19093, GEM_STR_LIT("line", 4), gem_v_line);
     gem_table_set(_t19093, GEM_STR_LIT("col", 3), gem_int(0));
     gem_table_set(_t19093, GEM_STR_LIT("scope", 5), gem_v_scope);
@@ -82595,13 +82603,13 @@ static GemVal gem_fn___mod_symbols_record_params(void *_env, GemVal *args, int a
 #line 272 "lsp/symbols.gem"
         gem_set_line(272);
     GemVal _t19100 = gem_v_acc;
-    static GemICacheSlot _ic_2914 = {0};
-    GemVal _t19103 = gem_table_get_cached(_t19100, "vars", &_ic_2914);
+    static GemICacheSlot _ic_2922 = {0};
+    GemVal _t19103 = gem_table_get_cached(_t19100, "vars", &_ic_2922);
     GemVal _t19101 = gem_table_new_braces();
     gem_table_set(_t19101, GEM_STR_LIT("name", 4), gem_v_rest_param);
     GemVal _t19102 = gem_v_acc;
-    static GemICacheSlot _ic_2915 = {0};
-    gem_table_set(_t19101, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19102, "file", &_ic_2915));
+    static GemICacheSlot _ic_2923 = {0};
+    gem_table_set(_t19101, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19102, "file", &_ic_2923));
     gem_table_set(_t19101, GEM_STR_LIT("line", 4), gem_v_line);
     gem_table_set(_t19101, GEM_STR_LIT("col", 3), gem_int(0));
     gem_table_set(_t19101, GEM_STR_LIT("scope", 5), gem_v_scope);
@@ -82641,33 +82649,33 @@ static GemVal gem_fn___mod_symbols_record_match_binding(void *_env, GemVal *args
 #line 286 "lsp/symbols.gem"
     gem_set_line(286);
     GemVal _t19106 = gem_v_b;
-    static GemICacheSlot _ic_2916 = {0};
-    GemVal _t19107 = gem_eq(gem_table_get_cached(_t19106, "tag", &_ic_2916), GEM_STR_LIT("let", 3));
+    static GemICacheSlot _ic_2924 = {0};
+    GemVal _t19107 = gem_eq(gem_table_get_cached(_t19106, "tag", &_ic_2924), GEM_STR_LIT("let", 3));
     GemVal _t19110;
     if (!gem_truthy(_t19107)) {
         _t19110 = _t19107;
     } else {
     GemVal _t19108 = gem_v_b;
-    static GemICacheSlot _ic_2917 = {0};
-    GemVal _t19109[] = {gem_table_get_cached(_t19108, "name", &_ic_2917)};
+    static GemICacheSlot _ic_2925 = {0};
+    GemVal _t19109[] = {gem_table_get_cached(_t19108, "name", &_ic_2925)};
         _t19110 = gem_not(gem_fn___mod_symbols_is_gensym(NULL, _t19109, 1));
     }
     if (gem_truthy(_t19110)) {
 #line 287 "lsp/symbols.gem"
         gem_set_line(287);
     GemVal _t19111 = gem_v_acc;
-    static GemICacheSlot _ic_2918 = {0};
-    GemVal _t19116 = gem_table_get_cached(_t19111, "vars", &_ic_2918);
+    static GemICacheSlot _ic_2926 = {0};
+    GemVal _t19116 = gem_table_get_cached(_t19111, "vars", &_ic_2926);
     GemVal _t19112 = gem_table_new_braces();
     GemVal _t19113 = gem_v_b;
-    static GemICacheSlot _ic_2919 = {0};
-    gem_table_set(_t19112, GEM_STR_LIT("name", 4), gem_table_get_cached(_t19113, "name", &_ic_2919));
+    static GemICacheSlot _ic_2927 = {0};
+    gem_table_set(_t19112, GEM_STR_LIT("name", 4), gem_table_get_cached(_t19113, "name", &_ic_2927));
     GemVal _t19114 = gem_v_acc;
-    static GemICacheSlot _ic_2920 = {0};
-    gem_table_set(_t19112, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19114, "file", &_ic_2920));
+    static GemICacheSlot _ic_2928 = {0};
+    gem_table_set(_t19112, GEM_STR_LIT("file", 4), gem_table_get_cached(_t19114, "file", &_ic_2928));
     GemVal _t19115 = gem_v_b;
-    static GemICacheSlot _ic_2921 = {0};
-    gem_table_set(_t19112, GEM_STR_LIT("line", 4), gem_table_get_cached(_t19115, "line", &_ic_2921));
+    static GemICacheSlot _ic_2929 = {0};
+    gem_table_set(_t19112, GEM_STR_LIT("line", 4), gem_table_get_cached(_t19115, "line", &_ic_2929));
     gem_table_set(_t19112, GEM_STR_LIT("col", 3), gem_int(0));
     gem_table_set(_t19112, GEM_STR_LIT("scope", 5), gem_v_scope);
     gem_table_set(_t19112, GEM_STR_LIT("kind", 4), GEM_STR_LIT("match_binding", 13));
@@ -82699,8 +82707,8 @@ static GemVal gem_fn___mod_doc_uri_to_path(void *_env, GemVal *args, int argc) {
 #line 21 "lsp/doc.gem"
     gem_set_line(21);
     GemVal _t19120 = gem_g___mod_doc_string;
-    static GemICacheSlot _ic_2922 = {0};
-    GemVal _t19122 = gem_table_get_cached(_t19120, "starts_with", &_ic_2922);
+    static GemICacheSlot _ic_2930 = {0};
+    GemVal _t19122 = gem_table_get_cached(_t19120, "starts_with", &_ic_2930);
     GemVal _t19121[] = {gem_v_uri, GEM_STR_LIT("file://", 7)};
     gem_check_callable_field(_t19122, "starts_with", "lsp/doc.gem", 21);
     if (gem_truthy(_t19122.fn(_t19122.env, _t19121, 2))) {
@@ -82737,8 +82745,8 @@ static GemVal __anon_240(void *_env, GemVal *args, int argc) {
     gem_set_line(34);
     GemVal _t19141 = gem_g___mod_doc_resolve_load_path;
     GemVal _t19136 = (*gem_v_stmt);
-    static GemICacheSlot _ic_2925 = {0};
-    GemVal _t19139 = gem_table_get_cached(_t19136, "path", &_ic_2925);
+    static GemICacheSlot _ic_2933 = {0};
+    GemVal _t19139 = gem_table_get_cached(_t19136, "path", &_ic_2933);
     GemVal _t19138 = (*gem_v_base_dir);
     GemVal _t19137 = (*gem_v_project_root);
     GemVal _t19140[] = {_t19139, _t19138, _t19137, (*gem_v_stdlib_root)};
@@ -82769,8 +82777,8 @@ static GemVal gem_fn___mod_doc_report_load_problems(void *_env, GemVal *args, in
 #line 30 "lsp/doc.gem"
         gem_set_line(30);
     GemVal _t19130 = gem_v_ast;
-    static GemICacheSlot _ic_2923 = {0};
-        GemVal gem_v___for_items_511 = gem_for_items_1(gem_table_get_cached(_t19130, "stmts", &_ic_2923));
+    static GemICacheSlot _ic_2931 = {0};
+        GemVal gem_v___for_items_511 = gem_for_items_1(gem_table_get_cached(_t19130, "stmts", &_ic_2931));
 #line 30 "lsp/doc.gem"
         gem_set_line(30);
         GemVal gem_v___for_i_511 = gem_int(0);
@@ -82801,8 +82809,8 @@ static GemVal gem_fn___mod_doc_report_load_problems(void *_env, GemVal *args, in
         _t19135 = _t19133;
     } else {
     GemVal _t19134 = gem_v_stmt;
-    static GemICacheSlot _ic_2924 = {0};
-        _t19135 = gem_neq(gem_table_get_cached(_t19134, "tag", &_ic_2924), GEM_STR_LIT("load", 4));
+    static GemICacheSlot _ic_2932 = {0};
+        _t19135 = gem_neq(gem_table_get_cached(_t19134, "tag", &_ic_2932), GEM_STR_LIT("load", 4));
     }
             if (gem_truthy(_t19135)) {
                 continue;
@@ -82820,19 +82828,19 @@ static GemVal gem_fn___mod_doc_report_load_problems(void *_env, GemVal *args, in
 #line 35 "lsp/doc.gem"
             gem_set_line(35);
     GemVal _t19145 = gem_v_res;
-    static GemICacheSlot _ic_2926 = {0};
-            if (gem_truthy(gem_not(gem_table_get_cached(_t19145, "ok", &_ic_2926)))) {
+    static GemICacheSlot _ic_2934 = {0};
+            if (gem_truthy(gem_not(gem_table_get_cached(_t19145, "ok", &_ic_2934)))) {
                 continue;
             }
 #line 38 "lsp/doc.gem"
             gem_set_line(38);
     GemVal _t19151 = gem_g___mod_doc_load_target_problem;
     GemVal _t19146 = gem_v_stmt;
-    static GemICacheSlot _ic_2927 = {0};
-    GemVal _t19149 = gem_table_get_cached(_t19146, "path", &_ic_2927);
+    static GemICacheSlot _ic_2935 = {0};
+    GemVal _t19149 = gem_table_get_cached(_t19146, "path", &_ic_2935);
     GemVal _t19147 = gem_v_res;
-    static GemICacheSlot _ic_2928 = {0};
-    GemVal _t19148 = gem_table_get_cached(_t19147, "value", &_ic_2928);
+    static GemICacheSlot _ic_2936 = {0};
+    GemVal _t19148 = gem_table_get_cached(_t19147, "value", &_ic_2936);
     GemVal _t19150[] = {_t19149, _t19148, gem_v___sh8_show_path};
     gem_check_callable(_t19151, "lsp/doc.gem", 38);
             GemVal gem_v_problem = _t19151.fn(_t19151.env, _t19150, 3);
@@ -82842,23 +82850,23 @@ static GemVal gem_fn___mod_doc_report_load_problems(void *_env, GemVal *args, in
 #line 40 "lsp/doc.gem"
                 gem_set_line(40);
     GemVal _t19152 = gem_v_sink;
-    static GemICacheSlot _ic_2929 = {0};
-    GemVal _t19164 = gem_table_get_cached(_t19152, "report", &_ic_2929);
+    static GemICacheSlot _ic_2937 = {0};
+    GemVal _t19164 = gem_table_get_cached(_t19152, "report", &_ic_2937);
     GemVal _t19162 = gem_v_text;
     GemVal _t19161 = gem_v_path;
     GemVal _t19153 = gem_v_stmt;
-    static GemICacheSlot _ic_2930 = {0};
-    GemVal _t19160 = gem_table_get_cached(_t19153, "line", &_ic_2930);
+    static GemICacheSlot _ic_2938 = {0};
+    GemVal _t19160 = gem_table_get_cached(_t19153, "line", &_ic_2938);
     GemVal _t19154 = gem_v_stmt;
-    static GemICacheSlot _ic_2931 = {0};
-    GemVal _t19159 = gem_table_get_cached(_t19154, "col", &_ic_2931);
+    static GemICacheSlot _ic_2939 = {0};
+    GemVal _t19159 = gem_table_get_cached(_t19154, "col", &_ic_2939);
     GemVal _t19158 = gem_len_1(GEM_STR_LIT("load", 4));
     GemVal _t19155 = gem_v_problem;
-    static GemICacheSlot _ic_2932 = {0};
-    GemVal _t19157 = gem_table_get_cached(_t19155, "msg", &_ic_2932);
+    static GemICacheSlot _ic_2940 = {0};
+    GemVal _t19157 = gem_table_get_cached(_t19155, "msg", &_ic_2940);
     GemVal _t19156 = gem_v_problem;
-    static GemICacheSlot _ic_2933 = {0};
-    GemVal _t19163[] = {_t19162, _t19161, _t19160, _t19159, _t19158, _t19157, gem_table_get_cached(_t19156, "hint", &_ic_2933)};
+    static GemICacheSlot _ic_2941 = {0};
+    GemVal _t19163[] = {_t19162, _t19161, _t19160, _t19159, _t19158, _t19157, gem_table_get_cached(_t19156, "hint", &_ic_2941)};
     gem_check_callable_field(_t19164, "report", "lsp/doc.gem", 40);
                 (void)(_t19164.fn(_t19164.env, _t19163, 7));
             }
@@ -83170,13 +83178,13 @@ static GemVal gem_fn___mod_doc_doc_loop(void *_env, GemVal *args, int argc) {
 #line 73 "lsp/doc.gem"
             gem_set_line(73);
     GemVal _t19242 = gem_v_from;
-    static GemICacheSlot _ic_2934 = {0};
-    GemVal _t19245 = gem_table_get_cached(_t19242, "pid", &_ic_2934);
+    static GemICacheSlot _ic_2942 = {0};
+    GemVal _t19245 = gem_table_get_cached(_t19242, "pid", &_ic_2942);
     GemVal _t19243 = gem_table_new_braces();
     gem_table_set(_t19243, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_reply", 9));
     GemVal _t19244 = gem_v_from;
-    static GemICacheSlot _ic_2935 = {0};
-    gem_table_set(_t19243, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t19244, "ref", &_ic_2935));
+    static GemICacheSlot _ic_2943 = {0};
+    gem_table_set(_t19243, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t19244, "ref", &_ic_2943));
     gem_table_set(_t19243, GEM_STR_LIT("text", 4), gem_v_text);
     GemVal _t19246[] = {_t19245, _t19243};
             (void)(gem_send_builtin(NULL, _t19246, 2));
@@ -83202,16 +83210,16 @@ static GemVal gem_fn___mod_doc_doc_loop(void *_env, GemVal *args, int argc) {
 #line 76 "lsp/doc.gem"
             gem_set_line(76);
     GemVal _t19251 = gem_v_from;
-    static GemICacheSlot _ic_2936 = {0};
-    GemVal _t19255 = gem_table_get_cached(_t19251, "pid", &_ic_2936);
+    static GemICacheSlot _ic_2944 = {0};
+    GemVal _t19255 = gem_table_get_cached(_t19251, "pid", &_ic_2944);
     GemVal _t19252 = gem_table_new_braces();
     gem_table_set(_t19252, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_reply", 9));
     GemVal _t19253 = gem_v_from;
-    static GemICacheSlot _ic_2937 = {0};
-    gem_table_set(_t19252, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t19253, "ref", &_ic_2937));
+    static GemICacheSlot _ic_2945 = {0};
+    gem_table_set(_t19252, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t19253, "ref", &_ic_2945));
     GemVal _t19254 = gem_v_cache;
-    static GemICacheSlot _ic_2938 = {0};
-    gem_table_set(_t19252, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t19254, "symbols", &_ic_2938));
+    static GemICacheSlot _ic_2946 = {0};
+    gem_table_set(_t19252, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t19254, "symbols", &_ic_2946));
     GemVal _t19256[] = {_t19255, _t19252};
             (void)(gem_send_builtin(NULL, _t19256, 2));
 #line 77 "lsp/doc.gem"
@@ -83236,13 +83244,13 @@ static GemVal gem_fn___mod_doc_doc_loop(void *_env, GemVal *args, int argc) {
 #line 79 "lsp/doc.gem"
             gem_set_line(79);
     GemVal _t19261 = gem_v_from;
-    static GemICacheSlot _ic_2939 = {0};
-    GemVal _t19264 = gem_table_get_cached(_t19261, "pid", &_ic_2939);
+    static GemICacheSlot _ic_2947 = {0};
+    GemVal _t19264 = gem_table_get_cached(_t19261, "pid", &_ic_2947);
     GemVal _t19262 = gem_table_new_braces();
     gem_table_set(_t19262, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_reply", 9));
     GemVal _t19263 = gem_v_from;
-    static GemICacheSlot _ic_2940 = {0};
-    gem_table_set(_t19262, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t19263, "ref", &_ic_2940));
+    static GemICacheSlot _ic_2948 = {0};
+    gem_table_set(_t19262, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t19263, "ref", &_ic_2948));
     gem_table_set(_t19262, GEM_STR_LIT("cache", 5), gem_v_cache);
     GemVal _t19265[] = {_t19264, _t19262};
             (void)(gem_send_builtin(NULL, _t19265, 2));
@@ -83291,11 +83299,11 @@ static GemVal __anon_241(void *_env, GemVal *args, int argc) {
 #line 97 "lsp/doc.gem"
     gem_set_line(97);
     GemVal _t19280 = (*gem_v_td);
-    static GemICacheSlot _ic_2944 = {0};
-    GemVal _t19282 = gem_table_get_cached(_t19280, "uri", &_ic_2944);
+    static GemICacheSlot _ic_2952 = {0};
+    GemVal _t19282 = gem_table_get_cached(_t19280, "uri", &_ic_2952);
     GemVal _t19281 = (*gem_v_td);
-    static GemICacheSlot _ic_2945 = {0};
-    GemVal _t19283[] = {_t19282, gem_table_get_cached(_t19281, "text", &_ic_2945)};
+    static GemICacheSlot _ic_2953 = {0};
+    GemVal _t19283[] = {_t19282, gem_table_get_cached(_t19281, "text", &_ic_2953)};
     GemVal gem_v_cache = gem_fn___mod_doc_analyze(NULL, _t19283, 2);
 #line 98 "lsp/doc.gem"
     gem_set_line(98);
@@ -83308,14 +83316,14 @@ static GemVal __anon_241(void *_env, GemVal *args, int argc) {
 #line 99 "lsp/doc.gem"
     gem_set_line(99);
     GemVal _t19287 = (*gem_v_td);
-    static GemICacheSlot _ic_2946 = {0};
-    GemVal _t19292 = gem_table_get_cached(_t19287, "uri", &_ic_2946);
+    static GemICacheSlot _ic_2954 = {0};
+    GemVal _t19292 = gem_table_get_cached(_t19287, "uri", &_ic_2954);
     GemVal _t19288 = (*gem_v_td);
-    static GemICacheSlot _ic_2947 = {0};
-    GemVal _t19291 = gem_table_get_cached(_t19288, "text", &_ic_2947);
+    static GemICacheSlot _ic_2955 = {0};
+    GemVal _t19291 = gem_table_get_cached(_t19288, "text", &_ic_2955);
     GemVal _t19289 = (*gem_v_td);
-    static GemICacheSlot _ic_2948 = {0};
-    GemVal _t19290 = gem_table_get_cached(_t19289, "version", &_ic_2948);
+    static GemICacheSlot _ic_2956 = {0};
+    GemVal _t19290 = gem_table_get_cached(_t19289, "version", &_ic_2956);
     GemVal _t19293[] = {_t19292, _t19291, _t19290, gem_v_cache};
     GemVal _t19294 = gem_fn___mod_doc_doc_loop(NULL, _t19293, 4);
     gem_pop_frame();
@@ -83329,8 +83337,8 @@ static GemVal gem_fn___mod_doc_open(void *_env, GemVal *args, int argc) {
 #line 85 "lsp/doc.gem"
     gem_set_line(85);
     GemVal _t19270 = gem_v_td;
-    static GemICacheSlot _ic_2941 = {0};
-    GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t19270, "uri", &_ic_2941));
+    static GemICacheSlot _ic_2949 = {0};
+    GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t19270, "uri", &_ic_2949));
 #line 86 "lsp/doc.gem"
     gem_set_line(86);
     GemVal _t19271[] = {gem_v_name};
@@ -83341,11 +83349,11 @@ static GemVal gem_fn___mod_doc_open(void *_env, GemVal *args, int argc) {
     GemVal _t19272 = gem_table_new_braces();
     gem_table_set(_t19272, GEM_STR_LIT("tag", 3), GEM_STR_LIT("set_text", 8));
     GemVal _t19273 = gem_v_td;
-    static GemICacheSlot _ic_2942 = {0};
-    gem_table_set(_t19272, GEM_STR_LIT("text", 4), gem_table_get_cached(_t19273, "text", &_ic_2942));
+    static GemICacheSlot _ic_2950 = {0};
+    gem_table_set(_t19272, GEM_STR_LIT("text", 4), gem_table_get_cached(_t19273, "text", &_ic_2950));
     GemVal _t19274 = gem_v_td;
-    static GemICacheSlot _ic_2943 = {0};
-    gem_table_set(_t19272, GEM_STR_LIT("version", 7), gem_table_get_cached(_t19274, "version", &_ic_2943));
+    static GemICacheSlot _ic_2951 = {0};
+    gem_table_set(_t19272, GEM_STR_LIT("version", 7), gem_table_get_cached(_t19274, "version", &_ic_2951));
     GemVal _t19276[] = {_t19275, _t19272};
         (void)(gem_send_builtin(NULL, _t19276, 2));
 #line 89 "lsp/doc.gem"
@@ -83473,13 +83481,13 @@ static GemVal gem_fn___mod_doc_change(void *_env, GemVal *args, int argc) {
 #line 113 "lsp/doc.gem"
         gem_set_line(113);
     GemVal _t19316 = gem_table_get(gem_v_content_changes, gem_int(0));
-    static GemICacheSlot _ic_2949 = {0};
-        GemVal gem_v_new_text = gem_table_get_cached(_t19316, "text", &_ic_2949);
+    static GemICacheSlot _ic_2957 = {0};
+        GemVal gem_v_new_text = gem_table_get_cached(_t19316, "text", &_ic_2957);
 #line 114 "lsp/doc.gem"
         gem_set_line(114);
     GemVal _t19317 = gem_v_td;
-    static GemICacheSlot _ic_2950 = {0};
-        GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t19317, "uri", &_ic_2950));
+    static GemICacheSlot _ic_2958 = {0};
+        GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t19317, "uri", &_ic_2958));
 #line 115 "lsp/doc.gem"
         gem_set_line(115);
     GemVal _t19318[] = {gem_v_name};
@@ -83491,8 +83499,8 @@ static GemVal gem_fn___mod_doc_change(void *_env, GemVal *args, int argc) {
     gem_table_set(_t19319, GEM_STR_LIT("tag", 3), GEM_STR_LIT("set_text", 8));
     gem_table_set(_t19319, GEM_STR_LIT("text", 4), gem_v_new_text);
     GemVal _t19320 = gem_v_td;
-    static GemICacheSlot _ic_2951 = {0};
-    gem_table_set(_t19319, GEM_STR_LIT("version", 7), gem_table_get_cached(_t19320, "version", &_ic_2951));
+    static GemICacheSlot _ic_2959 = {0};
+    gem_table_set(_t19319, GEM_STR_LIT("version", 7), gem_table_get_cached(_t19320, "version", &_ic_2959));
     GemVal _t19322[] = {_t19321, _t19319};
             (void)(gem_send_builtin(NULL, _t19322, 2));
         }
@@ -83511,8 +83519,8 @@ static GemVal gem_fn___mod_doc_close(void *_env, GemVal *args, int argc) {
 #line 123 "lsp/doc.gem"
     gem_set_line(123);
     GemVal _t19324 = gem_v_td;
-    static GemICacheSlot _ic_2952 = {0};
-    GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t19324, "uri", &_ic_2952));
+    static GemICacheSlot _ic_2960 = {0};
+    GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t19324, "uri", &_ic_2960));
 #line 124 "lsp/doc.gem"
     gem_set_line(124);
     GemVal _t19325[] = {gem_v_name};
@@ -83914,11 +83922,11 @@ static GemVal gem_fn___mod_doc_publish_diagnostics(void *_env, GemVal *args, int
 #line 178 "lsp/doc.gem"
     gem_set_line(178);
     GemVal _t19402 = gem_g___mod_doc_rpc;
-    static GemICacheSlot _ic_2953 = {0};
-    GemVal _t19408 = gem_table_get_cached(_t19402, "write_message", &_ic_2953);
+    static GemICacheSlot _ic_2961 = {0};
+    GemVal _t19408 = gem_table_get_cached(_t19402, "write_message", &_ic_2961);
     GemVal _t19403 = gem_g___mod_doc_rpc;
-    static GemICacheSlot _ic_2954 = {0};
-    GemVal _t19406 = gem_table_get_cached(_t19403, "make_notification", &_ic_2954);
+    static GemICacheSlot _ic_2962 = {0};
+    GemVal _t19406 = gem_table_get_cached(_t19403, "make_notification", &_ic_2962);
     GemVal _t19404 = gem_table_new_braces();
     gem_table_set(_t19404, GEM_STR_LIT("uri", 3), gem_v_uri);
     gem_table_set(_t19404, GEM_STR_LIT("diagnostics", 11), gem_v_diagnostics);
@@ -83976,8 +83984,8 @@ static GemVal gem_fn___mod_workspace_parse_file(void *_env, GemVal *args, int ar
 #line 23 "lsp/workspace.gem"
     gem_set_line(23);
     GemVal _t19415 = gem_v_pres;
-    static GemICacheSlot _ic_2955 = {0};
-    if (gem_truthy(gem_not(gem_table_get_cached(_t19415, "ok", &_ic_2955)))) {
+    static GemICacheSlot _ic_2963 = {0};
+    if (gem_truthy(gem_not(gem_table_get_cached(_t19415, "ok", &_ic_2963)))) {
 #line 24 "lsp/workspace.gem"
         gem_set_line(24);
         GemVal _t19416 = GEM_NIL;
@@ -83987,8 +83995,8 @@ static GemVal gem_fn___mod_workspace_parse_file(void *_env, GemVal *args, int ar
 #line 26 "lsp/workspace.gem"
     gem_set_line(26);
     GemVal _t19417 = gem_v_pres;
-    static GemICacheSlot _ic_2956 = {0};
-    GemVal gem_v_text = gem_table_get_cached(_t19417, "value", &_ic_2956);
+    static GemICacheSlot _ic_2964 = {0};
+    GemVal gem_v_text = gem_table_get_cached(_t19417, "value", &_ic_2964);
 #line 27 "lsp/workspace.gem"
     gem_set_line(27);
     GemVal _t19418[] = {gem_v_path};
@@ -84218,13 +84226,13 @@ static GemVal gem_fn___mod_workspace_workspace_loop(void *_env, GemVal *args, in
 #line 53 "lsp/workspace.gem"
             gem_set_line(53);
     GemVal _t19475 = gem_v_from;
-    static GemICacheSlot _ic_2957 = {0};
-    GemVal _t19478 = gem_table_get_cached(_t19475, "pid", &_ic_2957);
+    static GemICacheSlot _ic_2965 = {0};
+    GemVal _t19478 = gem_table_get_cached(_t19475, "pid", &_ic_2965);
     GemVal _t19476 = gem_table_new_braces();
     gem_table_set(_t19476, GEM_STR_LIT("tag", 3), GEM_STR_LIT("ws_reply", 8));
     GemVal _t19477 = gem_v_from;
-    static GemICacheSlot _ic_2958 = {0};
-    gem_table_set(_t19476, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t19477, "ref", &_ic_2958));
+    static GemICacheSlot _ic_2966 = {0};
+    gem_table_set(_t19476, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t19477, "ref", &_ic_2966));
     gem_table_set(_t19476, GEM_STR_LIT("entry", 5), gem_v_entry);
     GemVal _t19479[] = {_t19478, _t19476};
             (void)(gem_send_builtin(NULL, _t19479, 2));
@@ -84574,29 +84582,29 @@ static GemVal gem_fn___mod_position_identifier_at(void *_env, GemVal *args, int 
 #line 9 "lsp/position.gem"
         gem_leaf_line = 9;
     GemVal _t19539 = gem_v_t;
-    static GemICacheSlot _ic_2959 = {0};
-    GemVal _t19540 = gem_eq(gem_table_get_cached(_t19539, "type", &_ic_2959), GEM_STR_LIT("NAME", 4));
+    static GemICacheSlot _ic_2967 = {0};
+    GemVal _t19540 = gem_eq(gem_table_get_cached(_t19539, "type", &_ic_2967), GEM_STR_LIT("NAME", 4));
     GemVal _t19543;
     if (!gem_truthy(_t19540)) {
         _t19543 = _t19540;
     } else {
     GemVal _t19541 = gem_v_t;
-    static GemICacheSlot _ic_2960 = {0};
-    GemVal _t19542 = gem_table_get_cached(_t19541, "line", &_ic_2960);
+    static GemICacheSlot _ic_2968 = {0};
+    GemVal _t19542 = gem_table_get_cached(_t19541, "line", &_ic_2968);
         _t19543 = gem_eq(_t19542, gem_v_line_1);
     }
         if (gem_truthy(_t19543)) {
 #line 10 "lsp/position.gem"
             gem_leaf_line = 10;
     GemVal _t19544 = gem_v_t;
-    static GemICacheSlot _ic_2961 = {0};
-            GemVal gem_v_start_col = gem_table_get_cached(_t19544, "col", &_ic_2961);
+    static GemICacheSlot _ic_2969 = {0};
+            GemVal gem_v_start_col = gem_table_get_cached(_t19544, "col", &_ic_2969);
 #line 11 "lsp/position.gem"
             gem_leaf_line = 11;
     GemVal _t19546 = gem_v_start_col;
     GemVal _t19545 = gem_v_t;
-    static GemICacheSlot _ic_2962 = {0};
-            GemVal gem_v_end_col = gem_add(_t19546, gem_len_1(gem_table_get_cached(_t19545, "value", &_ic_2962)));
+    static GemICacheSlot _ic_2970 = {0};
+            GemVal gem_v_end_col = gem_add(_t19546, gem_len_1(gem_table_get_cached(_t19545, "value", &_ic_2970)));
 #line 12 "lsp/position.gem"
             gem_leaf_line = 12;
     GemVal _t19547 = gem_v_col_1;
@@ -85085,14 +85093,14 @@ static GemVal gem_fn___mod_definition_find_var_for_cursor(void *_env, GemVal *ar
 #line 16 "lsp/definition.gem"
         gem_leaf_line = 16;
     GemVal _t19621 = gem_v_v;
-    static GemICacheSlot _ic_2963 = {0};
-    GemVal _t19622 = gem_table_get_cached(_t19621, "name", &_ic_2963);
+    static GemICacheSlot _ic_2971 = {0};
+    GemVal _t19622 = gem_table_get_cached(_t19621, "name", &_ic_2971);
         if (gem_truthy(gem_eq(_t19622, gem_v_name))) {
 #line 17 "lsp/definition.gem"
             gem_leaf_line = 17;
     GemVal _t19623 = gem_v_v;
-    static GemICacheSlot _ic_2964 = {0};
-            if (gem_truthy(gem_eq(gem_table_get_cached(_t19623, "line", &_ic_2964), GEM_NIL))) {
+    static GemICacheSlot _ic_2972 = {0};
+            if (gem_truthy(gem_eq(gem_table_get_cached(_t19623, "line", &_ic_2972), GEM_NIL))) {
 #line 18 "lsp/definition.gem"
                 gem_leaf_line = 18;
                 if (gem_truthy(gem_eq(gem_v_best, GEM_NIL))) {
@@ -85104,8 +85112,8 @@ static GemVal gem_fn___mod_definition_find_var_for_cursor(void *_env, GemVal *ar
 #line 19 "lsp/definition.gem"
                 gem_leaf_line = 19;
     GemVal _t19624 = gem_v_v;
-    static GemICacheSlot _ic_2965 = {0};
-    GemVal _t19625 = gem_table_get_cached(_t19624, "line", &_ic_2965);
+    static GemICacheSlot _ic_2973 = {0};
+    GemVal _t19625 = gem_table_get_cached(_t19624, "line", &_ic_2973);
                 if (gem_truthy(gem_le(_t19625, gem_v_cursor_line))) {
 #line 20 "lsp/definition.gem"
                     gem_leaf_line = 20;
@@ -85115,19 +85123,19 @@ static GemVal gem_fn___mod_definition_find_var_for_cursor(void *_env, GemVal *ar
         _t19628 = _t19626;
     } else {
     GemVal _t19627 = gem_v_best;
-    static GemICacheSlot _ic_2966 = {0};
-        _t19628 = gem_eq(gem_table_get_cached(_t19627, "line", &_ic_2966), GEM_NIL);
+    static GemICacheSlot _ic_2974 = {0};
+        _t19628 = gem_eq(gem_table_get_cached(_t19627, "line", &_ic_2974), GEM_NIL);
     }
     GemVal _t19632;
     if (gem_truthy(_t19628)) {
         _t19632 = _t19628;
     } else {
     GemVal _t19629 = gem_v_v;
-    static GemICacheSlot _ic_2967 = {0};
-    GemVal _t19631 = gem_table_get_cached(_t19629, "line", &_ic_2967);
+    static GemICacheSlot _ic_2975 = {0};
+    GemVal _t19631 = gem_table_get_cached(_t19629, "line", &_ic_2975);
     GemVal _t19630 = gem_v_best;
-    static GemICacheSlot _ic_2968 = {0};
-        _t19632 = gem_ge(_t19631, gem_table_get_cached(_t19630, "line", &_ic_2968));
+    static GemICacheSlot _ic_2976 = {0};
+        _t19632 = gem_ge(_t19631, gem_table_get_cached(_t19630, "line", &_ic_2976));
     }
                     if (gem_truthy(_t19632)) {
 #line 21 "lsp/definition.gem"
@@ -85181,8 +85189,8 @@ static GemVal gem_fn___mod_definition_find_first_by_name(void *_env, GemVal *arg
 #line 31 "lsp/definition.gem"
         gem_leaf_line = 31;
     GemVal _t19636 = gem_v_entry;
-    static GemICacheSlot _ic_2969 = {0};
-    GemVal _t19637 = gem_table_get_cached(_t19636, "name", &_ic_2969);
+    static GemICacheSlot _ic_2977 = {0};
+    GemVal _t19637 = gem_table_get_cached(_t19636, "name", &_ic_2977);
         if (gem_truthy(gem_eq(_t19637, gem_v_name))) {
 #line 32 "lsp/definition.gem"
             gem_leaf_line = 32;
@@ -85231,21 +85239,21 @@ static GemVal gem_fn___mod_definition_location_for(void *_env, GemVal *args, int
 #line 41 "lsp/definition.gem"
     gem_set_line(41);
     GemVal _t19642 = gem_g___mod_definition_rpc;
-    static GemICacheSlot _ic_2970 = {0};
-    GemVal _t19644 = gem_table_get_cached(_t19642, "make_position", &_ic_2970);
+    static GemICacheSlot _ic_2978 = {0};
+    GemVal _t19644 = gem_table_get_cached(_t19642, "make_position", &_ic_2978);
     GemVal _t19643[] = {gem_v_lsp_line, gem_int(0)};
     gem_check_callable_field(_t19644, "make_position", "lsp/definition.gem", 41);
     GemVal gem_v_pos = _t19644.fn(_t19644.env, _t19643, 2);
 #line 42 "lsp/definition.gem"
     gem_set_line(42);
     GemVal _t19645 = gem_g___mod_definition_rpc;
-    static GemICacheSlot _ic_2971 = {0};
-    GemVal _t19653 = gem_table_get_cached(_t19645, "make_location", &_ic_2971);
+    static GemICacheSlot _ic_2979 = {0};
+    GemVal _t19653 = gem_table_get_cached(_t19645, "make_location", &_ic_2979);
     GemVal _t19646[] = {gem_v_path};
     GemVal _t19651 = gem_fn___mod_definition_file_uri(NULL, _t19646, 1);
     GemVal _t19647 = gem_g___mod_definition_rpc;
-    static GemICacheSlot _ic_2972 = {0};
-    GemVal _t19650 = gem_table_get_cached(_t19647, "make_range", &_ic_2972);
+    static GemICacheSlot _ic_2980 = {0};
+    GemVal _t19650 = gem_table_get_cached(_t19647, "make_range", &_ic_2980);
     GemVal _t19648 = gem_v_pos;
     GemVal _t19649[] = {_t19648, gem_v_pos};
     gem_check_callable_field(_t19650, "make_range", "lsp/definition.gem", 42);
@@ -85265,8 +85273,8 @@ static GemVal gem_fn___mod_definition_resolve_local(void *_env, GemVal *args, in
 #line 47 "lsp/definition.gem"
     gem_set_line(47);
     GemVal _t19655 = gem_v_symbols;
-    static GemICacheSlot _ic_2973 = {0};
-    GemVal _t19657 = gem_table_get_cached(_t19655, "vars", &_ic_2973);
+    static GemICacheSlot _ic_2981 = {0};
+    GemVal _t19657 = gem_table_get_cached(_t19655, "vars", &_ic_2981);
     GemVal _t19656 = gem_v_name;
     GemVal _t19658[] = {_t19657, _t19656, gem_v_cursor_line};
     GemVal gem_v_v = gem_fn___mod_definition_find_var_for_cursor(NULL, _t19658, 3);
@@ -85277,11 +85285,11 @@ static GemVal gem_fn___mod_definition_resolve_local(void *_env, GemVal *args, in
         gem_set_line(49);
     GemVal _t19659 = gem_table_new_braces();
     GemVal _t19660 = gem_v_v;
-    static GemICacheSlot _ic_2974 = {0};
-    gem_table_set(_t19659, GEM_STR_LIT("path", 4), gem_table_get_cached(_t19660, "file", &_ic_2974));
+    static GemICacheSlot _ic_2982 = {0};
+    gem_table_set(_t19659, GEM_STR_LIT("path", 4), gem_table_get_cached(_t19660, "file", &_ic_2982));
     GemVal _t19661 = gem_v_v;
-    static GemICacheSlot _ic_2975 = {0};
-    gem_table_set(_t19659, GEM_STR_LIT("line", 4), gem_table_get_cached(_t19661, "line", &_ic_2975));
+    static GemICacheSlot _ic_2983 = {0};
+    gem_table_set(_t19659, GEM_STR_LIT("line", 4), gem_table_get_cached(_t19661, "line", &_ic_2983));
         GemVal _t19662 = _t19659;
         gem_pop_frame();
         return _t19662;
@@ -85289,8 +85297,8 @@ static GemVal gem_fn___mod_definition_resolve_local(void *_env, GemVal *args, in
 #line 51 "lsp/definition.gem"
     gem_set_line(51);
     GemVal _t19663 = gem_v_symbols;
-    static GemICacheSlot _ic_2976 = {0};
-    GemVal _t19664 = gem_table_get_cached(_t19663, "functions", &_ic_2976);
+    static GemICacheSlot _ic_2984 = {0};
+    GemVal _t19664 = gem_table_get_cached(_t19663, "functions", &_ic_2984);
     GemVal _t19665[] = {_t19664, gem_v_name};
     GemVal gem_v_f = gem_fn___mod_definition_find_first_by_name(NULL, _t19665, 2);
 #line 52 "lsp/definition.gem"
@@ -85300,11 +85308,11 @@ static GemVal gem_fn___mod_definition_resolve_local(void *_env, GemVal *args, in
         gem_set_line(53);
     GemVal _t19666 = gem_table_new_braces();
     GemVal _t19667 = gem_v_f;
-    static GemICacheSlot _ic_2977 = {0};
-    gem_table_set(_t19666, GEM_STR_LIT("path", 4), gem_table_get_cached(_t19667, "file", &_ic_2977));
+    static GemICacheSlot _ic_2985 = {0};
+    gem_table_set(_t19666, GEM_STR_LIT("path", 4), gem_table_get_cached(_t19667, "file", &_ic_2985));
     GemVal _t19668 = gem_v_f;
-    static GemICacheSlot _ic_2978 = {0};
-    gem_table_set(_t19666, GEM_STR_LIT("line", 4), gem_table_get_cached(_t19668, "line", &_ic_2978));
+    static GemICacheSlot _ic_2986 = {0};
+    gem_table_set(_t19666, GEM_STR_LIT("line", 4), gem_table_get_cached(_t19668, "line", &_ic_2986));
         GemVal _t19669 = _t19666;
         gem_pop_frame();
         return _t19669;
@@ -85327,8 +85335,8 @@ static GemVal gem_fn___mod_definition_symbols_for_path(void *_env, GemVal *args,
 #line 61 "lsp/definition.gem"
     gem_set_line(61);
     GemVal _t19672 = gem_g___mod_definition_doc;
-    static GemICacheSlot _ic_2979 = {0};
-    GemVal _t19674 = gem_table_get_cached(_t19672, "get_cache", &_ic_2979);
+    static GemICacheSlot _ic_2987 = {0};
+    GemVal _t19674 = gem_table_get_cached(_t19672, "get_cache", &_ic_2987);
     GemVal _t19673[] = {gem_v_uri};
     gem_check_callable_field(_t19674, "get_cache", "lsp/definition.gem", 61);
     GemVal gem_v_cache = _t19674.fn(_t19674.env, _t19673, 1);
@@ -85338,16 +85346,16 @@ static GemVal gem_fn___mod_definition_symbols_for_path(void *_env, GemVal *args,
 #line 63 "lsp/definition.gem"
         gem_set_line(63);
     GemVal _t19675 = gem_v_cache;
-    static GemICacheSlot _ic_2980 = {0};
-        GemVal _t19676 = gem_table_get_cached(_t19675, "symbols", &_ic_2980);
+    static GemICacheSlot _ic_2988 = {0};
+        GemVal _t19676 = gem_table_get_cached(_t19675, "symbols", &_ic_2988);
         gem_pop_frame();
         return _t19676;
     }
 #line 65 "lsp/definition.gem"
     gem_set_line(65);
     GemVal _t19677 = gem_g___mod_definition_workspace;
-    static GemICacheSlot _ic_2981 = {0};
-    GemVal _t19679 = gem_table_get_cached(_t19677, "lookup", &_ic_2981);
+    static GemICacheSlot _ic_2989 = {0};
+    GemVal _t19679 = gem_table_get_cached(_t19677, "lookup", &_ic_2989);
     GemVal _t19678[] = {gem_v_path};
     gem_check_callable_field(_t19679, "lookup", "lsp/definition.gem", 65);
     GemVal gem_v_entry = _t19679.fn(_t19679.env, _t19678, 1);
@@ -85363,8 +85371,8 @@ static GemVal gem_fn___mod_definition_symbols_for_path(void *_env, GemVal *args,
 #line 69 "lsp/definition.gem"
     gem_set_line(69);
     GemVal _t19681 = gem_v_entry;
-    static GemICacheSlot _ic_2982 = {0};
-    GemVal _t19682 = gem_table_get_cached(_t19681, "symbols", &_ic_2982);
+    static GemICacheSlot _ic_2990 = {0};
+    GemVal _t19682 = gem_table_get_cached(_t19681, "symbols", &_ic_2990);
     gem_pop_frame();
     return _t19682;
 }
@@ -85396,15 +85404,15 @@ static GemVal gem_fn___mod_definition_prev_significant(void *_env, GemVal *args,
 #line 76 "lsp/definition.gem"
         gem_leaf_line = 76;
     GemVal _t19684 = gem_v_t;
-    static GemICacheSlot _ic_2983 = {0};
-    GemVal _t19685 = gem_neq(gem_table_get_cached(_t19684, "type", &_ic_2983), GEM_STR_LIT("NEWLINE", 7));
+    static GemICacheSlot _ic_2991 = {0};
+    GemVal _t19685 = gem_neq(gem_table_get_cached(_t19684, "type", &_ic_2991), GEM_STR_LIT("NEWLINE", 7));
     GemVal _t19687;
     if (!gem_truthy(_t19685)) {
         _t19687 = _t19685;
     } else {
     GemVal _t19686 = gem_v_t;
-    static GemICacheSlot _ic_2984 = {0};
-        _t19687 = gem_neq(gem_table_get_cached(_t19686, "type", &_ic_2984), GEM_STR_LIT("INTERP_START", 12));
+    static GemICacheSlot _ic_2992 = {0};
+        _t19687 = gem_neq(gem_table_get_cached(_t19686, "type", &_ic_2992), GEM_STR_LIT("INTERP_START", 12));
     }
         if (gem_truthy(_t19687)) {
 #line 77 "lsp/definition.gem"
@@ -85432,8 +85440,8 @@ static GemVal gem_fn___mod_definition_resolve_field(void *_env, GemVal *args, in
 #line 86 "lsp/definition.gem"
     gem_set_line(86);
     GemVal _t19690 = gem_v_symbols;
-    static GemICacheSlot _ic_2985 = {0};
-    GemVal _t19691 = gem_table_get_cached(_t19690, "imports", &_ic_2985);
+    static GemICacheSlot _ic_2993 = {0};
+    GemVal _t19691 = gem_table_get_cached(_t19690, "imports", &_ic_2993);
     GemVal _t19692[] = {_t19691, gem_v_recv};
     GemVal gem_v_imp = gem_fn___mod_definition_find_first_by_name(NULL, _t19692, 2);
 #line 87 "lsp/definition.gem"
@@ -85448,8 +85456,8 @@ static GemVal gem_fn___mod_definition_resolve_field(void *_env, GemVal *args, in
 #line 90 "lsp/definition.gem"
     gem_set_line(90);
     GemVal _t19694 = gem_v_imp;
-    static GemICacheSlot _ic_2986 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t19694, "resolved_path", &_ic_2986), GEM_NIL))) {
+    static GemICacheSlot _ic_2994 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t19694, "resolved_path", &_ic_2994), GEM_NIL))) {
 #line 91 "lsp/definition.gem"
         gem_set_line(91);
         GemVal _t19695 = GEM_NIL;
@@ -85459,8 +85467,8 @@ static GemVal gem_fn___mod_definition_resolve_field(void *_env, GemVal *args, in
 #line 93 "lsp/definition.gem"
     gem_set_line(93);
     GemVal _t19696 = gem_v_imp;
-    static GemICacheSlot _ic_2987 = {0};
-    GemVal _t19697[] = {gem_table_get_cached(_t19696, "resolved_path", &_ic_2987)};
+    static GemICacheSlot _ic_2995 = {0};
+    GemVal _t19697[] = {gem_table_get_cached(_t19696, "resolved_path", &_ic_2995)};
     GemVal gem_v_mod_syms = gem_fn___mod_definition_symbols_for_path(NULL, _t19697, 1);
 #line 94 "lsp/definition.gem"
     gem_set_line(94);
@@ -85504,8 +85512,8 @@ static GemVal gem_fn___mod_definition_resolve_identifier(void *_env, GemVal *arg
 #line 106 "lsp/definition.gem"
     gem_set_line(106);
     GemVal _t19706 = gem_v_symbols;
-    static GemICacheSlot _ic_2988 = {0};
-    GemVal _t19707 = gem_table_get_cached(_t19706, "imports", &_ic_2988);
+    static GemICacheSlot _ic_2996 = {0};
+    GemVal _t19707 = gem_table_get_cached(_t19706, "imports", &_ic_2996);
     GemVal _t19708[] = {_t19707, gem_v_name};
     GemVal gem_v_imp = gem_fn___mod_definition_find_first_by_name(NULL, _t19708, 2);
 #line 107 "lsp/definition.gem"
@@ -85520,22 +85528,22 @@ static GemVal gem_fn___mod_definition_resolve_identifier(void *_env, GemVal *arg
 #line 110 "lsp/definition.gem"
     gem_set_line(110);
     GemVal _t19710 = gem_v_imp;
-    static GemICacheSlot _ic_2989 = {0};
-    GemVal _t19711 = gem_eq(gem_table_get_cached(_t19710, "kind", &_ic_2989), GEM_STR_LIT("selective", 9));
+    static GemICacheSlot _ic_2997 = {0};
+    GemVal _t19711 = gem_eq(gem_table_get_cached(_t19710, "kind", &_ic_2997), GEM_STR_LIT("selective", 9));
     GemVal _t19713;
     if (!gem_truthy(_t19711)) {
         _t19713 = _t19711;
     } else {
     GemVal _t19712 = gem_v_imp;
-    static GemICacheSlot _ic_2990 = {0};
-        _t19713 = gem_neq(gem_table_get_cached(_t19712, "resolved_path", &_ic_2990), GEM_NIL);
+    static GemICacheSlot _ic_2998 = {0};
+        _t19713 = gem_neq(gem_table_get_cached(_t19712, "resolved_path", &_ic_2998), GEM_NIL);
     }
     if (gem_truthy(_t19713)) {
 #line 111 "lsp/definition.gem"
         gem_set_line(111);
     GemVal _t19714 = gem_v_imp;
-    static GemICacheSlot _ic_2991 = {0};
-    GemVal _t19715[] = {gem_table_get_cached(_t19714, "resolved_path", &_ic_2991)};
+    static GemICacheSlot _ic_2999 = {0};
+    GemVal _t19715[] = {gem_table_get_cached(_t19714, "resolved_path", &_ic_2999)};
         GemVal gem_v_mod_syms = gem_fn___mod_definition_symbols_for_path(NULL, _t19715, 1);
 #line 112 "lsp/definition.gem"
         gem_set_line(112);
@@ -85550,8 +85558,8 @@ static GemVal gem_fn___mod_definition_resolve_identifier(void *_env, GemVal *arg
         gem_set_line(115);
     GemVal _t19718 = gem_v_mod_syms;
     GemVal _t19717 = gem_v_imp;
-    static GemICacheSlot _ic_2992 = {0};
-    GemVal _t19719[] = {_t19718, gem_table_get_cached(_t19717, "imported_name", &_ic_2992), gem_int(999999999)};
+    static GemICacheSlot _ic_3000 = {0};
+    GemVal _t19719[] = {_t19718, gem_table_get_cached(_t19717, "imported_name", &_ic_3000), gem_int(999999999)};
         GemVal _t19720 = gem_fn___mod_definition_resolve_local(NULL, _t19719, 3);
         gem_pop_frame();
         return _t19720;
@@ -85559,23 +85567,23 @@ static GemVal gem_fn___mod_definition_resolve_identifier(void *_env, GemVal *arg
 #line 117 "lsp/definition.gem"
     gem_set_line(117);
     GemVal _t19721 = gem_v_imp;
-    static GemICacheSlot _ic_2993 = {0};
-    GemVal _t19722 = gem_eq(gem_table_get_cached(_t19721, "kind", &_ic_2993), GEM_STR_LIT("module", 6));
+    static GemICacheSlot _ic_3001 = {0};
+    GemVal _t19722 = gem_eq(gem_table_get_cached(_t19721, "kind", &_ic_3001), GEM_STR_LIT("module", 6));
     GemVal _t19724;
     if (!gem_truthy(_t19722)) {
         _t19724 = _t19722;
     } else {
     GemVal _t19723 = gem_v_imp;
-    static GemICacheSlot _ic_2994 = {0};
-        _t19724 = gem_neq(gem_table_get_cached(_t19723, "resolved_path", &_ic_2994), GEM_NIL);
+    static GemICacheSlot _ic_3002 = {0};
+        _t19724 = gem_neq(gem_table_get_cached(_t19723, "resolved_path", &_ic_3002), GEM_NIL);
     }
     if (gem_truthy(_t19724)) {
 #line 118 "lsp/definition.gem"
         gem_set_line(118);
     GemVal _t19725 = gem_table_new_braces();
     GemVal _t19726 = gem_v_imp;
-    static GemICacheSlot _ic_2995 = {0};
-    gem_table_set(_t19725, GEM_STR_LIT("path", 4), gem_table_get_cached(_t19726, "resolved_path", &_ic_2995));
+    static GemICacheSlot _ic_3003 = {0};
+    gem_table_set(_t19725, GEM_STR_LIT("path", 4), gem_table_get_cached(_t19726, "resolved_path", &_ic_3003));
     gem_table_set(_t19725, GEM_STR_LIT("line", 4), gem_int(1));
         GemVal _t19727 = _t19725;
         gem_pop_frame();
@@ -85595,20 +85603,20 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 124 "lsp/definition.gem"
     gem_set_line(124);
     GemVal _t19729 = gem_v_params;
-    static GemICacheSlot _ic_2996 = {0};
-    GemVal _t19730 = gem_table_get_cached(_t19729, "textDocument", &_ic_2996);
-    static GemICacheSlot _ic_2997 = {0};
-    GemVal gem_v_uri = gem_table_get_cached(_t19730, "uri", &_ic_2997);
+    static GemICacheSlot _ic_3004 = {0};
+    GemVal _t19730 = gem_table_get_cached(_t19729, "textDocument", &_ic_3004);
+    static GemICacheSlot _ic_3005 = {0};
+    GemVal gem_v_uri = gem_table_get_cached(_t19730, "uri", &_ic_3005);
 #line 125 "lsp/definition.gem"
     gem_set_line(125);
     GemVal _t19731 = gem_v_params;
-    static GemICacheSlot _ic_2998 = {0};
-    GemVal gem_v_pos = gem_table_get_cached(_t19731, "position", &_ic_2998);
+    static GemICacheSlot _ic_3006 = {0};
+    GemVal gem_v_pos = gem_table_get_cached(_t19731, "position", &_ic_3006);
 #line 126 "lsp/definition.gem"
     gem_set_line(126);
     GemVal _t19732 = gem_g___mod_definition_doc;
-    static GemICacheSlot _ic_2999 = {0};
-    GemVal _t19734 = gem_table_get_cached(_t19732, "get_cache", &_ic_2999);
+    static GemICacheSlot _ic_3007 = {0};
+    GemVal _t19734 = gem_table_get_cached(_t19732, "get_cache", &_ic_3007);
     GemVal _t19733[] = {gem_v_uri};
     gem_check_callable_field(_t19734, "get_cache", "lsp/definition.gem", 126);
     GemVal gem_v_cache = _t19734.fn(_t19734.env, _t19733, 1);
@@ -85624,21 +85632,21 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 130 "lsp/definition.gem"
     gem_set_line(130);
     GemVal _t19736 = gem_v_pos;
-    static GemICacheSlot _ic_3000 = {0};
-    GemVal gem_v_lsp_line = gem_table_get_cached(_t19736, "line", &_ic_3000);
+    static GemICacheSlot _ic_3008 = {0};
+    GemVal gem_v_lsp_line = gem_table_get_cached(_t19736, "line", &_ic_3008);
 #line 131 "lsp/definition.gem"
     gem_set_line(131);
     GemVal _t19737 = gem_v_pos;
-    static GemICacheSlot _ic_3001 = {0};
-    GemVal gem_v_lsp_char = gem_table_get_cached(_t19737, "character", &_ic_3001);
+    static GemICacheSlot _ic_3009 = {0};
+    GemVal gem_v_lsp_char = gem_table_get_cached(_t19737, "character", &_ic_3009);
 #line 132 "lsp/definition.gem"
     gem_set_line(132);
     GemVal gem_v_line_text = GEM_STR_LIT("", 0);
 #line 133 "lsp/definition.gem"
     gem_set_line(133);
     GemVal _t19738 = gem_v_cache;
-    static GemICacheSlot _ic_3002 = {0};
-    GemVal gem_v_blen = gem_len_1(gem_table_get_cached(_t19738, "text", &_ic_3002));
+    static GemICacheSlot _ic_3010 = {0};
+    GemVal gem_v_blen = gem_len_1(gem_table_get_cached(_t19738, "text", &_ic_3010));
 #line 134 "lsp/definition.gem"
     gem_set_line(134);
     GemVal gem_v_line = gem_int(0);
@@ -85671,8 +85679,8 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 138 "lsp/definition.gem"
         gem_set_line(138);
     GemVal _t19743 = gem_v_cache;
-    static GemICacheSlot _ic_3003 = {0};
-    GemVal _t19744 = gem_table_get_cached(_t19743, "text", &_ic_3003);
+    static GemICacheSlot _ic_3011 = {0};
+    GemVal _t19744 = gem_table_get_cached(_t19743, "text", &_ic_3011);
         if (gem_truthy(gem_eq(gem_ord_2(_t19744, gem_v_i), gem_int(10)))) {
 #line 139 "lsp/definition.gem"
             gem_set_line(139);
@@ -85705,8 +85713,8 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
         _t19749 = _t19746;
     } else {
     GemVal _t19747 = gem_v_cache;
-    static GemICacheSlot _ic_3004 = {0};
-    GemVal _t19748 = gem_table_get_cached(_t19747, "text", &_ic_3004);
+    static GemICacheSlot _ic_3012 = {0};
+    GemVal _t19748 = gem_table_get_cached(_t19747, "text", &_ic_3012);
         _t19749 = gem_neq(gem_ord_2(_t19748, gem_v_line_end), gem_int(10));
     }
         if (!gem_truthy(_t19749)) break;
@@ -85717,8 +85725,8 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 148 "lsp/definition.gem"
     gem_set_line(148);
     GemVal _t19750 = gem_v_cache;
-    static GemICacheSlot _ic_3005 = {0};
-    GemVal _t19753 = gem_table_get_cached(_t19750, "text", &_ic_3005);
+    static GemICacheSlot _ic_3013 = {0};
+    GemVal _t19753 = gem_table_get_cached(_t19750, "text", &_ic_3013);
     GemVal _t19752 = gem_v_line_start;
     GemVal _t19751 = gem_v_line_end;
     GemVal _t19754[] = {_t19753, _t19752, gem_sub(_t19751, gem_v_line_start)};
@@ -85726,8 +85734,8 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 149 "lsp/definition.gem"
     gem_set_line(149);
     GemVal _t19755 = gem_g___mod_definition_rpc;
-    static GemICacheSlot _ic_3006 = {0};
-    GemVal _t19758 = gem_table_get_cached(_t19755, "utf16_col_to_byte_col", &_ic_3006);
+    static GemICacheSlot _ic_3014 = {0};
+    GemVal _t19758 = gem_table_get_cached(_t19755, "utf16_col_to_byte_col", &_ic_3014);
     GemVal _t19756 = gem_v_line_text;
     GemVal _t19757[] = {_t19756, gem_v_lsp_char};
     gem_check_callable_field(_t19758, "utf16_col_to_byte_col", "lsp/definition.gem", 149);
@@ -85735,11 +85743,11 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 150 "lsp/definition.gem"
     gem_set_line(150);
     GemVal _t19759 = gem_g___mod_definition_position;
-    static GemICacheSlot _ic_3007 = {0};
-    GemVal _t19764 = gem_table_get_cached(_t19759, "identifier_at", &_ic_3007);
+    static GemICacheSlot _ic_3015 = {0};
+    GemVal _t19764 = gem_table_get_cached(_t19759, "identifier_at", &_ic_3015);
     GemVal _t19760 = gem_v_cache;
-    static GemICacheSlot _ic_3008 = {0};
-    GemVal _t19762 = gem_table_get_cached(_t19760, "tokens", &_ic_3008);
+    static GemICacheSlot _ic_3016 = {0};
+    GemVal _t19762 = gem_table_get_cached(_t19760, "tokens", &_ic_3016);
     GemVal _t19761 = gem_add(gem_v_lsp_line, gem_int(1));
     GemVal _t19763[] = {_t19762, _t19761, gem_add(gem_v_byte_col, gem_int(1))};
     gem_check_callable_field(_t19764, "identifier_at", "lsp/definition.gem", 150);
@@ -85756,14 +85764,14 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 154 "lsp/definition.gem"
     gem_set_line(154);
     GemVal _t19766 = gem_v_cache;
-    static GemICacheSlot _ic_3009 = {0};
-    GemVal _t19767 = gem_table_get_cached(_t19766, "tokens", &_ic_3009);
+    static GemICacheSlot _ic_3017 = {0};
+    GemVal _t19767 = gem_table_get_cached(_t19766, "tokens", &_ic_3017);
     GemVal gem_v_tok = gem_table_get(_t19767, gem_v_idx);
 #line 156 "lsp/definition.gem"
     gem_set_line(156);
     GemVal _t19768 = gem_v_cache;
-    static GemICacheSlot _ic_3010 = {0};
-    GemVal _t19769 = gem_table_get_cached(_t19768, "tokens", &_ic_3010);
+    static GemICacheSlot _ic_3018 = {0};
+    GemVal _t19769 = gem_table_get_cached(_t19768, "tokens", &_ic_3018);
     GemVal _t19770[] = {_t19769, gem_v_idx};
     GemVal gem_v_prev_idx = gem_fn___mod_definition_prev_significant(NULL, _t19770, 2);
 #line 157 "lsp/definition.gem"
@@ -85774,18 +85782,18 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
         _t19775 = _t19771;
     } else {
     GemVal _t19772 = gem_v_cache;
-    static GemICacheSlot _ic_3011 = {0};
-    GemVal _t19773 = gem_table_get_cached(_t19772, "tokens", &_ic_3011);
+    static GemICacheSlot _ic_3019 = {0};
+    GemVal _t19773 = gem_table_get_cached(_t19772, "tokens", &_ic_3019);
     GemVal _t19774 = gem_table_get(_t19773, gem_v_prev_idx);
-    static GemICacheSlot _ic_3012 = {0};
-        _t19775 = gem_eq(gem_table_get_cached(_t19774, "type", &_ic_3012), GEM_STR_LIT(".", 1));
+    static GemICacheSlot _ic_3020 = {0};
+        _t19775 = gem_eq(gem_table_get_cached(_t19774, "type", &_ic_3020), GEM_STR_LIT(".", 1));
     }
     if (gem_truthy(_t19775)) {
 #line 158 "lsp/definition.gem"
         gem_set_line(158);
     GemVal _t19776 = gem_v_cache;
-    static GemICacheSlot _ic_3013 = {0};
-    GemVal _t19777 = gem_table_get_cached(_t19776, "tokens", &_ic_3013);
+    static GemICacheSlot _ic_3021 = {0};
+    GemVal _t19777 = gem_table_get_cached(_t19776, "tokens", &_ic_3021);
     GemVal _t19778[] = {_t19777, gem_v_prev_idx};
         GemVal gem_v_recv_idx = gem_fn___mod_definition_prev_significant(NULL, _t19778, 2);
 #line 159 "lsp/definition.gem"
@@ -85796,30 +85804,30 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
         _t19783 = _t19779;
     } else {
     GemVal _t19780 = gem_v_cache;
-    static GemICacheSlot _ic_3014 = {0};
-    GemVal _t19781 = gem_table_get_cached(_t19780, "tokens", &_ic_3014);
+    static GemICacheSlot _ic_3022 = {0};
+    GemVal _t19781 = gem_table_get_cached(_t19780, "tokens", &_ic_3022);
     GemVal _t19782 = gem_table_get(_t19781, gem_v_recv_idx);
-    static GemICacheSlot _ic_3015 = {0};
-        _t19783 = gem_eq(gem_table_get_cached(_t19782, "type", &_ic_3015), GEM_STR_LIT("NAME", 4));
+    static GemICacheSlot _ic_3023 = {0};
+        _t19783 = gem_eq(gem_table_get_cached(_t19782, "type", &_ic_3023), GEM_STR_LIT("NAME", 4));
     }
         if (gem_truthy(_t19783)) {
 #line 160 "lsp/definition.gem"
             gem_set_line(160);
     GemVal _t19784 = gem_v_cache;
-    static GemICacheSlot _ic_3016 = {0};
-    GemVal _t19785 = gem_table_get_cached(_t19784, "tokens", &_ic_3016);
+    static GemICacheSlot _ic_3024 = {0};
+    GemVal _t19785 = gem_table_get_cached(_t19784, "tokens", &_ic_3024);
     GemVal _t19786 = gem_table_get(_t19785, gem_v_recv_idx);
-    static GemICacheSlot _ic_3017 = {0};
-            GemVal gem_v_recv = gem_table_get_cached(_t19786, "value", &_ic_3017);
+    static GemICacheSlot _ic_3025 = {0};
+            GemVal gem_v_recv = gem_table_get_cached(_t19786, "value", &_ic_3025);
 #line 161 "lsp/definition.gem"
             gem_set_line(161);
     GemVal _t19787 = gem_v_cache;
-    static GemICacheSlot _ic_3018 = {0};
-    GemVal _t19791 = gem_table_get_cached(_t19787, "symbols", &_ic_3018);
+    static GemICacheSlot _ic_3026 = {0};
+    GemVal _t19791 = gem_table_get_cached(_t19787, "symbols", &_ic_3026);
     GemVal _t19790 = gem_v_recv;
     GemVal _t19788 = gem_v_tok;
-    static GemICacheSlot _ic_3019 = {0};
-    GemVal _t19789 = gem_table_get_cached(_t19788, "value", &_ic_3019);
+    static GemICacheSlot _ic_3027 = {0};
+    GemVal _t19789 = gem_table_get_cached(_t19788, "value", &_ic_3027);
     GemVal _t19792[] = {_t19791, _t19790, _t19789, gem_add(gem_v_lsp_line, gem_int(1))};
             GemVal gem_v_field_target = gem_fn___mod_definition_resolve_field(NULL, _t19792, 4);
 #line 162 "lsp/definition.gem"
@@ -85834,11 +85842,11 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 165 "lsp/definition.gem"
             gem_set_line(165);
     GemVal _t19794 = gem_v_field_target;
-    static GemICacheSlot _ic_3020 = {0};
-    GemVal _t19796 = gem_table_get_cached(_t19794, "path", &_ic_3020);
+    static GemICacheSlot _ic_3028 = {0};
+    GemVal _t19796 = gem_table_get_cached(_t19794, "path", &_ic_3028);
     GemVal _t19795 = gem_v_field_target;
-    static GemICacheSlot _ic_3021 = {0};
-    GemVal _t19797[] = {_t19796, gem_table_get_cached(_t19795, "line", &_ic_3021)};
+    static GemICacheSlot _ic_3029 = {0};
+    GemVal _t19797[] = {_t19796, gem_table_get_cached(_t19795, "line", &_ic_3029)};
             GemVal _t19798 = gem_fn___mod_definition_location_for(NULL, _t19797, 2);
             gem_pop_frame();
             return _t19798;
@@ -85847,11 +85855,11 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 168 "lsp/definition.gem"
     gem_set_line(168);
     GemVal _t19799 = gem_v_cache;
-    static GemICacheSlot _ic_3022 = {0};
-    GemVal _t19802 = gem_table_get_cached(_t19799, "symbols", &_ic_3022);
+    static GemICacheSlot _ic_3030 = {0};
+    GemVal _t19802 = gem_table_get_cached(_t19799, "symbols", &_ic_3030);
     GemVal _t19800 = gem_v_tok;
-    static GemICacheSlot _ic_3023 = {0};
-    GemVal _t19801 = gem_table_get_cached(_t19800, "value", &_ic_3023);
+    static GemICacheSlot _ic_3031 = {0};
+    GemVal _t19801 = gem_table_get_cached(_t19800, "value", &_ic_3031);
     GemVal _t19803[] = {_t19802, _t19801, gem_add(gem_v_lsp_line, gem_int(1))};
     GemVal gem_v_target = gem_fn___mod_definition_resolve_identifier(NULL, _t19803, 3);
 #line 169 "lsp/definition.gem"
@@ -85866,11 +85874,11 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
 #line 172 "lsp/definition.gem"
     gem_set_line(172);
     GemVal _t19805 = gem_v_target;
-    static GemICacheSlot _ic_3024 = {0};
-    GemVal _t19807 = gem_table_get_cached(_t19805, "path", &_ic_3024);
+    static GemICacheSlot _ic_3032 = {0};
+    GemVal _t19807 = gem_table_get_cached(_t19805, "path", &_ic_3032);
     GemVal _t19806 = gem_v_target;
-    static GemICacheSlot _ic_3025 = {0};
-    GemVal _t19808[] = {_t19807, gem_table_get_cached(_t19806, "line", &_ic_3025)};
+    static GemICacheSlot _ic_3033 = {0};
+    GemVal _t19808[] = {_t19807, gem_table_get_cached(_t19806, "line", &_ic_3033)};
     GemVal _t19809 = gem_fn___mod_definition_location_for(NULL, _t19808, 2);
     gem_pop_frame();
     return _t19809;
@@ -85889,8 +85897,8 @@ static GemVal gem_fn___mod_completion_find_export_names(void *_env, GemVal *args
         _t19812 = _t19810;
     } else {
     GemVal _t19811 = gem_v_ast;
-    static GemICacheSlot _ic_3026 = {0};
-        _t19812 = gem_neq(gem_table_get_cached(_t19811, "tag", &_ic_3026), GEM_STR_LIT("program", 7));
+    static GemICacheSlot _ic_3034 = {0};
+        _t19812 = gem_neq(gem_table_get_cached(_t19811, "tag", &_ic_3034), GEM_STR_LIT("program", 7));
     }
     if (gem_truthy(_t19812)) {
 #line 16 "lsp/completion.gem"
@@ -85907,8 +85915,8 @@ static GemVal gem_fn___mod_completion_find_export_names(void *_env, GemVal *args
 #line 19 "lsp/completion.gem"
     gem_leaf_line = 19;
     GemVal _t19816 = gem_v_ast;
-    static GemICacheSlot _ic_3027 = {0};
-    GemVal gem_v___for_items_525 = gem_for_items_1(gem_table_get_cached(_t19816, "stmts", &_ic_3027));
+    static GemICacheSlot _ic_3035 = {0};
+    GemVal gem_v___for_items_525 = gem_for_items_1(gem_table_get_cached(_t19816, "stmts", &_ic_3035));
 #line 19 "lsp/completion.gem"
     gem_leaf_line = 19;
     GemVal gem_v___for_i_525 = gem_int(0);
@@ -85934,13 +85942,13 @@ static GemVal gem_fn___mod_completion_find_export_names(void *_env, GemVal *args
 #line 20 "lsp/completion.gem"
         gem_leaf_line = 20;
     GemVal _t19819 = gem_v_stmt;
-    static GemICacheSlot _ic_3028 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t19819, "tag", &_ic_3028), GEM_STR_LIT("export", 6)))) {
+    static GemICacheSlot _ic_3036 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t19819, "tag", &_ic_3036), GEM_STR_LIT("export", 6)))) {
 #line 21 "lsp/completion.gem"
             gem_leaf_line = 21;
     GemVal _t19820 = gem_v_stmt;
-    static GemICacheSlot _ic_3029 = {0};
-            GemVal gem_v___for_items_524 = gem_for_items_1(gem_table_get_cached(_t19820, "names", &_ic_3029));
+    static GemICacheSlot _ic_3037 = {0};
+            GemVal gem_v___for_items_524 = gem_for_items_1(gem_table_get_cached(_t19820, "names", &_ic_3037));
 #line 21 "lsp/completion.gem"
             gem_leaf_line = 21;
             GemVal gem_v___for_i_524 = gem_int(0);
@@ -86008,13 +86016,13 @@ static GemVal gem_fn___mod_completion_collect_table_literal_keys(void *_env, Gem
 #line 34 "lsp/completion.gem"
     gem_leaf_line = 34;
     GemVal _t19830 = gem_v_node;
-    static GemICacheSlot _ic_3030 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t19830, "tag", &_ic_3030), GEM_STR_LIT("table", 5)))) {
+    static GemICacheSlot _ic_3038 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t19830, "tag", &_ic_3038), GEM_STR_LIT("table", 5)))) {
 #line 35 "lsp/completion.gem"
         gem_leaf_line = 35;
     GemVal _t19831 = gem_v_node;
-    static GemICacheSlot _ic_3031 = {0};
-        GemVal gem_v___for_items_526 = gem_for_items_1(gem_table_get_cached(_t19831, "entries", &_ic_3031));
+    static GemICacheSlot _ic_3039 = {0};
+        GemVal gem_v___for_items_526 = gem_for_items_1(gem_table_get_cached(_t19831, "entries", &_ic_3039));
 #line 35 "lsp/completion.gem"
         gem_leaf_line = 35;
         GemVal gem_v___for_i_526 = gem_int(0);
@@ -86041,8 +86049,8 @@ static GemVal gem_fn___mod_completion_collect_table_literal_keys(void *_env, Gem
             gem_leaf_line = 36;
     GemVal _t19835 = gem_v___sh19_keys;
     GemVal _t19834 = gem_v_entry;
-    static GemICacheSlot _ic_3032 = {0};
-    GemVal _t19836[] = {_t19835, gem_table_get_cached(_t19834, "key", &_ic_3032)};
+    static GemICacheSlot _ic_3040 = {0};
+    GemVal _t19836[] = {_t19835, gem_table_get_cached(_t19834, "key", &_ic_3040)};
             (void)(gem_push_fn(NULL, _t19836, 2));
         }
 
@@ -86091,8 +86099,8 @@ static GemVal gem_fn___mod_completion_walk_arms_for_fields(void *_env, GemVal *a
 #line 44 "lsp/completion.gem"
             gem_set_line(44);
     GemVal _t19840 = gem_v_w;
-    static GemICacheSlot _ic_3033 = {0};
-            GemVal gem_v___for_items_527 = gem_for_items_1(gem_table_get_cached(_t19840, "body", &_ic_3033));
+    static GemICacheSlot _ic_3041 = {0};
+            GemVal gem_v___for_items_527 = gem_for_items_1(gem_table_get_cached(_t19840, "body", &_ic_3041));
 #line 44 "lsp/completion.gem"
             gem_set_line(44);
             GemVal gem_v___for_i_527 = gem_int(0);
@@ -86161,8 +86169,8 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
 #line 53 "lsp/completion.gem"
         gem_set_line(53);
     GemVal _t19846 = gem_v_node;
-    static GemICacheSlot _ic_3034 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t19846, "tag", &_ic_3034), GEM_NIL))) {
+    static GemICacheSlot _ic_3042 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t19846, "tag", &_ic_3042), GEM_NIL))) {
 #line 53 "lsp/completion.gem"
             gem_set_line(53);
             if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
@@ -86311,16 +86319,16 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
         _t19875 = _t19873;
     } else {
     GemVal _t19874 = gem_v_object;
-    static GemICacheSlot _ic_3035 = {0};
-        _t19875 = gem_eq(gem_table_get_cached(_t19874, "tag", &_ic_3035), GEM_STR_LIT("var", 3));
+    static GemICacheSlot _ic_3043 = {0};
+        _t19875 = gem_eq(gem_table_get_cached(_t19874, "tag", &_ic_3043), GEM_STR_LIT("var", 3));
     }
     GemVal _t19878;
     if (!gem_truthy(_t19875)) {
         _t19878 = _t19875;
     } else {
     GemVal _t19876 = gem_v_object;
-    static GemICacheSlot _ic_3036 = {0};
-    GemVal _t19877 = gem_table_get_cached(_t19876, "name", &_ic_3036);
+    static GemICacheSlot _ic_3044 = {0};
+    GemVal _t19877 = gem_table_get_cached(_t19876, "name", &_ic_3044);
         _t19878 = gem_eq(_t19877, gem_v_target_name);
     }
             if (gem_truthy(_t19878)) {
@@ -86509,8 +86517,8 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
 #line 78 "lsp/completion.gem"
             gem_set_line(78);
     GemVal _t19917 = gem_v_node;
-    static GemICacheSlot _ic_3037 = {0};
-            GemVal gem_v___for_items_533 = gem_for_items_1(gem_table_get_cached(_t19917, "then", &_ic_3037));
+    static GemICacheSlot _ic_3045 = {0};
+            GemVal gem_v___for_items_533 = gem_for_items_1(gem_table_get_cached(_t19917, "then", &_ic_3045));
 #line 78 "lsp/completion.gem"
             gem_set_line(78);
             GemVal gem_v___for_i_533 = gem_int(0);
@@ -86544,14 +86552,14 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
 #line 81 "lsp/completion.gem"
             gem_set_line(81);
     GemVal _t19923 = gem_v_node;
-    static GemICacheSlot _ic_3038 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t19923, "else", &_ic_3038), GEM_NIL))) {
+    static GemICacheSlot _ic_3046 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t19923, "else", &_ic_3046), GEM_NIL))) {
                 {
 #line 82 "lsp/completion.gem"
                     gem_set_line(82);
     GemVal _t19924 = gem_v_node;
-    static GemICacheSlot _ic_3039 = {0};
-                    GemVal gem_v___for_items_534 = gem_for_items_1(gem_table_get_cached(_t19924, "else", &_ic_3039));
+    static GemICacheSlot _ic_3047 = {0};
+                    GemVal gem_v___for_items_534 = gem_for_items_1(gem_table_get_cached(_t19924, "else", &_ic_3047));
 #line 82 "lsp/completion.gem"
                     gem_set_line(82);
                     GemVal gem_v___for_i_534 = gem_int(0);
@@ -86720,14 +86728,14 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
 #line 94 "lsp/completion.gem"
             gem_set_line(94);
     GemVal _t19960 = gem_v_node;
-    static GemICacheSlot _ic_3040 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t19960, "else", &_ic_3040), GEM_NIL))) {
+    static GemICacheSlot _ic_3048 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t19960, "else", &_ic_3048), GEM_NIL))) {
                 {
 #line 95 "lsp/completion.gem"
                     gem_set_line(95);
     GemVal _t19961 = gem_v_node;
-    static GemICacheSlot _ic_3041 = {0};
-                    GemVal gem_v___for_items_536 = gem_for_items_1(gem_table_get_cached(_t19961, "else", &_ic_3041));
+    static GemICacheSlot _ic_3049 = {0};
+                    GemVal gem_v___for_items_536 = gem_for_items_1(gem_table_get_cached(_t19961, "else", &_ic_3049));
 #line 95 "lsp/completion.gem"
                     gem_set_line(95);
                     GemVal gem_v___for_i_536 = gem_int(0);
@@ -86801,14 +86809,14 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
 #line 101 "lsp/completion.gem"
             gem_set_line(101);
     GemVal _t19976 = gem_v_node;
-    static GemICacheSlot _ic_3042 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t19976, "after_body", &_ic_3042), GEM_NIL))) {
+    static GemICacheSlot _ic_3050 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t19976, "after_body", &_ic_3050), GEM_NIL))) {
                 {
 #line 102 "lsp/completion.gem"
                     gem_set_line(102);
     GemVal _t19977 = gem_v_node;
-    static GemICacheSlot _ic_3043 = {0};
-                    GemVal gem_v___for_items_537 = gem_for_items_1(gem_table_get_cached(_t19977, "after_body", &_ic_3043));
+    static GemICacheSlot _ic_3051 = {0};
+                    GemVal gem_v___for_items_537 = gem_for_items_1(gem_table_get_cached(_t19977, "after_body", &_ic_3051));
 #line 102 "lsp/completion.gem"
                     gem_set_line(102);
                     GemVal gem_v___for_i_537 = gem_int(0);
@@ -87208,8 +87216,8 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
 #line 125 "lsp/completion.gem"
                     gem_set_line(125);
     GemVal _t20062 = gem_v_e;
-    static GemICacheSlot _ic_3044 = {0};
-    GemVal _t20064 = gem_table_get_cached(_t20062, "value", &_ic_3044);
+    static GemICacheSlot _ic_3052 = {0};
+    GemVal _t20064 = gem_table_get_cached(_t20062, "value", &_ic_3052);
     GemVal _t20063 = gem_v_target_name;
     GemVal _t20065[] = {_t20064, _t20063, gem_v_acc};
                     (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t20065, 3));
@@ -87388,8 +87396,8 @@ static GemVal gem_fn___mod_completion_collect_local_fields(void *_env, GemVal *a
         _t20092 = _t20090;
     } else {
     GemVal _t20091 = gem_v_ast;
-    static GemICacheSlot _ic_3045 = {0};
-        _t20092 = gem_neq(gem_table_get_cached(_t20091, "tag", &_ic_3045), GEM_STR_LIT("program", 7));
+    static GemICacheSlot _ic_3053 = {0};
+        _t20092 = gem_neq(gem_table_get_cached(_t20091, "tag", &_ic_3053), GEM_STR_LIT("program", 7));
     }
     if (gem_truthy(_t20092)) {
 #line 142 "lsp/completion.gem"
@@ -87401,8 +87409,8 @@ static GemVal gem_fn___mod_completion_collect_local_fields(void *_env, GemVal *a
 #line 143 "lsp/completion.gem"
     gem_set_line(143);
     GemVal _t20094 = gem_v_ast;
-    static GemICacheSlot _ic_3046 = {0};
-    GemVal gem_v___for_items_542 = gem_for_items_1(gem_table_get_cached(_t20094, "stmts", &_ic_3046));
+    static GemICacheSlot _ic_3054 = {0};
+    GemVal gem_v___for_items_542 = gem_for_items_1(gem_table_get_cached(_t20094, "stmts", &_ic_3054));
 #line 143 "lsp/completion.gem"
     gem_set_line(143);
     GemVal gem_v___for_i_542 = gem_int(0);
@@ -87475,8 +87483,8 @@ static GemVal gem_fn___mod_completion_find_first_by_name(void *_env, GemVal *arg
 #line 151 "lsp/completion.gem"
         gem_leaf_line = 151;
     GemVal _t20103 = gem_v_entry;
-    static GemICacheSlot _ic_3047 = {0};
-    GemVal _t20104 = gem_table_get_cached(_t20103, "name", &_ic_3047);
+    static GemICacheSlot _ic_3055 = {0};
+    GemVal _t20104 = gem_table_get_cached(_t20103, "name", &_ic_3055);
         if (gem_truthy(gem_eq(_t20104, gem_v_name))) {
 #line 152 "lsp/completion.gem"
             gem_leaf_line = 152;
@@ -87512,8 +87520,8 @@ static GemVal gem_fn___mod_completion_module_data_for_path(void *_env, GemVal *a
 #line 163 "lsp/completion.gem"
     gem_set_line(163);
     GemVal _t20108 = gem_g___mod_completion_doc;
-    static GemICacheSlot _ic_3048 = {0};
-    GemVal _t20111 = gem_table_get_cached(_t20108, "get_cache", &_ic_3048);
+    static GemICacheSlot _ic_3056 = {0};
+    GemVal _t20111 = gem_table_get_cached(_t20108, "get_cache", &_ic_3056);
     GemVal _t20109[] = {gem_v_path};
     GemVal _t20110[] = {gem_fn___mod_completion_file_uri(NULL, _t20109, 1)};
     gem_check_callable_field(_t20111, "get_cache", "lsp/completion.gem", 163);
@@ -87525,11 +87533,11 @@ static GemVal gem_fn___mod_completion_module_data_for_path(void *_env, GemVal *a
         gem_set_line(165);
     GemVal _t20112 = gem_table_new_braces();
     GemVal _t20113 = gem_v_cache;
-    static GemICacheSlot _ic_3049 = {0};
-    gem_table_set(_t20112, GEM_STR_LIT("ast", 3), gem_table_get_cached(_t20113, "ast", &_ic_3049));
+    static GemICacheSlot _ic_3057 = {0};
+    gem_table_set(_t20112, GEM_STR_LIT("ast", 3), gem_table_get_cached(_t20113, "ast", &_ic_3057));
     GemVal _t20114 = gem_v_cache;
-    static GemICacheSlot _ic_3050 = {0};
-    gem_table_set(_t20112, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t20114, "symbols", &_ic_3050));
+    static GemICacheSlot _ic_3058 = {0};
+    gem_table_set(_t20112, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t20114, "symbols", &_ic_3058));
         GemVal _t20115 = _t20112;
         gem_pop_frame();
         return _t20115;
@@ -87537,8 +87545,8 @@ static GemVal gem_fn___mod_completion_module_data_for_path(void *_env, GemVal *a
 #line 167 "lsp/completion.gem"
     gem_set_line(167);
     GemVal _t20116 = gem_g___mod_completion_workspace;
-    static GemICacheSlot _ic_3051 = {0};
-    GemVal _t20118 = gem_table_get_cached(_t20116, "lookup", &_ic_3051);
+    static GemICacheSlot _ic_3059 = {0};
+    GemVal _t20118 = gem_table_get_cached(_t20116, "lookup", &_ic_3059);
     GemVal _t20117[] = {gem_v_path};
     gem_check_callable_field(_t20118, "lookup", "lsp/completion.gem", 167);
     GemVal gem_v_entry = _t20118.fn(_t20118.env, _t20117, 1);
@@ -87555,11 +87563,11 @@ static GemVal gem_fn___mod_completion_module_data_for_path(void *_env, GemVal *a
     gem_set_line(171);
     GemVal _t20120 = gem_table_new_braces();
     GemVal _t20121 = gem_v_entry;
-    static GemICacheSlot _ic_3052 = {0};
-    gem_table_set(_t20120, GEM_STR_LIT("ast", 3), gem_table_get_cached(_t20121, "ast", &_ic_3052));
+    static GemICacheSlot _ic_3060 = {0};
+    gem_table_set(_t20120, GEM_STR_LIT("ast", 3), gem_table_get_cached(_t20121, "ast", &_ic_3060));
     GemVal _t20122 = gem_v_entry;
-    static GemICacheSlot _ic_3053 = {0};
-    gem_table_set(_t20120, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t20122, "symbols", &_ic_3053));
+    static GemICacheSlot _ic_3061 = {0};
+    gem_table_set(_t20120, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t20122, "symbols", &_ic_3061));
     GemVal _t20123 = _t20120;
     gem_pop_frame();
     return _t20123;
@@ -87572,8 +87580,8 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
 #line 175 "lsp/completion.gem"
     gem_set_line(175);
     GemVal _t20124 = gem_v_imp;
-    static GemICacheSlot _ic_3054 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t20124, "resolved_path", &_ic_3054), GEM_NIL))) {
+    static GemICacheSlot _ic_3062 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t20124, "resolved_path", &_ic_3062), GEM_NIL))) {
 #line 176 "lsp/completion.gem"
         gem_set_line(176);
     GemVal _t20125 = gem_table_new();
@@ -87584,8 +87592,8 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
 #line 178 "lsp/completion.gem"
     gem_set_line(178);
     GemVal _t20127 = gem_v_imp;
-    static GemICacheSlot _ic_3055 = {0};
-    GemVal _t20128[] = {gem_table_get_cached(_t20127, "resolved_path", &_ic_3055)};
+    static GemICacheSlot _ic_3063 = {0};
+    GemVal _t20128[] = {gem_table_get_cached(_t20127, "resolved_path", &_ic_3063)};
     GemVal gem_v_mod = gem_fn___mod_completion_module_data_for_path(NULL, _t20128, 1);
 #line 179 "lsp/completion.gem"
     gem_set_line(179);
@@ -87600,8 +87608,8 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
 #line 182 "lsp/completion.gem"
     gem_set_line(182);
     GemVal _t20131 = gem_v_mod;
-    static GemICacheSlot _ic_3056 = {0};
-    GemVal _t20132[] = {gem_table_get_cached(_t20131, "ast", &_ic_3056)};
+    static GemICacheSlot _ic_3064 = {0};
+    GemVal _t20132[] = {gem_table_get_cached(_t20131, "ast", &_ic_3064)};
     GemVal gem_v_exports = gem_fn___mod_completion_find_export_names(NULL, _t20132, 1);
 #line 183 "lsp/completion.gem"
     gem_set_line(183);
@@ -87614,10 +87622,10 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
 #line 186 "lsp/completion.gem"
     gem_set_line(186);
     GemVal _t20135 = gem_v_mod;
-    static GemICacheSlot _ic_3057 = {0};
-    GemVal _t20136 = gem_table_get_cached(_t20135, "symbols", &_ic_3057);
-    static GemICacheSlot _ic_3058 = {0};
-    GemVal gem_v___for_items_544 = gem_for_items_1(gem_table_get_cached(_t20136, "functions", &_ic_3058));
+    static GemICacheSlot _ic_3065 = {0};
+    GemVal _t20136 = gem_table_get_cached(_t20135, "symbols", &_ic_3065);
+    static GemICacheSlot _ic_3066 = {0};
+    GemVal gem_v___for_items_544 = gem_for_items_1(gem_table_get_cached(_t20136, "functions", &_ic_3066));
 #line 186 "lsp/completion.gem"
     gem_set_line(186);
     GemVal gem_v___for_i_544 = gem_int(0);
@@ -87643,23 +87651,23 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
 #line 187 "lsp/completion.gem"
         gem_set_line(187);
     GemVal _t20139 = gem_v_f;
-    static GemICacheSlot _ic_3059 = {0};
-    GemVal _t20140 = gem_neq(gem_table_get_cached(_t20139, "scope", &_ic_3059), GEM_NIL);
+    static GemICacheSlot _ic_3067 = {0};
+    GemVal _t20140 = gem_neq(gem_table_get_cached(_t20139, "scope", &_ic_3067), GEM_NIL);
     GemVal _t20142;
     if (!gem_truthy(_t20140)) {
         _t20142 = _t20140;
     } else {
     GemVal _t20141 = gem_v_f;
-    static GemICacheSlot _ic_3060 = {0};
-        _t20142 = gem_eq(gem_len_1(gem_table_get_cached(_t20141, "scope", &_ic_3060)), gem_int(1));
+    static GemICacheSlot _ic_3068 = {0};
+        _t20142 = gem_eq(gem_len_1(gem_table_get_cached(_t20141, "scope", &_ic_3068)), gem_int(1));
     }
         if (gem_truthy(_t20142)) {
 #line 188 "lsp/completion.gem"
             gem_set_line(188);
     GemVal _t20144 = gem_v_fn_set;
     GemVal _t20143 = gem_v_f;
-    static GemICacheSlot _ic_3061 = {0};
-            gem_table_set(_t20144, gem_table_get_cached(_t20143, "name", &_ic_3061), gem_bool(1));
+    static GemICacheSlot _ic_3069 = {0};
+            gem_table_set(_t20144, gem_table_get_cached(_t20143, "name", &_ic_3069), gem_bool(1));
         }
     }
 
@@ -87699,14 +87707,14 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
 #line 192 "lsp/completion.gem"
             gem_set_line(192);
     GemVal _t20149 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3062 = {0};
-            gem_v___val_545 = gem_table_get_cached(_t20149, "CIK_FUNCTION", &_ic_3062);
+    static GemICacheSlot _ic_3070 = {0};
+            gem_v___val_545 = gem_table_get_cached(_t20149, "CIK_FUNCTION", &_ic_3070);
         } else {
 #line 192 "lsp/completion.gem"
             gem_set_line(192);
     GemVal _t20150 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3063 = {0};
-            gem_v___val_545 = gem_table_get_cached(_t20150, "CIK_FIELD", &_ic_3063);
+    static GemICacheSlot _ic_3071 = {0};
+            gem_v___val_545 = gem_table_get_cached(_t20150, "CIK_FIELD", &_ic_3071);
         }
 #line 192 "lsp/completion.gem"
         gem_set_line(192);
@@ -87715,13 +87723,13 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
         gem_set_line(193);
     GemVal _t20157 = gem_v_items;
     GemVal _t20151 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3064 = {0};
-    GemVal _t20156 = gem_table_get_cached(_t20151, "make_completion_item", &_ic_3064);
+    static GemICacheSlot _ic_3072 = {0};
+    GemVal _t20156 = gem_table_get_cached(_t20151, "make_completion_item", &_ic_3072);
     GemVal _t20154 = gem_v_name;
     GemVal _t20153 = gem_v_kind;
     GemVal _t20152 = gem_v_imp;
-    static GemICacheSlot _ic_3065 = {0};
-    GemVal _t20155[] = {_t20154, _t20153, gem_add(GEM_STR_LIT("from ", 5), gem_table_get_cached(_t20152, "path", &_ic_3065))};
+    static GemICacheSlot _ic_3073 = {0};
+    GemVal _t20155[] = {_t20154, _t20153, gem_add(GEM_STR_LIT("from ", 5), gem_table_get_cached(_t20152, "path", &_ic_3073))};
     gem_check_callable_field(_t20156, "make_completion_item", "lsp/completion.gem", 193);
     GemVal _t20158[] = {_t20157, _t20156.fn(_t20156.env, _t20155, 3)};
         (void)(gem_push_fn(NULL, _t20158, 2));
@@ -87784,12 +87792,12 @@ static GemVal gem_fn___mod_completion_fields_for_local_var(void *_env, GemVal *a
         gem_set_line(202);
     GemVal _t20171 = gem_v_items;
     GemVal _t20166 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3066 = {0};
-    GemVal _t20170 = gem_table_get_cached(_t20166, "make_completion_item", &_ic_3066);
+    static GemICacheSlot _ic_3074 = {0};
+    GemVal _t20170 = gem_table_get_cached(_t20166, "make_completion_item", &_ic_3074);
     GemVal _t20168 = gem_v_k;
     GemVal _t20167 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3067 = {0};
-    GemVal _t20169[] = {_t20168, gem_table_get_cached(_t20167, "CIK_FIELD", &_ic_3067), GEM_NIL};
+    static GemICacheSlot _ic_3075 = {0};
+    GemVal _t20169[] = {_t20168, gem_table_get_cached(_t20167, "CIK_FIELD", &_ic_3075), GEM_NIL};
     gem_check_callable_field(_t20170, "make_completion_item", "lsp/completion.gem", 202);
     GemVal _t20172[] = {_t20171, _t20170.fn(_t20170.env, _t20169, 3)};
         (void)(gem_push_fn(NULL, _t20172, 2));
@@ -87810,10 +87818,10 @@ static GemVal gem_fn___mod_completion_complete_fields(void *_env, GemVal *args, 
 #line 208 "lsp/completion.gem"
     gem_set_line(208);
     GemVal _t20174 = gem_v_cache;
-    static GemICacheSlot _ic_3068 = {0};
-    GemVal _t20175 = gem_table_get_cached(_t20174, "symbols", &_ic_3068);
-    static GemICacheSlot _ic_3069 = {0};
-    GemVal _t20176 = gem_table_get_cached(_t20175, "imports", &_ic_3069);
+    static GemICacheSlot _ic_3076 = {0};
+    GemVal _t20175 = gem_table_get_cached(_t20174, "symbols", &_ic_3076);
+    static GemICacheSlot _ic_3077 = {0};
+    GemVal _t20176 = gem_table_get_cached(_t20175, "imports", &_ic_3077);
     GemVal _t20177[] = {_t20176, gem_v_recv};
     GemVal gem_v_imp = gem_fn___mod_completion_find_first_by_name(NULL, _t20177, 2);
 #line 209 "lsp/completion.gem"
@@ -87824,8 +87832,8 @@ static GemVal gem_fn___mod_completion_complete_fields(void *_env, GemVal *args, 
         _t20180 = _t20178;
     } else {
     GemVal _t20179 = gem_v_imp;
-    static GemICacheSlot _ic_3070 = {0};
-        _t20180 = gem_eq(gem_table_get_cached(_t20179, "kind", &_ic_3070), GEM_STR_LIT("module", 6));
+    static GemICacheSlot _ic_3078 = {0};
+        _t20180 = gem_eq(gem_table_get_cached(_t20179, "kind", &_ic_3078), GEM_STR_LIT("module", 6));
     }
     if (gem_truthy(_t20180)) {
 #line 210 "lsp/completion.gem"
@@ -87838,8 +87846,8 @@ static GemVal gem_fn___mod_completion_complete_fields(void *_env, GemVal *args, 
 #line 212 "lsp/completion.gem"
     gem_set_line(212);
     GemVal _t20183 = gem_v_cache;
-    static GemICacheSlot _ic_3071 = {0};
-    GemVal _t20184 = gem_table_get_cached(_t20183, "ast", &_ic_3071);
+    static GemICacheSlot _ic_3079 = {0};
+    GemVal _t20184 = gem_table_get_cached(_t20183, "ast", &_ic_3079);
     GemVal _t20185[] = {_t20184, gem_v_recv};
     GemVal _t20186 = gem_fn___mod_completion_fields_for_local_var(NULL, _t20185, 2);
     gem_pop_frame();
@@ -87929,8 +87937,8 @@ static GemVal __anon_244(void *_env, GemVal *args, int argc) {
     gem_set_line(230);
     GemVal _t20208 = (*gem_v_items);
     GemVal _t20203 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3072 = {0};
-    GemVal _t20207 = gem_table_get_cached(_t20203, "make_completion_item", &_ic_3072);
+    static GemICacheSlot _ic_3080 = {0};
+    GemVal _t20207 = gem_table_get_cached(_t20203, "make_completion_item", &_ic_3080);
     GemVal _t20205 = gem_v_name;
     GemVal _t20204 = gem_v_kind;
     GemVal _t20206[] = {_t20205, _t20204, gem_v_detail};
@@ -87976,8 +87984,8 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
 #line 233 "lsp/completion.gem"
     gem_set_line(233);
     GemVal _t20215 = gem_v_symbols;
-    static GemICacheSlot _ic_3073 = {0};
-    GemVal gem_v___for_items_548 = gem_for_items_1(gem_table_get_cached(_t20215, "functions", &_ic_3073));
+    static GemICacheSlot _ic_3081 = {0};
+    GemVal gem_v___for_items_548 = gem_for_items_1(gem_table_get_cached(_t20215, "functions", &_ic_3081));
 #line 233 "lsp/completion.gem"
     gem_set_line(233);
     GemVal gem_v___for_i_548 = gem_int(0);
@@ -88004,11 +88012,11 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
         gem_set_line(234);
     GemVal _t20222 = gem_v_push_unique;
     GemVal _t20218 = gem_v_f;
-    static GemICacheSlot _ic_3074 = {0};
-    GemVal _t20220 = gem_table_get_cached(_t20218, "name", &_ic_3074);
+    static GemICacheSlot _ic_3082 = {0};
+    GemVal _t20220 = gem_table_get_cached(_t20218, "name", &_ic_3082);
     GemVal _t20219 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3075 = {0};
-    GemVal _t20221[] = {_t20220, gem_table_get_cached(_t20219, "CIK_FUNCTION", &_ic_3075), GEM_NIL};
+    static GemICacheSlot _ic_3083 = {0};
+    GemVal _t20221[] = {_t20220, gem_table_get_cached(_t20219, "CIK_FUNCTION", &_ic_3083), GEM_NIL};
     gem_check_callable(_t20222, "lsp/completion.gem", 234);
         (void)(_t20222.fn(_t20222.env, _t20221, 3));
     }
@@ -88016,8 +88024,8 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
 #line 236 "lsp/completion.gem"
     gem_set_line(236);
     GemVal _t20223 = gem_v_symbols;
-    static GemICacheSlot _ic_3076 = {0};
-    GemVal gem_v___for_items_552 = gem_for_items_1(gem_table_get_cached(_t20223, "vars", &_ic_3076));
+    static GemICacheSlot _ic_3084 = {0};
+    GemVal gem_v___for_items_552 = gem_for_items_1(gem_table_get_cached(_t20223, "vars", &_ic_3084));
 #line 236 "lsp/completion.gem"
     gem_set_line(236);
     GemVal gem_v___for_i_552 = gem_int(0);
@@ -88043,21 +88051,21 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
 #line 237 "lsp/completion.gem"
         gem_set_line(237);
     GemVal _t20226 = gem_v_v;
-    static GemICacheSlot _ic_3077 = {0};
-        GemVal gem_v___val_549 = gem_table_get_cached(_t20226, "name", &_ic_3077);
+    static GemICacheSlot _ic_3085 = {0};
+        GemVal gem_v___val_549 = gem_table_get_cached(_t20226, "name", &_ic_3085);
 #line 237 "lsp/completion.gem"
         gem_set_line(237);
     GemVal _t20227 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3078 = {0};
-        GemVal gem_v___val_550 = gem_table_get_cached(_t20227, "CIK_VARIABLE", &_ic_3078);
+    static GemICacheSlot _ic_3086 = {0};
+        GemVal gem_v___val_550 = gem_table_get_cached(_t20227, "CIK_VARIABLE", &_ic_3086);
 #line 237 "lsp/completion.gem"
         gem_set_line(237);
         GemVal gem_v___val_551 = GEM_NIL;
 #line 237 "lsp/completion.gem"
         gem_set_line(237);
     GemVal _t20228 = gem_v_v;
-    static GemICacheSlot _ic_3079 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t20228, "kind", &_ic_3079), GEM_STR_LIT("param", 5)))) {
+    static GemICacheSlot _ic_3087 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t20228, "kind", &_ic_3087), GEM_STR_LIT("param", 5)))) {
 #line 237 "lsp/completion.gem"
             gem_set_line(237);
             gem_v___val_551 = GEM_STR_LIT("parameter", 9);
@@ -88079,8 +88087,8 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
 #line 239 "lsp/completion.gem"
     gem_set_line(239);
     GemVal _t20233 = gem_v_symbols;
-    static GemICacheSlot _ic_3080 = {0};
-    GemVal gem_v___for_items_553 = gem_for_items_1(gem_table_get_cached(_t20233, "imports", &_ic_3080));
+    static GemICacheSlot _ic_3088 = {0};
+    GemVal gem_v___for_items_553 = gem_for_items_1(gem_table_get_cached(_t20233, "imports", &_ic_3088));
 #line 239 "lsp/completion.gem"
     gem_set_line(239);
     GemVal gem_v___for_i_553 = gem_int(0);
@@ -88106,20 +88114,20 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
 #line 240 "lsp/completion.gem"
         gem_set_line(240);
     GemVal _t20236 = gem_v_imp;
-    static GemICacheSlot _ic_3081 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t20236, "kind", &_ic_3081), GEM_STR_LIT("module", 6)))) {
+    static GemICacheSlot _ic_3089 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t20236, "kind", &_ic_3089), GEM_STR_LIT("module", 6)))) {
 #line 241 "lsp/completion.gem"
             gem_set_line(241);
     GemVal _t20243 = gem_v_push_unique;
     GemVal _t20237 = gem_v_imp;
-    static GemICacheSlot _ic_3082 = {0};
-    GemVal _t20241 = gem_table_get_cached(_t20237, "name", &_ic_3082);
+    static GemICacheSlot _ic_3090 = {0};
+    GemVal _t20241 = gem_table_get_cached(_t20237, "name", &_ic_3090);
     GemVal _t20238 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3083 = {0};
-    GemVal _t20240 = gem_table_get_cached(_t20238, "CIK_MODULE", &_ic_3083);
+    static GemICacheSlot _ic_3091 = {0};
+    GemVal _t20240 = gem_table_get_cached(_t20238, "CIK_MODULE", &_ic_3091);
     GemVal _t20239 = gem_v_imp;
-    static GemICacheSlot _ic_3084 = {0};
-    GemVal _t20242[] = {_t20241, _t20240, gem_table_get_cached(_t20239, "path", &_ic_3084)};
+    static GemICacheSlot _ic_3092 = {0};
+    GemVal _t20242[] = {_t20241, _t20240, gem_table_get_cached(_t20239, "path", &_ic_3092)};
     gem_check_callable(_t20243, "lsp/completion.gem", 241);
             (void)(_t20243.fn(_t20243.env, _t20242, 3));
         } else {
@@ -88127,14 +88135,14 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
             gem_set_line(243);
     GemVal _t20250 = gem_v_push_unique;
     GemVal _t20244 = gem_v_imp;
-    static GemICacheSlot _ic_3085 = {0};
-    GemVal _t20248 = gem_table_get_cached(_t20244, "name", &_ic_3085);
+    static GemICacheSlot _ic_3093 = {0};
+    GemVal _t20248 = gem_table_get_cached(_t20244, "name", &_ic_3093);
     GemVal _t20245 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3086 = {0};
-    GemVal _t20247 = gem_table_get_cached(_t20245, "CIK_FUNCTION", &_ic_3086);
+    static GemICacheSlot _ic_3094 = {0};
+    GemVal _t20247 = gem_table_get_cached(_t20245, "CIK_FUNCTION", &_ic_3094);
     GemVal _t20246 = gem_v_imp;
-    static GemICacheSlot _ic_3087 = {0};
-    GemVal _t20249[] = {_t20248, _t20247, gem_add(GEM_STR_LIT("from ", 5), gem_table_get_cached(_t20246, "path", &_ic_3087))};
+    static GemICacheSlot _ic_3095 = {0};
+    GemVal _t20249[] = {_t20248, _t20247, gem_add(GEM_STR_LIT("from ", 5), gem_table_get_cached(_t20246, "path", &_ic_3095))};
     gem_check_callable(_t20250, "lsp/completion.gem", 243);
             (void)(_t20250.fn(_t20250.env, _t20249, 3));
         }
@@ -88170,8 +88178,8 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
     GemVal _t20256 = gem_v_push_unique;
     GemVal _t20254 = gem_v_name;
     GemVal _t20253 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3088 = {0};
-    GemVal _t20255[] = {_t20254, gem_table_get_cached(_t20253, "CIK_FUNCTION", &_ic_3088), GEM_STR_LIT("builtin", 7)};
+    static GemICacheSlot _ic_3096 = {0};
+    GemVal _t20255[] = {_t20254, gem_table_get_cached(_t20253, "CIK_FUNCTION", &_ic_3096), GEM_STR_LIT("builtin", 7)};
     gem_check_callable(_t20256, "lsp/completion.gem", 247);
         (void)(_t20256.fn(_t20256.env, _t20255, 3));
     }
@@ -88193,20 +88201,20 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 253 "lsp/completion.gem"
     gem_set_line(253);
     GemVal _t20258 = gem_v_params;
-    static GemICacheSlot _ic_3089 = {0};
-    GemVal _t20259 = gem_table_get_cached(_t20258, "textDocument", &_ic_3089);
-    static GemICacheSlot _ic_3090 = {0};
-    GemVal gem_v_uri = gem_table_get_cached(_t20259, "uri", &_ic_3090);
+    static GemICacheSlot _ic_3097 = {0};
+    GemVal _t20259 = gem_table_get_cached(_t20258, "textDocument", &_ic_3097);
+    static GemICacheSlot _ic_3098 = {0};
+    GemVal gem_v_uri = gem_table_get_cached(_t20259, "uri", &_ic_3098);
 #line 254 "lsp/completion.gem"
     gem_set_line(254);
     GemVal _t20260 = gem_v_params;
-    static GemICacheSlot _ic_3091 = {0};
-    GemVal gem_v_pos = gem_table_get_cached(_t20260, "position", &_ic_3091);
+    static GemICacheSlot _ic_3099 = {0};
+    GemVal gem_v_pos = gem_table_get_cached(_t20260, "position", &_ic_3099);
 #line 255 "lsp/completion.gem"
     gem_set_line(255);
     GemVal _t20261 = gem_g___mod_completion_doc;
-    static GemICacheSlot _ic_3092 = {0};
-    GemVal _t20263 = gem_table_get_cached(_t20261, "get_cache", &_ic_3092);
+    static GemICacheSlot _ic_3100 = {0};
+    GemVal _t20263 = gem_table_get_cached(_t20261, "get_cache", &_ic_3100);
     GemVal _t20262[] = {gem_v_uri};
     gem_check_callable_field(_t20263, "get_cache", "lsp/completion.gem", 255);
     GemVal gem_v_cache = _t20263.fn(_t20263.env, _t20262, 1);
@@ -88216,8 +88224,8 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 257 "lsp/completion.gem"
         gem_set_line(257);
     GemVal _t20264 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3093 = {0};
-    GemVal _t20267 = gem_table_get_cached(_t20264, "make_completion_list", &_ic_3093);
+    static GemICacheSlot _ic_3101 = {0};
+    GemVal _t20267 = gem_table_get_cached(_t20264, "make_completion_list", &_ic_3101);
     GemVal _t20265 = gem_table_new();
     GemVal _t20266[] = {_t20265};
     gem_check_callable_field(_t20267, "make_completion_list", "lsp/completion.gem", 257);
@@ -88229,8 +88237,8 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 259 "lsp/completion.gem"
     gem_set_line(259);
     GemVal _t20269 = gem_v_cache;
-    static GemICacheSlot _ic_3094 = {0};
-    GemVal gem_v_blen = gem_len_1(gem_table_get_cached(_t20269, "text", &_ic_3094));
+    static GemICacheSlot _ic_3102 = {0};
+    GemVal gem_v_blen = gem_len_1(gem_table_get_cached(_t20269, "text", &_ic_3102));
 #line 260 "lsp/completion.gem"
     gem_set_line(260);
     GemVal gem_v_line = gem_int(0);
@@ -88258,15 +88266,15 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
     } else {
     GemVal _t20273 = gem_v_line;
     GemVal _t20272 = gem_v_pos;
-    static GemICacheSlot _ic_3095 = {0};
-        _t20274 = gem_lt(_t20273, gem_table_get_cached(_t20272, "line", &_ic_3095));
+    static GemICacheSlot _ic_3103 = {0};
+        _t20274 = gem_lt(_t20273, gem_table_get_cached(_t20272, "line", &_ic_3103));
     }
         if (!gem_truthy(_t20274)) break;
 #line 264 "lsp/completion.gem"
         gem_set_line(264);
     GemVal _t20275 = gem_v_cache;
-    static GemICacheSlot _ic_3096 = {0};
-    GemVal _t20276 = gem_table_get_cached(_t20275, "text", &_ic_3096);
+    static GemICacheSlot _ic_3104 = {0};
+    GemVal _t20276 = gem_table_get_cached(_t20275, "text", &_ic_3104);
         if (gem_truthy(gem_eq(gem_ord_2(_t20276, gem_v_i), gem_int(10)))) {
 #line 265 "lsp/completion.gem"
             gem_set_line(265);
@@ -88299,8 +88307,8 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
         _t20281 = _t20278;
     } else {
     GemVal _t20279 = gem_v_cache;
-    static GemICacheSlot _ic_3097 = {0};
-    GemVal _t20280 = gem_table_get_cached(_t20279, "text", &_ic_3097);
+    static GemICacheSlot _ic_3105 = {0};
+    GemVal _t20280 = gem_table_get_cached(_t20279, "text", &_ic_3105);
         _t20281 = gem_neq(gem_ord_2(_t20280, gem_v_line_end), gem_int(10));
     }
         if (!gem_truthy(_t20281)) break;
@@ -88311,8 +88319,8 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 274 "lsp/completion.gem"
     gem_set_line(274);
     GemVal _t20282 = gem_v_cache;
-    static GemICacheSlot _ic_3098 = {0};
-    GemVal _t20285 = gem_table_get_cached(_t20282, "text", &_ic_3098);
+    static GemICacheSlot _ic_3106 = {0};
+    GemVal _t20285 = gem_table_get_cached(_t20282, "text", &_ic_3106);
     GemVal _t20284 = gem_v_line_start;
     GemVal _t20283 = gem_v_line_end;
     GemVal _t20286[] = {_t20285, _t20284, gem_sub(_t20283, gem_v_line_start)};
@@ -88320,12 +88328,12 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 275 "lsp/completion.gem"
     gem_set_line(275);
     GemVal _t20287 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3099 = {0};
-    GemVal _t20291 = gem_table_get_cached(_t20287, "utf16_col_to_byte_col", &_ic_3099);
+    static GemICacheSlot _ic_3107 = {0};
+    GemVal _t20291 = gem_table_get_cached(_t20287, "utf16_col_to_byte_col", &_ic_3107);
     GemVal _t20289 = gem_v_line_text;
     GemVal _t20288 = gem_v_pos;
-    static GemICacheSlot _ic_3100 = {0};
-    GemVal _t20290[] = {_t20289, gem_table_get_cached(_t20288, "character", &_ic_3100)};
+    static GemICacheSlot _ic_3108 = {0};
+    GemVal _t20290[] = {_t20289, gem_table_get_cached(_t20288, "character", &_ic_3108)};
     gem_check_callable_field(_t20291, "utf16_col_to_byte_col", "lsp/completion.gem", 275);
     GemVal gem_v_byte_col = _t20291.fn(_t20291.env, _t20290, 2);
 #line 276 "lsp/completion.gem"
@@ -88343,11 +88351,11 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 278 "lsp/completion.gem"
     gem_set_line(278);
     GemVal _t20294 = gem_g___mod_completion_position;
-    static GemICacheSlot _ic_3101 = {0};
-    GemVal _t20298 = gem_table_get_cached(_t20294, "prefix_at", &_ic_3101);
+    static GemICacheSlot _ic_3109 = {0};
+    GemVal _t20298 = gem_table_get_cached(_t20294, "prefix_at", &_ic_3109);
     GemVal _t20295 = gem_v_cache;
-    static GemICacheSlot _ic_3102 = {0};
-    GemVal _t20296 = gem_table_get_cached(_t20295, "text", &_ic_3102);
+    static GemICacheSlot _ic_3110 = {0};
+    GemVal _t20296 = gem_table_get_cached(_t20295, "text", &_ic_3110);
     GemVal _t20297[] = {_t20296, gem_v_cursor_offset};
     gem_check_callable_field(_t20298, "prefix_at", "lsp/completion.gem", 278);
     GemVal gem_v_ctx = _t20298.fn(_t20298.env, _t20297, 2);
@@ -88358,20 +88366,20 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 280 "lsp/completion.gem"
     gem_set_line(280);
     GemVal _t20300 = gem_v_ctx;
-    static GemICacheSlot _ic_3103 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t20300, "kind", &_ic_3103), GEM_STR_LIT("field", 5)))) {
+    static GemICacheSlot _ic_3111 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t20300, "kind", &_ic_3111), GEM_STR_LIT("field", 5)))) {
 #line 281 "lsp/completion.gem"
         gem_set_line(281);
     GemVal _t20302 = gem_v_cache;
     GemVal _t20301 = gem_v_ctx;
-    static GemICacheSlot _ic_3104 = {0};
-    GemVal _t20303[] = {_t20302, gem_table_get_cached(_t20301, "recv", &_ic_3104)};
+    static GemICacheSlot _ic_3112 = {0};
+    GemVal _t20303[] = {_t20302, gem_table_get_cached(_t20301, "recv", &_ic_3112)};
         gem_v_items = gem_fn___mod_completion_complete_fields(NULL, _t20303, 2);
 #line 283 "lsp/completion.gem"
         gem_set_line(283);
     GemVal _t20304 = gem_v_ctx;
-    static GemICacheSlot _ic_3105 = {0};
-        if (gem_truthy(gem_gt(gem_len_1(gem_table_get_cached(_t20304, "prefix", &_ic_3105)), gem_int(0)))) {
+    static GemICacheSlot _ic_3113 = {0};
+        if (gem_truthy(gem_gt(gem_len_1(gem_table_get_cached(_t20304, "prefix", &_ic_3113)), gem_int(0)))) {
 #line 284 "lsp/completion.gem"
             gem_set_line(284);
     GemVal _t20305 = gem_table_new();
@@ -88404,11 +88412,11 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 286 "lsp/completion.gem"
                 gem_set_line(286);
     GemVal _t20308 = gem_v_it;
-    static GemICacheSlot _ic_3106 = {0};
-    GemVal _t20310 = gem_table_get_cached(_t20308, "label", &_ic_3106);
+    static GemICacheSlot _ic_3114 = {0};
+    GemVal _t20310 = gem_table_get_cached(_t20308, "label", &_ic_3114);
     GemVal _t20309 = gem_v_ctx;
-    static GemICacheSlot _ic_3107 = {0};
-    GemVal _t20311[] = {_t20310, gem_table_get_cached(_t20309, "prefix", &_ic_3107)};
+    static GemICacheSlot _ic_3115 = {0};
+    GemVal _t20311[] = {_t20310, gem_table_get_cached(_t20309, "prefix", &_ic_3115)};
                 if (gem_truthy(gem_fn___mod_completion_starts_with(NULL, _t20311, 2))) {
 #line 287 "lsp/completion.gem"
                     gem_set_line(287);
@@ -88426,11 +88434,11 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 293 "lsp/completion.gem"
         gem_set_line(293);
     GemVal _t20314 = gem_v_cache;
-    static GemICacheSlot _ic_3108 = {0};
-    GemVal _t20316 = gem_table_get_cached(_t20314, "symbols", &_ic_3108);
+    static GemICacheSlot _ic_3116 = {0};
+    GemVal _t20316 = gem_table_get_cached(_t20314, "symbols", &_ic_3116);
     GemVal _t20315 = gem_v_ctx;
-    static GemICacheSlot _ic_3109 = {0};
-    GemVal _t20317[] = {_t20316, gem_table_get_cached(_t20315, "prefix", &_ic_3109)};
+    static GemICacheSlot _ic_3117 = {0};
+    GemVal _t20317[] = {_t20316, gem_table_get_cached(_t20315, "prefix", &_ic_3117)};
         gem_v_items = gem_fn___mod_completion_complete_identifiers(NULL, _t20317, 2);
     }
 #line 295 "lsp/completion.gem"
@@ -88495,8 +88503,8 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
 #line 306 "lsp/completion.gem"
     gem_set_line(306);
     GemVal _t20325 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3110 = {0};
-    GemVal _t20328 = gem_table_get_cached(_t20325, "make_completion_list", &_ic_3110);
+    static GemICacheSlot _ic_3118 = {0};
+    GemVal _t20328 = gem_table_get_cached(_t20325, "make_completion_list", &_ic_3118);
     GemVal _t20326 = gem_v_items;
     GemVal _t20327[] = {_t20326, gem_v_incomplete};
     gem_check_callable_field(_t20328, "make_completion_list", "lsp/completion.gem", 306);
@@ -88525,8 +88533,8 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
 #line 16 "lsp/diagnostics.gem"
     gem_set_line(16);
     GemVal _t20331 = gem_v_e;
-    static GemICacheSlot _ic_3111 = {0};
-    GemVal gem_v_line = gem_table_get_cached(_t20331, "line", &_ic_3111);
+    static GemICacheSlot _ic_3119 = {0};
+    GemVal gem_v_line = gem_table_get_cached(_t20331, "line", &_ic_3119);
 #line 17 "lsp/diagnostics.gem"
     gem_set_line(17);
     if (gem_truthy(gem_eq(gem_v_line, GEM_NIL))) {
@@ -88537,8 +88545,8 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
 #line 20 "lsp/diagnostics.gem"
     gem_set_line(20);
     GemVal _t20332 = gem_v_e;
-    static GemICacheSlot _ic_3112 = {0};
-    GemVal gem_v_col = gem_table_get_cached(_t20332, "col", &_ic_3112);
+    static GemICacheSlot _ic_3120 = {0};
+    GemVal gem_v_col = gem_table_get_cached(_t20332, "col", &_ic_3120);
 #line 21 "lsp/diagnostics.gem"
     gem_set_line(21);
     GemVal _t20333 = gem_eq(gem_v_col, GEM_NIL);
@@ -88556,8 +88564,8 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
 #line 24 "lsp/diagnostics.gem"
     gem_set_line(24);
     GemVal _t20335 = gem_v_e;
-    static GemICacheSlot _ic_3113 = {0};
-    GemVal gem_v_span = gem_table_get_cached(_t20335, "span", &_ic_3113);
+    static GemICacheSlot _ic_3121 = {0};
+    GemVal gem_v_span = gem_table_get_cached(_t20335, "span", &_ic_3121);
 #line 25 "lsp/diagnostics.gem"
     gem_set_line(25);
     GemVal _t20336 = gem_eq(gem_v_span, GEM_NIL);
@@ -88578,14 +88586,14 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
 #line 29 "lsp/diagnostics.gem"
     gem_set_line(29);
     GemVal _t20338 = gem_v_e;
-    static GemICacheSlot _ic_3114 = {0};
-    if (gem_truthy(gem_neq(gem_table_get_cached(_t20338, "source", &_ic_3114), GEM_NIL))) {
+    static GemICacheSlot _ic_3122 = {0};
+    if (gem_truthy(gem_neq(gem_table_get_cached(_t20338, "source", &_ic_3122), GEM_NIL))) {
 #line 29 "lsp/diagnostics.gem"
         gem_set_line(29);
     GemVal _t20342 = gem_g___mod_diagnostics_get_source_line;
     GemVal _t20339 = gem_v_e;
-    static GemICacheSlot _ic_3115 = {0};
-    GemVal _t20340 = gem_table_get_cached(_t20339, "source", &_ic_3115);
+    static GemICacheSlot _ic_3123 = {0};
+    GemVal _t20340 = gem_table_get_cached(_t20339, "source", &_ic_3123);
     GemVal _t20341[] = {_t20340, gem_v_line};
     gem_check_callable(_t20342, "lsp/diagnostics.gem", 29);
         gem_v___val_557 = _t20342.fn(_t20342.env, _t20341, 2);
@@ -88626,8 +88634,8 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
 #line 40 "lsp/diagnostics.gem"
     gem_set_line(40);
     GemVal _t20346 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3116 = {0};
-    GemVal _t20349 = gem_table_get_cached(_t20346, "byte_col_to_utf16_col", &_ic_3116);
+    static GemICacheSlot _ic_3124 = {0};
+    GemVal _t20349 = gem_table_get_cached(_t20346, "byte_col_to_utf16_col", &_ic_3124);
     GemVal _t20347 = gem_v_line_text;
     GemVal _t20348[] = {_t20347, gem_v_start_byte};
     gem_check_callable_field(_t20349, "byte_col_to_utf16_col", "lsp/diagnostics.gem", 40);
@@ -88635,8 +88643,8 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
 #line 41 "lsp/diagnostics.gem"
     gem_set_line(41);
     GemVal _t20350 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3117 = {0};
-    GemVal _t20353 = gem_table_get_cached(_t20350, "byte_col_to_utf16_col", &_ic_3117);
+    static GemICacheSlot _ic_3125 = {0};
+    GemVal _t20353 = gem_table_get_cached(_t20350, "byte_col_to_utf16_col", &_ic_3125);
     GemVal _t20351 = gem_v_line_text;
     GemVal _t20352[] = {_t20351, gem_v_end_byte};
     gem_check_callable_field(_t20353, "byte_col_to_utf16_col", "lsp/diagnostics.gem", 41);
@@ -88652,18 +88660,18 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
 #line 46 "lsp/diagnostics.gem"
     gem_set_line(46);
     GemVal _t20355 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3118 = {0};
-    GemVal _t20366 = gem_table_get_cached(_t20355, "make_range", &_ic_3118);
+    static GemICacheSlot _ic_3126 = {0};
+    GemVal _t20366 = gem_table_get_cached(_t20355, "make_range", &_ic_3126);
     GemVal _t20356 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3119 = {0};
-    GemVal _t20359 = gem_table_get_cached(_t20356, "make_position", &_ic_3119);
+    static GemICacheSlot _ic_3127 = {0};
+    GemVal _t20359 = gem_table_get_cached(_t20356, "make_position", &_ic_3127);
     GemVal _t20357 = gem_sub(gem_v_line, gem_int(1));
     GemVal _t20358[] = {_t20357, gem_v_start_u16};
     gem_check_callable_field(_t20359, "make_position", "lsp/diagnostics.gem", 46);
     GemVal _t20364 = _t20359.fn(_t20359.env, _t20358, 2);
     GemVal _t20360 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3120 = {0};
-    GemVal _t20363 = gem_table_get_cached(_t20360, "make_position", &_ic_3120);
+    static GemICacheSlot _ic_3128 = {0};
+    GemVal _t20363 = gem_table_get_cached(_t20360, "make_position", &_ic_3128);
     GemVal _t20361 = gem_sub(gem_v_line, gem_int(1));
     GemVal _t20362[] = {_t20361, gem_v_end_u16};
     gem_check_callable_field(_t20363, "make_position", "lsp/diagnostics.gem", 47);
@@ -88682,33 +88690,33 @@ static GemVal gem_fn___mod_diagnostics_entry_message(void *_env, GemVal *args, i
 #line 51 "lsp/diagnostics.gem"
     gem_leaf_line = 51;
     GemVal _t20368 = gem_v_e;
-    static GemICacheSlot _ic_3121 = {0};
-    GemVal _t20369 = gem_neq(gem_table_get_cached(_t20368, "hint", &_ic_3121), GEM_NIL);
+    static GemICacheSlot _ic_3129 = {0};
+    GemVal _t20369 = gem_neq(gem_table_get_cached(_t20368, "hint", &_ic_3129), GEM_NIL);
     GemVal _t20371;
     if (!gem_truthy(_t20369)) {
         _t20371 = _t20369;
     } else {
     GemVal _t20370 = gem_v_e;
-    static GemICacheSlot _ic_3122 = {0};
-        _t20371 = gem_neq(gem_table_get_cached(_t20370, "hint", &_ic_3122), GEM_STR_LIT("", 0));
+    static GemICacheSlot _ic_3130 = {0};
+        _t20371 = gem_neq(gem_table_get_cached(_t20370, "hint", &_ic_3130), GEM_STR_LIT("", 0));
     }
     if (gem_truthy(_t20371)) {
 #line 52 "lsp/diagnostics.gem"
         gem_leaf_line = 52;
     GemVal _t20372 = gem_v_e;
-    static GemICacheSlot _ic_3123 = {0};
-    GemVal _t20374 = gem_add(gem_table_get_cached(_t20372, "msg", &_ic_3123), GEM_STR_LIT("\nhint: ", 7));
+    static GemICacheSlot _ic_3131 = {0};
+    GemVal _t20374 = gem_add(gem_table_get_cached(_t20372, "msg", &_ic_3131), GEM_STR_LIT("\nhint: ", 7));
     GemVal _t20373 = gem_v_e;
-    static GemICacheSlot _ic_3124 = {0};
-        GemVal _t20375 = gem_add(_t20374, gem_table_get_cached(_t20373, "hint", &_ic_3124));
+    static GemICacheSlot _ic_3132 = {0};
+        GemVal _t20375 = gem_add(_t20374, gem_table_get_cached(_t20373, "hint", &_ic_3132));
         gem_leaf_site = NULL;
         return _t20375;
     }
 #line 54 "lsp/diagnostics.gem"
     gem_leaf_line = 54;
     GemVal _t20376 = gem_v_e;
-    static GemICacheSlot _ic_3125 = {0};
-    GemVal _t20377 = gem_table_get_cached(_t20376, "msg", &_ic_3125);
+    static GemICacheSlot _ic_3133 = {0};
+    GemVal _t20377 = gem_table_get_cached(_t20376, "msg", &_ic_3133);
     gem_leaf_site = NULL;
     return _t20377;
 }
@@ -88721,8 +88729,8 @@ static GemVal gem_fn___mod_diagnostics_entry_to_diagnostic(void *_env, GemVal *a
 #line 58 "lsp/diagnostics.gem"
     gem_set_line(58);
     GemVal _t20378 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3126 = {0};
-    GemVal _t20385 = gem_table_get_cached(_t20378, "make_diagnostic", &_ic_3126);
+    static GemICacheSlot _ic_3134 = {0};
+    GemVal _t20385 = gem_table_get_cached(_t20378, "make_diagnostic", &_ic_3134);
     GemVal _t20379[] = {gem_v_e};
     GemVal _t20383 = gem_fn___mod_diagnostics_entry_range(NULL, _t20379, 1);
     GemVal _t20382 = gem_v_severity;
@@ -88750,8 +88758,8 @@ static GemVal __anon_245(void *_env, GemVal *args, int argc) {
 #line 70 "lsp/diagnostics.gem"
     gem_set_line(70);
     GemVal _t20396 = gem_v_e;
-    static GemICacheSlot _ic_3128 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t20396, "line", &_ic_3128), GEM_NIL))) {
+    static GemICacheSlot _ic_3136 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t20396, "line", &_ic_3136), GEM_NIL))) {
 #line 72 "lsp/diagnostics.gem"
         gem_set_line(72);
         GemVal _t20397 = GEM_NIL;
@@ -88761,8 +88769,8 @@ static GemVal __anon_245(void *_env, GemVal *args, int argc) {
 #line 74 "lsp/diagnostics.gem"
     gem_set_line(74);
     GemVal _t20398 = gem_v_e;
-    static GemICacheSlot _ic_3129 = {0};
-    GemVal gem_v_path = gem_table_get_cached(_t20398, "file", &_ic_3129);
+    static GemICacheSlot _ic_3137 = {0};
+    GemVal gem_v_path = gem_table_get_cached(_t20398, "file", &_ic_3137);
 #line 75 "lsp/diagnostics.gem"
     gem_set_line(75);
     if (gem_truthy(gem_eq(gem_v_path, GEM_NIL))) {
@@ -88814,8 +88822,8 @@ static GemVal gem_fn___mod_diagnostics_build_publishes(void *_env, GemVal *args,
         _t20389 = _t20387;
     } else {
     GemVal _t20388 = gem_v_cache;
-    static GemICacheSlot _ic_3127 = {0};
-        _t20389 = gem_eq(gem_table_get_cached(_t20388, "sink", &_ic_3127), GEM_NIL);
+    static GemICacheSlot _ic_3135 = {0};
+        _t20389 = gem_eq(gem_table_get_cached(_t20388, "sink", &_ic_3135), GEM_NIL);
     }
     if (gem_truthy(_t20389)) {
 #line 64 "lsp/diagnostics.gem"
@@ -88853,10 +88861,10 @@ static GemVal gem_fn___mod_diagnostics_build_publishes(void *_env, GemVal *args,
 #line 84 "lsp/diagnostics.gem"
     gem_set_line(84);
     GemVal _t20415 = gem_v_cache;
-    static GemICacheSlot _ic_3130 = {0};
-    GemVal _t20416 = gem_table_get_cached(_t20415, "sink", &_ic_3130);
-    static GemICacheSlot _ic_3131 = {0};
-    GemVal _t20417 = gem_table_get_cached(_t20416, "drain", &_ic_3131);
+    static GemICacheSlot _ic_3138 = {0};
+    GemVal _t20416 = gem_table_get_cached(_t20415, "sink", &_ic_3138);
+    static GemICacheSlot _ic_3139 = {0};
+    GemVal _t20417 = gem_table_get_cached(_t20416, "drain", &_ic_3139);
     gem_check_callable_field(_t20417, "drain", "lsp/diagnostics.gem", 84);
     GemVal gem_v___for_items_558 = gem_for_items_1(_t20417.fn(_t20417.env, NULL, 0));
 #line 84 "lsp/diagnostics.gem"
@@ -88892,10 +88900,10 @@ static GemVal gem_fn___mod_diagnostics_build_publishes(void *_env, GemVal *args,
 #line 87 "lsp/diagnostics.gem"
     gem_set_line(87);
     GemVal _t20422 = gem_v_cache;
-    static GemICacheSlot _ic_3132 = {0};
-    GemVal _t20423 = gem_table_get_cached(_t20422, "sink", &_ic_3132);
-    static GemICacheSlot _ic_3133 = {0};
-    GemVal _t20424 = gem_table_get_cached(_t20423, "warnings", &_ic_3133);
+    static GemICacheSlot _ic_3140 = {0};
+    GemVal _t20423 = gem_table_get_cached(_t20422, "sink", &_ic_3140);
+    static GemICacheSlot _ic_3141 = {0};
+    GemVal _t20424 = gem_table_get_cached(_t20423, "warnings", &_ic_3141);
     gem_check_callable_field(_t20424, "warnings", "lsp/diagnostics.gem", 87);
     GemVal gem_v___for_items_559 = gem_for_items_1(_t20424.fn(_t20424.env, NULL, 0));
 #line 87 "lsp/diagnostics.gem"
@@ -89040,16 +89048,16 @@ static GemVal gem_fn___mod_handlers_publish_for(void *_env, GemVal *args, int ar
 #line 18 "lsp/handlers.gem"
     gem_set_line(18);
     GemVal _t20448 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3134 = {0};
-    GemVal _t20450 = gem_table_get_cached(_t20448, "get_cache", &_ic_3134);
+    static GemICacheSlot _ic_3142 = {0};
+    GemVal _t20450 = gem_table_get_cached(_t20448, "get_cache", &_ic_3142);
     GemVal _t20449[] = {gem_v_entry_uri};
     gem_check_callable_field(_t20450, "get_cache", "lsp/handlers.gem", 18);
     GemVal gem_v_cache = _t20450.fn(_t20450.env, _t20449, 1);
 #line 19 "lsp/handlers.gem"
     gem_set_line(19);
     GemVal _t20451 = gem_g___mod_handlers_diagnostics;
-    static GemICacheSlot _ic_3135 = {0};
-    GemVal _t20454 = gem_table_get_cached(_t20451, "build_publishes", &_ic_3135);
+    static GemICacheSlot _ic_3143 = {0};
+    GemVal _t20454 = gem_table_get_cached(_t20451, "build_publishes", &_ic_3143);
     GemVal _t20452 = gem_v_entry_uri;
     GemVal _t20453[] = {_t20452, gem_v_cache};
     gem_check_callable_field(_t20454, "build_publishes", "lsp/handlers.gem", 19);
@@ -89083,14 +89091,14 @@ static GemVal gem_fn___mod_handlers_publish_for(void *_env, GemVal *args, int ar
 #line 21 "lsp/handlers.gem"
             gem_set_line(21);
     GemVal _t20457 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3136 = {0};
-    GemVal _t20462 = gem_table_get_cached(_t20457, "publish_diagnostics", &_ic_3136);
+    static GemICacheSlot _ic_3144 = {0};
+    GemVal _t20462 = gem_table_get_cached(_t20457, "publish_diagnostics", &_ic_3144);
     GemVal _t20458 = gem_v_p;
-    static GemICacheSlot _ic_3137 = {0};
-    GemVal _t20460 = gem_table_get_cached(_t20458, "uri", &_ic_3137);
+    static GemICacheSlot _ic_3145 = {0};
+    GemVal _t20460 = gem_table_get_cached(_t20458, "uri", &_ic_3145);
     GemVal _t20459 = gem_v_p;
-    static GemICacheSlot _ic_3138 = {0};
-    GemVal _t20461[] = {_t20460, gem_table_get_cached(_t20459, "diagnostics", &_ic_3138)};
+    static GemICacheSlot _ic_3146 = {0};
+    GemVal _t20461[] = {_t20460, gem_table_get_cached(_t20459, "diagnostics", &_ic_3146)};
     gem_check_callable_field(_t20462, "publish_diagnostics", "lsp/handlers.gem", 21);
             (void)(_t20462.fn(_t20462.env, _t20461, 2));
         }
@@ -89141,18 +89149,18 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 41 "lsp/handlers.gem"
     gem_set_line(41);
     GemVal _t20469 = gem_v_msg;
-    static GemICacheSlot _ic_3139 = {0};
-    GemVal gem_v_method = gem_table_get_cached(_t20469, "method", &_ic_3139);
+    static GemICacheSlot _ic_3147 = {0};
+    GemVal gem_v_method = gem_table_get_cached(_t20469, "method", &_ic_3147);
 #line 42 "lsp/handlers.gem"
     gem_set_line(42);
     GemVal _t20470 = gem_v_msg;
-    static GemICacheSlot _ic_3140 = {0};
-    GemVal gem_v_id = gem_table_get_cached(_t20470, "id", &_ic_3140);
+    static GemICacheSlot _ic_3148 = {0};
+    GemVal gem_v_id = gem_table_get_cached(_t20470, "id", &_ic_3148);
 #line 43 "lsp/handlers.gem"
     gem_set_line(43);
     GemVal _t20471 = gem_v_msg;
-    static GemICacheSlot _ic_3141 = {0};
-    GemVal gem_v_params = gem_table_get_cached(_t20471, "params", &_ic_3141);
+    static GemICacheSlot _ic_3149 = {0};
+    GemVal gem_v_params = gem_table_get_cached(_t20471, "params", &_ic_3149);
 #line 45 "lsp/handlers.gem"
     gem_set_line(45);
     if (gem_truthy(gem_eq(gem_v_method, GEM_STR_LIT("exit", 4)))) {
@@ -89179,15 +89187,15 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 55 "lsp/handlers.gem"
             gem_set_line(55);
     GemVal _t20474 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3142 = {0};
-    GemVal _t20481 = gem_table_get_cached(_t20474, "write_message", &_ic_3142);
+    static GemICacheSlot _ic_3150 = {0};
+    GemVal _t20481 = gem_table_get_cached(_t20474, "write_message", &_ic_3150);
     GemVal _t20475 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3143 = {0};
-    GemVal _t20479 = gem_table_get_cached(_t20475, "make_error_response", &_ic_3143);
+    static GemICacheSlot _ic_3151 = {0};
+    GemVal _t20479 = gem_table_get_cached(_t20475, "make_error_response", &_ic_3151);
     GemVal _t20477 = gem_v_id;
     GemVal _t20476 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3144 = {0};
-    GemVal _t20478[] = {_t20477, gem_table_get_cached(_t20476, "ERR_INVALID_REQUEST", &_ic_3144), GEM_STR_LIT("Server is shutting down", 23)};
+    static GemICacheSlot _ic_3152 = {0};
+    GemVal _t20478[] = {_t20477, gem_table_get_cached(_t20476, "ERR_INVALID_REQUEST", &_ic_3152), GEM_STR_LIT("Server is shutting down", 23)};
     gem_check_callable_field(_t20479, "make_error_response", "lsp/handlers.gem", 55);
     GemVal _t20480[] = {_t20479.fn(_t20479.env, _t20478, 3)};
     gem_check_callable_field(_t20481, "write_message", "lsp/handlers.gem", 55);
@@ -89205,11 +89213,11 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 61 "lsp/handlers.gem"
         gem_set_line(61);
     GemVal _t20482 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3145 = {0};
-    GemVal _t20488 = gem_table_get_cached(_t20482, "write_message", &_ic_3145);
+    static GemICacheSlot _ic_3153 = {0};
+    GemVal _t20488 = gem_table_get_cached(_t20482, "write_message", &_ic_3153);
     GemVal _t20483 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3146 = {0};
-    GemVal _t20486 = gem_table_get_cached(_t20483, "make_response", &_ic_3146);
+    static GemICacheSlot _ic_3154 = {0};
+    GemVal _t20486 = gem_table_get_cached(_t20483, "make_response", &_ic_3154);
     GemVal _t20484 = gem_v_id;
     GemVal _t20485[] = {_t20484, gem_fn___mod_handlers_server_capabilities(NULL, NULL, 0)};
     gem_check_callable_field(_t20486, "make_response", "lsp/handlers.gem", 61);
@@ -89243,15 +89251,15 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 72 "lsp/handlers.gem"
             gem_set_line(72);
     GemVal _t20489 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3147 = {0};
-    GemVal _t20496 = gem_table_get_cached(_t20489, "write_message", &_ic_3147);
+    static GemICacheSlot _ic_3155 = {0};
+    GemVal _t20496 = gem_table_get_cached(_t20489, "write_message", &_ic_3155);
     GemVal _t20490 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3148 = {0};
-    GemVal _t20494 = gem_table_get_cached(_t20490, "make_error_response", &_ic_3148);
+    static GemICacheSlot _ic_3156 = {0};
+    GemVal _t20494 = gem_table_get_cached(_t20490, "make_error_response", &_ic_3156);
     GemVal _t20492 = gem_v_id;
     GemVal _t20491 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3149 = {0};
-    GemVal _t20493[] = {_t20492, gem_table_get_cached(_t20491, "ERR_SERVER_NOT_INITIALIZED", &_ic_3149), GEM_STR_LIT("Server not initialized", 22)};
+    static GemICacheSlot _ic_3157 = {0};
+    GemVal _t20493[] = {_t20492, gem_table_get_cached(_t20491, "ERR_SERVER_NOT_INITIALIZED", &_ic_3157), GEM_STR_LIT("Server not initialized", 22)};
     gem_check_callable_field(_t20494, "make_error_response", "lsp/handlers.gem", 72);
     GemVal _t20495[] = {_t20494.fn(_t20494.env, _t20493, 3)};
     gem_check_callable_field(_t20496, "write_message", "lsp/handlers.gem", 72);
@@ -89272,11 +89280,11 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 79 "lsp/handlers.gem"
         gem_set_line(79);
     GemVal _t20497 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3150 = {0};
-    GemVal _t20502 = gem_table_get_cached(_t20497, "write_message", &_ic_3150);
+    static GemICacheSlot _ic_3158 = {0};
+    GemVal _t20502 = gem_table_get_cached(_t20497, "write_message", &_ic_3158);
     GemVal _t20498 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3151 = {0};
-    GemVal _t20500 = gem_table_get_cached(_t20498, "make_response", &_ic_3151);
+    static GemICacheSlot _ic_3159 = {0};
+    GemVal _t20500 = gem_table_get_cached(_t20498, "make_response", &_ic_3159);
     GemVal _t20499[] = {gem_v_id, GEM_NIL};
     gem_check_callable_field(_t20500, "make_response", "lsp/handlers.gem", 79);
     GemVal _t20501[] = {_t20500.fn(_t20500.env, _t20499, 2)};
@@ -89294,20 +89302,20 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 84 "lsp/handlers.gem"
         gem_set_line(84);
     GemVal _t20503 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3152 = {0};
-    GemVal _t20506 = gem_table_get_cached(_t20503, "open", &_ic_3152);
+    static GemICacheSlot _ic_3160 = {0};
+    GemVal _t20506 = gem_table_get_cached(_t20503, "open", &_ic_3160);
     GemVal _t20504 = gem_v_params;
-    static GemICacheSlot _ic_3153 = {0};
-    GemVal _t20505[] = {gem_table_get_cached(_t20504, "textDocument", &_ic_3153)};
+    static GemICacheSlot _ic_3161 = {0};
+    GemVal _t20505[] = {gem_table_get_cached(_t20504, "textDocument", &_ic_3161)};
     gem_check_callable_field(_t20506, "open", "lsp/handlers.gem", 84);
         (void)(_t20506.fn(_t20506.env, _t20505, 1));
 #line 85 "lsp/handlers.gem"
         gem_set_line(85);
     GemVal _t20507 = gem_v_params;
-    static GemICacheSlot _ic_3154 = {0};
-    GemVal _t20508 = gem_table_get_cached(_t20507, "textDocument", &_ic_3154);
-    static GemICacheSlot _ic_3155 = {0};
-    GemVal _t20509[] = {gem_table_get_cached(_t20508, "uri", &_ic_3155)};
+    static GemICacheSlot _ic_3162 = {0};
+    GemVal _t20508 = gem_table_get_cached(_t20507, "textDocument", &_ic_3162);
+    static GemICacheSlot _ic_3163 = {0};
+    GemVal _t20509[] = {gem_table_get_cached(_t20508, "uri", &_ic_3163)};
         (void)(gem_fn___mod_handlers_publish_for(NULL, _t20509, 1));
 #line 86 "lsp/handlers.gem"
         gem_set_line(86);
@@ -89321,23 +89329,23 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 90 "lsp/handlers.gem"
         gem_set_line(90);
     GemVal _t20510 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3156 = {0};
-    GemVal _t20515 = gem_table_get_cached(_t20510, "change", &_ic_3156);
+    static GemICacheSlot _ic_3164 = {0};
+    GemVal _t20515 = gem_table_get_cached(_t20510, "change", &_ic_3164);
     GemVal _t20511 = gem_v_params;
-    static GemICacheSlot _ic_3157 = {0};
-    GemVal _t20513 = gem_table_get_cached(_t20511, "textDocument", &_ic_3157);
+    static GemICacheSlot _ic_3165 = {0};
+    GemVal _t20513 = gem_table_get_cached(_t20511, "textDocument", &_ic_3165);
     GemVal _t20512 = gem_v_params;
-    static GemICacheSlot _ic_3158 = {0};
-    GemVal _t20514[] = {_t20513, gem_table_get_cached(_t20512, "contentChanges", &_ic_3158)};
+    static GemICacheSlot _ic_3166 = {0};
+    GemVal _t20514[] = {_t20513, gem_table_get_cached(_t20512, "contentChanges", &_ic_3166)};
     gem_check_callable_field(_t20515, "change", "lsp/handlers.gem", 90);
         (void)(_t20515.fn(_t20515.env, _t20514, 2));
 #line 91 "lsp/handlers.gem"
         gem_set_line(91);
     GemVal _t20516 = gem_v_params;
-    static GemICacheSlot _ic_3159 = {0};
-    GemVal _t20517 = gem_table_get_cached(_t20516, "textDocument", &_ic_3159);
-    static GemICacheSlot _ic_3160 = {0};
-    GemVal _t20518[] = {gem_table_get_cached(_t20517, "uri", &_ic_3160)};
+    static GemICacheSlot _ic_3167 = {0};
+    GemVal _t20517 = gem_table_get_cached(_t20516, "textDocument", &_ic_3167);
+    static GemICacheSlot _ic_3168 = {0};
+    GemVal _t20518[] = {gem_table_get_cached(_t20517, "uri", &_ic_3168)};
         (void)(gem_fn___mod_handlers_publish_for(NULL, _t20518, 1));
 #line 92 "lsp/handlers.gem"
         gem_set_line(92);
@@ -89351,11 +89359,11 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 96 "lsp/handlers.gem"
         gem_set_line(96);
     GemVal _t20519 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3161 = {0};
-    GemVal _t20522 = gem_table_get_cached(_t20519, "close", &_ic_3161);
+    static GemICacheSlot _ic_3169 = {0};
+    GemVal _t20522 = gem_table_get_cached(_t20519, "close", &_ic_3169);
     GemVal _t20520 = gem_v_params;
-    static GemICacheSlot _ic_3162 = {0};
-    GemVal _t20521[] = {gem_table_get_cached(_t20520, "textDocument", &_ic_3162)};
+    static GemICacheSlot _ic_3170 = {0};
+    GemVal _t20521[] = {gem_table_get_cached(_t20520, "textDocument", &_ic_3170)};
     gem_check_callable_field(_t20522, "close", "lsp/handlers.gem", 96);
         (void)(_t20522.fn(_t20522.env, _t20521, 1));
 #line 97 "lsp/handlers.gem"
@@ -89377,11 +89385,11 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 101 "lsp/handlers.gem"
         gem_set_line(101);
     GemVal _t20525 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3163 = {0};
-    GemVal _t20528 = gem_table_get_cached(_t20525, "get_symbols", &_ic_3163);
+    static GemICacheSlot _ic_3171 = {0};
+    GemVal _t20528 = gem_table_get_cached(_t20525, "get_symbols", &_ic_3171);
     GemVal _t20526 = gem_v_params;
-    static GemICacheSlot _ic_3164 = {0};
-    GemVal _t20527[] = {gem_table_get_cached(_t20526, "uri", &_ic_3164)};
+    static GemICacheSlot _ic_3172 = {0};
+    GemVal _t20527[] = {gem_table_get_cached(_t20526, "uri", &_ic_3172)};
     gem_check_callable_field(_t20528, "get_symbols", "lsp/handlers.gem", 101);
         GemVal gem_v_syms = _t20528.fn(_t20528.env, _t20527, 1);
 #line 102 "lsp/handlers.gem"
@@ -89390,18 +89398,18 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 103 "lsp/handlers.gem"
             gem_set_line(103);
     GemVal _t20529 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3165 = {0};
-    GemVal _t20538 = gem_table_get_cached(_t20529, "write_message", &_ic_3165);
+    static GemICacheSlot _ic_3173 = {0};
+    GemVal _t20538 = gem_table_get_cached(_t20529, "write_message", &_ic_3173);
     GemVal _t20530 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3166 = {0};
-    GemVal _t20536 = gem_table_get_cached(_t20530, "make_error_response", &_ic_3166);
+    static GemICacheSlot _ic_3174 = {0};
+    GemVal _t20536 = gem_table_get_cached(_t20530, "make_error_response", &_ic_3174);
     GemVal _t20534 = gem_v_id;
     GemVal _t20531 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3167 = {0};
-    GemVal _t20533 = gem_table_get_cached(_t20531, "ERR_INVALID_PARAMS", &_ic_3167);
+    static GemICacheSlot _ic_3175 = {0};
+    GemVal _t20533 = gem_table_get_cached(_t20531, "ERR_INVALID_PARAMS", &_ic_3175);
     GemVal _t20532 = gem_v_params;
-    static GemICacheSlot _ic_3168 = {0};
-    GemVal _t20535[] = {_t20534, _t20533, gem_add(GEM_STR_LIT("doc not open: ", 14), gem_table_get_cached(_t20532, "uri", &_ic_3168))};
+    static GemICacheSlot _ic_3176 = {0};
+    GemVal _t20535[] = {_t20534, _t20533, gem_add(GEM_STR_LIT("doc not open: ", 14), gem_table_get_cached(_t20532, "uri", &_ic_3176))};
     gem_check_callable_field(_t20536, "make_error_response", "lsp/handlers.gem", 103);
     GemVal _t20537[] = {_t20536.fn(_t20536.env, _t20535, 3)};
     gem_check_callable_field(_t20538, "write_message", "lsp/handlers.gem", 103);
@@ -89410,11 +89418,11 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 105 "lsp/handlers.gem"
             gem_set_line(105);
     GemVal _t20539 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3169 = {0};
-    GemVal _t20545 = gem_table_get_cached(_t20539, "write_message", &_ic_3169);
+    static GemICacheSlot _ic_3177 = {0};
+    GemVal _t20545 = gem_table_get_cached(_t20539, "write_message", &_ic_3177);
     GemVal _t20540 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3170 = {0};
-    GemVal _t20543 = gem_table_get_cached(_t20540, "make_response", &_ic_3170);
+    static GemICacheSlot _ic_3178 = {0};
+    GemVal _t20543 = gem_table_get_cached(_t20540, "make_response", &_ic_3178);
     GemVal _t20541 = gem_v_id;
     GemVal _t20542[] = {_t20541, gem_v_syms};
     gem_check_callable_field(_t20543, "make_response", "lsp/handlers.gem", 105);
@@ -89434,15 +89442,15 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 111 "lsp/handlers.gem"
         gem_set_line(111);
     GemVal _t20546 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3171 = {0};
-    GemVal _t20555 = gem_table_get_cached(_t20546, "write_message", &_ic_3171);
+    static GemICacheSlot _ic_3179 = {0};
+    GemVal _t20555 = gem_table_get_cached(_t20546, "write_message", &_ic_3179);
     GemVal _t20547 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3172 = {0};
-    GemVal _t20553 = gem_table_get_cached(_t20547, "make_response", &_ic_3172);
+    static GemICacheSlot _ic_3180 = {0};
+    GemVal _t20553 = gem_table_get_cached(_t20547, "make_response", &_ic_3180);
     GemVal _t20551 = gem_v_id;
     GemVal _t20548 = gem_g___mod_handlers_definition;
-    static GemICacheSlot _ic_3173 = {0};
-    GemVal _t20550 = gem_table_get_cached(_t20548, "handle", &_ic_3173);
+    static GemICacheSlot _ic_3181 = {0};
+    GemVal _t20550 = gem_table_get_cached(_t20548, "handle", &_ic_3181);
     GemVal _t20549[] = {gem_v_params};
     gem_check_callable_field(_t20550, "handle", "lsp/handlers.gem", 111);
     GemVal _t20552[] = {_t20551, _t20550.fn(_t20550.env, _t20549, 1)};
@@ -89462,15 +89470,15 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 116 "lsp/handlers.gem"
         gem_set_line(116);
     GemVal _t20556 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3174 = {0};
-    GemVal _t20565 = gem_table_get_cached(_t20556, "write_message", &_ic_3174);
+    static GemICacheSlot _ic_3182 = {0};
+    GemVal _t20565 = gem_table_get_cached(_t20556, "write_message", &_ic_3182);
     GemVal _t20557 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3175 = {0};
-    GemVal _t20563 = gem_table_get_cached(_t20557, "make_response", &_ic_3175);
+    static GemICacheSlot _ic_3183 = {0};
+    GemVal _t20563 = gem_table_get_cached(_t20557, "make_response", &_ic_3183);
     GemVal _t20561 = gem_v_id;
     GemVal _t20558 = gem_g___mod_handlers_completion;
-    static GemICacheSlot _ic_3176 = {0};
-    GemVal _t20560 = gem_table_get_cached(_t20558, "handle", &_ic_3176);
+    static GemICacheSlot _ic_3184 = {0};
+    GemVal _t20560 = gem_table_get_cached(_t20558, "handle", &_ic_3184);
     GemVal _t20559[] = {gem_v_params};
     gem_check_callable_field(_t20560, "handle", "lsp/handlers.gem", 116);
     GemVal _t20562[] = {_t20561, _t20560.fn(_t20560.env, _t20559, 1)};
@@ -89490,15 +89498,15 @@ static GemVal __anon_246(void *_env, GemVal *args, int argc) {
 #line 122 "lsp/handlers.gem"
         gem_set_line(122);
     GemVal _t20566 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3177 = {0};
-    GemVal _t20574 = gem_table_get_cached(_t20566, "write_message", &_ic_3177);
+    static GemICacheSlot _ic_3185 = {0};
+    GemVal _t20574 = gem_table_get_cached(_t20566, "write_message", &_ic_3185);
     GemVal _t20567 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3178 = {0};
-    GemVal _t20572 = gem_table_get_cached(_t20567, "make_error_response", &_ic_3178);
+    static GemICacheSlot _ic_3186 = {0};
+    GemVal _t20572 = gem_table_get_cached(_t20567, "make_error_response", &_ic_3186);
     GemVal _t20570 = gem_v_id;
     GemVal _t20568 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3179 = {0};
-    GemVal _t20569 = gem_table_get_cached(_t20568, "ERR_METHOD_NOT_FOUND", &_ic_3179);
+    static GemICacheSlot _ic_3187 = {0};
+    GemVal _t20569 = gem_table_get_cached(_t20568, "ERR_METHOD_NOT_FOUND", &_ic_3187);
     GemVal _t20571[] = {_t20570, _t20569, gem_add(GEM_STR_LIT("Method not found: ", 18), gem_v_method)};
     gem_check_callable_field(_t20572, "make_error_response", "lsp/handlers.gem", 122);
     GemVal _t20573[] = {_t20572.fn(_t20572.env, _t20571, 3)};
@@ -89555,8 +89563,8 @@ static GemVal __anon_247(void *_env, GemVal *args, int argc) {
 #line 24 "lsp/server.gem"
     gem_set_line(24);
     GemVal _t20600 = (*gem_v_d);
-    static GemICacheSlot _ic_3191 = {0};
-    GemVal _t20602 = gem_table_get_cached(_t20600, "dispatch", &_ic_3191);
+    static GemICacheSlot _ic_3199 = {0};
+    GemVal _t20602 = gem_table_get_cached(_t20600, "dispatch", &_ic_3199);
     GemVal _t20601[] = {(*gem_v_msg)};
     gem_check_callable_field(_t20602, "dispatch", "lsp/server.gem", 24);
     GemVal _t20603 = _t20602.fn(_t20602.env, _t20601, 1);
@@ -89570,15 +89578,15 @@ static GemVal gem_fn___mod_server_run(void *_env, GemVal *args, int argc) {
 #line 9 "lsp/server.gem"
     gem_set_line(9);
     GemVal _t20579 = gem_g___mod_server_workspace;
-    static GemICacheSlot _ic_3180 = {0};
-    GemVal _t20580 = gem_table_get_cached(_t20579, "start", &_ic_3180);
+    static GemICacheSlot _ic_3188 = {0};
+    GemVal _t20580 = gem_table_get_cached(_t20579, "start", &_ic_3188);
     gem_check_callable_field(_t20580, "start", "lsp/server.gem", 9);
     (void)(_t20580.fn(_t20580.env, NULL, 0));
 #line 10 "lsp/server.gem"
     gem_set_line(10);
     GemVal _t20581 = gem_g___mod_server_handlers;
-    static GemICacheSlot _ic_3181 = {0};
-    GemVal _t20582 = gem_table_get_cached(_t20581, "make_dispatcher", &_ic_3181);
+    static GemICacheSlot _ic_3189 = {0};
+    GemVal _t20582 = gem_table_get_cached(_t20581, "make_dispatcher", &_ic_3189);
     gem_check_callable_field(_t20582, "make_dispatcher", "lsp/server.gem", 10);
     GemVal gem_v_d = _t20582.fn(_t20582.env, NULL, 0);
 #line 11 "lsp/server.gem"
@@ -89595,8 +89603,8 @@ static GemVal gem_fn___mod_server_run(void *_env, GemVal *args, int argc) {
 #line 12 "lsp/server.gem"
         gem_set_line(12);
     GemVal _t20583 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3182 = {0};
-    GemVal _t20584 = gem_table_get_cached(_t20583, "read_message", &_ic_3182);
+    static GemICacheSlot _ic_3190 = {0};
+    GemVal _t20584 = gem_table_get_cached(_t20583, "read_message", &_ic_3190);
     gem_check_callable_field(_t20584, "read_message", "lsp/server.gem", 12);
         GemVal gem_v_r = _t20584.fn(_t20584.env, NULL, 0);
 #line 13 "lsp/server.gem"
@@ -89610,30 +89618,30 @@ static GemVal gem_fn___mod_server_run(void *_env, GemVal *args, int argc) {
 #line 16 "lsp/server.gem"
         gem_set_line(16);
     GemVal _t20586 = gem_v_r;
-    static GemICacheSlot _ic_3183 = {0};
-        if (gem_truthy(gem_not(gem_table_get_cached(_t20586, "ok", &_ic_3183)))) {
+    static GemICacheSlot _ic_3191 = {0};
+        if (gem_truthy(gem_not(gem_table_get_cached(_t20586, "ok", &_ic_3191)))) {
 #line 17 "lsp/server.gem"
             gem_set_line(17);
     GemVal _t20587 = gem_v_r;
-    static GemICacheSlot _ic_3184 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t20587, "code", &_ic_3184), GEM_NIL))) {
+    static GemICacheSlot _ic_3192 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t20587, "code", &_ic_3192), GEM_NIL))) {
 #line 18 "lsp/server.gem"
                 gem_set_line(18);
     GemVal _t20588 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3185 = {0};
-    GemVal _t20598 = gem_table_get_cached(_t20588, "write_message", &_ic_3185);
+    static GemICacheSlot _ic_3193 = {0};
+    GemVal _t20598 = gem_table_get_cached(_t20588, "write_message", &_ic_3193);
     GemVal _t20589 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3186 = {0};
-    GemVal _t20596 = gem_table_get_cached(_t20589, "make_error_response", &_ic_3186);
+    static GemICacheSlot _ic_3194 = {0};
+    GemVal _t20596 = gem_table_get_cached(_t20589, "make_error_response", &_ic_3194);
     GemVal _t20590 = gem_v_r;
-    static GemICacheSlot _ic_3187 = {0};
-    GemVal _t20594 = gem_table_get_cached(_t20590, "id", &_ic_3187);
+    static GemICacheSlot _ic_3195 = {0};
+    GemVal _t20594 = gem_table_get_cached(_t20590, "id", &_ic_3195);
     GemVal _t20591 = gem_v_r;
-    static GemICacheSlot _ic_3188 = {0};
-    GemVal _t20593 = gem_table_get_cached(_t20591, "code", &_ic_3188);
+    static GemICacheSlot _ic_3196 = {0};
+    GemVal _t20593 = gem_table_get_cached(_t20591, "code", &_ic_3196);
     GemVal _t20592 = gem_v_r;
-    static GemICacheSlot _ic_3189 = {0};
-    GemVal _t20595[] = {_t20594, _t20593, gem_table_get_cached(_t20592, "message", &_ic_3189)};
+    static GemICacheSlot _ic_3197 = {0};
+    GemVal _t20595[] = {_t20594, _t20593, gem_table_get_cached(_t20592, "message", &_ic_3197)};
     gem_check_callable_field(_t20596, "make_error_response", "lsp/server.gem", 18);
     GemVal _t20597[] = {_t20596.fn(_t20596.env, _t20595, 3)};
     gem_check_callable_field(_t20598, "write_message", "lsp/server.gem", 18);
@@ -89644,8 +89652,8 @@ static GemVal gem_fn___mod_server_run(void *_env, GemVal *args, int argc) {
 #line 23 "lsp/server.gem"
         gem_set_line(23);
     GemVal _t20599 = gem_v_r;
-    static GemICacheSlot _ic_3190 = {0};
-        GemVal gem_v_msg = gem_table_get_cached(_t20599, "msg", &_ic_3190);
+    static GemICacheSlot _ic_3198 = {0};
+        GemVal gem_v_msg = gem_table_get_cached(_t20599, "msg", &_ic_3198);
 #line 24 "lsp/server.gem"
         gem_set_line(24);
     struct _closure___anon_247 _t20604;
@@ -89657,40 +89665,40 @@ static GemVal gem_fn___mod_server_run(void *_env, GemVal *args, int argc) {
 #line 25 "lsp/server.gem"
         gem_set_line(25);
     GemVal _t20606 = gem_v_run;
-    static GemICacheSlot _ic_3192 = {0};
-        if (gem_truthy(gem_not(gem_table_get_cached(_t20606, "ok", &_ic_3192)))) {
+    static GemICacheSlot _ic_3200 = {0};
+        if (gem_truthy(gem_not(gem_table_get_cached(_t20606, "ok", &_ic_3200)))) {
 #line 26 "lsp/server.gem"
             gem_set_line(26);
     GemVal _t20607 = gem_v_msg;
-    static GemICacheSlot _ic_3193 = {0};
-    GemVal _t20609 = gem_table_get_cached(_t20607, "method", &_ic_3193);
+    static GemICacheSlot _ic_3201 = {0};
+    GemVal _t20609 = gem_table_get_cached(_t20607, "method", &_ic_3201);
     GemVal _t20608 = gem_v_run;
-    static GemICacheSlot _ic_3194 = {0};
-    GemVal _t20610[] = {GEM_STR_LIT("gem lsp: ", 9), _t20609, GEM_STR_LIT(": ", 2), gem_table_get_cached(_t20608, "error", &_ic_3194)};
+    static GemICacheSlot _ic_3202 = {0};
+    GemVal _t20610[] = {GEM_STR_LIT("gem lsp: ", 9), _t20609, GEM_STR_LIT(": ", 2), gem_table_get_cached(_t20608, "error", &_ic_3202)};
     GemVal _t20611[] = {gem_interp(4, _t20610)};
             (void)(gem_eprint_fn(NULL, _t20611, 1));
 #line 27 "lsp/server.gem"
             gem_set_line(27);
     GemVal _t20612 = gem_v_msg;
-    static GemICacheSlot _ic_3195 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t20612, "id", &_ic_3195), GEM_NIL))) {
+    static GemICacheSlot _ic_3203 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t20612, "id", &_ic_3203), GEM_NIL))) {
 #line 28 "lsp/server.gem"
                 gem_set_line(28);
     GemVal _t20613 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3196 = {0};
-    GemVal _t20623 = gem_table_get_cached(_t20613, "write_message", &_ic_3196);
+    static GemICacheSlot _ic_3204 = {0};
+    GemVal _t20623 = gem_table_get_cached(_t20613, "write_message", &_ic_3204);
     GemVal _t20614 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3197 = {0};
-    GemVal _t20621 = gem_table_get_cached(_t20614, "make_error_response", &_ic_3197);
+    static GemICacheSlot _ic_3205 = {0};
+    GemVal _t20621 = gem_table_get_cached(_t20614, "make_error_response", &_ic_3205);
     GemVal _t20615 = gem_v_msg;
-    static GemICacheSlot _ic_3198 = {0};
-    GemVal _t20619 = gem_table_get_cached(_t20615, "id", &_ic_3198);
+    static GemICacheSlot _ic_3206 = {0};
+    GemVal _t20619 = gem_table_get_cached(_t20615, "id", &_ic_3206);
     GemVal _t20616 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3199 = {0};
-    GemVal _t20618 = gem_table_get_cached(_t20616, "ERR_INTERNAL", &_ic_3199);
+    static GemICacheSlot _ic_3207 = {0};
+    GemVal _t20618 = gem_table_get_cached(_t20616, "ERR_INTERNAL", &_ic_3207);
     GemVal _t20617 = gem_v_run;
-    static GemICacheSlot _ic_3200 = {0};
-    GemVal _t20620[] = {_t20619, _t20618, gem_table_get_cached(_t20617, "error", &_ic_3200)};
+    static GemICacheSlot _ic_3208 = {0};
+    GemVal _t20620[] = {_t20619, _t20618, gem_table_get_cached(_t20617, "error", &_ic_3208)};
     gem_check_callable_field(_t20621, "make_error_response", "lsp/server.gem", 28);
     GemVal _t20622[] = {_t20621.fn(_t20621.env, _t20620, 3)};
     gem_check_callable_field(_t20623, "write_message", "lsp/server.gem", 28);
@@ -89708,8 +89716,8 @@ static GemVal gem_fn___mod_main_run_lsp(void *_env, GemVal *args, int argc) {
 #line 6 "lsp/main.gem"
     gem_set_line(6);
     GemVal _t20624 = gem_g___mod_main_server;
-    static GemICacheSlot _ic_3201 = {0};
-    GemVal _t20625 = gem_table_get_cached(_t20624, "run", &_ic_3201);
+    static GemICacheSlot _ic_3209 = {0};
+    GemVal _t20625 = gem_table_get_cached(_t20624, "run", &_ic_3209);
     gem_check_callable_field(_t20625, "run", "lsp/main.gem", 6);
     GemVal _t20626 = _t20625.fn(_t20625.env, NULL, 0);
     gem_pop_frame();
@@ -89854,8 +89862,8 @@ static GemVal __anon_249(void *_env, GemVal *args, int argc) {
 #line 225 "compiler/main.gem"
         gem_set_line(225);
     GemVal _t20921 = gem_g_cli;
-    static GemICacheSlot _ic_3220 = {0};
-        GemVal gem_v___for_items_565 = gem_for_items_1(gem_table_get_cached(_t20921, "run_args", &_ic_3220));
+    static GemICacheSlot _ic_3228 = {0};
+        GemVal gem_v___for_items_565 = gem_for_items_1(gem_table_get_cached(_t20921, "run_args", &_ic_3228));
 #line 225 "compiler/main.gem"
         gem_set_line(225);
         GemVal gem_v___for_i_565 = gem_int(0);
@@ -90872,20 +90880,20 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 7 "compiler/main.gem"
     gem_set_line(7);
     gem_global_set(gem_gi_tag_file, gem_make_fn(gem_fn___mod_lower_tag_file, NULL));
-#line 4 "compiler/main.gem"
-    gem_set_line(4);
-    gem_global_set(gem_gi___mod_fold_make_int, gem_make_fn(gem_fn___mod_ast_make_int, NULL));
-#line 4 "compiler/main.gem"
-    gem_set_line(4);
-    gem_global_set(gem_gi___mod_fold_make_float, gem_make_fn(gem_fn___mod_ast_make_float, NULL));
-#line 4 "compiler/main.gem"
-    gem_set_line(4);
-    gem_global_set(gem_gi___mod_fold_make_string, gem_make_fn(gem_fn___mod_ast_make_string, NULL));
-#line 4 "compiler/main.gem"
-    gem_set_line(4);
-    gem_global_set(gem_gi___mod_fold_make_bool, gem_make_fn(gem_fn___mod_ast_make_bool, NULL));
 #line 5 "compiler/main.gem"
     gem_set_line(5);
+    gem_global_set(gem_gi___mod_fold_make_int, gem_make_fn(gem_fn___mod_ast_make_int, NULL));
+#line 5 "compiler/main.gem"
+    gem_set_line(5);
+    gem_global_set(gem_gi___mod_fold_make_float, gem_make_fn(gem_fn___mod_ast_make_float, NULL));
+#line 5 "compiler/main.gem"
+    gem_set_line(5);
+    gem_global_set(gem_gi___mod_fold_make_string, gem_make_fn(gem_fn___mod_ast_make_string, NULL));
+#line 5 "compiler/main.gem"
+    gem_set_line(5);
+    gem_global_set(gem_gi___mod_fold_make_bool, gem_make_fn(gem_fn___mod_ast_make_bool, NULL));
+#line 6 "compiler/main.gem"
+    gem_set_line(6);
     gem_global_set(gem_gi___mod_fold_map_children, gem_make_fn(gem_fn___mod_cgutil_map_children, NULL));
 #line 8 "compiler/main.gem"
     gem_set_line(8);
@@ -91622,8 +91630,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 45 "compiler/main.gem"
     gem_set_line(45);
     GemVal _t20702 = gem_g_cli;
-    static GemICacheSlot _ic_3202 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t20702, "src_path", &_ic_3202), GEM_NIL))) {
+    static GemICacheSlot _ic_3210 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t20702, "src_path", &_ic_3210), GEM_NIL))) {
 #line 46 "compiler/main.gem"
         gem_set_line(46);
     GemVal _t20704 = gem_g_usage_error;
@@ -91634,8 +91642,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 49 "compiler/main.gem"
     gem_set_line(49);
     GemVal _t20705 = gem_g_cli;
-    static GemICacheSlot _ic_3203 = {0};
-    gem_global_set(gem_gi_src_path, gem_table_get_cached(_t20705, "src_path", &_ic_3203));
+    static GemICacheSlot _ic_3211 = {0};
+    gem_global_set(gem_gi_src_path, gem_table_get_cached(_t20705, "src_path", &_ic_3211));
 #line 50 "compiler/main.gem"
     gem_set_line(50);
     GemVal _t20706[] = {gem_g_src_path};
@@ -91754,8 +91762,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 80 "compiler/main.gem"
     gem_set_line(80);
     GemVal _t20742 = gem_g_sink;
-    static GemICacheSlot _ic_3204 = {0};
-    GemVal _t20743 = gem_table_get_cached(_t20742, "has_any", &_ic_3204);
+    static GemICacheSlot _ic_3212 = {0};
+    GemVal _t20743 = gem_table_get_cached(_t20742, "has_any", &_ic_3212);
     gem_check_callable_field(_t20743, "has_any", "compiler/main.gem", 80);
     if (gem_truthy(gem_not(_t20743.fn(_t20743.env, NULL, 0)))) {
 #line 81 "compiler/main.gem"
@@ -91791,8 +91799,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         gem_set_line(83);
     GemVal _t20765 = gem_g_find_export_node;
     GemVal _t20763 = gem_g_resolved_ast;
-    static GemICacheSlot _ic_3205 = {0};
-    GemVal _t20764[] = {gem_table_get_cached(_t20763, "stmts", &_ic_3205)};
+    static GemICacheSlot _ic_3213 = {0};
+    GemVal _t20764[] = {gem_table_get_cached(_t20763, "stmts", &_ic_3213)};
     gem_check_callable(_t20765, "compiler/main.gem", 83);
         GemVal gem_v_entry_export = _t20765.fn(_t20765.env, _t20764, 1);
 #line 84 "compiler/main.gem"
@@ -91804,8 +91812,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     GemVal _t20777 = gem_v_entry_export;
     GemVal _t20768 = gem_g_collect_module_top_names;
     GemVal _t20766 = gem_g_resolved_ast;
-    static GemICacheSlot _ic_3206 = {0};
-    GemVal _t20767[] = {gem_table_get_cached(_t20766, "stmts", &_ic_3206)};
+    static GemICacheSlot _ic_3214 = {0};
+    GemVal _t20767[] = {gem_table_get_cached(_t20766, "stmts", &_ic_3214)};
     gem_check_callable(_t20768, "compiler/main.gem", 85);
     GemVal _t20776 = _t20768.fn(_t20768.env, _t20767, 1);
     GemVal _t20770 = gem_g_module_name_from_path;
@@ -91824,8 +91832,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 89 "compiler/main.gem"
     gem_set_line(89);
     GemVal _t20780 = gem_g_sink;
-    static GemICacheSlot _ic_3207 = {0};
-    GemVal _t20781 = gem_table_get_cached(_t20780, "has_any", &_ic_3207);
+    static GemICacheSlot _ic_3215 = {0};
+    GemVal _t20781 = gem_table_get_cached(_t20780, "has_any", &_ic_3215);
     gem_check_callable_field(_t20781, "has_any", "compiler/main.gem", 89);
     if (gem_truthy(_t20781.fn(_t20781.env, NULL, 0))) {
 #line 90 "compiler/main.gem"
@@ -91844,8 +91852,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_set_line(94);
     GemVal _t20789 = gem_g_shadow_entry_builtins;
     GemVal _t20786 = gem_g_resolved_ast;
-    static GemICacheSlot _ic_3208 = {0};
-    GemVal _t20787 = gem_table_get_cached(_t20786, "stmts", &_ic_3208);
+    static GemICacheSlot _ic_3216 = {0};
+    GemVal _t20787 = gem_table_get_cached(_t20786, "stmts", &_ic_3216);
     GemVal _t20788[] = {_t20787, gem_g_module_bindings};
     gem_check_callable(_t20789, "compiler/main.gem", 94);
     (void)(_t20789.fn(_t20789.env, _t20788, 2));
@@ -91889,15 +91897,15 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 103 "compiler/main.gem"
     gem_set_line(103);
     GemVal _t20807 = gem_g_cli;
-    static GemICacheSlot _ic_3209 = {0};
-    GemVal _t20808 = gem_not(gem_table_get_cached(_t20807, "check", &_ic_3209));
+    static GemICacheSlot _ic_3217 = {0};
+    GemVal _t20808 = gem_not(gem_table_get_cached(_t20807, "check", &_ic_3217));
     GemVal _t20810;
     if (!gem_truthy(_t20808)) {
         _t20810 = _t20808;
     } else {
     GemVal _t20809 = gem_g_cli;
-    static GemICacheSlot _ic_3210 = {0};
-        _t20810 = gem_not(gem_table_get_cached(_t20809, "emit_c", &_ic_3210));
+    static GemICacheSlot _ic_3218 = {0};
+        _t20810 = gem_not(gem_table_get_cached(_t20809, "emit_c", &_ic_3218));
     }
     if (gem_truthy(_t20810)) {
 #line 104 "compiler/main.gem"
@@ -91926,8 +91934,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 111 "compiler/main.gem"
     gem_set_line(111);
     GemVal _t20816 = gem_g_cg;
-    static GemICacheSlot _ic_3211 = {0};
-    GemVal _t20819 = gem_table_get_cached(_t20816, "compile", &_ic_3211);
+    static GemICacheSlot _ic_3219 = {0};
+    GemVal _t20819 = gem_table_get_cached(_t20816, "compile", &_ic_3219);
     GemVal _t20817 = gem_g_resolved_ast;
     GemVal _t20818[] = {_t20817, gem_g_c_file};
     gem_check_callable_field(_t20819, "compile", "compiler/main.gem", 111);
@@ -91935,8 +91943,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 114 "compiler/main.gem"
     gem_set_line(114);
     GemVal _t20820 = gem_g_sink;
-    static GemICacheSlot _ic_3212 = {0};
-    GemVal _t20821 = gem_table_get_cached(_t20820, "has_any", &_ic_3212);
+    static GemICacheSlot _ic_3220 = {0};
+    GemVal _t20821 = gem_table_get_cached(_t20820, "has_any", &_ic_3220);
     gem_check_callable_field(_t20821, "has_any", "compiler/main.gem", 114);
     if (gem_truthy(_t20821.fn(_t20821.env, NULL, 0))) {
 #line 115 "compiler/main.gem"
@@ -91954,8 +91962,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 119 "compiler/main.gem"
     gem_set_line(119);
     GemVal _t20826 = gem_g_cli;
-    static GemICacheSlot _ic_3213 = {0};
-    if (gem_truthy(gem_table_get_cached(_t20826, "check", &_ic_3213))) {
+    static GemICacheSlot _ic_3221 = {0};
+    if (gem_truthy(gem_table_get_cached(_t20826, "check", &_ic_3221))) {
 #line 120 "compiler/main.gem"
         gem_set_line(120);
     GemVal _t20827[] = {gem_int(0)};
@@ -91964,8 +91972,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 123 "compiler/main.gem"
     gem_set_line(123);
     GemVal _t20828 = gem_g_cli;
-    static GemICacheSlot _ic_3214 = {0};
-    if (gem_truthy(gem_table_get_cached(_t20828, "emit_c", &_ic_3214))) {
+    static GemICacheSlot _ic_3222 = {0};
+    if (gem_truthy(gem_table_get_cached(_t20828, "emit_c", &_ic_3222))) {
 #line 124 "compiler/main.gem"
         gem_set_line(124);
     GemVal _t20829[] = {gem_g_c_code};
@@ -91984,16 +91992,16 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 129 "compiler/main.gem"
         gem_set_line(129);
     GemVal _t20832 = gem_g_cli;
-    static GemICacheSlot _ic_3215 = {0};
-        GemVal gem_v_out_name = gem_table_get_cached(_t20832, "out_name", &_ic_3215);
+    static GemICacheSlot _ic_3223 = {0};
+        GemVal gem_v_out_name = gem_table_get_cached(_t20832, "out_name", &_ic_3223);
 #line 130 "compiler/main.gem"
         gem_set_line(130);
         if (gem_truthy(gem_eq(gem_v_out_name, GEM_NIL))) {
 #line 131 "compiler/main.gem"
             gem_set_line(131);
     GemVal _t20833 = gem_g_cli;
-    static GemICacheSlot _ic_3216 = {0};
-            if (gem_truthy(gem_table_get_cached(_t20833, "run", &_ic_3216))) {
+    static GemICacheSlot _ic_3224 = {0};
+            if (gem_truthy(gem_table_get_cached(_t20833, "run", &_ic_3224))) {
 #line 132 "compiler/main.gem"
                 gem_set_line(132);
     GemVal _t20834 = gem_add(gem_g_work_dir, GEM_STR_LIT("/", 1));
@@ -92023,8 +92031,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 144 "compiler/main.gem"
         gem_set_line(144);
     GemVal _t20838 = gem_g_cli;
-    static GemICacheSlot _ic_3217 = {0};
-        if (gem_truthy(gem_table_get_cached(_t20838, "run", &_ic_3217))) {
+    static GemICacheSlot _ic_3225 = {0};
+        if (gem_truthy(gem_table_get_cached(_t20838, "run", &_ic_3225))) {
 #line 144 "compiler/main.gem"
             gem_set_line(144);
             gem_v___val_562 = GEM_STR_LIT(" -std=gnu11 -O0 -pthread", 24);
@@ -92144,8 +92152,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 168 "compiler/main.gem"
         gem_set_line(168);
     GemVal _t20859 = gem_g_cli;
-    static GemICacheSlot _ic_3218 = {0};
-        GemVal gem_v___for_items_563 = gem_for_items_1(gem_table_get_cached(_t20859, "cc_flags", &_ic_3218));
+    static GemICacheSlot _ic_3226 = {0};
+        GemVal gem_v___for_items_563 = gem_for_items_1(gem_table_get_cached(_t20859, "cc_flags", &_ic_3226));
 #line 168 "compiler/main.gem"
         gem_set_line(168);
         GemVal gem_v___for_i_563 = gem_int(0);
@@ -92276,8 +92284,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 216 "compiler/main.gem"
         gem_set_line(216);
     GemVal _t20916 = gem_g_cli;
-    static GemICacheSlot _ic_3219 = {0};
-        if (gem_truthy(gem_not(gem_table_get_cached(_t20916, "run", &_ic_3219)))) {
+    static GemICacheSlot _ic_3227 = {0};
+        if (gem_truthy(gem_not(gem_table_get_cached(_t20916, "run", &_ic_3227)))) {
 #line 217 "compiler/main.gem"
             gem_set_line(217);
     GemVal _t20918 = gem_v_build;
@@ -92353,8 +92361,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 235 "compiler/main.gem"
             gem_set_line(235);
     GemVal _t20938 = gem_v_slot;
-    static GemICacheSlot _ic_3221 = {0};
-    GemVal _t20939[] = {gem_table_get_cached(_t20938, "bin", &_ic_3221)};
+    static GemICacheSlot _ic_3229 = {0};
+    GemVal _t20939[] = {gem_table_get_cached(_t20938, "bin", &_ic_3229)};
             if (gem_truthy(gem_file_exists_fn(NULL, _t20939, 1))) {
 #line 236 "compiler/main.gem"
                 gem_set_line(236);
@@ -92363,21 +92371,21 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 237 "compiler/main.gem"
                 gem_set_line(237);
     GemVal _t20941 = gem_v_slot;
-    static GemICacheSlot _ic_3222 = {0};
-    GemVal _t20942 = gem_table_get_cached(_t20941, "bin", &_ic_3222);
+    static GemICacheSlot _ic_3230 = {0};
+    GemVal _t20942 = gem_table_get_cached(_t20941, "bin", &_ic_3230);
     GemVal _t20943[] = {_t20942, gem_v_run_args, gem_int(1)};
                 (void)(gem_fn_gem_run_program(NULL, _t20943, 3));
 #line 238 "compiler/main.gem"
                 gem_set_line(238);
     GemVal _t20944 = gem_v_slot;
-    static GemICacheSlot _ic_3223 = {0};
-    GemVal _t20945[] = {gem_table_get_cached(_t20944, "bin", &_ic_3223)};
+    static GemICacheSlot _ic_3231 = {0};
+    GemVal _t20945[] = {gem_table_get_cached(_t20944, "bin", &_ic_3231)};
                 if (gem_truthy(gem_file_exists_fn(NULL, _t20945, 1))) {
 #line 239 "compiler/main.gem"
                     gem_set_line(239);
     GemVal _t20946 = gem_v_slot;
-    static GemICacheSlot _ic_3224 = {0};
-    GemVal _t20947[] = {gem_add(GEM_STR_LIT("gem: cannot run ", 16), gem_table_get_cached(_t20946, "bin", &_ic_3224))};
+    static GemICacheSlot _ic_3232 = {0};
+    GemVal _t20947[] = {gem_add(GEM_STR_LIT("gem: cannot run ", 16), gem_table_get_cached(_t20946, "bin", &_ic_3232))};
                     (void)(gem_eprint_fn(NULL, _t20947, 1));
 #line 240 "compiler/main.gem"
                     gem_set_line(240);
@@ -92428,8 +92436,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 257 "compiler/main.gem"
             gem_set_line(257);
     GemVal _t20956 = gem_v_slot;
-    static GemICacheSlot _ic_3225 = {0};
-    GemVal _t20957[] = {gem_table_get_cached(_t20956, "staging", &_ic_3225)};
+    static GemICacheSlot _ic_3233 = {0};
+    GemVal _t20957[] = {gem_table_get_cached(_t20956, "staging", &_ic_3233)};
             GemVal gem_v_run_dir = gem_fn_gem_temp_dir_in(NULL, _t20957, 1);
 #line 258 "compiler/main.gem"
             gem_set_line(258);
@@ -92451,24 +92459,24 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
 #line 264 "compiler/main.gem"
             gem_set_line(264);
     GemVal _t20963 = gem_v_slot;
-    static GemICacheSlot _ic_3226 = {0};
-    GemVal _t20964[] = {gem_table_get_cached(_t20963, "bin", &_ic_3226)};
+    static GemICacheSlot _ic_3234 = {0};
+    GemVal _t20964[] = {gem_table_get_cached(_t20963, "bin", &_ic_3234)};
     GemVal _t20965[] = {gem_dirname_fn(NULL, _t20964, 1)};
             (void)(gem_fn_gem_mkdirs(NULL, _t20965, 1));
 #line 265 "compiler/main.gem"
             gem_set_line(265);
     GemVal _t20967 = gem_v_run_bin;
     GemVal _t20966 = gem_v_slot;
-    static GemICacheSlot _ic_3227 = {0};
-    GemVal _t20968[] = {_t20967, gem_table_get_cached(_t20966, "bin", &_ic_3227)};
+    static GemICacheSlot _ic_3235 = {0};
+    GemVal _t20968[] = {_t20967, gem_table_get_cached(_t20966, "bin", &_ic_3235)};
     GemVal _t20969 = gem_eq(gem_fn_gem_link(NULL, _t20968, 2), gem_int(1));
     GemVal _t20972;
     if (gem_truthy(_t20969)) {
         _t20972 = _t20969;
     } else {
     GemVal _t20970 = gem_v_slot;
-    static GemICacheSlot _ic_3228 = {0};
-    GemVal _t20971[] = {gem_table_get_cached(_t20970, "bin", &_ic_3228)};
+    static GemICacheSlot _ic_3236 = {0};
+    GemVal _t20971[] = {gem_table_get_cached(_t20970, "bin", &_ic_3236)};
         _t20972 = gem_file_exists_fn(NULL, _t20971, 1);
     }
             if (gem_truthy(_t20972)) {

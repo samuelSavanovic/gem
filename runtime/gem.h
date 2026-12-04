@@ -502,6 +502,8 @@ GemVal gem_add_slow(GemVal a, GemVal b);
 GemVal gem_sub_slow(GemVal a, GemVal b);
 GemVal gem_mul_slow(GemVal a, GemVal b);
 GemVal gem_lt_slow(GemVal a, GemVal b);
+/* -1, 0 or 1 as i is below, equal to or above f, exactly; 2 when f is NaN */
+int gem_int_float_cmp(int64_t i, double f);
 
 static inline GemVal gem_add(GemVal a, GemVal b) {
     if (a.type == VAL_INT && b.type == VAL_INT) return gem_int((int64_t)((uint64_t)a.ival + (uint64_t)b.ival));

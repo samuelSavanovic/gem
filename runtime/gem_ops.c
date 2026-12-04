@@ -64,13 +64,21 @@ GemVal gem_mod(GemVal a, GemVal b) {
     { char buf[128]; snprintf(buf, sizeof(buf), "type error in %%: got %s and %s", gem_type_str(a), gem_type_str(b)); gem_error(buf); } return GEM_NIL;
 }
 
+int gem_int_float_cmp(int64_t i, double f) {
+    if (f != f) return 2;
+    if (f >= 9223372036854775808.0) return -1;
+    if (f < -9223372036854775808.0) return 1;
+    int64_t t = (int64_t)f;
+    if (i != t) return i < t ? -1 : 1;
+    double frac = f - (double)t;
+    return (frac > 0) ? -1 : (frac < 0);
+}
+
 GemVal gem_lt_slow(GemVal a, GemVal b) {
     if (a.type == VAL_INT && b.type == VAL_INT) return gem_bool(a.ival < b.ival);
-    if (a.type == VAL_FLOAT || b.type == VAL_FLOAT) {
-        double fa = a.type == VAL_INT ? (double)a.ival : a.fval;
-        double fb = b.type == VAL_INT ? (double)b.ival : b.fval;
-        return gem_bool(fa < fb);
-    }
+    if (a.type == VAL_FLOAT && b.type == VAL_FLOAT) return gem_bool(a.fval < b.fval);
+    if (a.type == VAL_INT && b.type == VAL_FLOAT) return gem_bool(gem_int_float_cmp(a.ival, b.fval) == -1);
+    if (a.type == VAL_FLOAT && b.type == VAL_INT) return gem_bool(gem_int_float_cmp(b.ival, a.fval) == 1);
     if (a.type == VAL_STRING && b.type == VAL_STRING) {
         size_t la = (size_t)a.slen, lb = (size_t)b.slen;
         size_t n = la < lb ? la : lb;

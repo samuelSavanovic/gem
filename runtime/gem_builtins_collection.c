@@ -306,11 +306,13 @@ static int gem_default_cmp(const void *a, const void *b) {
         if (cmp != 0) return cmp;
         return (la > lb) - (la < lb);
     }
-    if ((va.type == VAL_INT || va.type == VAL_FLOAT) &&
-        (vb.type == VAL_INT || vb.type == VAL_FLOAT)) {
-        double da = va.type == VAL_INT ? (double)va.ival : va.fval;
-        double db = vb.type == VAL_INT ? (double)vb.ival : vb.fval;
-        return gem_float_cmp(da, db);
+    if (va.type == VAL_INT && vb.type == VAL_FLOAT) {
+        int c = gem_int_float_cmp(va.ival, vb.fval);
+        return c == 2 ? -1 : c;
+    }
+    if (va.type == VAL_FLOAT && vb.type == VAL_INT) {
+        int c = gem_int_float_cmp(vb.ival, va.fval);
+        return c == 2 ? 1 : -c;
     }
     return (int)va.type - (int)vb.type;
 }
