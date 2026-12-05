@@ -1,0 +1,35 @@
+# a server whose loop resets often and keeps a few bytes now and then (a table it updates) holds
+# a few blocks of arena, not one for every reset that kept something
+fn serve(state)
+  while true
+    receive
+    when {tag: "put", n, from}
+      let parts = []
+      for j = 0, 20
+        push(parts, "part {j} of message {n}")
+      end
+      if n % 100 == 0
+        state[n % 7] = "value {n}"
+      end
+      send(from, len(parts))
+    when "stop"
+      return
+    end
+  end
+end
+
+let me = self()
+let server = spawn do
+  serve({})
+end
+let replies = 0
+for n = 0, 30000
+  send(server, {tag: "put", n: n, from: me})
+  receive
+  when 20 then replies += 1
+  end
+end
+let memory = process_info(server).memory
+print("replies", replies)
+print("holds under 1 MB", memory < 1024 * 1024)
+send(server, "stop")

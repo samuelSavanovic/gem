@@ -1092,8 +1092,9 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
         arena->current = mb;
     }
 
-    /* promote: kept data now counts as older. New allocations start in a fresh block so the copies' block
-       keeps its free tail for the next reset's copies; the new epoch makes writes to kept tables log again. */
+    /* promote: kept data now counts as older. Unless the empty copy block was just given back, new allocations
+       start in a fresh block so the block that takes copies keeps its free tail for the next reset's copies;
+       the new epoch makes writes to kept tables log again. */
     GemArenaBlock *last = arena->current;
     mark->young.block = last;
     mark->young.used = last->used;
@@ -1103,7 +1104,7 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
     mark->young.clock = ++gem_mut_clock;
     mark->young.arena = arena;
     mark->young.ret_trig = arena->bytes_allocated - arena->bytes_freed + gem_reset_threshold;
-    if (copied > 0) gem_arena_append_block(arena, last, 0);
+    if (copied > 0 || tail_free) gem_arena_append_block(arena, last, 0);
     *copied_out = copied;
     *scanned_out = scanned;
     *region_out = region_used;
@@ -1123,7 +1124,8 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
         /* the promotions before it already paid for the full copy */
         budget = scanned / 2;
     } else {
-        mark->old_bytes += copied;
+        /* copies in a block of their own leave the rest of the old young block unused until a full reset */
+        mark->old_bytes += copied + (copied > 0 && !tail_free ? mb->cap - mb->used : 0);
         budget = 2 * copied + scanned / 2;
     }
     mark->trigger = arena->bytes_allocated + (budget > gem_reset_threshold ? budget : gem_reset_threshold);
