@@ -16,6 +16,75 @@ fn is_alnum(ch)
   is_alpha(ch) or is_digit(ch)
 end
 
+# the token can end an operand: `a || b` is or, `{ || 2 }` an empty block parameter list
+fn ends_value(t)
+  let ty = t.type
+  ty == "NAME" or ty == "NUMBER" or ty == "STRING" or ty == "INTERP_END" or ty == ")" or ty == "]" or ty == "}" or ty == "true" or ty == "false" or ty == "nil" or ty == "end"
+end
+
+fn ascii_lower(ch)
+  if ch >= "A" and ch <= "Z" then chr(ord(ch) + 32) else ch end
+end
+
+fn digits_in_base(text, base)
+  let n = 0
+  if len(text) == 0 or len(text) > 15
+    return nil
+  end
+  for ch in text
+    let d = find("0123456789abcdef", ascii_lower(ch))
+    if d < 0 or d >= base
+      return nil
+    end
+    n = n * base + d
+  end
+  n
+end
+
+# a number literal running into letters: `0xFF`, `1_000`, `1e6`, `2x`. value: what the token stands for when it's clear
+fn bad_number(lit, tail)
+  let t1 = ascii_lower(substr(tail, 0, 1))
+  if substr(lit, 0, 1) == "0" and len(lit) > 2 and len(tail) == len(lit) - 1 and (t1 == "x" or t1 == "b" or t1 == "o")
+    let base = if t1 == "x" then 16 elif t1 == "b" then 2 else 8 end
+    let v = digits_in_base(substr(tail, 1, len(tail) - 1), base)
+    let hint = if v != nil then "write it in decimal: `{v}`" else "write the number in decimal" end
+    return {msg: "`{lit}`: number literals are decimal (no hex, binary or octal)", hint: hint, value: if v != nil then to_string(v) end}
+  end
+  if t1 == "_"
+    let plain = str_replace(lit, "_", "")
+    let ok = true
+    for ch in plain
+      if not is_digit(ch) and ch != "."
+        ok = false
+      end
+    end
+    if ok
+      return {msg: "`{lit}`: number literals can't contain `_`", hint: "write `{plain}`", value: plain}
+    end
+  end
+  if t1 == "e"
+    let rest = substr(tail, 1, len(tail) - 1)
+    if len(rest) > 0 and (rest[0] == "+" or rest[0] == "-")
+      rest = substr(rest, 1, len(rest) - 1)
+    end
+    let digits = len(rest) > 0
+    for ch in rest
+      if not is_digit(ch) then digits = false end
+    end
+    if digits
+      let f = to_string(to_float(lit))
+      let hint = if find(f, "e") < 0 then "write `{f}`, or `to_float(\"{lit}\")`" else "use `to_float(\"{lit}\")`" end
+      return {msg: "`{lit}`: number literals have no exponent", hint: hint, value: nil}
+    end
+  end
+  if (tail == "ms" or tail == "s") and find(lit, ".") < 0
+    let n = substr(lit, 0, len(lit) - len(tail))
+    let ms = if tail == "s" and len(n) < 15 then to_string(to_int(n) * 1000) else n end
+    return {msg: "`{lit}`: numbers have no unit suffix", hint: "times are plain numbers of milliseconds: write `{ms}`", value: ms}
+  end
+  {msg: "`{lit}`: a number runs into a name", hint: "names start with a letter or `_`; to multiply, write `*`", value: nil}
+end
+
 # mode "dq" or "sq": which quote, and whether \0, \{ and } apply. nil for an unknown escape.
 fn apply_escape(esc, mode)
   if esc == "n"
@@ -303,7 +372,7 @@ fn tokenize(source, file, sink)
       let has_dot = pos < length and source[pos] == "."
       if has_dot and pos + 1 < length and source[pos + 1] == "."
         # no `..` operator: report once and skip both dots so the number stays an int
-        sink.report(source, file, line, pos - line_start + 1, 2, "'..' is not an operator", "Gem uses '+' for string concatenation; a range loop is `for i = start, stop` (stop excluded)")
+        sink.report_syntax(source, file, line, pos - line_start + 1, 2, "`..` is not an operator", "Gem uses `+` for string concatenation; a range loop is `for i = start, stop` (stop excluded)")
         push(tokens, {type: "NUMBER", value: val, line: line, col: tstart - line_start + 1})
         pos += 2
         continue
@@ -315,6 +384,21 @@ fn tokenize(source, file, sink)
           val = val + source[pos]
           pos += 1
         end
+      end
+      if pos < length and is_alpha(source[pos])
+        let tail_start = pos
+        while pos < length and is_alnum(source[pos])
+          pos += 1
+        end
+        if pos + 1 < length and pos == tail_start + 1 and (source[tail_start] == "e" or source[tail_start] == "E") and (source[pos] == "+" or source[pos] == "-") and is_digit(source[pos + 1])
+          pos += 1
+          while pos < length and is_digit(source[pos])
+            pos += 1
+          end
+        end
+        let bad = bad_number(substr(source, tstart, pos - tstart), substr(source, tail_start, pos - tail_start))
+        sink.report_syntax(source, file, line, tstart - line_start + 1, pos - tstart, bad.msg, bad.hint)
+        if bad.value != nil then val = bad.value end
       end
       push(tokens, {type: "NUMBER", value: val, line: line, col: tstart - line_start + 1})
       continue
@@ -330,11 +414,11 @@ fn tokenize(source, file, sink)
           pos += 1
         end
         if pos >= length
-          sink.report(source, file, line, pos - line_start + 1, 1, "triple-quoted string must be followed by a newline", nil)
+          sink.report_syntax(source, file, line, pos - line_start + 1, 1, "triple-quoted string must be followed by a newline", nil)
           push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
           return tokens
         elif source[pos] != "\n"
-          sink.report(source, file, line, pos - line_start + 1, 1, "triple-quoted string must be followed by a newline", nil)
+          sink.report_syntax(source, file, line, pos - line_start + 1, 1, "triple-quoted string must be followed by a newline", nil)
           # carry on as if the newline were there
         else
           line += 1
@@ -348,7 +432,7 @@ fn tokenize(source, file, sink)
           tq_close = tq_scan_body(source, pos, "\"", false)
         end
         if tq_close == nil
-          sink.report(source, file, q_pos.line, q_pos.col, 3, "unterminated triple-quoted string", "this string is never closed")
+          sink.report_syntax(source, file, q_pos.line, q_pos.col, 3, "unterminated triple-quoted string", "this string is never closed")
           push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
           return tokens
         end
@@ -384,7 +468,7 @@ fn tokenize(source, file, sink)
           if tqc == "\\"
             pos += 1
             if pos >= length
-              sink.report(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
+              sink.report_syntax(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
               push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
               return tokens
             end
@@ -431,7 +515,7 @@ fn tokenize(source, file, sink)
         if source[pos] == "\\"
           pos += 1
           if pos >= length
-            sink.report(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
+            sink.report_syntax(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
             push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
             return tokens
           end
@@ -471,7 +555,7 @@ fn tokenize(source, file, sink)
       end
       if not hit_interp
         if pos >= length
-          sink.report(source, file, s_line, s_col, 1, "unterminated string", "this string is never closed")
+          sink.report_syntax(source, file, s_line, s_col, 1, "unterminated string", "this string is never closed")
           push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
           return tokens
         end
@@ -491,11 +575,11 @@ fn tokenize(source, file, sink)
           pos += 1
         end
         if pos >= length
-          sink.report(source, file, line, pos - line_start + 1, 1, "triple-quoted string must be followed by a newline", nil)
+          sink.report_syntax(source, file, line, pos - line_start + 1, 1, "triple-quoted string must be followed by a newline", nil)
           push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
           return tokens
         elif source[pos] != "\n"
-          sink.report(source, file, line, pos - line_start + 1, 1, "triple-quoted string must be followed by a newline", nil)
+          sink.report_syntax(source, file, line, pos - line_start + 1, 1, "triple-quoted string must be followed by a newline", nil)
         else
           line += 1
           line_start = pos + 1
@@ -524,7 +608,7 @@ fn tokenize(source, file, sink)
           end
         end
         if not sq_found
-          sink.report(source, file, sq_pos.line, sq_pos.col, 3, "unterminated triple-quoted string", "this string is never closed")
+          sink.report_syntax(source, file, sq_pos.line, sq_pos.col, 3, "unterminated triple-quoted string", "this string is never closed")
           push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
           return tokens
         end
@@ -557,7 +641,7 @@ fn tokenize(source, file, sink)
           if sqc == "\\"
             pos += 1
             if pos >= length
-              sink.report(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
+              sink.report_syntax(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
               push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
               return tokens
             end
@@ -586,7 +670,7 @@ fn tokenize(source, file, sink)
         if source[pos] == "\\"
           pos += 1
           if pos >= length
-            sink.report(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
+            sink.report_syntax(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
             push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
             return tokens
           end
@@ -612,7 +696,7 @@ fn tokenize(source, file, sink)
         pos += 1
       end
       if pos >= length
-        sink.report(source, file, s_line, s_col, 1, "unterminated string", "this string is never closed")
+        sink.report_syntax(source, file, s_line, s_col, 1, "unterminated string", "this string is never closed")
         push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
         return tokens
       end
@@ -636,6 +720,125 @@ fn tokenize(source, file, sink)
     end
 
     let next = if pos + 1 < length then source[pos + 1] else "" end
+
+    let col = tstart - line_start + 1
+    let next2 = if pos + 2 < length then source[pos + 2] else "" end
+    # operators and comments other languages have: one error, and a token that lets parsing go on
+    if (ch == "=" or ch == "!") and next == "=" and next2 == "="
+      let op = if ch == "=" then "==" else "!=" end
+      sink.report_syntax(source, file, line, col, 3, "Gem has no `{ch}==` operator", "use `{op}`; it compares values, and never converts between types")
+      push(tokens, {type: op, value: op, line: line, col: col})
+      pos += 3
+      continue
+    end
+    if ch == "!" and next != "="
+      let hint = if len(tokens) > 0 and ends_value(tokens[-1]) then "send a message with `send(pid, msg)`" else "use `not`: `not done`" end
+      sink.report_syntax(source, file, line, col, 1, "`!` is not an operator in Gem", hint)
+      push(tokens, {type: "not", value: "not", line: line, col: col})
+      pos += 1
+      continue
+    end
+    if ch == "&"
+      let n = if next == "&" then 2 else 1 end
+      let hint = if n == 2 then "use `and`" else "use `and` for logic, `band(a, b)` for bits" end
+      sink.report_syntax(source, file, line, col, n, "`{substr(source, pos, n)}` is not an operator in Gem", hint)
+      push(tokens, {type: "and", value: "and", line: line, col: col})
+      pos += n
+      continue
+    end
+    if ch == "|" and next == "|" and len(tokens) > 0 and ends_value(tokens[-1])
+      sink.report_syntax(source, file, line, col, 2, "`||` is not an operator in Gem", "use `or`")
+      push(tokens, {type: "or", value: "or", line: line, col: col})
+      pos += 2
+      continue
+    end
+    if ch == "~"
+      let n = if next == "=" then 2 else 1 end
+      let hint = if n == 2 then "use `!=`" else "use `not` for logic, `bnot(x)` for bits" end
+      sink.report_syntax(source, file, line, col, n, "`{substr(source, pos, n)}` is not an operator in Gem", hint)
+      let op = if n == 2 then "!=" else "not" end
+      push(tokens, {type: op, value: op, line: line, col: col})
+      pos += n
+      continue
+    end
+    if ch == "*" and next == "*"
+      sink.report_syntax(source, file, line, col, 2, "Gem has no `**` operator", "use `pow(a, b)`")
+      push(tokens, {type: "*", value: "*", line: line, col: col})
+      pos += 2
+      continue
+    end
+    if (ch == "+" or ch == "-") and next == ch and len(tokens) > 0 and ends_value(tokens[-1]) and (next2 == "" or next2 == "\n" or next2 == ")" or next2 == ";" or (ch == "+" and next2 == " "))
+      let target = if tokens[-1].type == "NAME" then tokens[-1].value else "x" end
+      sink.report_syntax(source, file, line, col, 2, "Gem has no `{ch}{ch}` operator", "write `{target} {ch}= 1`")
+      pos += 2
+      continue
+    end
+    let line_first = len(tokens) == 0 or tokens[-1].type == "NEWLINE"
+    if (ch == "/" and next == "/") or (ch == "-" and next == "-" and line_first and (next2 == " " or next2 == "-"))
+      let what = substr(source, pos, 2)
+      let hint = if ch == "/" then "comments start with `#`; `/` on two ints already gives an int" else "comments start with `#`" end
+      sink.report_syntax(source, file, line, col, 2, "`{what}` doesn't start a comment in Gem", hint)
+      while pos < length and source[pos] != "\n"
+        pos += 1
+      end
+      continue
+    end
+    if ch == "/" and next == "*"
+      sink.report_syntax(source, file, line, col, 2, "`/*` doesn't start a comment in Gem", "comments start with `#` and run to the end of the line")
+      pos += 2
+      while pos < length and not (source[pos] == "*" and pos + 1 < length and source[pos + 1] == "/")
+        if source[pos] == "\n"
+          line += 1
+          line_start = pos + 1
+        end
+        pos += 1
+      end
+      pos += 2
+      continue
+    end
+    if ch == "?"
+      if pos > 0 and is_alnum(source[pos - 1])
+        sink.report_syntax(source, file, line, col, 1, "`?` can't be part of a name", "names use letters, digits and `_`")
+      else
+        sink.report_syntax(source, file, line, col, 1, "Gem has no `?:` operator", "write `if cond then a else b end`")
+      end
+      pos += 1
+      continue
+    end
+    if ch == "`"
+      let close = pos + 1
+      while close < length and source[close] != "`" and source[close] != "\n"
+        close += 1
+      end
+      sink.report_syntax(source, file, line, col, 1, "strings are written in double quotes, not backticks", "`\"x is \{x}\"` puts a value in a string")
+      if close < length and source[close] == "`"
+        push(tokens, {type: "STRING", value: substr(source, pos + 1, close - pos - 1), line: line, col: col})
+        pos = close + 1
+      else
+        pos += 1
+      end
+      continue
+    end
+    if ch == "$"
+      sink.report_syntax(source, file, line, col, 1, "`$` is not used in Gem", "`\"x is \{x}\"` puts a value in a string; names need no sigil")
+      pos += 1
+      continue
+    end
+    if ord(ch) >= 192
+      let n = 1
+      while pos + n < length and ord(source[pos + n]) >= 128 and ord(source[pos + n]) < 192
+        n += 1
+      end
+      let c = substr(source, pos, n)
+      let hint = if c == "“" or c == "”" or c == "‘" or c == "’"
+        "a curly quote, as a word processor writes it; strings use the straight `\"`"
+      else
+        "names use ASCII letters, digits and `_`; other text goes in a string"
+      end
+      sink.report_syntax(source, file, line, col, 1, "unexpected character `{c}`", hint)
+      pos += n
+      continue
+    end
 
     if ch == "=" and next == "="
       push(tokens, {type: "==", value: "==", line: line, col: tstart - line_start + 1})
@@ -748,7 +951,7 @@ fn tokenize(source, file, sink)
           if tqrc == "\\"
             pos += 1
             if pos >= length
-              sink.report(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
+              sink.report_syntax(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
               push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
               return tokens
             end
@@ -782,10 +985,10 @@ fn tokenize(source, file, sink)
           if not closed
             if interp_depth > 0
               let op = interp_open[0]
-              sink.report(source, file, op.line, op.col, 1, "unterminated triple-quoted string interpolation", "the string is never closed after the interpolation this '\{' opens; write '\\\{' for a literal brace")
+              sink.report_syntax(source, file, op.line, op.col, 1, "unterminated triple-quoted string interpolation", "the string is never closed after the interpolation this `\{` opens; write `\\\{` for a literal brace")
             else
               let q = interp_quote[0]
-              sink.report(source, file, q.line, q.col, 3, "unterminated triple-quoted string", "this string is never closed")
+              sink.report_syntax(source, file, q.line, q.col, 3, "unterminated triple-quoted string", "this string is never closed")
             end
             push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
             return tokens
@@ -802,7 +1005,7 @@ fn tokenize(source, file, sink)
         if source[pos] == "\\"
           pos += 1
           if pos >= length
-            sink.report(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
+            sink.report_syntax(source, file, line, pos - line_start + 1, 1, "unterminated string escape", nil)
             push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
             return tokens
           end
@@ -843,10 +1046,10 @@ fn tokenize(source, file, sink)
           # unclosed with an interpolation open: its `{` was likely meant literally and ate the file, so point there
           if interp_depth > 0
             let op = interp_open[0]
-            sink.report(source, file, op.line, op.col, 1, "unterminated string interpolation", "the string is never closed after the interpolation this '\{' opens; write '\\\{' for a literal brace")
+            sink.report_syntax(source, file, op.line, op.col, 1, "unterminated string interpolation", "the string is never closed after the interpolation this `\{` opens; write `\\\{` for a literal brace")
           else
             let q = interp_quote[0]
-            sink.report(source, file, q.line, q.col, 1, "unterminated string", "this string is never closed")
+            sink.report_syntax(source, file, q.line, q.col, 1, "unterminated string", "this string is never closed")
           end
           push(tokens, {type: "EOF", value: "", line: line, col: pos - line_start + 1})
           return tokens
@@ -874,13 +1077,17 @@ fn tokenize(source, file, sink)
       continue
     end
 
-    sink.report(source, file, line, pos - line_start + 1, 1, "unexpected character: '{ch}'", nil)
+    let hint = if interp_depth > 0
+      let op = interp_open[interp_depth - 1]
+      "the `\{` at {op.line}:{op.col} starts an interpolation, which runs to its `}`; write `\\\{` for a literal brace, or use single quotes, which don't interpolate"
+    end
+    sink.report_syntax(source, file, line, pos - line_start + 1, 1, "unexpected character `{ch}`", hint)
     pos += 1
   end
 
   if interp_depth > 0
     let op = interp_open[interp_depth - 1]
-    sink.report(source, file, op.line, op.col, 1, "unterminated string interpolation", "this '\{' is never closed by '}'")
+    sink.report_syntax(source, file, op.line, op.col, 1, "unterminated string interpolation", "this `\{` is never closed by `}`")
   end
   push(tokens, {type: "EOF", value: "", line: line, col: tstart - line_start + 1})
   tokens

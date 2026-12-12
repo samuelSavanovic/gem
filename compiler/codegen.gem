@@ -11,6 +11,24 @@ load "./append" (decompose_concat, expr_has_var, find_append_vars)
 load "./callgraph" (build_call_graph, mark_recursive_fns)
 load "./loops" (lift_captured_arm_lets_in_fn, lift_captured_arm_lets_top_stmts, top_rescue_placeholders, tag_process_tail_while_loops)
 
+
+# names other languages have, with what Gem has instead
+let FOREIGN_NAMES = {
+  null: "Gem's empty value is `nil`", None: "Gem's empty value is `nil`", undefined: "Gem's empty value is `nil`",
+  NULL: "Gem's empty value is `nil`", nullptr: "Gem's empty value is `nil`",
+  True: "write `true`", TRUE: "write `true`", False: "write `false`", FALSE: "write `false`",
+  require: "`load \"std/json\"` loads a module", import: "`load \"std/json\"` loads a module",
+  range: "`for i = 0, 10` counts from 0 to 9",
+  pairs: "`for k, v in t` goes through a table", ipairs: "`for x in xs` goes through an array",
+  enumerate: "`for x in xs` goes through an array; `for i = 0, len(xs)` counts its indexes",
+  length: "`len(x)` is the length", size: "`len(x)` is the length", strlen: "`len(s)` is the length",
+  puts: "`print(...)` prints", println: "`print(...)` prints", printf: "`print(...)` prints", console: "`print(...)` prints",
+  str: "`to_string(x)` converts", String: "`to_string(x)` converts", int: "`to_int(x)` converts",
+  parseInt: "`to_int(x)` converts", float: "`to_float(x)` converts", parseFloat: "`to_float(x)` converts",
+  typeof: "`type(x)` names its type", append: "`push(xs, x)` appends",
+  this: "Gem has no `this`; a fn stored in a table takes the table as a parameter"
+}
+
 fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_file = nil, sink = nil, global_display = nil, std_dir = nil)
   if module_bindings == nil
     module_bindings = {}
@@ -877,6 +895,14 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
   end
 
   let suggest_name = fn(name)
+    if has_key(FOREIGN_NAMES, name)
+      return FOREIGN_NAMES[name]
+    end
+    for binding, fields in module_ns
+      if not (len(binding) >= 2 and substr(binding, 0, 2) == "__") and has_key(fields, name)
+        return "`{name}` is in the module `{binding}`: write `{binding}.{name}`"
+      end
+    end
     let cands = []
     for src in [fs.local_names, top_level_vars, defined_fns, builtin_fns]
       for k, _ in src
@@ -2758,11 +2784,13 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     if main_body != ""
       buf_push(mb, main_body)
     end
+    buf_push(mb, "    gem_pop_frame();\n")
+    # `fn main` is the program's main: no frame for the top-level code that calls it
     if has_main
       buf_push(mb, "    GemVal _margs[1] = \{GEM_NIL};\n")
       buf_push(mb, "    gem_fn_main(NULL, _margs, 0);\n")
     end
-    buf_push(mb, "    gem_pop_frame();\n    return GEM_NIL;\n}\n\n")
+    buf_push(mb, "    return GEM_NIL;\n}\n\n")
     buf_push(mb, "int main(int argc, char **argv) \{\n")
     buf_push(mb, "    gem_stack_size = GEM_PROGRAM_STACK_SIZE;\n")
     buf_push(mb, "    gem_init(argc, argv);\n")

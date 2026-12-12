@@ -1,0 +1,79 @@
+# statements from other languages: one error each, and the parse goes on
+# expect: Gem declares functions with `fn`, not `def`
+# expect: Gem declares variables with `let`, not `var`
+# expect: Gem writes `elif`, not `elsif`
+# expect: Gem loads modules with `load`, not `import`
+# expect: Gem raises errors with `error(...)`, not `raise`
+# expect: Gem has no `try`
+# expect: Gem's `switch` is `match`
+# expect: Gem has no `class`
+# expect: to call `puts`, put its arguments in parentheses
+# expect: Gem has no `range`
+# expect: Gem iterates with `for x in xs`, not `of`
+# expect: a counting `for` is written `for i = 0, 10`
+# expect: a `for` loop has no parentheses
+# expect: a `when` arm's body follows `then`, not `->`
+# expect: Gem has no `f"..."` strings
+# expect: Gem blocks don't use braces
+# expect: Gem blocks don't start with `:`
+# expect: Gem writes `elif`, not `else if`
+# expect: `after` is a keyword, so it can't be a name
+def twice(x)
+  x * 2
+end
+var count = 0
+if count > 1
+  print("a")
+elsif count > 0
+  print("b")
+end
+import "std/json"
+fn check(x)
+  if x < 0
+    raise "negative"
+  end
+end
+try
+  check(1)
+catch e
+  print(e)
+end
+switch count
+case 0:
+  print("zero")
+default:
+  print("other")
+end
+class Point
+  fn norm() 1 end
+end
+puts "hi"
+for i in range(3)
+  print(i)
+end
+for x of [1, 2]
+  print(x)
+end
+for i = 0 to 3
+  print(i)
+end
+for (i = 0; i < 3; i += 1)
+  print(i)
+end
+match count
+when 0 -> print("zero")
+else print("other")
+end
+print(f"count is {count}")
+if count == 0 {
+  print("zero")
+}
+while count > 5:
+  count -= 1
+end
+if count == 1
+  print("one")
+else if count == 2
+  print("two")
+end
+let after = 1

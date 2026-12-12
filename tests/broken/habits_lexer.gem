@@ -1,0 +1,30 @@
+# operators, comments and literals from other languages: one error each, naming the Gem form
+# expect: `&&` is not an operator in Gem
+# expect: use `pow(a, b)`
+# expect: write it in decimal: `255`
+# expect: write `1000000`
+# expect: write `1000000.0`
+# expect: times are plain numbers of milliseconds: write `100`
+# expect: send a message with `send(pid, msg)`
+# expect: strings are written in double quotes, not backticks
+let a = true && false
+let b = a || true
+let c = !a
+let d = 1 === 1
+let e = 1 ~= 2
+let f = 2 ** 3
+let i = 0
+i++
+// a comment
+/* a block
+   comment */
+let g = a ? 1 : 2
+let h = `text`
+let j = $x
+let k = 0xFF
+let l = 1_000_000
+let m = 1e6
+let n = 100ms
+let café = 1
+self() ! "hi"
+let o = 1 @ 2

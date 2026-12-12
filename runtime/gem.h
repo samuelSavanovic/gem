@@ -1234,11 +1234,13 @@ int gem_io_wake_fd(void);
 
 
 GemVal gem_table_get_ic_miss(GemTable *t, const char *key, GemICacheSlot *cache);
+const char *gem_method_hint(const char *name);
 
 static inline GemVal gem_table_get_cached(GemVal tbl, const char *key, GemICacheSlot *cache) {
     if (tbl.type != VAL_TABLE) {
-        char buf[128];
-        snprintf(buf, sizeof(buf), "field access on non-table: got %s (reading .%.64s)", gem_type_str(tbl), key);
+        char buf[320];
+        const char *hint = gem_method_hint(key);
+        snprintf(buf, sizeof(buf), "field access on non-table: got %s (reading .%.64s)%s", gem_type_str(tbl), key, hint ? hint : "");
         gem_error(buf);
     }
     GemTable *t = tbl.table;

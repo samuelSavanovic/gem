@@ -159,7 +159,7 @@ fn check_stmts(ctx, frame, stmts, value_used)
       if i < n - 1 or not value_used
         let where = if i < n - 1 then "in the middle of a block" else "at the end of a block whose value is not used" end
         let hint = if s.tag == "unop" and s.op == "-"
-          "an expression can't continue on the next line: put the operator at the end of the line above, or the whole expression on one line"
+          "an expression can't continue on the next line: put it on one line, or split it with `let`"
         else
           "remove it, or use the value: assign it, pass it to a call, or `return` it"
         end

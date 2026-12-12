@@ -1,6 +1,6 @@
 # A parameter list names each parameter once: plain, rest, destructured
 # and block parameters each report the repeat.
-# expect: duplicate parameter 'a'
+# expect: duplicate parameter `a`
 fn f(a, a) a end
 let g = fn(x, x) x end
 fn h(b, ...b) b end

@@ -4,6 +4,7 @@ load "./checks" (check_semantics)
 load "./ast" (make_program, make_int, make_float, make_string, make_bool, make_nil_node, make_var, make_binop, make_unop, make_call, make_dot, make_index, make_anon_fn, make_table, make_table_entry, make_array, make_interp, make_let, make_assign, make_dot_assign, make_index_assign, make_fn_def, make_if, make_while, make_match, make_when, make_for_in, make_for_range, make_match_arm, make_pat_table, make_pat_table_entry, make_pat_array, make_pat_literal, make_pat_name, make_pat_pin, make_pat_error, make_receive_match, make_return, make_break, make_continue, make_export, make_extern_fn, make_extern_param, make_extern_include, make_error_expr, make_error_stmt)
 load "./lexer" (tokenize, normalize_newlines, check_reserved_names)
 load "./errors" (make_error_sink)
+load "./habits" (fix_habits)
 
 # the parser recurses several frames per nesting level; a few hundred levels can overflow the compiler's stack
 let MAX_NEST = 200
@@ -98,6 +99,7 @@ fn parse_source(source, file, sink)
     return make_program([])
   end
   check_reserved_names(tokens, source, file, sink)
+  tokens = fix_habits(tokens, source, file, sink)
   let p = make_parser(tokens, source, file, sink)
   let ast = p.parse()
   if sink.count() == errors_before
@@ -204,10 +206,50 @@ fn make_parser(tokens, source, file, sink)
 
   # after a nesting overflow everything is recovery noise, so drop it
   let report = fn(line, col, span, msg, hint)
-    if nest_overflow
+    if nest_overflow or sink.syntax_at(file, line)
       return nil
     end
     sink.report(source, file, line, col, span, msg, hint)
+  end
+
+  # "expected X, found Y": after another error on the line it is that error's fallout
+  let report_generic = fn(line, col, span, msg, hint)
+    if nest_overflow
+      return nil
+    end
+    sink.report_syntax(source, file, line, col, span, msg, hint)
+  end
+
+  # the token as a message names it; NAME, EOF and the like are the lexer's words, not the user's
+  let type_desc = fn(tp)
+    match tp
+    when "NAME" then "a name"
+    when "NUMBER" then "a number"
+    when "STRING" then "a string"
+    when "NEWLINE" then "the end of the line"
+    when "EOF" then "the end of the file"
+    else "`{tp}`"
+    end
+  end
+  let span_of = fn(t)
+    if len(t.value) > 0 then len(t.value) else 1 end
+  end
+  let is_keyword_tok = fn(t)
+    t.type == t.value and len(t.type) > 0 and t.type[0] >= "a" and t.type[0] <= "z"
+  end
+  let tok_desc = fn(t)
+    let ty = t.type
+    if ty == "NAME" or ty == "NUMBER"
+      "`{t.value}`"
+    elif ty == "STRING" or ty == "INTERP_START" or ty == "INTERP_TEXT" or ty == "INTERP_END"
+      "a string"
+    elif ty == "NEWLINE" or ty == "EOF"
+      type_desc(ty)
+    elif is_keyword_tok(t)
+      "the keyword `{ty}`"
+    else
+      "`{ty}`"
+    end
   end
 
   let warn = fn(line, col, span, msg, hint)
@@ -252,7 +294,7 @@ fn make_parser(tokens, source, file, sink)
   # a name bound twice in one pattern reads like an equality test but just binds the last match (`_` may repeat)
   let bind_pattern_name = fn(tok)
     if tok.value != "_" and has_key(pat_bound, tok.value)
-      report(tok.line, tok.col, len(tok.value), "'{tok.value}' is bound twice in this pattern", "a repeated name doesn't compare the values; pin it with `^{tok.value}` against an earlier binding, or compare in the body")
+      report(tok.line, tok.col, len(tok.value), "`{tok.value}` is bound twice in this pattern", "a repeated name doesn't compare the values; pin it with `^{tok.value}` against an earlier binding, or compare in the body")
     end
     pat_bound[tok.value] = true
     push(pat_binds, {name: tok.value, line: tok.line, col: tok.col})
@@ -367,7 +409,17 @@ fn make_parser(tokens, source, file, sink)
   let expect = fn(tp)
     let t = tokens[pos]
     if t.type != tp
-      report(t.line, t.col, len(t.value), "expected '{tp}' but got '{t.type}'", nil)
+      if tp == "NAME" and is_keyword_tok(t) and t.type != "end"
+        report_generic(t.line, t.col, len(t.value), "`{t.value}` is a keyword, so it can't be a name", "pick another name")
+        # read on as if it were one
+        pos += 1
+        return {type: "NAME", value: t.value, line: t.line, col: t.col, synthetic: true}
+      elif tp == "NAME" and is_keyword_tok(t)
+        report_generic(t.line, t.col, len(t.value), "`{t.value}` is a keyword, so it can't be a name", "pick another name")
+        return {type: tp, value: tp, line: t.line, col: t.col, synthetic: true}
+      else
+        report_generic(t.line, t.col, span_of(t), "expected {type_desc(tp)}, found {tok_desc(t)}", nil)
+      end
       return {type: tp, value: tp, line: t.line, col: t.col, synthetic: true}
     end
     pos += 1
@@ -398,7 +450,9 @@ fn make_parser(tokens, source, file, sink)
     else
       hint = "{hint}; the first line indented less than its body is usually where it belongs"
     end
-    report(blk.tok.line, blk.tok.col, len(blk.kw), "this `{blk.kw}` has no `end`: {why}", hint)
+    if not nest_overflow
+      sink.report(source, file, blk.tok.line, blk.tok.col, len(blk.kw), "this `{blk.kw}` has no `end`: {why}", hint)
+    end
   end
 
   let missing_end_block = fn()
@@ -462,7 +516,7 @@ fn make_parser(tokens, source, file, sink)
       else
         allowed = allowed + ", Socket"
       end
-      report(t.line, t.col, len(ty), "unknown extern type '{ty}'", "expected one of {allowed}")
+      report(t.line, t.col, len(ty), "unknown extern type `{ty}`", "expected one of {allowed}")
     elif is_blocking and ty == "Table" and is_ret
       report(t.line, t.col, len(ty), "extern blocking fn cannot return a Table", "the C function runs on a worker thread, which cannot allocate in the calling process's memory; return Bytes or Ptr instead")
     elif is_blocking and ty == "Table"
@@ -546,7 +600,7 @@ fn make_parser(tokens, source, file, sink)
     let bound = {}
     let bind = fn(tok)
       if has_key(bound, tok.value)
-        report(tok.line, tok.col, len(tok.value), "duplicate parameter '{tok.value}'", nil)
+        report(tok.line, tok.col, len(tok.value), "duplicate parameter `{tok.value}`", nil)
       end
       bound[tok.value] = true
     end
@@ -795,7 +849,7 @@ fn make_parser(tokens, source, file, sink)
         if it.type == "INTERP_TEXT"
           if not want_text
             # two texts in a row: an empty `{}`
-            report(it.line, it.col, 1, "empty string interpolation", "put an expression between '\{' and '}', or write '\\\{' for a literal brace")
+            report(it.line, it.col, 1, "empty string interpolation", "put an expression between `\{` and `}`, or write `\\\{` for a literal brace")
           end
           advance()
           if len(it.value) > 0
@@ -807,7 +861,7 @@ fn make_parser(tokens, source, file, sink)
           skip_nl()
           let nt = peek()
           if nt.type != "INTERP_TEXT" and nt.type != "INTERP_END" and nt.type != "EOF"
-            report(nt.line, nt.col, len(nt.value), "unexpected '{nt.type}' in string interpolation", "expected '}' to close the interpolation")
+            report_generic(nt.line, nt.col, span_of(nt), "expected `}` to close the interpolation, found {tok_desc(nt)}", "a `\{` in a string starts an interpolation; write `\\\{` for a literal brace")
             while peek().type != "INTERP_TEXT" and peek().type != "INTERP_END" and not at_end()
               advance()
             end
@@ -869,7 +923,7 @@ fn make_parser(tokens, source, file, sink)
             check_key_token(key_tok)
             advance()
           else
-            report(key_tok.line, key_tok.col, len(key_tok.value), "expected '}' or table key but got '{key_tok.type}'", nil)
+            report_generic(key_tok.line, key_tok.col, span_of(key_tok), "expected a table key or `}`, found {tok_desc(key_tok)}", "entries are written `key: value`, separated by commas")
             force_progress(_lp)
             continue
           end
@@ -955,10 +1009,27 @@ fn make_parser(tokens, source, file, sink)
 
     # not an expression: report, skip the token, return a stub; an interpolation's closing `}` is left for its loop
     if t.type == "INTERP_TEXT" or t.type == "INTERP_END"
-      report(t.line, t.col, 1, "expected expression before '}' in string interpolation", nil)
+      report_generic(t.line, t.col, 1, "expected an expression before `}` in the interpolation", nil)
       return make_error_expr(t.line, t.col)
     end
-    report(t.line, t.col, len(t.value), "unexpected token '{t.type}' (expected expression)", nil)
+    let prev = if pos > 0 then tokens[pos - 1] end
+    let nxt = peek_at(1)
+    let hint = if t.type == "^"
+      "Gem has no power operator: `pow(a, b)`; `^` pins a variable in a pattern"
+    elif t.type == "." and nxt.type == "NUMBER"
+      "write `0.{nxt.value}`"
+    elif t.type == "|"
+      "a closure is written `fn(x) x + 1 end`"
+    elif t.type == ">" and prev != nil and prev.type == "=" and prev.line == t.line and prev.col == t.col - 1
+      "Gem has no `=>`: a closure is written `fn(x) x + 1 end`, a `when` arm `when 1 then ...`"
+    elif t.type == "+" and prev != nil and prev.type == "+" and prev.line == t.line and prev.col == t.col - 1
+      "Gem has no `++`: write `x += 1`"
+    elif t.type == "end"
+      "this `end` closes no block"
+    elif t.type == "NEWLINE" and prev != nil and (prev.type == "+" or prev.type == "-" or prev.type == "*" or prev.type == "/" or prev.type == "and" or prev.type == "or")
+      "an expression can't continue onto the next line; split it with `let`"
+    end
+    report_generic(t.line, t.col, span_of(t), "expected an expression, found {tok_desc(t)}", hint)
     if not at_end()
       advance()
     end
@@ -1052,11 +1123,11 @@ fn make_parser(tokens, source, file, sink)
       parse_do_block()
     elif peek().type == "do"
       let d = peek()
-      report(d.line, d.col, 2, "'{keyword}' does not take 'do'", "start the body on the next line")
+      report(d.line, d.col, 2, "`{keyword}` does not take `do`", "start the body on the next line")
       advance()
     end
     if keyword == "for" and is_assign_node(e)
-      report_assign_as_value(e, "an assignment is a statement, not a value; use '==' to compare")
+      report_assign_as_value(e, "an assignment is a statement, not a value; use `==` to compare")
     end
     e
   end
@@ -1090,12 +1161,38 @@ fn make_parser(tokens, source, file, sink)
         advance()
         skip_nl()
         let args = []
+        let kw_reported = false
+        let parse_arg = fn()
+          let a = peek()
+          let a1 = peek_at(1).type
+          if a.type == "NAME" and (a1 == ":" or a1 == "=")
+            if not kw_reported
+              kw_reported = true
+              let also = if a1 == "=" then "; to compare, write `==`" else "" end
+              report(a.line, a.col, len(a.value), "Gem has no keyword arguments", "pass a table, `f(\{{a.value}: ...})`, and take it as a parameter `fn f(\{{a.value}})`{also}")
+            end
+            advance()
+            advance()
+          end
+          let e = parse_expr()
+          let nt = peek()
+          if type(e) == "table" and e.tag == "var" and nt.line == a.line and (nt.type == "NAME" or nt.type == "NUMBER" or nt.type == "STRING" or nt.type == "INTERP_START")
+            report(a.line, a.col, len(a.value), "to call `{a.value}`, put its arguments in parentheses", "`{a.value}(...)`")
+            parse_expr()
+          end
+          e
+        end
         if peek().type != ")"
-          push(args, parse_expr())
+          push(args, parse_arg())
           while peek().type == ","
             advance()
             skip_nl()
-            push(args, parse_expr())
+            if peek().type == ")"
+              let c = tokens[pos - 1]
+              report(c.line, c.col, 1, "a call's arguments can't end with `,`", "remove the `,`")
+              break
+            end
+            push(args, parse_arg())
           end
         end
         skip_nl()
@@ -1140,9 +1237,9 @@ fn make_parser(tokens, source, file, sink)
         let is_keyword_tok = c0 >= "a" and c0 <= "z"
         if field_tok.type != "NAME" and not is_keyword_tok
           if field_tok.type == "."
-            report(dot_tok.line, dot_tok.col, 2, "'..' is not an operator", "Gem uses '+' for both arithmetic and string concatenation")
+            report(dot_tok.line, dot_tok.col, 2, "`..` is not an operator", "Gem uses `+` for both arithmetic and string concatenation")
           else
-            report(field_tok.line, field_tok.col, len(field_tok.value), "expected field name after '.', got '{field_tok.type}'", nil)
+            report_generic(field_tok.line, field_tok.col, span_of(field_tok), "expected a field name after `.`, found {tok_desc(field_tok)}", nil)
           end
           if field_tok.type != "EOF"
             advance()
@@ -1333,7 +1430,7 @@ fn make_parser(tokens, source, file, sink)
     let e = parse_assign_fn()
     nest -= 1
     if is_assign_node(e)
-      report_assign_as_value(e, "an assignment is a statement, not a value; use '==' to compare")
+      report_assign_as_value(e, "an assignment is a statement, not a value; use `==` to compare")
       return make_error_expr(e.eq_line, e.eq_col)
     end
     e
@@ -1451,7 +1548,7 @@ fn make_parser(tokens, source, file, sink)
       advance()
       let nt = peek()
       if nt.type != "NAME"
-        report(nt.line, nt.col, len(nt.value), "expected variable name after '^' but got '{nt.type}'", nil)
+        report_generic(nt.line, nt.col, span_of(nt), "expected a variable name after `^`, found {tok_desc(nt)}", nil)
         let nty = nt.type
         if not at_end() and nty != "NEWLINE" and nty != "}" and nty != "]" and nty != ","
           advance()
@@ -1461,7 +1558,7 @@ fn make_parser(tokens, source, file, sink)
       advance()
       let pin_next = peek()
       if pin_next.type == "." or pin_next.type == "[" or pin_next.type == "("
-        report(pin_next.line, pin_next.col, len(pin_next.value), "'^' pins a plain variable name", "bind the expression to a local variable first, then pin that variable")
+        report(pin_next.line, pin_next.col, len(pin_next.value), "`^` pins a plain variable name", "bind the expression to a local variable first, then pin that variable")
         while not at_end() and peek().type != "NEWLINE" and peek().type != "}" and peek().type != "]" and peek().type != ","
           advance()
         end
@@ -1477,7 +1574,7 @@ fn make_parser(tokens, source, file, sink)
     end
 
     # not a pattern: report, skip the token, return one that never matches
-    report(t.line, t.col, len(t.value), "expected pattern but got '{t.type}'", nil)
+    report_generic(t.line, t.col, span_of(t), "expected a pattern, found {tok_desc(t)}", nil)
     if not at_end()
       advance()
     end
@@ -1712,7 +1809,7 @@ fn make_parser(tokens, source, file, sink)
       end
       let cond = parse_header_expr(t.value)
       if is_assign_node(cond)
-        report_assign_as_value(cond, "assignment is not allowed in condition; use '==' for comparison")
+        report_assign_as_value(cond, "assignment is not allowed in condition; use `==` for comparison")
       end
       if peek().type == "then"
         advance()
@@ -1721,12 +1818,15 @@ fn make_parser(tokens, source, file, sink)
       let else_body = if peek().type == "elif"
         # elif is a nested if in the else branch
         [parse_stmt()]
+      elif peek().type == "else" and peek_at(1).type == "if" and peek_at(1).line == peek().line
+        # read on as an `elif`, so the branches share the one `end`
+        let else_tok = advance()
+        report(else_tok.line, else_tok.col, peek().col + 2 - else_tok.col, "Gem writes `elif`, not `else if`", nil)
+        let if_tok = peek()
+        tokens[pos] = {type: "elif", value: "elif", line: if_tok.line, col: if_tok.col}
+        [parse_stmt()]
       elif peek().type == "else"
         advance()
-        if peek().type == "if"
-          let err_tok = peek()
-          report(err_tok.line, err_tok.col, 2, "use 'elif' instead of 'else if'", "Gem uses 'elif' for chained conditions")
-        end
         parse_body()
       end
       # elifs share the outer if's `end`
@@ -1745,7 +1845,7 @@ fn make_parser(tokens, source, file, sink)
       let cond = parse_header_expr("while")
       while_cond_depth = saved_cond_depth
       if is_assign_node(cond)
-        report_assign_as_value(cond, "assignment is not allowed in condition; use '==' for comparison")
+        report_assign_as_value(cond, "assignment is not allowed in condition; use `==` for comparison")
       end
       loop_depth += 1
       let wbody = parse_body()
@@ -1766,7 +1866,7 @@ fn make_parser(tokens, source, file, sink)
         let val_tok = expect("NAME")
         let val_name = val_tok.value
         if val_name == var_name and val_name != "_"
-          report(val_tok.line, val_tok.col, len(val_name), "'{val_name}' is bound twice in this loop", "name the key and the value differently")
+          report(val_tok.line, val_tok.col, len(val_name), "`{val_name}` is bound twice in this loop", "name the key and the value differently")
         end
         expect("in")
         let tbl_expr = parse_header_expr("for")
@@ -1797,7 +1897,7 @@ fn make_parser(tokens, source, file, sink)
         return make_for_range(var_name, start_expr, end_expr, fbody, line)
       else
         let bad = peek()
-        report(bad.line, bad.col, len(bad.value), "expected 'in' or '=' after for variable", nil)
+        report(bad.line, bad.col, len(bad.value), "expected `in` or `=` after for variable", nil)
         # sync to the `end` so the surrounding body resumes
         while not at_end() and peek().type != "end"
           advance()
@@ -1990,7 +2090,7 @@ fn make_parser(tokens, source, file, sink)
         return inc
       else
         let bad = peek()
-        report(bad.line, bad.col, len(bad.value), "expected 'fn' after 'extern blocking'", nil)
+        report(bad.line, bad.col, len(bad.value), "expected `fn` after `extern blocking`", nil)
         return make_error_stmt(bad.line, bad.col)
       end
     end

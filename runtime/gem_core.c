@@ -542,13 +542,13 @@ void gem_table_set(GemVal tbl, GemVal key, GemVal val) {
         int64_t ik = key.ival;
         if (ik < 0) {
             int64_t resolved = (int64_t)t->len + ik;
-            if (resolved < 0) { char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld", (long long)ik); gem_error(buf); }
+            if (resolved < 0) { char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld (length %lld)", (long long)ik, (long long)t->len); gem_error(buf); }
             if (resolved < t->len && t->keys[resolved].type == VAL_INT && t->keys[resolved].ival == resolved) {
                 gem_table_written_at(t, (int)resolved);
                 t->vals[resolved] = val;
                 return;
             }
-            char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld", (long long)ik); gem_error(buf);
+            char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld (length %lld)", (long long)ik, (long long)t->len); gem_error(buf);
         }
         if (ik >= 0 && ik < t->len && t->keys[ik].type == VAL_INT && t->keys[ik].ival == ik) {
             gem_table_written_at(t, (int)ik);
@@ -595,7 +595,7 @@ GemVal gem_table_get(GemVal tbl, GemVal key) {
         int64_t idx = key.ival;
         int64_t slen = (int64_t)tbl.slen;
         if (idx < 0) idx = slen + idx;
-        if (idx < 0 || idx >= slen) { gem_error("string index out of bounds"); }
+        if (idx < 0 || idx >= slen) { char buf[128]; snprintf(buf, sizeof(buf), "string index out of bounds: %lld (length %lld)", (long long)key.ival, (long long)slen); gem_error(buf); }
         return gem_char_cache[(unsigned char)tbl.sval[idx]];
     }
 
@@ -612,11 +612,11 @@ GemVal gem_table_get(GemVal tbl, GemVal key) {
         int64_t ik = key.ival;
         if (ik < 0) {
             int64_t resolved = (int64_t)t->len + ik;
-            if (resolved < 0) { char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld", (long long)ik); gem_error(buf); }
+            if (resolved < 0) { char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld (length %lld)", (long long)ik, (long long)t->len); gem_error(buf); }
             if (resolved < t->len && t->keys[resolved].type == VAL_INT && t->keys[resolved].ival == resolved) {
                 return t->vals[resolved];
             }
-            char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld", (long long)ik); gem_error(buf);
+            char buf[128]; snprintf(buf, sizeof(buf), "array index out of bounds: %lld (length %lld)", (long long)ik, (long long)t->len); gem_error(buf);
         }
         if (ik >= 0 && ik < t->len && t->keys[ik].type == VAL_INT && t->keys[ik].ival == ik) {
             return t->vals[ik];

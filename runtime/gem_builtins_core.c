@@ -242,11 +242,35 @@ void gem_check_callable(GemVal v, const char *file, int line) {
     gem_error_at_fn(file, line, &arg, 1);
 }
 
+/* `xs.push(1)`, `s.split(",")`: a function called as a method; NULL for any other name */
+const char *gem_method_hint(const char *name) {
+    static const char *builtins[] = {"push", "pop", "keys", "values", "sort", "insert", "delete", "remove_at",
+                                     "has_key", "find", "substr", "len", NULL};
+    static const char *strings[] = {"split", "join", "trim", "upper", "lower", "repeat", "index_of", "contains",
+                                    "starts_with", "ends_with", NULL};
+    static char hint[160];
+    for (int i = 0; builtins[i]; i++)
+        if (strcmp(name, builtins[i]) == 0) {
+            int one = strcmp(name, "len") == 0 || strcmp(name, "keys") == 0 || strcmp(name, "values") == 0 || strcmp(name, "pop") == 0;
+            snprintf(hint, sizeof(hint), "; the builtin `%s` is called as `%s(x%s)`", name, name, one ? "" : ", ...");
+            return hint;
+        }
+    for (int i = 0; strings[i]; i++)
+        if (strcmp(name, strings[i]) == 0) {
+            snprintf(hint, sizeof(hint), "; std/string's `%s` is called as `string.%s(s, ...)`", name, name);
+            return hint;
+        }
+    if (strcmp(name, "length") == 0 || strcmp(name, "size") == 0)
+        return "; the length is `len(x)`";
+    return NULL;
+}
+
 /* `t.f()`: names the field */
 void gem_check_callable_field(GemVal v, const char *field, const char *file, int line) {
     if (v.type == VAL_FN) return;
-    char buf[160];
-    snprintf(buf, sizeof(buf), "attempt to call %s value (field %.64s)", gem_type_str(v), field);
+    char buf[320];
+    const char *hint = v.type == VAL_NIL ? gem_method_hint(field) : NULL;
+    snprintf(buf, sizeof(buf), "attempt to call %s value (field %.64s)%s", gem_type_str(v), field, hint ? hint : "");
     GemVal arg = gem_string(buf);
     gem_error_at_fn(file, line, &arg, 1);
 }

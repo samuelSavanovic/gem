@@ -81,6 +81,7 @@ fn make_error_sink()
   let count = 0
   let suppressed = false
   let dedup = {}
+  let lines = {}
 
   let report = fn(source, file, line, col, span_len, msg, hint)
     if count >= ERROR_CAP
@@ -96,9 +97,26 @@ fn make_error_sink()
       return
     end
     dedup[key] = true
+    lines["{kfile}:{kline}"] = true
     push(errors, {source: source, file: file, line: line, col: col,
                   span: span_len, msg: msg, hint: hint})
     count += 1
+  end
+
+  # a syntax error leaves the rest of its line unreadable: it comes only first on its line, and nothing follows it there
+  let syntax_lines = {}
+  let report_syntax = fn(source, file, line, col, span_len, msg, hint)
+    let kfile = if file == nil then "<input>" else file end
+    let kline = if line != nil then to_string(line) else "0" end
+    if has_key(lines, "{kfile}:{kline}")
+      return
+    end
+    syntax_lines["{kfile}:{kline}"] = true
+    report(source, file, line, col, span_len, msg, hint)
+  end
+  let syntax_at = fn(file, line)
+    let kfile = if file == nil then "<input>" else file end
+    has_key(syntax_lines, "{kfile}:{line}")
   end
 
   # warnings don't count toward has_any/count and aren't capped
@@ -120,7 +138,7 @@ fn make_error_sink()
   let was_suppressed = fn() suppressed end
   let warnings_fn = fn() warnings end
 
-  {report: report, has_any: has_any, drain: drain, count: count_fn,
+  {report: report, report_syntax: report_syntax, syntax_at: syntax_at, has_any: has_any, drain: drain, count: count_fn,
    suppressed: was_suppressed, warn: warn, warnings: warnings_fn}
 end
 

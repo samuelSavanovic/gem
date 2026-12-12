@@ -1,0 +1,297 @@
+# constructs from other languages, found on the tokens before parsing: each gets one error naming the Gem
+# form, and the tokens are rewritten to that form so the parse goes on without a cascade
+
+let FN_WORDS = {def: true, function: true, func: true, fun: true}
+let VAR_WORDS = {var: true, const: true, val: true, auto: true}
+let ELIF_WORDS = {elsif: true, elseif: true}
+let LOAD_WORDS = {import: true, require: true, use: true, include: true, from: true}
+let RAISE_WORDS = {raise: true, throw: true}
+let TYPE_WORDS = {class: true, struct: true, interface: true, enum: true}
+let PRINT_WORDS = {puts: true, echo: true, println: true, printf: true}
+let HEADERS = {if: true, elif: true, else: true, while: true, for: true, fn: true}
+
+fn fix_habits(tokens, source, file, sink)
+  let n = len(tokens)
+  let report = fn(t, span, msg, hint)
+    sink.report_syntax(source, file, t.line, t.col, span, msg, hint)
+  end
+  let make = fn(type, at)
+    {type: type, value: type, line: at.line, col: at.col}
+  end
+  let at = fn(k)
+    if k < n then tokens[k] else tokens[n - 1] end
+  end
+  let starts_line = fn(k)
+    k == 0 or tokens[k - 1].type == "NEWLINE"
+  end
+  # the NEWLINE or EOF that ends k's line
+  let line_end = fn(k)
+    let j = k
+    while j < n and tokens[j].type != "NEWLINE" and tokens[j].type != "EOF"
+      j += 1
+    end
+    j
+  end
+  let adjacent = fn(a, b)
+    a.line == b.line and a.col + len(a.value) == b.col
+  end
+
+  # the `}` each `{` pairs with
+  let closer = {}
+  let stack = []
+  for k = 0, n
+    if tokens[k].type == "\{"
+      push(stack, k)
+    elif tokens[k].type == "}" and len(stack) > 0
+      closer[pop(stack)] = k
+    end
+  end
+
+  let drop = {}
+  let replace = {}
+  let insert_after = {}
+  let in_switch = false
+
+  # a header line ending in `{` or `:`: the brace or colon goes, a brace's `}` becomes `end`
+  let header_tail = fn(k)
+    let e = line_end(k)
+    if e - 1 <= k
+      return nil
+    end
+    let last = tokens[e - 1]
+    # inside an open `(` the line goes on: a parameter bag `fn f(a, \{`
+    let depth = 0
+    for j = k, e
+      if tokens[j].type == "(" or tokens[j].type == "["
+        depth += 1
+      elif tokens[j].type == ")" or tokens[j].type == "]"
+        depth -= 1
+      end
+    end
+    if depth != 0
+      return nil
+    end
+    if last.type == ":"
+      report(last, 1, "Gem blocks don't start with `:`", "drop the `:`; the block ends with `end`")
+      drop[e - 1] = true
+    elif last.type == "\{" and has_key(closer, e - 1)
+      let body = at(e + 1)
+      let entry = body.type == "}" or ((body.type == "NAME" or body.type == "STRING" or body.type == "NUMBER") and at(e + 2).type == ":")
+      if entry
+        return nil
+      end
+      let c = closer[e - 1]
+      if not starts_line(c)
+        return nil
+      end
+      report(last, 1, "Gem blocks don't use braces", "drop the `\{`; the block ends with `end`")
+      drop[e - 1] = true
+      let follow = at(c + 1)
+      if follow.type == "else" or follow.type == "elif" or (follow.type == "NAME" and follow.value == "catch")
+        drop[c] = true
+      else
+        replace[c] = make("end", tokens[c])
+      end
+    end
+  end
+
+  let k = 0
+  while k < n
+    let t = tokens[k]
+    let nx = at(k + 1)
+    let first = starts_line(k)
+    let first_after_brace = k > 0 and tokens[k - 1].type == "}" and starts_line(k - 1)
+    if first and t.type == "NAME" and (nx.type != ":" or (in_switch and t.value == "default"))
+      let w = t.value
+      if has_key(FN_WORDS, w) and nx.type == "NAME" and nx.line == t.line
+        report(t, len(w), "Gem declares functions with `fn`, not `{w}`", "`fn {nx.value}(...) ... end`")
+        replace[k] = make("fn", t)
+        if at(k + 2).type != "("
+          insert_after[k + 1] = [make("(", nx), make(")", nx)]
+        end
+        header_tail(k)
+      elif has_key(VAR_WORDS, w) and nx.type == "NAME" and nx.line == t.line
+        report(t, len(w), "Gem declares variables with `let`, not `{w}`", nil)
+        replace[k] = make("let", t)
+      elif has_key(ELIF_WORDS, w)
+        report(t, len(w), "Gem writes `elif`, not `{w}`", nil)
+        replace[k] = make("elif", t)
+        header_tail(k)
+      elif has_key(LOAD_WORDS, w) and nx.line == t.line and nx.type != "(" and nx.type != "=" and nx.type != "."
+        report(t, len(w), "Gem loads modules with `load`, not `{w}`", "`load \"std/json\"`, then call `json.parse(...)`")
+        if nx.type == "STRING" and (at(k + 2).type == "NEWLINE" or at(k + 2).type == "EOF")
+          replace[k] = make("load", t)
+        else
+          for j = k, line_end(k)
+            drop[j] = true
+          end
+        end
+      elif has_key(RAISE_WORDS, w) and nx.line == t.line and nx.type != "=" and nx.type != "." and nx.type != "("
+        report(t, len(w), "Gem raises errors with `error(...)`, not `{w}`", "`error(\"what went wrong\")`; `pcall` catches it")
+        replace[k] = {type: "NAME", value: "error", line: t.line, col: t.col}
+        insert_after[k] = [make("(", nx)]
+        let e = line_end(k)
+        insert_after[e - 1] = [make(")", tokens[e - 1])]
+      elif w == "try" and (nx.type == "NEWLINE" or nx.type == ":" or nx.type == "\{")
+        report(t, 3, "Gem has no `try`", "catch an error with `pcall`: `let r = pcall(fn() ... end)`, then `r.ok`, `r.error`")
+        replace[k] = make("if", t)
+        insert_after[k] = [make("true", t)]
+        header_tail(k)
+      elif (w == "catch" or w == "except" or w == "rescue" or w == "finally") and nx.type != "(" and nx.type != "="
+        for j = k, line_end(k)
+          drop[j] = true
+        end
+      elif (w == "switch" or w == "case") and nx.line == t.line and nx.type != "=" and nx.type != "(" or (w == "switch" and nx.type == "(")
+        if in_switch and w == "case"
+          replace[k] = make("when", t)
+          let e = line_end(k)
+          if tokens[e - 1].type == ":"
+            drop[e - 1] = true
+          end
+        else
+          report(t, len(w), "Gem's `{w}` is `match`", "`match x`, then an arm per case: `when 1 then ...`, and `else` for the rest")
+          replace[k] = make("match", t)
+          in_switch = true
+          header_tail(k)
+        end
+      elif w == "default" and in_switch and nx.type == ":"
+        replace[k] = make("else", t)
+        drop[k + 1] = true
+      elif has_key(TYPE_WORDS, w) and nx.type == "NAME" and nx.line == t.line
+        report(t, len(w), "Gem has no `{w}`", "a table holds the fields, and fns stored in it act as methods: `let p = \{x: 1, y: 2}`")
+        let e = line_end(k)
+        if tokens[e - 1].type == "\{" and has_key(closer, e - 1)
+          e = closer[e - 1] + 1
+        else
+          # Ruby's `class ... end`: the `end` in the class line's column
+          let j = e
+          while j < n and not (tokens[j].type == "end" and tokens[j].col == t.col and starts_line(j))
+            if starts_line(j) and tokens[j].col <= t.col and tokens[j].type != "NEWLINE" and tokens[j].type != "end"
+              j = n
+            else
+              j += 1
+            end
+          end
+          if j < n
+            drop[j] = true
+          end
+        end
+        for j = k, e
+          drop[j] = true
+        end
+      elif w != "receive" and w != "pcall" and nx.line == t.line and (nx.type == "STRING" or nx.type == "INTERP_START" or nx.type == "NUMBER" or nx.type == "NAME" or nx.type == "true" or nx.type == "false" or nx.type == "nil")
+        if nx.type == "NAME" and at(k + 2).type == "=" and at(k + 2).line == t.line
+          report(t, len(w), "Gem variables have no declared type", "`let {nx.value} = ...`")
+          replace[k] = make("let", t)
+        else
+          let hint = if has_key(PRINT_WORDS, w)
+            "Gem prints with `print(...)`"
+          elif w == "spawn"
+            "`spawn(f)` runs the fn `f` in a new process; `spawn do ... end` runs a block"
+          else
+            "`{w}(...)`"
+          end
+          report(t, len(w), "to call `{w}`, put its arguments in parentheses", hint)
+          if has_key(PRINT_WORDS, w)
+            replace[k] = {type: "NAME", value: "print", line: t.line, col: t.col}
+          end
+          insert_after[k] = [make("(", nx)]
+          let e = line_end(k)
+          insert_after[e - 1] = [make(")", tokens[e - 1])]
+        end
+      end
+    elif (first or first_after_brace) and has_key(HEADERS, t.type)
+      header_tail(k)
+      if t.type == "for" and nx.type == "NAME"
+        let third = at(k + 2)
+        if third.type == "NAME" and third.value == "of"
+          report(third, 2, "Gem iterates with `for x in xs`, not `of`", nil)
+          replace[k + 2] = make("in", third)
+        elif third.type == "in" and at(k + 3).type == "NAME" and at(k + 3).value == "range" and at(k + 4).type == "("
+          report(at(k + 3), 5, "Gem has no `range`", "`for i = 0, 10` counts from 0 to 9")
+          let open = k + 4
+          let j = open + 1
+          let depth = 0
+          let comma = nil
+          while j < n and tokens[j].type != "NEWLINE" and not (depth == 0 and tokens[j].type == ")")
+            let ty = tokens[j].type
+            if ty == "(" or ty == "[" or ty == "\{"
+              depth += 1
+            elif ty == ")" or ty == "]" or ty == "}"
+              depth -= 1
+            elif ty == "," and depth == 0 and comma == nil
+              comma = j
+            end
+            j += 1
+          end
+          if j < n and tokens[j].type == ")"
+            replace[k + 2] = make("=", third)
+            drop[k + 3] = true
+            drop[open] = true
+            drop[j] = true
+            if comma == nil
+              insert_after[k + 2] = [{type: "NUMBER", value: "0", line: third.line, col: third.col}, make(",", third)]
+            end
+          end
+        elif third.type == "="
+          let j = k + 3
+          let e = line_end(k)
+          while j < e and not (tokens[j].type == "NAME" and tokens[j].value == "to")
+            j += 1
+          end
+          if j < e
+            report(tokens[j], 2, "a counting `for` is written `for i = 0, 10`", "the end is excluded: `for i = 1, 11` runs from 1 to 10")
+            replace[j] = make(",", tokens[j])
+          end
+        end
+      elif t.type == "for" and nx.type == "("
+        report(nx, 1, "a `for` loop has no parentheses", "`for i = 0, 10` counts from 0 to 9; `for x in xs` goes through an array")
+        let e = line_end(k)
+        if tokens[e - 1].type == "\{"
+          e -= 1
+        end
+        for j = k + 1, e
+          drop[j] = true
+        end
+        insert_after[k] = [{type: "NAME", value: "_", line: t.line, col: t.col}, make("in", t), make("[", t), make("]", t)]
+      end
+    elif first and t.type == "when"
+      let e = line_end(k)
+      for j = k + 1, e
+        let a = tokens[j]
+        if a.type == "->" or (a.type == "=" and j + 1 < e and tokens[j + 1].type == ">" and adjacent(a, tokens[j + 1]))
+          report(a, 2, "a `when` arm's body follows `then`, not `{if a.type == "->" then "->" else "=>" end}`", "`when 1 then ...`")
+          replace[j] = make("then", a)
+          if a.type == "="
+            drop[j + 1] = true
+          end
+          break
+        end
+      end
+    elif t.type == "NAME" and t.value == "f" and (nx.type == "STRING" or nx.type == "INTERP_START") and adjacent(t, nx)
+      report(t, 1, "Gem has no `f\"...\"` strings", "every double-quoted string interpolates: `\"x is \{x}\"`")
+      drop[k] = true
+    end
+    k += 1
+  end
+
+  if len(drop) == 0 and len(replace) == 0 and len(insert_after) == 0
+    return tokens
+  end
+  let out = []
+  for j = 0, n
+    if has_key(replace, j)
+      push(out, replace[j])
+    elif not has_key(drop, j)
+      push(out, tokens[j])
+    end
+    if has_key(insert_after, j)
+      for extra in insert_after[j]
+        push(out, extra)
+      end
+    end
+  end
+  out
+end
+
+export fix_habits

@@ -1,5 +1,5 @@
 # A pattern binds each name once; `_` may repeat.
-# expect: 'x' is bound twice in this pattern
+# expect: `x` is bound twice in this pattern
 match [1, 2]
 when [x, x] then print(x)
 when [_, _] then print(1)

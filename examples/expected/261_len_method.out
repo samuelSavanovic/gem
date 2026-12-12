@@ -3,5 +3,5 @@
 20
 5 6
 5
-false field access on non-table: got string (reading .len)
-false attempt to call nil value (field len)
+false field access on non-table: got string (reading .len); the builtin `len` is called as `len(x)`
+false attempt to call nil value (field len); the builtin `len` is called as `len(x)`
