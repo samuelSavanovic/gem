@@ -51,6 +51,7 @@ fn fix_habits(tokens, source, file, sink)
   let replace = {}
   let insert_after = {}
   let in_switch = false
+  let in_match_with = false
 
   # a header line ending in `{` or `:`: the brace or colon goes, a brace's `}` becomes `end`
   let header_tail = fn(k)
@@ -254,6 +255,20 @@ fn fix_habits(tokens, source, file, sink)
           drop[j] = true
         end
         insert_after[k] = [{type: "NAME", value: "_", line: t.line, col: t.col}, make("in", t), make("[", t), make("]", t)]
+      end
+    elif first and t.type == "match" and tokens[line_end(k) - 1].type == "NAME" and tokens[line_end(k) - 1].value == "with"
+      let w = tokens[line_end(k) - 1]
+      report(w, 4, "Gem's `match` takes no `with`", "arms are written `when 1 then ...`, one per line")
+      drop[line_end(k) - 1] = true
+      in_match_with = true
+    elif first and t.type == "|" and in_match_with
+      replace[k] = make("when", t)
+      let e = line_end(k)
+      for j = k + 1, e
+        if tokens[j].type == "->"
+          replace[j] = make("then", tokens[j])
+          break
+        end
       end
     elif first and t.type == "when"
       let e = line_end(k)

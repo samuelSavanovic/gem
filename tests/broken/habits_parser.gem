@@ -18,6 +18,7 @@
 # expect: Gem blocks don't start with `:`
 # expect: Gem writes `elif`, not `else if`
 # expect: `after` is a keyword, so it can't be a name
+# expect: Gem's `match` takes no `with`
 def twice(x)
   x * 2
 end
@@ -77,3 +78,6 @@ else if count == 2
   print("two")
 end
 let after = 1
+match count with
+| 0 -> print("zero")
+end

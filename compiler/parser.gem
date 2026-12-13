@@ -1024,6 +1024,12 @@ fn make_parser(tokens, source, file, sink)
       "Gem has no `=>`: a closure is written `fn(x) x + 1 end`, a `when` arm `when 1 then ...`"
     elif t.type == "+" and prev != nil and prev.type == "+" and prev.line == t.line and prev.col == t.col - 1
       "Gem has no `++`: write `x += 1`"
+    elif t.type == "->"
+      "Gem has no type annotations; `->` appears only in an `extern fn` declaration"
+    elif t.type == "do" and prev != nil and prev.type == ")"
+      "a `fn` body starts right after its parameters; `do ... end` is a block passed to a call"
+    elif t.type == ":" and prev != nil and prev.type == "NAME" and nxt.type == "NAME" and prev.line == t.line
+      "a fn stored in a table is called with `.`: `{prev.value}.{nxt.value}(...)`, passing the table if it needs it"
     elif t.type == "end"
       "this `end` closes no block"
     elif t.type == "NEWLINE" and prev != nil and (prev.type == "+" or prev.type == "-" or prev.type == "*" or prev.type == "/" or prev.type == "and" or prev.type == "or")
@@ -1405,7 +1411,20 @@ fn make_parser(tokens, source, file, sink)
       let base_op = op_tok.value[0]
       let value = parse_expr()
       if lhs.tag != "var"
-        report(op_tok.line, op_tok.col, len(op_tok.value), "compound assignment requires variable target", nil)
+        let shown = nil
+        shown = fn(n)
+          if n.tag == "var" then n.name
+          elif n.tag == "dot" then
+            let o = shown(n.object)
+            if o != nil then "{o}.{n.field}" end
+          elif n.tag == "index" then
+            let o = shown(n.object)
+            if o != nil then "{o}[...]" end
+          end
+        end
+        let target = shown(lhs)
+        let hint = if target != nil and lhs.tag == "dot" then "write `{target} = {target} {base_op} ...`" else "write `t[k] = t[k] {base_op} ...`" end
+        report(op_tok.line, op_tok.col, len(op_tok.value), "`{op_tok.value}` works on a variable, not a field or an index", hint)
         return make_error_stmt(op_tok.line, op_tok.col)
       end
       # read and assignment share the target's position so a diagnostic about the name shows once
