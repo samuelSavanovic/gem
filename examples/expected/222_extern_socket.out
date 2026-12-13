@@ -1,9 +1,9 @@
 == extern fn
 5 hello
-gem_example_sock_write: arg 0 expected Socket, got int
-gem_example_sock_write: arg 0 expected Socket, got nil
-gem_example_sock_write: arg 0 expected Socket, got sqlite
-gem_example_sock_write: arg 0: socket is closed
+gem_example_sock_write: argument 1 must be Socket, got int
+gem_example_sock_write: argument 1 must be Socket, got nil
+gem_example_sock_write: argument 1 must be Socket, got sqlite
+gem_example_sock_write: argument 1: the socket is closed
 == closed while a blocking call uses it
 closed for Gem code: tcp_read: socket is closed
 the call still writes: late

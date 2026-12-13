@@ -1593,7 +1593,7 @@ fn make_parser(tokens, source, file, sink)
     end
 
     # not a pattern: report, skip the token, return one that never matches
-    report_generic(t.line, t.col, span_of(t), "expected a pattern, found {tok_desc(t)}", nil)
+    report_generic(t.line, t.col, span_of(t), "expected a pattern, found {tok_desc(t)}", "a pattern is a literal, a name, a pinned `^name`, or a table or array of patterns; test conditions in the arm's body")
     if not at_end()
       advance()
     end

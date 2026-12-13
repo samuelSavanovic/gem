@@ -424,16 +424,16 @@ struct GemResBusy {
 int gem_extern_socket_fd(GemVal v, const char *fn, int argi) {
     char buf[200];
     if (v.type != VAL_RESOURCE || v.res_kind != GEM_RES_SOCKET) {
-        snprintf(buf, sizeof(buf), "%s: arg %d expected Socket, got %s", fn, argi, gem_type_str(v));
+        snprintf(buf, sizeof(buf), "%s: argument %d must be Socket, got %s", fn, argi + 1, gem_type_str(v));
         gem_error(buf);
     }
     GemResEntry *e = gem_res_lookup(v);
     if (!e) {
-        snprintf(buf, sizeof(buf), "%s: arg %d: socket is closed", fn, argi);
+        snprintf(buf, sizeof(buf), "%s: argument %d: the socket is closed", fn, argi + 1);
         gem_error(buf);
     }
     if (e->ptr) {
-        snprintf(buf, sizeof(buf), "%s: arg %d: a TLS socket can't be passed to C", fn, argi);
+        snprintf(buf, sizeof(buf), "%s: argument %d: a TLS socket can't be passed to C", fn, argi + 1);
         gem_error(buf);
     }
     gem_res_note_user(v.res_slot);
