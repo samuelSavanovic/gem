@@ -2794,6 +2794,9 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
     buf_push(mb, "int main(int argc, char **argv) \{\n")
     buf_push(mb, "    gem_stack_size = GEM_PROGRAM_STACK_SIZE;\n")
     buf_push(mb, "    gem_init(argc, argv);\n")
+    if std_dir != nil
+      buf_push(mb, "    gem_set_std_dir(\"{escape_c_string(rel_path(std_dir))}/\");\n")
+    end
     buf_push(mb, "    gem_globals_init_lazy({len(keys(top_level_vars))});\n")
     buf_push(mb, "    gem_scheduler_init();\n")
     buf_push(mb, "    gem_run_main(gem_user_main, NULL);\n")

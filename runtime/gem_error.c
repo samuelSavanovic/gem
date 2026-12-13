@@ -137,15 +137,37 @@ static void gem_print_source_context(const char *file, int line) {
     fprintf(stderr, " %*s |\n", gw, "");
 }
 
-/* head replaces "Runtime Error" (e.g. to name a spawned process) */
+/* the std directory as frame records show it, with a trailing slash; set by the program's main */
+static const char *gem_std_dir = NULL;
+
+void gem_set_std_dir(const char *dir) {
+    gem_std_dir = dir;
+}
+
+static int gem_in_std(const char *file) {
+    return gem_std_dir && file && strncmp(file, gem_std_dir, strlen(gem_std_dir)) == 0;
+}
+
+/* head replaces "Runtime Error" (e.g. to name a spawned process). An error raised inside std shows the
+   line of the program's own code that called into it; the trace still lists every frame. */
 void gem_print_runtime_error_as(const char *head, const char *msg) {
     fflush(stdout);
     fprintf(stderr, "\n[%s]: %s\n", head ? head : "Runtime Error", msg);
-    if (gem_leaf_site) {
+    int top = (gem_call_depth <= GEM_MAX_CALL_DEPTH ? gem_call_depth : GEM_MAX_CALL_DEPTH) - 1;
+    int caller = top;
+    if (gem_leaf_site ? gem_in_std(gem_leaf_site->file) : (top >= 0 && gem_in_std(gem_call_stack[top].file))) {
+        int i = gem_leaf_site ? top : top - 1;
+        while (i >= 0 && gem_in_std(gem_call_stack[i].file)) i--;
+        caller = i >= 0 ? i : -2;
+    } else if (gem_leaf_site) {
+        caller = -1;
+    }
+    if (caller == -1 || (caller == -2 && gem_leaf_site)) {
         gem_print_source_context(gem_leaf_site->file, gem_leaf_line);
-    } else if (gem_call_depth > 0) {
-        int top = (gem_call_depth <= GEM_MAX_CALL_DEPTH ? gem_call_depth : GEM_MAX_CALL_DEPTH) - 1;
+    } else if (caller == -2) {
         gem_print_source_context(gem_call_stack[top].file, gem_call_stack[top].line);
+    } else if (caller >= 0) {
+        gem_print_source_context(gem_call_stack[caller].file, gem_call_stack[caller].line);
     }
     if (gem_leaf_site || gem_call_depth > 0) {
         fprintf(stderr, "Stack trace:\n");

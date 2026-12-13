@@ -1235,6 +1235,7 @@ int gem_io_wake_fd(void);
 
 GemVal gem_table_get_ic_miss(GemTable *t, const char *key, GemICacheSlot *cache);
 const char *gem_method_hint(const char *name);
+void gem_set_std_dir(const char *dir);
 
 static inline GemVal gem_table_get_cached(GemVal tbl, const char *key, GemICacheSlot *cache) {
     if (tbl.type != VAL_TABLE) {
