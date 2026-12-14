@@ -159,7 +159,7 @@ fn tq_scan_body(source, p, q, interp)
     if c == "\n"
       at_line_start = true
       p += 1
-    elif c == "\\"
+    elif c == "\\" and p + 1 < n and source[p + 1] != "\n"
       p += 2
     elif c == "\{" and interp
       p = tq_skip_interp(source, p + 1)
@@ -465,6 +465,11 @@ fn tokenize(source, file, sink)
             tq_als = true
             continue
           end
+          if tqc == "\\" and pos + 1 < length and source[pos + 1] == "\n"
+            buf_push(val, "\\")
+            pos += 1
+            continue
+          end
           if tqc == "\\"
             pos += 1
             if pos >= length
@@ -636,6 +641,11 @@ fn tokenize(source, file, sink)
             line_start = pos + 1
             pos += 1
             sq_als = true
+            continue
+          end
+          if sqc == "\\" and pos + 1 < length and source[pos + 1] == "\n"
+            buf_push(val, "\\")
+            pos += 1
             continue
           end
           if sqc == "\\"
@@ -946,6 +956,11 @@ fn tokenize(source, file, sink)
             line_start = pos + 1
             pos += 1
             tqr_als = true
+            continue
+          end
+          if tqrc == "\\" and pos + 1 < length and source[pos + 1] == "\n"
+            buf_push(val, "\\")
+            pos += 1
             continue
           end
           if tqrc == "\\"

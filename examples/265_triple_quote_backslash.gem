@@ -1,0 +1,25 @@
+# a backslash before a newline in a triple-quoted string stays in the string
+let a = '''
+  one\
+  two
+  '''
+print(a)
+
+let b = '''
+  last\
+  '''
+print(len(b), b)
+
+let n = 3
+let c = """
+  {n} items\
+    indented
+  done
+  """
+print(c)
+
+let d = """
+  {n}\
+  """
+print(len(d), d)
+print("after")
