@@ -72,14 +72,24 @@ fn bad_number(lit, tail)
       if not is_digit(ch) then digits = false end
     end
     if digits
-      let f = to_string(to_float(lit))
-      let hint = if find(f, "e") < 0 then "write `{f}`, or `to_float(\"{lit}\")`" else "use `to_float(\"{lit}\")`" end
+      let v = to_float(lit, nil)
+      let f = to_string(v)
+      let hint = if v == nil
+        "a float holds magnitudes from about 4.9e-324 to 1.8e308"
+      elif find(f, "e") < 0
+        "write `{f}`, or `to_float(\"{lit}\")`"
+      else
+        "use `to_float(\"{lit}\")`"
+      end
       return {msg: "`{lit}`: number literals have no exponent", hint: hint, value: nil}
     end
   end
   if (tail == "ms" or tail == "s") and find(lit, ".") < 0
     let n = substr(lit, 0, len(lit) - len(tail))
-    let ms = if tail == "s" and len(n) < 15 then to_string(to_int(n) * 1000) else n end
+    if len(n) >= (if tail == "s" then 15 else 19 end)
+      return {msg: "`{lit}`: numbers have no unit suffix", hint: "times are plain numbers of milliseconds", value: nil}
+    end
+    let ms = if tail == "s" then to_string(to_int(n) * 1000) else n end
     return {msg: "`{lit}`: numbers have no unit suffix", hint: "times are plain numbers of milliseconds: write `{ms}`", value: ms}
   end
   {msg: "`{lit}`: a number runs into a name", hint: "names start with a letter or `_`; to multiply, write `*`", value: nil}

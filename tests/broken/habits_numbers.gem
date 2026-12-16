@@ -1,0 +1,10 @@
+# number literals from other languages that no Gem literal can replace
+# expect: `1e309`: number literals have no exponent
+# expect: `1e-400`: number literals have no exponent
+# expect: a float holds magnitudes from about 4.9e-324 to 1.8e308
+# expect: `9999999999999999s`: numbers have no unit suffix
+# expect: `99999999999999999999ms`: numbers have no unit suffix
+let a = 1e309
+let b = 1e-400
+let c = 9999999999999999s
+let d = 99999999999999999999ms
