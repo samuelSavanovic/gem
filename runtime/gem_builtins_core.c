@@ -265,6 +265,18 @@ const char *gem_method_hint(const char *name) {
     return NULL;
 }
 
+void gem_extern_bad_argc(const char *name, int want, int got) {
+    char buf[256];
+    snprintf(buf, sizeof(buf), "%.128s takes %d %s, called with %d", name, want, want == 1 ? "argument" : "arguments", got);
+    gem_error(buf);
+}
+
+void gem_extern_bad_arg(const char *name, int argument, const char *type, GemVal got) {
+    char buf[256];
+    snprintf(buf, sizeof(buf), "%.128s: argument %d must be %s, got %s", name, argument, type, gem_type_str(got));
+    gem_error(buf);
+}
+
 /* `t.f()`: names the field */
 void gem_check_callable_field(GemVal v, const char *field, const char *file, int line) {
     if (v.type == VAL_FN) return;

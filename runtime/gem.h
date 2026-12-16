@@ -1235,14 +1235,16 @@ int gem_io_wake_fd(void);
 
 GemVal gem_table_get_ic_miss(GemTable *t, const char *key, GemICacheSlot *cache);
 const char *gem_method_hint(const char *name);
+/* out of line: a buffer in gem_table_get_cached would grow the frame of every fn it is inlined into */
+__attribute__((noreturn, cold)) void gem_field_on_non_table(GemVal v, const char *key);
+/* an extern wrapper's argument errors; argument counts from 1 */
+__attribute__((noreturn, cold)) void gem_extern_bad_argc(const char *name, int want, int got);
+__attribute__((noreturn, cold)) void gem_extern_bad_arg(const char *name, int argument, const char *type, GemVal got);
 void gem_set_std_dir(const char *dir);
 
 static inline GemVal gem_table_get_cached(GemVal tbl, const char *key, GemICacheSlot *cache) {
     if (tbl.type != VAL_TABLE) {
-        char buf[320];
-        const char *hint = gem_method_hint(key);
-        snprintf(buf, sizeof(buf), "field access on non-table: got %s (reading .%.64s)%s", gem_type_str(tbl), key, hint ? hint : "");
-        gem_error(buf);
+        gem_field_on_non_table(tbl, key);
     }
     GemTable *t = tbl.table;
     if (cache->table == t && cache->shape_id == t->shape_id) {

@@ -629,6 +629,13 @@ GemVal gem_table_get(GemVal tbl, GemVal key) {
     return (GemVal){VAL_NIL, GEM_MAGIC, {0}};
 }
 
+void gem_field_on_non_table(GemVal v, const char *key) {
+    char buf[320];
+    const char *hint = gem_method_hint(key);
+    snprintf(buf, sizeof(buf), "field access on non-table: got %s (reading .%.64s)%s", gem_type_str(v), key, hint ? hint : "");
+    gem_error(buf);
+}
+
 GemVal gem_table_get_ic_miss(GemTable *t, const char *key, GemICacheSlot *cache) {
     {
         /* field names come from source, so no NULs */

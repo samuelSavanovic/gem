@@ -1918,8 +1918,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
   let emit_extern_validation = fn(b, name, params)
     # counts Gem args (Bytes is one Gem arg, two C args)
     let n = len(params)
-    let plural = if n == 1 then "argument" else "arguments" end
-    buf_push(b, "    if (__argc != {n}) \{ char __eb[128]; snprintf(__eb, sizeof(__eb), \"{name} takes {n} {plural}, called with %d\", __argc); gem_error(__eb); }\n")
+    buf_push(b, "    if (__argc != {n}) gem_extern_bad_argc(\"{name}\", {n}, __argc);\n")
     for i = 0, n
       let ptype = params[i]["type"]
       let val_tag = if ptype == "Int"
@@ -1938,7 +1937,7 @@ fn make_codegen(source_name, module_bindings = nil, show_path = nil, sources_by_
         "VAL_TABLE"
       end
       if val_tag != nil
-        buf_push(b, "    if (__args[{i}].type != {val_tag}) \{ char __eb[128]; snprintf(__eb, sizeof(__eb), \"{name}: argument {i + 1} must be {ptype}, got %s\", gem_type_str(__args[{i}])); gem_error(__eb); }\n")
+        buf_push(b, "    if (__args[{i}].type != {val_tag}) gem_extern_bad_arg(\"{name}\", {i + 1}, \"{ptype}\", __args[{i}]);\n")
       end
     end
   end
