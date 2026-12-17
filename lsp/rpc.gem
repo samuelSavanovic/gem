@@ -3,36 +3,53 @@
 load "std/string"
 load "std/json"
 
-# nil at EOF or on a broken header (reason on stderr), else {ok: true, msg} or {ok: false, id, code, message}.
-# A client's response (no method) comes back with code nil: send nothing.
+# a frame whose end is unknown: the next read_message has to look for the next one
+fn lost_frame(message)
+  {ok: false, id: nil, code: ERR_PARSE, message: message, lost: true}
+end
 
-fn read_message()
+# nil at EOF, else {ok: true, msg} or {ok: false, id, code, message, lost}.
+# A client's response (no method) comes back with code nil: send nothing.
+# lost: the last result's, to skip to the next Content-Length, which may follow the rest of a body on its line.
+
+fn read_message(lost = false)
   let length = nil
   while true
     let line = input()
     if line == nil
       return nil
     end
+    if lost
+      let parts = string.split(string.lower(line), "content-length:")
+      if len(parts) == 1
+        continue
+      end
+      line = "content-length:" + parts[-1]
+      lost = false
+    end
     if line == ""
       break
     end
-    if string.starts_with(line, "Content-Length:")
-      let value_str = string.trim(substr(line, 15, len(line) - 15))
-      length = to_int(value_str, -1)
+    let colon = find(line, ":")
+    if colon >= 0 and string.lower(string.trim(substr(line, 0, colon))) == "content-length"
+      let value = string.trim(substr(line, colon + 1, len(line) - colon - 1))
+      length = to_int(value, -1)
       if length < 0
-        eprint("gem lsp: bad Content-Length header: {line}")
-        return nil
+        return lost_frame("bad Content-Length header: {value}")
       end
     end
   end
   if length == nil
-    eprint("gem lsp: message without a Content-Length header")
-    return nil
+    return lost_frame("message without a Content-Length header")
   end
-  let body = read_stdin(length)
-  let parsed = pcall json.parse(body)
+  # raises for a length over the string limit, before reading any of it
+  let body = pcall read_stdin(length)
+  if not body.ok
+    return lost_frame(body.error)
+  end
+  let parsed = pcall json.parse(body.value)
   if not parsed.ok
-    return {ok: false, id: nil, code: ERR_PARSE, message: parsed.error}
+    return lost_frame(parsed.error)
   end
   let msg = parsed.value
   if type(msg) != "table"

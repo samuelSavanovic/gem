@@ -360,6 +360,7 @@ static GemVal gem_fn___mod_json_newline(void *_env, GemVal *args, int argc);
 static GemVal gem_fn___mod_json_encode_table(void *_env, GemVal *args, int argc);
 static GemVal gem_fn___mod_json_encode_value(void *_env, GemVal *args, int argc);
 static GemVal gem_fn___mod_json_encode(void *_env, GemVal *args, int argc);
+static GemVal gem_fn___mod_rpc_lost_frame(void *_env, GemVal *args, int argc);
 static GemVal gem_fn___mod_rpc_read_message(void *_env, GemVal *args, int argc);
 static GemVal gem_fn___mod_rpc_write_message(void *_env, GemVal *args, int argc);
 static GemVal gem_fn___mod_rpc_make_response(void *_env, GemVal *args, int argc);
@@ -86370,416 +86371,512 @@ static GemVal gem_fn___mod_json_encode(void *_env, GemVal *args, int argc) {
     return _t20175;
 }
 
+static GemVal gem_fn___mod_rpc_lost_frame(void *_env, GemVal *args, int argc) {
+#line 7 "lsp/rpc.gem"
+    static const GemLeafSite _leaf_site = {"rpc.lost_frame", "lsp/rpc.gem"};
+    gem_leaf_site = &_leaf_site;
+    GemVal gem_v_message = (argc > 0) ? args[0] : GEM_NIL;
+#line 8 "lsp/rpc.gem"
+    gem_leaf_line = 8;
+    GemVal _t20176 = gem_table_new_braces();
+    gem_table_set(_t20176, GEM_STR_LIT("ok", 2), gem_bool(0));
+    gem_table_set(_t20176, GEM_STR_LIT("id", 2), GEM_NIL);
+    gem_table_set(_t20176, GEM_STR_LIT("code", 4), gem_g___mod_rpc_ERR_PARSE);
+    gem_table_set(_t20176, GEM_STR_LIT("message", 7), gem_v_message);
+    gem_table_set(_t20176, GEM_STR_LIT("lost", 4), gem_bool(1));
+    GemVal _t20177 = _t20176;
+    gem_leaf_site = NULL;
+    return _t20177;
+}
+
 struct _closure___anon_254 {
     intptr_t _num_captures;
-    GemVal *gem_v_body;
+    GemVal *gem_v_length;
 };
 static GemVal __anon_254(void *_env, GemVal *args, int argc) {
     struct _closure___anon_254 *_cls = (struct _closure___anon_254 *)_env;
-    GemVal *gem_v_body = _cls->gem_v_body;
-    gem_push_frame("anonymous fn", "lsp/rpc.gem", 33);
-#line 33 "lsp/rpc.gem"
-    gem_set_line(33);
-    GemVal _t20192 = gem_g___mod_rpc_json;
-    static GemICacheSlot _ic_3109 = {0};
-    GemVal _t20194 = gem_table_get_cached(_t20192, "parse", &_ic_3109);
-    GemVal _t20193[] = {(*gem_v_body)};
-    gem_check_callable_field(_t20194, "parse", "lsp/rpc.gem", 33);
-    GemVal _t20195 = _t20194.fn(_t20194.env, _t20193, 1);
+    GemVal *gem_v_length = _cls->gem_v_length;
+    gem_push_frame("anonymous fn", "lsp/rpc.gem", 46);
+#line 46 "lsp/rpc.gem"
+    gem_set_line(46);
+    GemVal _t20209[] = {(*gem_v_length)};
+    GemVal _t20210 = gem_read_stdin_fn(NULL, _t20209, 1);
     gem_pop_frame();
-    return _t20195;
+    return _t20210;
+}
+
+struct _closure___anon_255 {
+    intptr_t _num_captures;
+    GemVal *gem_v_body;
+};
+static GemVal __anon_255(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_255 *_cls = (struct _closure___anon_255 *)_env;
+    GemVal *gem_v_body = _cls->gem_v_body;
+    gem_push_frame("anonymous fn", "lsp/rpc.gem", 50);
+#line 50 "lsp/rpc.gem"
+    gem_set_line(50);
+    GemVal _t20217 = gem_g___mod_rpc_json;
+    static GemICacheSlot _ic_3114 = {0};
+    GemVal _t20220 = gem_table_get_cached(_t20217, "parse", &_ic_3114);
+    GemVal _t20218 = (*gem_v_body);
+    static GemICacheSlot _ic_3115 = {0};
+    GemVal _t20219[] = {gem_table_get_cached(_t20218, "value", &_ic_3115)};
+    gem_check_callable_field(_t20220, "parse", "lsp/rpc.gem", 50);
+    GemVal _t20221 = _t20220.fn(_t20220.env, _t20219, 1);
+    gem_pop_frame();
+    return _t20221;
 }
 
 static GemVal gem_fn___mod_rpc_read_message(void *_env, GemVal *args, int argc) {
-#line 9 "lsp/rpc.gem"
-    gem_push_frame("rpc.read_message", "lsp/rpc.gem", 9);
-#line 10 "lsp/rpc.gem"
-    gem_set_line(10);
+#line 15 "lsp/rpc.gem"
+    gem_push_frame("rpc.read_message", "lsp/rpc.gem", 15);
+    GemVal gem_v_lost;
+    if (argc > 0) { gem_v_lost = args[0]; } else {
+    gem_set_line(15);
+    gem_v_lost = gem_bool(0);
+    }
+#line 16 "lsp/rpc.gem"
+    gem_set_line(16);
     GemVal gem_v_length = GEM_NIL;
-#line 11 "lsp/rpc.gem"
-    gem_set_line(11);
+#line 17 "lsp/rpc.gem"
+    gem_set_line(17);
     GemArenaMark _mk517;
     gem_arena_mark(&_mk517);
     while (1) {
         gem_yield_check();
         if (gem_arena_reset_due(&_mk517)) {
-            GemVal *_rr[] = {&gem_v_length};
-            gem_arena_reset_region(&_mk517, _rr, 1, NULL, 0);
+            GemVal *_rr[] = {&gem_v_length, &gem_v_lost};
+            gem_arena_reset_region(&_mk517, _rr, 2, NULL, 0);
         }
         if (!gem_truthy(gem_bool(1))) break;
-#line 12 "lsp/rpc.gem"
-        gem_set_line(12);
+#line 18 "lsp/rpc.gem"
+        gem_set_line(18);
         GemVal gem_v_line = gem_input_fn(NULL, NULL, 0);
-#line 13 "lsp/rpc.gem"
-        gem_set_line(13);
+#line 19 "lsp/rpc.gem"
+        gem_set_line(19);
         if (gem_truthy(gem_eq(gem_v_line, GEM_NIL))) {
-#line 14 "lsp/rpc.gem"
-            gem_set_line(14);
-            GemVal _t20176 = GEM_NIL;
+#line 20 "lsp/rpc.gem"
+            gem_set_line(20);
+            GemVal _t20178 = GEM_NIL;
             gem_pop_frame();
-            return _t20176;
+            return _t20178;
         }
-#line 16 "lsp/rpc.gem"
-        gem_set_line(16);
+#line 22 "lsp/rpc.gem"
+        gem_set_line(22);
+        if (gem_truthy(gem_v_lost)) {
+#line 23 "lsp/rpc.gem"
+            gem_set_line(23);
+    GemVal _t20179 = gem_g___mod_rpc_string;
+    static GemICacheSlot _ic_3107 = {0};
+    GemVal _t20184 = gem_table_get_cached(_t20179, "split", &_ic_3107);
+    GemVal _t20180 = gem_g___mod_rpc_string;
+    static GemICacheSlot _ic_3108 = {0};
+    GemVal _t20182 = gem_table_get_cached(_t20180, "lower", &_ic_3108);
+    GemVal _t20181[] = {gem_v_line};
+    gem_check_callable_field(_t20182, "lower", "lsp/rpc.gem", 23);
+    GemVal _t20183[] = {_t20182.fn(_t20182.env, _t20181, 1), GEM_STR_LIT("content-length:", 15)};
+    gem_check_callable_field(_t20184, "split", "lsp/rpc.gem", 23);
+            GemVal gem_v_parts = _t20184.fn(_t20184.env, _t20183, 2);
+#line 24 "lsp/rpc.gem"
+            gem_set_line(24);
+            if (gem_truthy(gem_eq(gem_len_1(gem_v_parts), gem_int(1)))) {
+                continue;
+            }
+#line 27 "lsp/rpc.gem"
+            gem_set_line(27);
+            gem_v_line = gem_add(GEM_STR_LIT("content-length:", 15), gem_table_get(gem_v_parts, gem_int(-1)));
+#line 28 "lsp/rpc.gem"
+            gem_set_line(28);
+            gem_v_lost = gem_bool(0);
+        }
+#line 30 "lsp/rpc.gem"
+        gem_set_line(30);
         if (gem_truthy(gem_eq(gem_v_line, GEM_STR_LIT("", 0)))) {
             break;
         }
-#line 19 "lsp/rpc.gem"
-        gem_set_line(19);
-    GemVal _t20177 = gem_g___mod_rpc_string;
-    static GemICacheSlot _ic_3107 = {0};
-    GemVal _t20179 = gem_table_get_cached(_t20177, "starts_with", &_ic_3107);
-    GemVal _t20178[] = {gem_v_line, GEM_STR_LIT("Content-Length:", 15)};
-    gem_check_callable_field(_t20179, "starts_with", "lsp/rpc.gem", 19);
-        if (gem_truthy(_t20179.fn(_t20179.env, _t20178, 2))) {
-#line 20 "lsp/rpc.gem"
-            gem_set_line(20);
-    GemVal _t20180 = gem_g___mod_rpc_string;
-    static GemICacheSlot _ic_3108 = {0};
-    GemVal _t20184 = gem_table_get_cached(_t20180, "trim", &_ic_3108);
-    GemVal _t20181 = gem_v_line;
-    GemVal _t20182[] = {_t20181, gem_int(15), gem_sub(gem_len_1(gem_v_line), gem_int(15))};
-    GemVal _t20183[] = {gem_substr_fn(NULL, _t20182, 3)};
-    gem_check_callable_field(_t20184, "trim", "lsp/rpc.gem", 20);
-            GemVal gem_v_value_str = _t20184.fn(_t20184.env, _t20183, 1);
-#line 21 "lsp/rpc.gem"
-            gem_set_line(21);
-    GemVal _t20185[] = {gem_v_value_str, gem_int(-1)};
-            gem_v_length = gem_to_int_fn(NULL, _t20185, 2);
-#line 22 "lsp/rpc.gem"
-            gem_set_line(22);
+#line 33 "lsp/rpc.gem"
+        gem_set_line(33);
+    GemVal _t20185[] = {gem_v_line, GEM_STR_LIT(":", 1)};
+        GemVal gem_v_colon = gem_find_fn(NULL, _t20185, 2);
+#line 34 "lsp/rpc.gem"
+        gem_set_line(34);
+    GemVal _t20186 = gem_ge(gem_v_colon, gem_int(0));
+    GemVal _t20195;
+    if (!gem_truthy(_t20186)) {
+        _t20195 = _t20186;
+    } else {
+    GemVal _t20187 = gem_g___mod_rpc_string;
+    static GemICacheSlot _ic_3109 = {0};
+    GemVal _t20194 = gem_table_get_cached(_t20187, "lower", &_ic_3109);
+    GemVal _t20188 = gem_g___mod_rpc_string;
+    static GemICacheSlot _ic_3110 = {0};
+    GemVal _t20192 = gem_table_get_cached(_t20188, "trim", &_ic_3110);
+    GemVal _t20189 = gem_v_line;
+    GemVal _t20190[] = {_t20189, gem_int(0), gem_v_colon};
+    GemVal _t20191[] = {gem_substr_fn(NULL, _t20190, 3)};
+    gem_check_callable_field(_t20192, "trim", "lsp/rpc.gem", 34);
+    GemVal _t20193[] = {_t20192.fn(_t20192.env, _t20191, 1)};
+    gem_check_callable_field(_t20194, "lower", "lsp/rpc.gem", 34);
+        _t20195 = gem_eq(_t20194.fn(_t20194.env, _t20193, 1), GEM_STR_LIT("content-length", 14));
+    }
+        if (gem_truthy(_t20195)) {
+#line 35 "lsp/rpc.gem"
+            gem_set_line(35);
+    GemVal _t20196 = gem_g___mod_rpc_string;
+    static GemICacheSlot _ic_3111 = {0};
+    GemVal _t20202 = gem_table_get_cached(_t20196, "trim", &_ic_3111);
+    GemVal _t20199 = gem_v_line;
+    GemVal _t20198 = gem_add(gem_v_colon, gem_int(1));
+    GemVal _t20197 = gem_len_1(gem_v_line);
+    GemVal _t20200[] = {_t20199, _t20198, gem_sub(gem_sub(_t20197, gem_v_colon), gem_int(1))};
+    GemVal _t20201[] = {gem_substr_fn(NULL, _t20200, 3)};
+    gem_check_callable_field(_t20202, "trim", "lsp/rpc.gem", 35);
+            GemVal gem_v_value = _t20202.fn(_t20202.env, _t20201, 1);
+#line 36 "lsp/rpc.gem"
+            gem_set_line(36);
+    GemVal _t20203[] = {gem_v_value, gem_int(-1)};
+            gem_v_length = gem_to_int_fn(NULL, _t20203, 2);
+#line 37 "lsp/rpc.gem"
+            gem_set_line(37);
             if (gem_truthy(gem_lt(gem_v_length, gem_int(0)))) {
-#line 23 "lsp/rpc.gem"
-                gem_set_line(23);
-    GemVal _t20186[] = {GEM_STR_LIT("gem lsp: bad Content-Length header: ", 36), gem_v_line};
-    GemVal _t20187[] = {gem_interp(2, _t20186)};
-                (void)(gem_eprint_fn(NULL, _t20187, 1));
-#line 24 "lsp/rpc.gem"
-                gem_set_line(24);
-                GemVal _t20188 = GEM_NIL;
+#line 38 "lsp/rpc.gem"
+                gem_set_line(38);
+    GemVal _t20204[] = {GEM_STR_LIT("bad Content-Length header: ", 27), gem_v_value};
+    GemVal _t20205[] = {gem_interp(2, _t20204)};
+                GemVal _t20206 = gem_fn___mod_rpc_lost_frame(NULL, _t20205, 1);
                 gem_pop_frame();
-                return _t20188;
+                return _t20206;
             }
         }
     }
-#line 28 "lsp/rpc.gem"
-    gem_set_line(28);
-    if (gem_truthy(gem_eq(gem_v_length, GEM_NIL))) {
-#line 29 "lsp/rpc.gem"
-        gem_set_line(29);
-    GemVal _t20189[] = {GEM_STR_LIT("gem lsp: message without a Content-Length header", 48)};
-        (void)(gem_eprint_fn(NULL, _t20189, 1));
-#line 30 "lsp/rpc.gem"
-        gem_set_line(30);
-        GemVal _t20190 = GEM_NIL;
-        gem_pop_frame();
-        return _t20190;
-    }
-#line 32 "lsp/rpc.gem"
-    gem_set_line(32);
-    GemVal _t20191[] = {gem_v_length};
-    GemVal gem_v_body = gem_read_stdin_fn(NULL, _t20191, 1);
-#line 33 "lsp/rpc.gem"
-    gem_set_line(33);
-    struct _closure___anon_254 _t20196;
-    _t20196._num_captures = 1;
-    _t20196.gem_v_body = &gem_v_body;
-    GemVal _t20197[] = {gem_make_fn(__anon_254, &_t20196)};
-    GemVal gem_v_parsed = gem_pcall_fn(NULL, _t20197, 1);
-#line 34 "lsp/rpc.gem"
-    gem_set_line(34);
-    GemVal _t20198 = gem_v_parsed;
-    static GemICacheSlot _ic_3110 = {0};
-    if (gem_truthy(gem_not(gem_table_get_cached(_t20198, "ok", &_ic_3110)))) {
-#line 35 "lsp/rpc.gem"
-        gem_set_line(35);
-    GemVal _t20199 = gem_table_new_braces();
-    gem_table_set(_t20199, GEM_STR_LIT("ok", 2), gem_bool(0));
-    gem_table_set(_t20199, GEM_STR_LIT("id", 2), GEM_NIL);
-    gem_table_set(_t20199, GEM_STR_LIT("code", 4), gem_g___mod_rpc_ERR_PARSE);
-    GemVal _t20200 = gem_v_parsed;
-    static GemICacheSlot _ic_3111 = {0};
-    gem_table_set(_t20199, GEM_STR_LIT("message", 7), gem_table_get_cached(_t20200, "error", &_ic_3111));
-        GemVal _t20201 = _t20199;
-        gem_pop_frame();
-        return _t20201;
-    }
-#line 37 "lsp/rpc.gem"
-    gem_set_line(37);
-    GemVal _t20202 = gem_v_parsed;
-    static GemICacheSlot _ic_3112 = {0};
-    GemVal gem_v_msg = gem_table_get_cached(_t20202, "value", &_ic_3112);
-#line 38 "lsp/rpc.gem"
-    gem_set_line(38);
-    if (gem_truthy(gem_neq(gem_type_1(gem_v_msg), GEM_STR_LIT("table", 5)))) {
-#line 39 "lsp/rpc.gem"
-        gem_set_line(39);
-    GemVal _t20203 = gem_table_new_braces();
-    gem_table_set(_t20203, GEM_STR_LIT("ok", 2), gem_bool(0));
-    gem_table_set(_t20203, GEM_STR_LIT("id", 2), GEM_NIL);
-    gem_table_set(_t20203, GEM_STR_LIT("code", 4), gem_g___mod_rpc_ERR_INVALID_REQUEST);
-    gem_table_set(_t20203, GEM_STR_LIT("message", 7), GEM_STR_LIT("a message must be a JSON object", 31));
-        GemVal _t20204 = _t20203;
-        gem_pop_frame();
-        return _t20204;
-    }
-#line 41 "lsp/rpc.gem"
-    gem_set_line(41);
-    GemVal _t20205 = gem_v_msg;
-    static GemICacheSlot _ic_3113 = {0};
-    if (gem_truthy(gem_neq(gem_type_1(gem_table_get_cached(_t20205, "method", &_ic_3113)), GEM_STR_LIT("string", 6)))) {
 #line 42 "lsp/rpc.gem"
-        gem_set_line(42);
-    GemVal _t20206[] = {gem_v_msg, GEM_STR_LIT("result", 6)};
-    GemVal _t20207 = gem_has_key_fn(NULL, _t20206, 2);
-    GemVal _t20209;
-    if (gem_truthy(_t20207)) {
-        _t20209 = _t20207;
-    } else {
-    GemVal _t20208[] = {gem_v_msg, GEM_STR_LIT("error", 5)};
-        _t20209 = gem_has_key_fn(NULL, _t20208, 2);
-    }
-        if (gem_truthy(_t20209)) {
+    gem_set_line(42);
+    if (gem_truthy(gem_eq(gem_v_length, GEM_NIL))) {
 #line 43 "lsp/rpc.gem"
-            gem_set_line(43);
-    GemVal _t20210 = gem_table_new_braces();
-    gem_table_set(_t20210, GEM_STR_LIT("ok", 2), gem_bool(0));
-    gem_table_set(_t20210, GEM_STR_LIT("id", 2), GEM_NIL);
-    gem_table_set(_t20210, GEM_STR_LIT("code", 4), GEM_NIL);
-    gem_table_set(_t20210, GEM_STR_LIT("message", 7), GEM_NIL);
-            GemVal _t20211 = _t20210;
-            gem_pop_frame();
-            return _t20211;
-        }
-#line 45 "lsp/rpc.gem"
-        gem_set_line(45);
-    GemVal _t20212 = gem_table_new_braces();
-    gem_table_set(_t20212, GEM_STR_LIT("ok", 2), gem_bool(0));
-    GemVal _t20213 = gem_v_msg;
-    static GemICacheSlot _ic_3114 = {0};
-    gem_table_set(_t20212, GEM_STR_LIT("id", 2), gem_table_get_cached(_t20213, "id", &_ic_3114));
-    gem_table_set(_t20212, GEM_STR_LIT("code", 4), gem_g___mod_rpc_ERR_INVALID_REQUEST);
-    gem_table_set(_t20212, GEM_STR_LIT("message", 7), GEM_STR_LIT("a request must have a string method", 35));
-        GemVal _t20214 = _t20212;
+        gem_set_line(43);
+    GemVal _t20207[] = {GEM_STR_LIT("message without a Content-Length header", 39)};
+        GemVal _t20208 = gem_fn___mod_rpc_lost_frame(NULL, _t20207, 1);
         gem_pop_frame();
-        return _t20214;
+        return _t20208;
     }
+#line 46 "lsp/rpc.gem"
+    gem_set_line(46);
+    struct _closure___anon_254 _t20211;
+    _t20211._num_captures = 1;
+    _t20211.gem_v_length = &gem_v_length;
+    GemVal _t20212[] = {gem_make_fn(__anon_254, &_t20211)};
+    GemVal gem_v_body = gem_pcall_fn(NULL, _t20212, 1);
 #line 47 "lsp/rpc.gem"
     gem_set_line(47);
-    GemVal _t20215 = gem_table_new_braces();
-    gem_table_set(_t20215, GEM_STR_LIT("ok", 2), gem_bool(1));
-    gem_table_set(_t20215, GEM_STR_LIT("msg", 3), gem_v_msg);
-    GemVal _t20216 = _t20215;
+    GemVal _t20213 = gem_v_body;
+    static GemICacheSlot _ic_3112 = {0};
+    if (gem_truthy(gem_not(gem_table_get_cached(_t20213, "ok", &_ic_3112)))) {
+#line 48 "lsp/rpc.gem"
+        gem_set_line(48);
+    GemVal _t20214 = gem_v_body;
+    static GemICacheSlot _ic_3113 = {0};
+    GemVal _t20215[] = {gem_table_get_cached(_t20214, "error", &_ic_3113)};
+        GemVal _t20216 = gem_fn___mod_rpc_lost_frame(NULL, _t20215, 1);
+        gem_pop_frame();
+        return _t20216;
+    }
+#line 50 "lsp/rpc.gem"
+    gem_set_line(50);
+    struct _closure___anon_255 _t20222;
+    _t20222._num_captures = 1;
+    _t20222.gem_v_body = &gem_v_body;
+    GemVal _t20223[] = {gem_make_fn(__anon_255, &_t20222)};
+    GemVal gem_v_parsed = gem_pcall_fn(NULL, _t20223, 1);
+#line 51 "lsp/rpc.gem"
+    gem_set_line(51);
+    GemVal _t20224 = gem_v_parsed;
+    static GemICacheSlot _ic_3116 = {0};
+    if (gem_truthy(gem_not(gem_table_get_cached(_t20224, "ok", &_ic_3116)))) {
+#line 52 "lsp/rpc.gem"
+        gem_set_line(52);
+    GemVal _t20225 = gem_v_parsed;
+    static GemICacheSlot _ic_3117 = {0};
+    GemVal _t20226[] = {gem_table_get_cached(_t20225, "error", &_ic_3117)};
+        GemVal _t20227 = gem_fn___mod_rpc_lost_frame(NULL, _t20226, 1);
+        gem_pop_frame();
+        return _t20227;
+    }
+#line 54 "lsp/rpc.gem"
+    gem_set_line(54);
+    GemVal _t20228 = gem_v_parsed;
+    static GemICacheSlot _ic_3118 = {0};
+    GemVal gem_v_msg = gem_table_get_cached(_t20228, "value", &_ic_3118);
+#line 55 "lsp/rpc.gem"
+    gem_set_line(55);
+    if (gem_truthy(gem_neq(gem_type_1(gem_v_msg), GEM_STR_LIT("table", 5)))) {
+#line 56 "lsp/rpc.gem"
+        gem_set_line(56);
+    GemVal _t20229 = gem_table_new_braces();
+    gem_table_set(_t20229, GEM_STR_LIT("ok", 2), gem_bool(0));
+    gem_table_set(_t20229, GEM_STR_LIT("id", 2), GEM_NIL);
+    gem_table_set(_t20229, GEM_STR_LIT("code", 4), gem_g___mod_rpc_ERR_INVALID_REQUEST);
+    gem_table_set(_t20229, GEM_STR_LIT("message", 7), GEM_STR_LIT("a message must be a JSON object", 31));
+        GemVal _t20230 = _t20229;
+        gem_pop_frame();
+        return _t20230;
+    }
+#line 58 "lsp/rpc.gem"
+    gem_set_line(58);
+    GemVal _t20231 = gem_v_msg;
+    static GemICacheSlot _ic_3119 = {0};
+    if (gem_truthy(gem_neq(gem_type_1(gem_table_get_cached(_t20231, "method", &_ic_3119)), GEM_STR_LIT("string", 6)))) {
+#line 59 "lsp/rpc.gem"
+        gem_set_line(59);
+    GemVal _t20232[] = {gem_v_msg, GEM_STR_LIT("result", 6)};
+    GemVal _t20233 = gem_has_key_fn(NULL, _t20232, 2);
+    GemVal _t20235;
+    if (gem_truthy(_t20233)) {
+        _t20235 = _t20233;
+    } else {
+    GemVal _t20234[] = {gem_v_msg, GEM_STR_LIT("error", 5)};
+        _t20235 = gem_has_key_fn(NULL, _t20234, 2);
+    }
+        if (gem_truthy(_t20235)) {
+#line 60 "lsp/rpc.gem"
+            gem_set_line(60);
+    GemVal _t20236 = gem_table_new_braces();
+    gem_table_set(_t20236, GEM_STR_LIT("ok", 2), gem_bool(0));
+    gem_table_set(_t20236, GEM_STR_LIT("id", 2), GEM_NIL);
+    gem_table_set(_t20236, GEM_STR_LIT("code", 4), GEM_NIL);
+    gem_table_set(_t20236, GEM_STR_LIT("message", 7), GEM_NIL);
+            GemVal _t20237 = _t20236;
+            gem_pop_frame();
+            return _t20237;
+        }
+#line 62 "lsp/rpc.gem"
+        gem_set_line(62);
+    GemVal _t20238 = gem_table_new_braces();
+    gem_table_set(_t20238, GEM_STR_LIT("ok", 2), gem_bool(0));
+    GemVal _t20239 = gem_v_msg;
+    static GemICacheSlot _ic_3120 = {0};
+    gem_table_set(_t20238, GEM_STR_LIT("id", 2), gem_table_get_cached(_t20239, "id", &_ic_3120));
+    gem_table_set(_t20238, GEM_STR_LIT("code", 4), gem_g___mod_rpc_ERR_INVALID_REQUEST);
+    gem_table_set(_t20238, GEM_STR_LIT("message", 7), GEM_STR_LIT("a request must have a string method", 35));
+        GemVal _t20240 = _t20238;
+        gem_pop_frame();
+        return _t20240;
+    }
+#line 64 "lsp/rpc.gem"
+    gem_set_line(64);
+    GemVal _t20241 = gem_table_new_braces();
+    gem_table_set(_t20241, GEM_STR_LIT("ok", 2), gem_bool(1));
+    gem_table_set(_t20241, GEM_STR_LIT("msg", 3), gem_v_msg);
+    GemVal _t20242 = _t20241;
     gem_pop_frame();
-    return _t20216;
+    return _t20242;
 }
 
 static GemVal gem_fn___mod_rpc_write_message(void *_env, GemVal *args, int argc) {
-#line 51 "lsp/rpc.gem"
-    gem_push_frame("rpc.write_message", "lsp/rpc.gem", 51);
+#line 68 "lsp/rpc.gem"
+    gem_push_frame("rpc.write_message", "lsp/rpc.gem", 68);
     GemVal gem_v_msg = (argc > 0) ? args[0] : GEM_NIL;
     GemArenaPoint _ret_pt;
     gem_arena_point(&_ret_pt);
-#line 52 "lsp/rpc.gem"
-    gem_set_line(52);
-    GemVal _t20217 = gem_g___mod_rpc_json;
-    static GemICacheSlot _ic_3115 = {0};
-    GemVal _t20219 = gem_table_get_cached(_t20217, "encode", &_ic_3115);
-    GemVal _t20218[] = {gem_v_msg};
-    gem_check_callable_field(_t20219, "encode", "lsp/rpc.gem", 52);
-    GemVal gem_v_body = _t20219.fn(_t20219.env, _t20218, 1);
-#line 53 "lsp/rpc.gem"
-    gem_set_line(53);
-    GemVal _t20220[] = {gem_len_1(gem_v_body)};
-    GemVal gem_v_header = gem_add(gem_add(GEM_STR_LIT("Content-Length: ", 16), gem_to_string_fn(NULL, _t20220, 1)), GEM_STR_LIT("\r\n\r\n", 4));
-#line 54 "lsp/rpc.gem"
-    gem_set_line(54);
-    GemVal _t20221 = gem_v_header;
-    GemVal _t20222[] = {gem_add(_t20221, gem_v_body)};
-    GemVal _t20223 = gem_write_stdout_fn(NULL, _t20222, 1);
-    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t20223, 1);
+#line 69 "lsp/rpc.gem"
+    gem_set_line(69);
+    GemVal _t20243 = gem_g___mod_rpc_json;
+    static GemICacheSlot _ic_3121 = {0};
+    GemVal _t20245 = gem_table_get_cached(_t20243, "encode", &_ic_3121);
+    GemVal _t20244[] = {gem_v_msg};
+    gem_check_callable_field(_t20245, "encode", "lsp/rpc.gem", 69);
+    GemVal gem_v_body = _t20245.fn(_t20245.env, _t20244, 1);
+#line 70 "lsp/rpc.gem"
+    gem_set_line(70);
+    GemVal _t20246[] = {gem_len_1(gem_v_body)};
+    GemVal gem_v_header = gem_add(gem_add(GEM_STR_LIT("Content-Length: ", 16), gem_to_string_fn(NULL, _t20246, 1)), GEM_STR_LIT("\r\n\r\n", 4));
+#line 71 "lsp/rpc.gem"
+    gem_set_line(71);
+    GemVal _t20247 = gem_v_header;
+    GemVal _t20248[] = {gem_add(_t20247, gem_v_body)};
+    GemVal _t20249 = gem_write_stdout_fn(NULL, _t20248, 1);
+    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t20249, 1);
     gem_pop_frame();
-    return _t20223;
+    return _t20249;
 }
 
 static GemVal gem_fn___mod_rpc_make_response(void *_env, GemVal *args, int argc) {
-#line 57 "lsp/rpc.gem"
+#line 74 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.make_response", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_id = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_result = (argc > 1) ? args[1] : GEM_NIL;
-#line 58 "lsp/rpc.gem"
-    gem_leaf_line = 58;
-    GemVal _t20224 = gem_table_new_braces();
-    gem_table_set(_t20224, GEM_STR_LIT("jsonrpc", 7), GEM_STR_LIT("2.0", 3));
-    gem_table_set(_t20224, GEM_STR_LIT("id", 2), gem_v_id);
-    gem_table_set(_t20224, GEM_STR_LIT("result", 6), gem_v_result);
-    GemVal _t20225 = _t20224;
+#line 75 "lsp/rpc.gem"
+    gem_leaf_line = 75;
+    GemVal _t20250 = gem_table_new_braces();
+    gem_table_set(_t20250, GEM_STR_LIT("jsonrpc", 7), GEM_STR_LIT("2.0", 3));
+    gem_table_set(_t20250, GEM_STR_LIT("id", 2), gem_v_id);
+    gem_table_set(_t20250, GEM_STR_LIT("result", 6), gem_v_result);
+    GemVal _t20251 = _t20250;
     gem_leaf_site = NULL;
-    return _t20225;
+    return _t20251;
 }
 
 static GemVal gem_fn___mod_rpc_make_error_response(void *_env, GemVal *args, int argc) {
-#line 61 "lsp/rpc.gem"
+#line 78 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.make_error_response", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_id = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_code = (argc > 1) ? args[1] : GEM_NIL;
     GemVal gem_v_message = (argc > 2) ? args[2] : GEM_NIL;
-#line 62 "lsp/rpc.gem"
-    gem_leaf_line = 62;
-    GemVal _t20226 = gem_table_new_braces();
-    gem_table_set(_t20226, GEM_STR_LIT("jsonrpc", 7), GEM_STR_LIT("2.0", 3));
-    gem_table_set(_t20226, GEM_STR_LIT("id", 2), gem_v_id);
-    GemVal _t20227 = gem_table_new_braces();
-    gem_table_set(_t20227, GEM_STR_LIT("code", 4), gem_v_code);
-    gem_table_set(_t20227, GEM_STR_LIT("message", 7), gem_v_message);
-    gem_table_set(_t20226, GEM_STR_LIT("error", 5), _t20227);
-    GemVal _t20228 = _t20226;
+#line 79 "lsp/rpc.gem"
+    gem_leaf_line = 79;
+    GemVal _t20252 = gem_table_new_braces();
+    gem_table_set(_t20252, GEM_STR_LIT("jsonrpc", 7), GEM_STR_LIT("2.0", 3));
+    gem_table_set(_t20252, GEM_STR_LIT("id", 2), gem_v_id);
+    GemVal _t20253 = gem_table_new_braces();
+    gem_table_set(_t20253, GEM_STR_LIT("code", 4), gem_v_code);
+    gem_table_set(_t20253, GEM_STR_LIT("message", 7), gem_v_message);
+    gem_table_set(_t20252, GEM_STR_LIT("error", 5), _t20253);
+    GemVal _t20254 = _t20252;
     gem_leaf_site = NULL;
-    return _t20228;
+    return _t20254;
 }
 
 static GemVal gem_fn___mod_rpc_make_notification(void *_env, GemVal *args, int argc) {
-#line 65 "lsp/rpc.gem"
+#line 82 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.make_notification", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_method = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_params = (argc > 1) ? args[1] : GEM_NIL;
-#line 66 "lsp/rpc.gem"
-    gem_leaf_line = 66;
-    GemVal _t20229 = gem_table_new_braces();
-    gem_table_set(_t20229, GEM_STR_LIT("jsonrpc", 7), GEM_STR_LIT("2.0", 3));
-    gem_table_set(_t20229, GEM_STR_LIT("method", 6), gem_v_method);
-    gem_table_set(_t20229, GEM_STR_LIT("params", 6), gem_v_params);
-    GemVal _t20230 = _t20229;
+#line 83 "lsp/rpc.gem"
+    gem_leaf_line = 83;
+    GemVal _t20255 = gem_table_new_braces();
+    gem_table_set(_t20255, GEM_STR_LIT("jsonrpc", 7), GEM_STR_LIT("2.0", 3));
+    gem_table_set(_t20255, GEM_STR_LIT("method", 6), gem_v_method);
+    gem_table_set(_t20255, GEM_STR_LIT("params", 6), gem_v_params);
+    GemVal _t20256 = _t20255;
     gem_leaf_site = NULL;
-    return _t20230;
+    return _t20256;
 }
 
 static GemVal gem_fn___mod_rpc_make_position(void *_env, GemVal *args, int argc) {
-#line 76 "lsp/rpc.gem"
+#line 93 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.make_position", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_line = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_character = (argc > 1) ? args[1] : GEM_NIL;
-#line 77 "lsp/rpc.gem"
-    gem_leaf_line = 77;
-    GemVal _t20231 = gem_table_new_braces();
-    gem_table_set(_t20231, GEM_STR_LIT("line", 4), gem_v_line);
-    gem_table_set(_t20231, GEM_STR_LIT("character", 9), gem_v_character);
-    GemVal _t20232 = _t20231;
+#line 94 "lsp/rpc.gem"
+    gem_leaf_line = 94;
+    GemVal _t20257 = gem_table_new_braces();
+    gem_table_set(_t20257, GEM_STR_LIT("line", 4), gem_v_line);
+    gem_table_set(_t20257, GEM_STR_LIT("character", 9), gem_v_character);
+    GemVal _t20258 = _t20257;
     gem_leaf_site = NULL;
-    return _t20232;
+    return _t20258;
 }
 
 static GemVal gem_fn___mod_rpc_make_range(void *_env, GemVal *args, int argc) {
-#line 80 "lsp/rpc.gem"
+#line 97 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.make_range", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_start_pos = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_end_pos = (argc > 1) ? args[1] : GEM_NIL;
-#line 81 "lsp/rpc.gem"
-    gem_leaf_line = 81;
-    GemVal _t20233 = gem_table_new_braces();
-    gem_table_set(_t20233, GEM_STR_LIT("start", 5), gem_v_start_pos);
-    gem_table_set(_t20233, GEM_STR_LIT("end", 3), gem_v_end_pos);
-    GemVal _t20234 = _t20233;
+#line 98 "lsp/rpc.gem"
+    gem_leaf_line = 98;
+    GemVal _t20259 = gem_table_new_braces();
+    gem_table_set(_t20259, GEM_STR_LIT("start", 5), gem_v_start_pos);
+    gem_table_set(_t20259, GEM_STR_LIT("end", 3), gem_v_end_pos);
+    GemVal _t20260 = _t20259;
     gem_leaf_site = NULL;
-    return _t20234;
+    return _t20260;
 }
 
 static GemVal gem_fn___mod_rpc_make_diagnostic(void *_env, GemVal *args, int argc) {
-#line 85 "lsp/rpc.gem"
+#line 102 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.make_diagnostic", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_range = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_severity = (argc > 1) ? args[1] : GEM_NIL;
     GemVal gem_v_message = (argc > 2) ? args[2] : GEM_NIL;
     GemVal gem_v_source = (argc > 3) ? args[3] : GEM_NIL;
-#line 86 "lsp/rpc.gem"
-    gem_leaf_line = 86;
-    GemVal _t20235 = gem_table_new_braces();
-    gem_table_set(_t20235, GEM_STR_LIT("range", 5), gem_v_range);
-    gem_table_set(_t20235, GEM_STR_LIT("severity", 8), gem_v_severity);
-    gem_table_set(_t20235, GEM_STR_LIT("message", 7), gem_v_message);
-    gem_table_set(_t20235, GEM_STR_LIT("source", 6), gem_v_source);
-    GemVal _t20236 = _t20235;
+#line 103 "lsp/rpc.gem"
+    gem_leaf_line = 103;
+    GemVal _t20261 = gem_table_new_braces();
+    gem_table_set(_t20261, GEM_STR_LIT("range", 5), gem_v_range);
+    gem_table_set(_t20261, GEM_STR_LIT("severity", 8), gem_v_severity);
+    gem_table_set(_t20261, GEM_STR_LIT("message", 7), gem_v_message);
+    gem_table_set(_t20261, GEM_STR_LIT("source", 6), gem_v_source);
+    GemVal _t20262 = _t20261;
     gem_leaf_site = NULL;
-    return _t20236;
+    return _t20262;
 }
 
 static GemVal gem_fn___mod_rpc_make_location(void *_env, GemVal *args, int argc) {
-#line 89 "lsp/rpc.gem"
+#line 106 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.make_location", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_uri = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_range = (argc > 1) ? args[1] : GEM_NIL;
-#line 90 "lsp/rpc.gem"
-    gem_leaf_line = 90;
-    GemVal _t20237 = gem_table_new_braces();
-    gem_table_set(_t20237, GEM_STR_LIT("uri", 3), gem_v_uri);
-    gem_table_set(_t20237, GEM_STR_LIT("range", 5), gem_v_range);
-    GemVal _t20238 = _t20237;
+#line 107 "lsp/rpc.gem"
+    gem_leaf_line = 107;
+    GemVal _t20263 = gem_table_new_braces();
+    gem_table_set(_t20263, GEM_STR_LIT("uri", 3), gem_v_uri);
+    gem_table_set(_t20263, GEM_STR_LIT("range", 5), gem_v_range);
+    GemVal _t20264 = _t20263;
     gem_leaf_site = NULL;
-    return _t20238;
+    return _t20264;
 }
 
 static GemVal gem_fn___mod_rpc_make_completion_item(void *_env, GemVal *args, int argc) {
-#line 102 "lsp/rpc.gem"
+#line 119 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.make_completion_item", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_label = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_kind = (argc > 1) ? args[1] : GEM_NIL;
     GemVal gem_v_detail = (argc > 2) ? args[2] : GEM_NIL;
-#line 103 "lsp/rpc.gem"
-    gem_leaf_line = 103;
-    GemVal _t20239 = gem_table_new_braces();
-    gem_table_set(_t20239, GEM_STR_LIT("label", 5), gem_v_label);
-    gem_table_set(_t20239, GEM_STR_LIT("kind", 4), gem_v_kind);
-    gem_table_set(_t20239, GEM_STR_LIT("detail", 6), gem_v_detail);
-    GemVal _t20240 = _t20239;
+#line 120 "lsp/rpc.gem"
+    gem_leaf_line = 120;
+    GemVal _t20265 = gem_table_new_braces();
+    gem_table_set(_t20265, GEM_STR_LIT("label", 5), gem_v_label);
+    gem_table_set(_t20265, GEM_STR_LIT("kind", 4), gem_v_kind);
+    gem_table_set(_t20265, GEM_STR_LIT("detail", 6), gem_v_detail);
+    GemVal _t20266 = _t20265;
     gem_leaf_site = NULL;
-    return _t20240;
+    return _t20266;
 }
 
 static GemVal gem_fn___mod_rpc_make_completion_list(void *_env, GemVal *args, int argc) {
-#line 107 "lsp/rpc.gem"
+#line 124 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.make_completion_list", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_items = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_incomplete;
     if (argc > 1) { gem_v_incomplete = args[1]; } else {
-    gem_leaf_line = 107;
+    gem_leaf_line = 124;
     gem_v_incomplete = gem_bool(0);
     }
-#line 108 "lsp/rpc.gem"
-    gem_leaf_line = 108;
-    GemVal _t20241 = gem_table_new_braces();
-    gem_table_set(_t20241, GEM_STR_LIT("isIncomplete", 12), gem_v_incomplete);
-    gem_table_set(_t20241, GEM_STR_LIT("items", 5), gem_v_items);
-    GemVal _t20242 = _t20241;
+#line 125 "lsp/rpc.gem"
+    gem_leaf_line = 125;
+    GemVal _t20267 = gem_table_new_braces();
+    gem_table_set(_t20267, GEM_STR_LIT("isIncomplete", 12), gem_v_incomplete);
+    gem_table_set(_t20267, GEM_STR_LIT("items", 5), gem_v_items);
+    GemVal _t20268 = _t20267;
     gem_leaf_site = NULL;
-    return _t20242;
+    return _t20268;
 }
 
 static GemVal gem_fn___mod_rpc_utf16_col_to_byte_col(void *_env, GemVal *args, int argc) {
-#line 113 "lsp/rpc.gem"
+#line 130 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.utf16_col_to_byte_col", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_line_text = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_utf16_col = (argc > 1) ? args[1] : GEM_NIL;
-#line 114 "lsp/rpc.gem"
-    gem_leaf_line = 114;
+#line 131 "lsp/rpc.gem"
+    gem_leaf_line = 131;
     GemVal gem_v_blen = gem_len_1(gem_v_line_text);
-#line 115 "lsp/rpc.gem"
-    gem_leaf_line = 115;
+#line 132 "lsp/rpc.gem"
+    gem_leaf_line = 132;
     GemVal gem_v_byte = gem_int(0);
-#line 116 "lsp/rpc.gem"
-    gem_leaf_line = 116;
+#line 133 "lsp/rpc.gem"
+    gem_leaf_line = 133;
     GemVal gem_v_units = gem_int(0);
-#line 117 "lsp/rpc.gem"
-    gem_leaf_line = 117;
+#line 134 "lsp/rpc.gem"
+    gem_leaf_line = 134;
     GemArenaMark _mk518;
     gem_arena_mark(&_mk518);
     while (1) {
@@ -86788,96 +86885,96 @@ static GemVal gem_fn___mod_rpc_utf16_col_to_byte_col(void *_env, GemVal *args, i
             GemVal *_rr[] = {&gem_v_utf16_col, &gem_v_units, &gem_v_line_text, &gem_v_blen, &gem_v_byte};
             gem_arena_reset_region(&_mk518, _rr, 5, NULL, 0);
         }
-    GemVal _t20243 = gem_v_byte;
-    GemVal _t20244 = gem_lt(_t20243, gem_v_blen);
-    GemVal _t20246;
-    if (!gem_truthy(_t20244)) {
-        _t20246 = _t20244;
+    GemVal _t20269 = gem_v_byte;
+    GemVal _t20270 = gem_lt(_t20269, gem_v_blen);
+    GemVal _t20272;
+    if (!gem_truthy(_t20270)) {
+        _t20272 = _t20270;
     } else {
-    GemVal _t20245 = gem_v_units;
-        _t20246 = gem_lt(_t20245, gem_v_utf16_col);
+    GemVal _t20271 = gem_v_units;
+        _t20272 = gem_lt(_t20271, gem_v_utf16_col);
     }
-        if (!gem_truthy(_t20246)) break;
-#line 118 "lsp/rpc.gem"
-        gem_leaf_line = 118;
-    GemVal _t20247 = gem_v_line_text;
-        GemVal gem_v_b = gem_ord_2(_t20247, gem_v_byte);
-#line 119 "lsp/rpc.gem"
-        gem_leaf_line = 119;
+        if (!gem_truthy(_t20272)) break;
+#line 135 "lsp/rpc.gem"
+        gem_leaf_line = 135;
+    GemVal _t20273 = gem_v_line_text;
+        GemVal gem_v_b = gem_ord_2(_t20273, gem_v_byte);
+#line 136 "lsp/rpc.gem"
+        gem_leaf_line = 136;
         if (gem_truthy(gem_lt(gem_v_b, gem_int(128)))) {
-#line 120 "lsp/rpc.gem"
-            gem_leaf_line = 120;
+#line 137 "lsp/rpc.gem"
+            gem_leaf_line = 137;
             gem_v_byte = gem_add(gem_v_byte, gem_int(1));
-#line 121 "lsp/rpc.gem"
-            gem_leaf_line = 121;
+#line 138 "lsp/rpc.gem"
+            gem_leaf_line = 138;
             gem_v_units = gem_add(gem_v_units, gem_int(1));
         } else {
-#line 122 "lsp/rpc.gem"
-            gem_leaf_line = 122;
+#line 139 "lsp/rpc.gem"
+            gem_leaf_line = 139;
             if (gem_truthy(gem_lt(gem_v_b, gem_int(224)))) {
-#line 123 "lsp/rpc.gem"
-                gem_leaf_line = 123;
+#line 140 "lsp/rpc.gem"
+                gem_leaf_line = 140;
                 gem_v_byte = gem_add(gem_v_byte, gem_int(2));
-#line 124 "lsp/rpc.gem"
-                gem_leaf_line = 124;
+#line 141 "lsp/rpc.gem"
+                gem_leaf_line = 141;
                 gem_v_units = gem_add(gem_v_units, gem_int(1));
             } else {
-#line 125 "lsp/rpc.gem"
-                gem_leaf_line = 125;
+#line 142 "lsp/rpc.gem"
+                gem_leaf_line = 142;
                 if (gem_truthy(gem_lt(gem_v_b, gem_int(240)))) {
-#line 126 "lsp/rpc.gem"
-                    gem_leaf_line = 126;
+#line 143 "lsp/rpc.gem"
+                    gem_leaf_line = 143;
                     gem_v_byte = gem_add(gem_v_byte, gem_int(3));
-#line 127 "lsp/rpc.gem"
-                    gem_leaf_line = 127;
+#line 144 "lsp/rpc.gem"
+                    gem_leaf_line = 144;
                     gem_v_units = gem_add(gem_v_units, gem_int(1));
                 } else {
-#line 129 "lsp/rpc.gem"
-                    gem_leaf_line = 129;
+#line 146 "lsp/rpc.gem"
+                    gem_leaf_line = 146;
                     gem_v_byte = gem_add(gem_v_byte, gem_int(4));
-#line 130 "lsp/rpc.gem"
-                    gem_leaf_line = 130;
+#line 147 "lsp/rpc.gem"
+                    gem_leaf_line = 147;
                     gem_v_units = gem_add(gem_v_units, gem_int(2));
                 }
             }
         }
     }
-#line 133 "lsp/rpc.gem"
-    gem_leaf_line = 133;
-    GemVal _t20248 = gem_v_byte;
+#line 150 "lsp/rpc.gem"
+    gem_leaf_line = 150;
+    GemVal _t20274 = gem_v_byte;
     gem_leaf_site = NULL;
-    return _t20248;
+    return _t20274;
 }
 
 static GemVal gem_fn___mod_rpc_byte_col_to_utf16_col(void *_env, GemVal *args, int argc) {
-#line 136 "lsp/rpc.gem"
+#line 153 "lsp/rpc.gem"
     static const GemLeafSite _leaf_site = {"rpc.byte_col_to_utf16_col", "lsp/rpc.gem"};
     gem_leaf_site = &_leaf_site;
     GemVal gem_v_line_text = (argc > 0) ? args[0] : GEM_NIL;
     GemVal gem_v_byte_col = (argc > 1) ? args[1] : GEM_NIL;
-#line 137 "lsp/rpc.gem"
-    gem_leaf_line = 137;
+#line 154 "lsp/rpc.gem"
+    gem_leaf_line = 154;
     GemVal gem_v_blen = gem_len_1(gem_v_line_text);
-#line 138 "lsp/rpc.gem"
-    gem_leaf_line = 138;
+#line 155 "lsp/rpc.gem"
+    gem_leaf_line = 155;
     GemVal gem_v_limit = gem_v_byte_col;
-#line 139 "lsp/rpc.gem"
-    gem_leaf_line = 139;
-    GemVal _t20249 = gem_v_limit;
-    if (gem_truthy(gem_gt(_t20249, gem_v_blen))) {
-#line 139 "lsp/rpc.gem"
-        gem_leaf_line = 139;
+#line 156 "lsp/rpc.gem"
+    gem_leaf_line = 156;
+    GemVal _t20275 = gem_v_limit;
+    if (gem_truthy(gem_gt(_t20275, gem_v_blen))) {
+#line 156 "lsp/rpc.gem"
+        gem_leaf_line = 156;
         gem_v_limit = gem_v_blen;
     }
-#line 140 "lsp/rpc.gem"
-    gem_leaf_line = 140;
+#line 157 "lsp/rpc.gem"
+    gem_leaf_line = 157;
     GemVal gem_v_byte = gem_int(0);
-#line 141 "lsp/rpc.gem"
-    gem_leaf_line = 141;
+#line 158 "lsp/rpc.gem"
+    gem_leaf_line = 158;
     GemVal gem_v_units = gem_int(0);
-#line 142 "lsp/rpc.gem"
-    gem_leaf_line = 142;
-    int _t20251 = 0;
+#line 159 "lsp/rpc.gem"
+    gem_leaf_line = 159;
+    int _t20277 = 0;
     GemArenaMark _mk519;
     gem_arena_mark(&_mk519);
     while (1) {
@@ -86886,62 +86983,62 @@ static GemVal gem_fn___mod_rpc_byte_col_to_utf16_col(void *_env, GemVal *args, i
             GemVal *_rr[] = {&gem_v_limit, &gem_v_units, &gem_v_line_text, &gem_v_byte};
             gem_arena_reset_region(&_mk519, _rr, 4, NULL, 0);
         }
-    GemVal _t20250 = gem_v_byte;
-        if (!gem_truthy(gem_lt(_t20250, gem_v_limit))) break;
-#line 143 "lsp/rpc.gem"
-        gem_leaf_line = 143;
-    GemVal _t20252 = gem_v_line_text;
-        GemVal gem_v_b = gem_ord_2(_t20252, gem_v_byte);
-#line 144 "lsp/rpc.gem"
-        gem_leaf_line = 144;
+    GemVal _t20276 = gem_v_byte;
+        if (!gem_truthy(gem_lt(_t20276, gem_v_limit))) break;
+#line 160 "lsp/rpc.gem"
+        gem_leaf_line = 160;
+    GemVal _t20278 = gem_v_line_text;
+        GemVal gem_v_b = gem_ord_2(_t20278, gem_v_byte);
+#line 161 "lsp/rpc.gem"
+        gem_leaf_line = 161;
         if (gem_truthy(gem_lt(gem_v_b, gem_int(128)))) {
-#line 145 "lsp/rpc.gem"
-            gem_leaf_line = 145;
+#line 162 "lsp/rpc.gem"
+            gem_leaf_line = 162;
             gem_v_byte = gem_add(gem_v_byte, gem_int(1));
-#line 146 "lsp/rpc.gem"
-            gem_leaf_line = 146;
-            gem_string_append_to(&gem_v_units, gem_int(1), &_t20251);
+#line 163 "lsp/rpc.gem"
+            gem_leaf_line = 163;
+            gem_string_append_to(&gem_v_units, gem_int(1), &_t20277);
 
         } else {
-#line 147 "lsp/rpc.gem"
-            gem_leaf_line = 147;
+#line 164 "lsp/rpc.gem"
+            gem_leaf_line = 164;
             if (gem_truthy(gem_lt(gem_v_b, gem_int(224)))) {
-#line 148 "lsp/rpc.gem"
-                gem_leaf_line = 148;
+#line 165 "lsp/rpc.gem"
+                gem_leaf_line = 165;
                 gem_v_byte = gem_add(gem_v_byte, gem_int(2));
-#line 149 "lsp/rpc.gem"
-                gem_leaf_line = 149;
-                gem_string_append_to(&gem_v_units, gem_int(1), &_t20251);
+#line 166 "lsp/rpc.gem"
+                gem_leaf_line = 166;
+                gem_string_append_to(&gem_v_units, gem_int(1), &_t20277);
 
             } else {
-#line 150 "lsp/rpc.gem"
-                gem_leaf_line = 150;
+#line 167 "lsp/rpc.gem"
+                gem_leaf_line = 167;
                 if (gem_truthy(gem_lt(gem_v_b, gem_int(240)))) {
-#line 151 "lsp/rpc.gem"
-                    gem_leaf_line = 151;
+#line 168 "lsp/rpc.gem"
+                    gem_leaf_line = 168;
                     gem_v_byte = gem_add(gem_v_byte, gem_int(3));
-#line 152 "lsp/rpc.gem"
-                    gem_leaf_line = 152;
-                    gem_string_append_to(&gem_v_units, gem_int(1), &_t20251);
+#line 169 "lsp/rpc.gem"
+                    gem_leaf_line = 169;
+                    gem_string_append_to(&gem_v_units, gem_int(1), &_t20277);
 
                 } else {
-#line 154 "lsp/rpc.gem"
-                    gem_leaf_line = 154;
+#line 171 "lsp/rpc.gem"
+                    gem_leaf_line = 171;
                     gem_v_byte = gem_add(gem_v_byte, gem_int(4));
-#line 155 "lsp/rpc.gem"
-                    gem_leaf_line = 155;
-                    gem_string_append_to(&gem_v_units, gem_int(2), &_t20251);
+#line 172 "lsp/rpc.gem"
+                    gem_leaf_line = 172;
+                    gem_string_append_to(&gem_v_units, gem_int(2), &_t20277);
 
                 }
             }
         }
     }
-    if (_t20251) gem_v_units = gem_string_finish(gem_v_units);
-#line 158 "lsp/rpc.gem"
-    gem_leaf_line = 158;
-    GemVal _t20253 = gem_v_units;
+    if (_t20277) gem_v_units = gem_string_finish(gem_v_units);
+#line 175 "lsp/rpc.gem"
+    gem_leaf_line = 175;
+    GemVal _t20279 = gem_v_units;
     gem_leaf_site = NULL;
-    return _t20253;
+    return _t20279;
 }
 
 static GemVal gem_fn___mod_symbols_is_gensym(void *_env, GemVal *args, int argc) {
@@ -86950,14 +87047,14 @@ static GemVal gem_fn___mod_symbols_is_gensym(void *_env, GemVal *args, int argc)
     GemVal gem_v_name = (argc > 0) ? args[0] : GEM_NIL;
 #line 11 "lsp/symbols.gem"
     gem_set_line(11);
-    GemVal _t20254 = gem_g___mod_symbols_string;
-    static GemICacheSlot _ic_3116 = {0};
-    GemVal _t20256 = gem_table_get_cached(_t20254, "starts_with", &_ic_3116);
-    GemVal _t20255[] = {gem_v_name, GEM_STR_LIT("__", 2)};
-    gem_check_callable_field(_t20256, "starts_with", "lsp/symbols.gem", 11);
-    GemVal _t20257 = _t20256.fn(_t20256.env, _t20255, 2);
+    GemVal _t20280 = gem_g___mod_symbols_string;
+    static GemICacheSlot _ic_3122 = {0};
+    GemVal _t20282 = gem_table_get_cached(_t20280, "starts_with", &_ic_3122);
+    GemVal _t20281[] = {gem_v_name, GEM_STR_LIT("__", 2)};
+    gem_check_callable_field(_t20282, "starts_with", "lsp/symbols.gem", 11);
+    GemVal _t20283 = _t20282.fn(_t20282.env, _t20281, 2);
     gem_pop_frame();
-    return _t20257;
+    return _t20283;
 }
 
 static GemVal gem_fn___mod_symbols_module_name_from_path(void *_env, GemVal *args, int argc) {
@@ -86984,12 +87081,12 @@ static GemVal gem_fn___mod_symbols_module_name_from_path(void *_env, GemVal *arg
             GemVal *_rr[] = {&gem_v_path, &gem_v_plen, &gem_v_i, &gem_v_last_slash};
             gem_arena_reset_region(&_mk520, _rr, 4, NULL, 0);
         }
-    GemVal _t20258 = gem_v_i;
-        if (!gem_truthy(gem_lt(_t20258, gem_v_plen))) break;
+    GemVal _t20284 = gem_v_i;
+        if (!gem_truthy(gem_lt(_t20284, gem_v_plen))) break;
 #line 19 "lsp/symbols.gem"
         gem_leaf_line = 19;
-    GemVal _t20259 = gem_v_path;
-        if (gem_truthy(gem_eq(gem_ord_2(_t20259, gem_v_i), gem_int(47)))) {
+    GemVal _t20285 = gem_v_path;
+        if (gem_truthy(gem_eq(gem_ord_2(_t20285, gem_v_i), gem_int(47)))) {
 #line 20 "lsp/symbols.gem"
             gem_leaf_line = 20;
             gem_v_last_slash = gem_v_i;
@@ -87003,14 +87100,14 @@ static GemVal gem_fn___mod_symbols_module_name_from_path(void *_env, GemVal *arg
     GemVal gem_v_name_start = gem_add(gem_v_last_slash, gem_int(1));
 #line 25 "lsp/symbols.gem"
     gem_leaf_line = 25;
-    GemVal _t20260 = gem_v_plen;
-    GemVal gem_v_name_len = gem_sub(_t20260, gem_v_name_start);
+    GemVal _t20286 = gem_v_plen;
+    GemVal gem_v_name_len = gem_sub(_t20286, gem_v_name_start);
 #line 26 "lsp/symbols.gem"
     gem_leaf_line = 26;
-    GemVal _t20262 = gem_v_path;
-    GemVal _t20261 = gem_v_name_start;
-    GemVal _t20263[] = {_t20262, _t20261, gem_v_name_len};
-    GemVal gem_v_name = gem_substr_fn(NULL, _t20263, 3);
+    GemVal _t20288 = gem_v_path;
+    GemVal _t20287 = gem_v_name_start;
+    GemVal _t20289[] = {_t20288, _t20287, gem_v_name_len};
+    GemVal gem_v_name = gem_substr_fn(NULL, _t20289, 3);
 #line 27 "lsp/symbols.gem"
     gem_leaf_line = 27;
     GemVal gem_v_nlen = gem_len_1(gem_v_name);
@@ -87019,24 +87116,24 @@ static GemVal gem_fn___mod_symbols_module_name_from_path(void *_env, GemVal *arg
     if (gem_truthy(gem_gt(gem_v_nlen, gem_int(4)))) {
 #line 29 "lsp/symbols.gem"
         gem_leaf_line = 29;
-    GemVal _t20264 = gem_v_name;
-    GemVal _t20265[] = {_t20264, gem_sub(gem_v_nlen, gem_int(4)), gem_int(4)};
-        GemVal gem_v_suffix = gem_substr_fn(NULL, _t20265, 3);
+    GemVal _t20290 = gem_v_name;
+    GemVal _t20291[] = {_t20290, gem_sub(gem_v_nlen, gem_int(4)), gem_int(4)};
+        GemVal gem_v_suffix = gem_substr_fn(NULL, _t20291, 3);
 #line 30 "lsp/symbols.gem"
         gem_leaf_line = 30;
         if (gem_truthy(gem_eq(gem_v_suffix, GEM_STR_LIT(".gem", 4)))) {
 #line 31 "lsp/symbols.gem"
             gem_leaf_line = 31;
-    GemVal _t20266 = gem_v_name;
-    GemVal _t20267[] = {_t20266, gem_int(0), gem_sub(gem_v_nlen, gem_int(4))};
-            gem_v_name = gem_substr_fn(NULL, _t20267, 3);
+    GemVal _t20292 = gem_v_name;
+    GemVal _t20293[] = {_t20292, gem_int(0), gem_sub(gem_v_nlen, gem_int(4))};
+            gem_v_name = gem_substr_fn(NULL, _t20293, 3);
         }
     }
 #line 34 "lsp/symbols.gem"
     gem_leaf_line = 34;
-    GemVal _t20268 = gem_v_name;
+    GemVal _t20294 = gem_v_name;
     gem_leaf_site = NULL;
-    return _t20268;
+    return _t20294;
 }
 
 static GemVal gem_fn___mod_symbols_extend_scope(void *_env, GemVal *args, int argc) {
@@ -87047,8 +87144,8 @@ static GemVal gem_fn___mod_symbols_extend_scope(void *_env, GemVal *args, int ar
     GemVal gem_v_name = (argc > 1) ? args[1] : GEM_NIL;
 #line 38 "lsp/symbols.gem"
     gem_leaf_line = 38;
-    GemVal _t20269 = gem_table_new();
-    GemVal gem_v_out = _t20269;
+    GemVal _t20295 = gem_table_new();
+    GemVal gem_v_out = _t20295;
 #line 39 "lsp/symbols.gem"
     gem_leaf_line = 39;
     GemVal gem_v___for_items_544 = gem_for_items_1(gem_v_scope);
@@ -87065,32 +87162,32 @@ static GemVal gem_fn___mod_symbols_extend_scope(void *_env, GemVal *args, int ar
             GemVal *_rr[] = {&gem_v_out, &gem_v_name, &gem_v___for_i_544, &gem_v___for_items_544};
             gem_arena_reset_region(&_mk521, _rr, 4, NULL, 0);
         }
-    GemVal _t20270 = gem_v___for_i_544;
-        if (!gem_truthy(gem_lt(_t20270, gem_for_len_1(gem_v___for_items_544)))) break;
+    GemVal _t20296 = gem_v___for_i_544;
+        if (!gem_truthy(gem_lt(_t20296, gem_for_len_1(gem_v___for_items_544)))) break;
 #line 39 "lsp/symbols.gem"
         gem_leaf_line = 39;
-    GemVal _t20271 = gem_v___for_items_544;
-        GemVal gem_v_s = gem_table_get(_t20271, gem_v___for_i_544);
+    GemVal _t20297 = gem_v___for_items_544;
+        GemVal gem_v_s = gem_table_get(_t20297, gem_v___for_i_544);
 #line 39 "lsp/symbols.gem"
         gem_leaf_line = 39;
         gem_v___for_i_544 = gem_add(gem_v___for_i_544, gem_int(1));
 #line 40 "lsp/symbols.gem"
         gem_leaf_line = 40;
-    GemVal _t20272 = gem_v_out;
-    GemVal _t20273[] = {_t20272, gem_v_s};
-        (void)(gem_push_fn(NULL, _t20273, 2));
+    GemVal _t20298 = gem_v_out;
+    GemVal _t20299[] = {_t20298, gem_v_s};
+        (void)(gem_push_fn(NULL, _t20299, 2));
     }
 
 #line 42 "lsp/symbols.gem"
     gem_leaf_line = 42;
-    GemVal _t20274 = gem_v_out;
-    GemVal _t20275[] = {_t20274, gem_v_name};
-    (void)(gem_push_fn(NULL, _t20275, 2));
+    GemVal _t20300 = gem_v_out;
+    GemVal _t20301[] = {_t20300, gem_v_name};
+    (void)(gem_push_fn(NULL, _t20301, 2));
 #line 43 "lsp/symbols.gem"
     gem_leaf_line = 43;
-    GemVal _t20276 = gem_v_out;
+    GemVal _t20302 = gem_v_out;
     gem_leaf_site = NULL;
-    return _t20276;
+    return _t20302;
 }
 
 static GemVal gem_fn___mod_symbols_build_symbols(void *_env, GemVal *args, int argc) {
@@ -87103,70 +87200,70 @@ static GemVal gem_fn___mod_symbols_build_symbols(void *_env, GemVal *args, int a
     GemVal gem_v_stdlib_root = (argc > 4) ? args[4] : GEM_NIL;
 #line 47 "lsp/symbols.gem"
     gem_set_line(47);
-    GemVal _t20277 = gem_table_new_braces();
-    GemVal _t20278 = gem_table_new();
-    gem_table_set(_t20277, GEM_STR_LIT("functions", 9), _t20278);
-    GemVal _t20279 = gem_table_new();
-    gem_table_set(_t20277, GEM_STR_LIT("vars", 4), _t20279);
-    GemVal _t20280 = gem_table_new();
-    gem_table_set(_t20277, GEM_STR_LIT("imports", 7), _t20280);
-    gem_table_set(_t20277, GEM_STR_LIT("file", 4), gem_v_file);
-    gem_table_set(_t20277, GEM_STR_LIT("base_dir", 8), gem_v_base_dir);
-    gem_table_set(_t20277, GEM_STR_LIT("project_root", 12), gem_v_project_root);
-    gem_table_set(_t20277, GEM_STR_LIT("stdlib_root", 11), gem_v_stdlib_root);
-    GemVal gem_v_acc = _t20277;
+    GemVal _t20303 = gem_table_new_braces();
+    GemVal _t20304 = gem_table_new();
+    gem_table_set(_t20303, GEM_STR_LIT("functions", 9), _t20304);
+    GemVal _t20305 = gem_table_new();
+    gem_table_set(_t20303, GEM_STR_LIT("vars", 4), _t20305);
+    GemVal _t20306 = gem_table_new();
+    gem_table_set(_t20303, GEM_STR_LIT("imports", 7), _t20306);
+    gem_table_set(_t20303, GEM_STR_LIT("file", 4), gem_v_file);
+    gem_table_set(_t20303, GEM_STR_LIT("base_dir", 8), gem_v_base_dir);
+    gem_table_set(_t20303, GEM_STR_LIT("project_root", 12), gem_v_project_root);
+    gem_table_set(_t20303, GEM_STR_LIT("stdlib_root", 11), gem_v_stdlib_root);
+    GemVal gem_v_acc = _t20303;
 #line 56 "lsp/symbols.gem"
     gem_set_line(56);
-    GemVal _t20281 = gem_eq(gem_v_ast, GEM_NIL);
-    GemVal _t20283;
-    if (gem_truthy(_t20281)) {
-        _t20283 = _t20281;
+    GemVal _t20307 = gem_eq(gem_v_ast, GEM_NIL);
+    GemVal _t20309;
+    if (gem_truthy(_t20307)) {
+        _t20309 = _t20307;
     } else {
-    GemVal _t20282 = gem_v_ast;
-    static GemICacheSlot _ic_3117 = {0};
-        _t20283 = gem_neq(gem_table_get_cached(_t20282, "tag", &_ic_3117), GEM_STR_LIT("program", 7));
+    GemVal _t20308 = gem_v_ast;
+    static GemICacheSlot _ic_3123 = {0};
+        _t20309 = gem_neq(gem_table_get_cached(_t20308, "tag", &_ic_3123), GEM_STR_LIT("program", 7));
     }
-    if (gem_truthy(_t20283)) {
+    if (gem_truthy(_t20309)) {
 #line 57 "lsp/symbols.gem"
         gem_set_line(57);
-    GemVal _t20284 = gem_table_new_braces();
-    GemVal _t20285 = gem_v_acc;
-    static GemICacheSlot _ic_3118 = {0};
-    gem_table_set(_t20284, GEM_STR_LIT("functions", 9), gem_table_get_cached(_t20285, "functions", &_ic_3118));
-    GemVal _t20286 = gem_v_acc;
-    static GemICacheSlot _ic_3119 = {0};
-    gem_table_set(_t20284, GEM_STR_LIT("vars", 4), gem_table_get_cached(_t20286, "vars", &_ic_3119));
-    GemVal _t20287 = gem_v_acc;
-    static GemICacheSlot _ic_3120 = {0};
-    gem_table_set(_t20284, GEM_STR_LIT("imports", 7), gem_table_get_cached(_t20287, "imports", &_ic_3120));
-        GemVal _t20288 = _t20284;
+    GemVal _t20310 = gem_table_new_braces();
+    GemVal _t20311 = gem_v_acc;
+    static GemICacheSlot _ic_3124 = {0};
+    gem_table_set(_t20310, GEM_STR_LIT("functions", 9), gem_table_get_cached(_t20311, "functions", &_ic_3124));
+    GemVal _t20312 = gem_v_acc;
+    static GemICacheSlot _ic_3125 = {0};
+    gem_table_set(_t20310, GEM_STR_LIT("vars", 4), gem_table_get_cached(_t20312, "vars", &_ic_3125));
+    GemVal _t20313 = gem_v_acc;
+    static GemICacheSlot _ic_3126 = {0};
+    gem_table_set(_t20310, GEM_STR_LIT("imports", 7), gem_table_get_cached(_t20313, "imports", &_ic_3126));
+        GemVal _t20314 = _t20310;
         gem_pop_frame();
-        return _t20288;
+        return _t20314;
     }
 #line 59 "lsp/symbols.gem"
     gem_set_line(59);
-    GemVal _t20289 = gem_v_ast;
-    static GemICacheSlot _ic_3121 = {0};
-    GemVal _t20291 = gem_table_get_cached(_t20289, "stmts", &_ic_3121);
-    GemVal _t20290 = gem_table_new();
-    gem_table_set(_t20290, gem_int(0), GEM_STR_LIT("top-level", 9));
-    GemVal _t20292[] = {_t20291, _t20290, gem_v_acc};
-    (void)(gem_fn___mod_symbols_walk_stmts(NULL, _t20292, 3));
+    GemVal _t20315 = gem_v_ast;
+    static GemICacheSlot _ic_3127 = {0};
+    GemVal _t20317 = gem_table_get_cached(_t20315, "stmts", &_ic_3127);
+    GemVal _t20316 = gem_table_new();
+    gem_table_set(_t20316, gem_int(0), GEM_STR_LIT("top-level", 9));
+    GemVal _t20318[] = {_t20317, _t20316, gem_v_acc};
+    (void)(gem_fn___mod_symbols_walk_stmts(NULL, _t20318, 3));
 #line 60 "lsp/symbols.gem"
     gem_set_line(60);
-    GemVal _t20293 = gem_table_new_braces();
-    GemVal _t20294 = gem_v_acc;
-    static GemICacheSlot _ic_3122 = {0};
-    gem_table_set(_t20293, GEM_STR_LIT("functions", 9), gem_table_get_cached(_t20294, "functions", &_ic_3122));
-    GemVal _t20295 = gem_v_acc;
-    static GemICacheSlot _ic_3123 = {0};
-    gem_table_set(_t20293, GEM_STR_LIT("vars", 4), gem_table_get_cached(_t20295, "vars", &_ic_3123));
-    GemVal _t20296 = gem_v_acc;
-    static GemICacheSlot _ic_3124 = {0};
-    gem_table_set(_t20293, GEM_STR_LIT("imports", 7), gem_table_get_cached(_t20296, "imports", &_ic_3124));
-    GemVal _t20297 = _t20293;
+    GemVal _t20319 = gem_table_new_braces();
+    GemVal _t20320 = gem_v_acc;
+    static GemICacheSlot _ic_3128 = {0};
+    gem_table_set(_t20319, GEM_STR_LIT("functions", 9), gem_table_get_cached(_t20320, "functions", &_ic_3128));
+    GemVal _t20321 = gem_v_acc;
+    static GemICacheSlot _ic_3129 = {0};
+    gem_table_set(_t20319, GEM_STR_LIT("vars", 4), gem_table_get_cached(_t20321, "vars", &_ic_3129));
+    GemVal _t20322 = gem_v_acc;
+    static GemICacheSlot _ic_3130 = {0};
+    gem_table_set(_t20319, GEM_STR_LIT("imports", 7), gem_table_get_cached(_t20322, "imports", &_ic_3130));
+    GemVal _t20323 = _t20319;
     gem_pop_frame();
-    return _t20297;
+    return _t20323;
 }
 
 static GemVal gem_fn___mod_symbols_walk_stmts(void *_env, GemVal *args, int argc) {
@@ -87194,21 +87291,21 @@ static GemVal gem_fn___mod_symbols_walk_stmts(void *_env, GemVal *args, int argc
                 GemVal *_rr[] = {&gem_v___for_i_545, &gem_v_scope, &gem_v_acc, &gem_v___for_items_545};
                 gem_arena_reset_region(&_mk522, _rr, 4, NULL, 0);
             }
-    GemVal _t20298 = gem_v___for_i_545;
-            if (!gem_truthy(gem_lt(_t20298, gem_for_len_1(gem_v___for_items_545)))) break;
+    GemVal _t20324 = gem_v___for_i_545;
+            if (!gem_truthy(gem_lt(_t20324, gem_for_len_1(gem_v___for_items_545)))) break;
 #line 64 "lsp/symbols.gem"
             gem_set_line(64);
-    GemVal _t20299 = gem_v___for_items_545;
-            GemVal gem_v_stmt = gem_table_get(_t20299, gem_v___for_i_545);
+    GemVal _t20325 = gem_v___for_items_545;
+            GemVal gem_v_stmt = gem_table_get(_t20325, gem_v___for_i_545);
 #line 64 "lsp/symbols.gem"
             gem_set_line(64);
             gem_v___for_i_545 = gem_add(gem_v___for_i_545, gem_int(1));
 #line 65 "lsp/symbols.gem"
             gem_set_line(65);
-    GemVal _t20301 = gem_v_stmt;
-    GemVal _t20300 = gem_v_scope;
-    GemVal _t20302[] = {_t20301, _t20300, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20302, 3));
+    GemVal _t20327 = gem_v_stmt;
+    GemVal _t20326 = gem_v_scope;
+    GemVal _t20328[] = {_t20327, _t20326, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20328, 3));
         }
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
         gem_pop_frame();
@@ -87241,33 +87338,33 @@ static GemVal gem_fn___mod_symbols_walk_arms(void *_env, GemVal *args, int argc)
                 GemVal *_rr[] = {&gem_v___for_i_547, &gem_v_scope, &gem_v_acc, &gem_v___for_items_547};
                 gem_arena_reset_region(&_mk523, _rr, 4, NULL, 0);
             }
-    GemVal _t20303 = gem_v___for_i_547;
-            if (!gem_truthy(gem_lt(_t20303, gem_for_len_1(gem_v___for_items_547)))) break;
+    GemVal _t20329 = gem_v___for_i_547;
+            if (!gem_truthy(gem_lt(_t20329, gem_for_len_1(gem_v___for_items_547)))) break;
 #line 70 "lsp/symbols.gem"
             gem_set_line(70);
-    GemVal _t20304 = gem_v___for_items_547;
-            GemVal gem_v_w = gem_table_get(_t20304, gem_v___for_i_547);
+    GemVal _t20330 = gem_v___for_items_547;
+            GemVal gem_v_w = gem_table_get(_t20330, gem_v___for_i_547);
 #line 70 "lsp/symbols.gem"
             gem_set_line(70);
             gem_v___for_i_547 = gem_add(gem_v___for_i_547, gem_int(1));
 #line 71 "lsp/symbols.gem"
             gem_set_line(71);
-    GemVal _t20305 = gem_v_w;
-    static GemICacheSlot _ic_3125 = {0};
-    GemVal _t20307 = gem_table_get_cached(_t20305, "value", &_ic_3125);
-    GemVal _t20306 = gem_v_scope;
-    GemVal _t20308[] = {_t20307, _t20306, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20308, 3));
+    GemVal _t20331 = gem_v_w;
+    static GemICacheSlot _ic_3131 = {0};
+    GemVal _t20333 = gem_table_get_cached(_t20331, "value", &_ic_3131);
+    GemVal _t20332 = gem_v_scope;
+    GemVal _t20334[] = {_t20333, _t20332, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20334, 3));
 #line 72 "lsp/symbols.gem"
             gem_set_line(72);
-    GemVal _t20309 = gem_v_w;
-    static GemICacheSlot _ic_3126 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t20309, "bindings", &_ic_3126), GEM_NIL))) {
+    GemVal _t20335 = gem_v_w;
+    static GemICacheSlot _ic_3132 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t20335, "bindings", &_ic_3132), GEM_NIL))) {
 #line 73 "lsp/symbols.gem"
                 gem_set_line(73);
-    GemVal _t20310 = gem_v_w;
-    static GemICacheSlot _ic_3127 = {0};
-                GemVal gem_v___for_items_546 = gem_for_items_1(gem_table_get_cached(_t20310, "bindings", &_ic_3127));
+    GemVal _t20336 = gem_v_w;
+    static GemICacheSlot _ic_3133 = {0};
+                GemVal gem_v___for_items_546 = gem_for_items_1(gem_table_get_cached(_t20336, "bindings", &_ic_3133));
 #line 73 "lsp/symbols.gem"
                 gem_set_line(73);
                 GemVal gem_v___for_i_546 = gem_int(0);
@@ -87281,32 +87378,32 @@ static GemVal gem_fn___mod_symbols_walk_arms(void *_env, GemVal *args, int argc)
                         GemVal *_rr[] = {&gem_v___for_i_547, &gem_v_scope, &gem_v_acc, &gem_v___for_items_547, &gem_v_w, &gem_v___for_i_546, &gem_v___for_items_546};
                         gem_arena_reset_region(&_mk524, _rr, 7, NULL, 0);
                     }
-    GemVal _t20311 = gem_v___for_i_546;
-                    if (!gem_truthy(gem_lt(_t20311, gem_for_len_1(gem_v___for_items_546)))) break;
+    GemVal _t20337 = gem_v___for_i_546;
+                    if (!gem_truthy(gem_lt(_t20337, gem_for_len_1(gem_v___for_items_546)))) break;
 #line 73 "lsp/symbols.gem"
                     gem_set_line(73);
-    GemVal _t20312 = gem_v___for_items_546;
-                    GemVal gem_v_b = gem_table_get(_t20312, gem_v___for_i_546);
+    GemVal _t20338 = gem_v___for_items_546;
+                    GemVal gem_v_b = gem_table_get(_t20338, gem_v___for_i_546);
 #line 73 "lsp/symbols.gem"
                     gem_set_line(73);
                     gem_v___for_i_546 = gem_add(gem_v___for_i_546, gem_int(1));
 #line 74 "lsp/symbols.gem"
                     gem_set_line(74);
-    GemVal _t20314 = gem_v_b;
-    GemVal _t20313 = gem_v_scope;
-    GemVal _t20315[] = {_t20314, _t20313, gem_v_acc};
-                    (void)(gem_fn___mod_symbols_record_match_binding(NULL, _t20315, 3));
+    GemVal _t20340 = gem_v_b;
+    GemVal _t20339 = gem_v_scope;
+    GemVal _t20341[] = {_t20340, _t20339, gem_v_acc};
+                    (void)(gem_fn___mod_symbols_record_match_binding(NULL, _t20341, 3));
                 }
 
             }
 #line 77 "lsp/symbols.gem"
             gem_set_line(77);
-    GemVal _t20316 = gem_v_w;
-    static GemICacheSlot _ic_3128 = {0};
-    GemVal _t20318 = gem_table_get_cached(_t20316, "body", &_ic_3128);
-    GemVal _t20317 = gem_v_scope;
-    GemVal _t20319[] = {_t20318, _t20317, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_stmts(NULL, _t20319, 3));
+    GemVal _t20342 = gem_v_w;
+    static GemICacheSlot _ic_3134 = {0};
+    GemVal _t20344 = gem_table_get_cached(_t20342, "body", &_ic_3134);
+    GemVal _t20343 = gem_v_scope;
+    GemVal _t20345[] = {_t20344, _t20343, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_stmts(NULL, _t20345, 3));
         }
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
         gem_pop_frame();
@@ -87314,34 +87411,34 @@ static GemVal gem_fn___mod_symbols_walk_arms(void *_env, GemVal *args, int argc)
     }
 }
 
-struct _closure___anon_255 {
+struct _closure___anon_256 {
     intptr_t _num_captures;
     GemVal *gem_v_acc;
     GemVal *gem_v_path;
     GemVal *gem_v_resolved;
 };
-static GemVal __anon_255(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_255 *_cls = (struct _closure___anon_255 *)_env;
+static GemVal __anon_256(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_256 *_cls = (struct _closure___anon_256 *)_env;
     GemVal *gem_v_acc = _cls->gem_v_acc;
     GemVal *gem_v_path = _cls->gem_v_path;
     GemVal *gem_v_resolved = _cls->gem_v_resolved;
     gem_push_frame("anonymous fn", "lsp/symbols.gem", 217);
 #line 218 "lsp/symbols.gem"
     gem_set_line(218);
-    GemVal _t20646 = gem_g___mod_symbols_resolve_load_path;
-    GemVal _t20644 = (*gem_v_path);
-    GemVal _t20639 = (*gem_v_acc);
-    static GemICacheSlot _ic_3149 = {0};
-    GemVal _t20643 = gem_table_get_cached(_t20639, "base_dir", &_ic_3149);
-    GemVal _t20640 = (*gem_v_acc);
-    static GemICacheSlot _ic_3150 = {0};
-    GemVal _t20642 = gem_table_get_cached(_t20640, "project_root", &_ic_3150);
-    GemVal _t20641 = (*gem_v_acc);
-    static GemICacheSlot _ic_3151 = {0};
-    GemVal _t20645[] = {_t20644, _t20643, _t20642, gem_table_get_cached(_t20641, "stdlib_root", &_ic_3151)};
-    gem_check_callable(_t20646, "lsp/symbols.gem", 218);
-    GemVal _t20647 = _t20646.fn(_t20646.env, _t20645, 4);
-    (*gem_v_resolved) = _t20647;
+    GemVal _t20672 = gem_g___mod_symbols_resolve_load_path;
+    GemVal _t20670 = (*gem_v_path);
+    GemVal _t20665 = (*gem_v_acc);
+    static GemICacheSlot _ic_3155 = {0};
+    GemVal _t20669 = gem_table_get_cached(_t20665, "base_dir", &_ic_3155);
+    GemVal _t20666 = (*gem_v_acc);
+    static GemICacheSlot _ic_3156 = {0};
+    GemVal _t20668 = gem_table_get_cached(_t20666, "project_root", &_ic_3156);
+    GemVal _t20667 = (*gem_v_acc);
+    static GemICacheSlot _ic_3157 = {0};
+    GemVal _t20671[] = {_t20670, _t20669, _t20668, gem_table_get_cached(_t20667, "stdlib_root", &_ic_3157)};
+    gem_check_callable(_t20672, "lsp/symbols.gem", 218);
+    GemVal _t20673 = _t20672.fn(_t20672.env, _t20671, 4);
+    (*gem_v_resolved) = _t20673;
     gem_pop_frame();
     return GEM_NIL;
 }
@@ -87376,9 +87473,9 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
         }
 #line 84 "lsp/symbols.gem"
         gem_set_line(84);
-    GemVal _t20320 = gem_v_node;
-    static GemICacheSlot _ic_3129 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t20320, "tag", &_ic_3129), GEM_NIL))) {
+    GemVal _t20346 = gem_v_node;
+    static GemICacheSlot _ic_3135 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t20346, "tag", &_ic_3135), GEM_NIL))) {
 #line 84 "lsp/symbols.gem"
             gem_set_line(84);
             if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
@@ -87388,49 +87485,49 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
 #line 86 "lsp/symbols.gem"
         gem_set_line(86);
         GemVal gem_v___match_548 = gem_v_node;
-    GemVal _t20321 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20323;
-    if (!gem_truthy(_t20321)) {
-        _t20323 = _t20321;
+    GemVal _t20347 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20349;
+    if (!gem_truthy(_t20347)) {
+        _t20349 = _t20347;
     } else {
-    GemVal _t20322[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20323 = gem_has_key_fn(NULL, _t20322, 2);
+    GemVal _t20348[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20349 = gem_has_key_fn(NULL, _t20348, 2);
     }
-    GemVal _t20324;
-    if (!gem_truthy(_t20323)) {
-        _t20324 = _t20323;
+    GemVal _t20350;
+    if (!gem_truthy(_t20349)) {
+        _t20350 = _t20349;
     } else {
-        _t20324 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("fn_def", 6));
+        _t20350 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("fn_def", 6));
     }
-    GemVal _t20326;
-    if (!gem_truthy(_t20324)) {
-        _t20326 = _t20324;
+    GemVal _t20352;
+    if (!gem_truthy(_t20350)) {
+        _t20352 = _t20350;
     } else {
-    GemVal _t20325[] = {gem_v___match_548, GEM_STR_LIT("name", 4)};
-        _t20326 = gem_has_key_fn(NULL, _t20325, 2);
+    GemVal _t20351[] = {gem_v___match_548, GEM_STR_LIT("name", 4)};
+        _t20352 = gem_has_key_fn(NULL, _t20351, 2);
     }
-    GemVal _t20328;
-    if (!gem_truthy(_t20326)) {
-        _t20328 = _t20326;
+    GemVal _t20354;
+    if (!gem_truthy(_t20352)) {
+        _t20354 = _t20352;
     } else {
-    GemVal _t20327[] = {gem_v___match_548, GEM_STR_LIT("params", 6)};
-        _t20328 = gem_has_key_fn(NULL, _t20327, 2);
+    GemVal _t20353[] = {gem_v___match_548, GEM_STR_LIT("params", 6)};
+        _t20354 = gem_has_key_fn(NULL, _t20353, 2);
     }
-    GemVal _t20330;
-    if (!gem_truthy(_t20328)) {
-        _t20330 = _t20328;
+    GemVal _t20356;
+    if (!gem_truthy(_t20354)) {
+        _t20356 = _t20354;
     } else {
-    GemVal _t20329[] = {gem_v___match_548, GEM_STR_LIT("body", 4)};
-        _t20330 = gem_has_key_fn(NULL, _t20329, 2);
+    GemVal _t20355[] = {gem_v___match_548, GEM_STR_LIT("body", 4)};
+        _t20356 = gem_has_key_fn(NULL, _t20355, 2);
     }
-    GemVal _t20332;
-    if (!gem_truthy(_t20330)) {
-        _t20332 = _t20330;
+    GemVal _t20358;
+    if (!gem_truthy(_t20356)) {
+        _t20358 = _t20356;
     } else {
-    GemVal _t20331[] = {gem_v___match_548, GEM_STR_LIT("line", 4)};
-        _t20332 = gem_has_key_fn(NULL, _t20331, 2);
+    GemVal _t20357[] = {gem_v___match_548, GEM_STR_LIT("line", 4)};
+        _t20358 = gem_has_key_fn(NULL, _t20357, 2);
     }
-        if (gem_truthy(_t20332)) {
+        if (gem_truthy(_t20358)) {
 #line 87 "lsp/symbols.gem"
             gem_set_line(87);
             GemVal gem_v_name = gem_table_get(gem_v___match_548, GEM_STR_LIT("name", 4));
@@ -87445,78 +87542,78 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_line = gem_table_get(gem_v___match_548, GEM_STR_LIT("line", 4));
 #line 88 "lsp/symbols.gem"
             gem_set_line(88);
-    GemVal _t20333 = gem_v_acc;
-    static GemICacheSlot _ic_3130 = {0};
-    GemVal _t20337 = gem_table_get_cached(_t20333, "functions", &_ic_3130);
-    GemVal _t20334 = gem_table_new_braces();
-    gem_table_set(_t20334, GEM_STR_LIT("name", 4), gem_v_name);
-    GemVal _t20335 = gem_v_acc;
-    static GemICacheSlot _ic_3131 = {0};
-    gem_table_set(_t20334, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20335, "file", &_ic_3131));
-    gem_table_set(_t20334, GEM_STR_LIT("line", 4), gem_v_line);
-    gem_table_set(_t20334, GEM_STR_LIT("col", 3), gem_int(0));
-    gem_table_set(_t20334, GEM_STR_LIT("scope", 5), gem_v_scope);
-    gem_table_set(_t20334, GEM_STR_LIT("params", 6), gem_v_params);
-    GemVal _t20336 = gem_v_node;
-    static GemICacheSlot _ic_3132 = {0};
-    gem_table_set(_t20334, GEM_STR_LIT("rest_param", 10), gem_table_get_cached(_t20336, "rest_param", &_ic_3132));
-    gem_table_set(_t20334, GEM_STR_LIT("kind", 4), GEM_STR_LIT("fn", 2));
-    GemVal _t20338[] = {_t20337, _t20334};
-            (void)(gem_push_fn(NULL, _t20338, 2));
+    GemVal _t20359 = gem_v_acc;
+    static GemICacheSlot _ic_3136 = {0};
+    GemVal _t20363 = gem_table_get_cached(_t20359, "functions", &_ic_3136);
+    GemVal _t20360 = gem_table_new_braces();
+    gem_table_set(_t20360, GEM_STR_LIT("name", 4), gem_v_name);
+    GemVal _t20361 = gem_v_acc;
+    static GemICacheSlot _ic_3137 = {0};
+    gem_table_set(_t20360, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20361, "file", &_ic_3137));
+    gem_table_set(_t20360, GEM_STR_LIT("line", 4), gem_v_line);
+    gem_table_set(_t20360, GEM_STR_LIT("col", 3), gem_int(0));
+    gem_table_set(_t20360, GEM_STR_LIT("scope", 5), gem_v_scope);
+    gem_table_set(_t20360, GEM_STR_LIT("params", 6), gem_v_params);
+    GemVal _t20362 = gem_v_node;
+    static GemICacheSlot _ic_3138 = {0};
+    gem_table_set(_t20360, GEM_STR_LIT("rest_param", 10), gem_table_get_cached(_t20362, "rest_param", &_ic_3138));
+    gem_table_set(_t20360, GEM_STR_LIT("kind", 4), GEM_STR_LIT("fn", 2));
+    GemVal _t20364[] = {_t20363, _t20360};
+            (void)(gem_push_fn(NULL, _t20364, 2));
 #line 98 "lsp/symbols.gem"
             gem_set_line(98);
-    GemVal _t20339 = gem_v_scope;
-    GemVal _t20340[] = {_t20339, gem_v_name};
-            GemVal gem_v_inner = gem_fn___mod_symbols_extend_scope(NULL, _t20340, 2);
+    GemVal _t20365 = gem_v_scope;
+    GemVal _t20366[] = {_t20365, gem_v_name};
+            GemVal gem_v_inner = gem_fn___mod_symbols_extend_scope(NULL, _t20366, 2);
 #line 99 "lsp/symbols.gem"
             gem_set_line(99);
-    GemVal _t20345 = gem_v_params;
-    GemVal _t20341 = gem_v_node;
-    static GemICacheSlot _ic_3133 = {0};
-    GemVal _t20344 = gem_table_get_cached(_t20341, "rest_param", &_ic_3133);
-    GemVal _t20343 = gem_v_line;
-    GemVal _t20342 = gem_v_inner;
-    GemVal _t20346[] = {_t20345, _t20344, _t20343, _t20342, gem_v_acc};
-            (void)(gem_fn___mod_symbols_record_params(NULL, _t20346, 5));
+    GemVal _t20371 = gem_v_params;
+    GemVal _t20367 = gem_v_node;
+    static GemICacheSlot _ic_3139 = {0};
+    GemVal _t20370 = gem_table_get_cached(_t20367, "rest_param", &_ic_3139);
+    GemVal _t20369 = gem_v_line;
+    GemVal _t20368 = gem_v_inner;
+    GemVal _t20372[] = {_t20371, _t20370, _t20369, _t20368, gem_v_acc};
+            (void)(gem_fn___mod_symbols_record_params(NULL, _t20372, 5));
 #line 100 "lsp/symbols.gem"
             gem_set_line(100);
-    GemVal _t20348 = gem_v_body;
-    GemVal _t20347 = gem_v_inner;
-    GemVal _t20349[] = {_t20348, _t20347, gem_v_acc};
-            GemVal _t20350 = gem_fn___mod_symbols_walk_stmts(NULL, _t20349, 3);
-            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20350, 1);
+    GemVal _t20374 = gem_v_body;
+    GemVal _t20373 = gem_v_inner;
+    GemVal _t20375[] = {_t20374, _t20373, gem_v_acc};
+            GemVal _t20376 = gem_fn___mod_symbols_walk_stmts(NULL, _t20375, 3);
+            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20376, 1);
             gem_pop_frame();
-            return _t20350;
+            return _t20376;
         } else {
-    GemVal _t20351 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20353;
-    if (!gem_truthy(_t20351)) {
-        _t20353 = _t20351;
+    GemVal _t20377 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20379;
+    if (!gem_truthy(_t20377)) {
+        _t20379 = _t20377;
     } else {
-    GemVal _t20352[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20353 = gem_has_key_fn(NULL, _t20352, 2);
+    GemVal _t20378[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20379 = gem_has_key_fn(NULL, _t20378, 2);
     }
-    GemVal _t20354;
-    if (!gem_truthy(_t20353)) {
-        _t20354 = _t20353;
+    GemVal _t20380;
+    if (!gem_truthy(_t20379)) {
+        _t20380 = _t20379;
     } else {
-        _t20354 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("anon_fn", 7));
+        _t20380 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("anon_fn", 7));
     }
-    GemVal _t20356;
-    if (!gem_truthy(_t20354)) {
-        _t20356 = _t20354;
+    GemVal _t20382;
+    if (!gem_truthy(_t20380)) {
+        _t20382 = _t20380;
     } else {
-    GemVal _t20355[] = {gem_v___match_548, GEM_STR_LIT("params", 6)};
-        _t20356 = gem_has_key_fn(NULL, _t20355, 2);
+    GemVal _t20381[] = {gem_v___match_548, GEM_STR_LIT("params", 6)};
+        _t20382 = gem_has_key_fn(NULL, _t20381, 2);
     }
-    GemVal _t20358;
-    if (!gem_truthy(_t20356)) {
-        _t20358 = _t20356;
+    GemVal _t20384;
+    if (!gem_truthy(_t20382)) {
+        _t20384 = _t20382;
     } else {
-    GemVal _t20357[] = {gem_v___match_548, GEM_STR_LIT("body", 4)};
-        _t20358 = gem_has_key_fn(NULL, _t20357, 2);
+    GemVal _t20383[] = {gem_v___match_548, GEM_STR_LIT("body", 4)};
+        _t20384 = gem_has_key_fn(NULL, _t20383, 2);
     }
-        if (gem_truthy(_t20358)) {
+        if (gem_truthy(_t20384)) {
 #line 102 "lsp/symbols.gem"
             gem_set_line(102);
             GemVal gem_v_params = gem_table_get(gem_v___match_548, GEM_STR_LIT("params", 6));
@@ -87525,56 +87622,56 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_body = gem_table_get(gem_v___match_548, GEM_STR_LIT("body", 4));
 #line 103 "lsp/symbols.gem"
             gem_set_line(103);
-    GemVal _t20359[] = {gem_v_scope, GEM_STR_LIT("<anon>", 6)};
-            GemVal gem_v_inner = gem_fn___mod_symbols_extend_scope(NULL, _t20359, 2);
+    GemVal _t20385[] = {gem_v_scope, GEM_STR_LIT("<anon>", 6)};
+            GemVal gem_v_inner = gem_fn___mod_symbols_extend_scope(NULL, _t20385, 2);
 #line 104 "lsp/symbols.gem"
             gem_set_line(104);
-    GemVal _t20363 = gem_v_params;
-    GemVal _t20360 = gem_v_node;
-    static GemICacheSlot _ic_3134 = {0};
-    GemVal _t20362 = gem_table_get_cached(_t20360, "rest_param", &_ic_3134);
-    GemVal _t20361 = gem_v_inner;
-    GemVal _t20364[] = {_t20363, _t20362, GEM_NIL, _t20361, gem_v_acc};
-            (void)(gem_fn___mod_symbols_record_params(NULL, _t20364, 5));
+    GemVal _t20389 = gem_v_params;
+    GemVal _t20386 = gem_v_node;
+    static GemICacheSlot _ic_3140 = {0};
+    GemVal _t20388 = gem_table_get_cached(_t20386, "rest_param", &_ic_3140);
+    GemVal _t20387 = gem_v_inner;
+    GemVal _t20390[] = {_t20389, _t20388, GEM_NIL, _t20387, gem_v_acc};
+            (void)(gem_fn___mod_symbols_record_params(NULL, _t20390, 5));
 #line 105 "lsp/symbols.gem"
             gem_set_line(105);
-    GemVal _t20366 = gem_v_body;
-    GemVal _t20365 = gem_v_inner;
-    GemVal _t20367[] = {_t20366, _t20365, gem_v_acc};
-            GemVal _t20368 = gem_fn___mod_symbols_walk_stmts(NULL, _t20367, 3);
-            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20368, 1);
+    GemVal _t20392 = gem_v_body;
+    GemVal _t20391 = gem_v_inner;
+    GemVal _t20393[] = {_t20392, _t20391, gem_v_acc};
+            GemVal _t20394 = gem_fn___mod_symbols_walk_stmts(NULL, _t20393, 3);
+            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20394, 1);
             gem_pop_frame();
-            return _t20368;
+            return _t20394;
         } else {
-    GemVal _t20369 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20371;
-    if (!gem_truthy(_t20369)) {
-        _t20371 = _t20369;
+    GemVal _t20395 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20397;
+    if (!gem_truthy(_t20395)) {
+        _t20397 = _t20395;
     } else {
-    GemVal _t20370[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20371 = gem_has_key_fn(NULL, _t20370, 2);
+    GemVal _t20396[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20397 = gem_has_key_fn(NULL, _t20396, 2);
     }
-    GemVal _t20372;
-    if (!gem_truthy(_t20371)) {
-        _t20372 = _t20371;
+    GemVal _t20398;
+    if (!gem_truthy(_t20397)) {
+        _t20398 = _t20397;
     } else {
-        _t20372 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("extern_fn", 9));
+        _t20398 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("extern_fn", 9));
     }
-    GemVal _t20374;
-    if (!gem_truthy(_t20372)) {
-        _t20374 = _t20372;
+    GemVal _t20400;
+    if (!gem_truthy(_t20398)) {
+        _t20400 = _t20398;
     } else {
-    GemVal _t20373[] = {gem_v___match_548, GEM_STR_LIT("name", 4)};
-        _t20374 = gem_has_key_fn(NULL, _t20373, 2);
+    GemVal _t20399[] = {gem_v___match_548, GEM_STR_LIT("name", 4)};
+        _t20400 = gem_has_key_fn(NULL, _t20399, 2);
     }
-    GemVal _t20376;
-    if (!gem_truthy(_t20374)) {
-        _t20376 = _t20374;
+    GemVal _t20402;
+    if (!gem_truthy(_t20400)) {
+        _t20402 = _t20400;
     } else {
-    GemVal _t20375[] = {gem_v___match_548, GEM_STR_LIT("params", 6)};
-        _t20376 = gem_has_key_fn(NULL, _t20375, 2);
+    GemVal _t20401[] = {gem_v___match_548, GEM_STR_LIT("params", 6)};
+        _t20402 = gem_has_key_fn(NULL, _t20401, 2);
     }
-        if (gem_truthy(_t20376)) {
+        if (gem_truthy(_t20402)) {
 #line 107 "lsp/symbols.gem"
             gem_set_line(107);
             GemVal gem_v_name = gem_table_get(gem_v___match_548, GEM_STR_LIT("name", 4));
@@ -87583,62 +87680,62 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_params = gem_table_get(gem_v___match_548, GEM_STR_LIT("params", 6));
 #line 108 "lsp/symbols.gem"
             gem_set_line(108);
-    GemVal _t20377 = gem_v_acc;
-    static GemICacheSlot _ic_3135 = {0};
-    GemVal _t20380 = gem_table_get_cached(_t20377, "functions", &_ic_3135);
-    GemVal _t20378 = gem_table_new_braces();
-    gem_table_set(_t20378, GEM_STR_LIT("name", 4), gem_v_name);
-    GemVal _t20379 = gem_v_acc;
-    static GemICacheSlot _ic_3136 = {0};
-    gem_table_set(_t20378, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20379, "file", &_ic_3136));
-    gem_table_set(_t20378, GEM_STR_LIT("line", 4), GEM_NIL);
-    gem_table_set(_t20378, GEM_STR_LIT("col", 3), gem_int(0));
-    gem_table_set(_t20378, GEM_STR_LIT("scope", 5), gem_v_scope);
-    gem_table_set(_t20378, GEM_STR_LIT("params", 6), gem_v_params);
-    gem_table_set(_t20378, GEM_STR_LIT("rest_param", 10), GEM_NIL);
-    gem_table_set(_t20378, GEM_STR_LIT("kind", 4), GEM_STR_LIT("extern", 6));
-    GemVal _t20381[] = {_t20380, _t20378};
-            GemVal _t20382 = gem_push_fn(NULL, _t20381, 2);
-            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20382, 1);
+    GemVal _t20403 = gem_v_acc;
+    static GemICacheSlot _ic_3141 = {0};
+    GemVal _t20406 = gem_table_get_cached(_t20403, "functions", &_ic_3141);
+    GemVal _t20404 = gem_table_new_braces();
+    gem_table_set(_t20404, GEM_STR_LIT("name", 4), gem_v_name);
+    GemVal _t20405 = gem_v_acc;
+    static GemICacheSlot _ic_3142 = {0};
+    gem_table_set(_t20404, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20405, "file", &_ic_3142));
+    gem_table_set(_t20404, GEM_STR_LIT("line", 4), GEM_NIL);
+    gem_table_set(_t20404, GEM_STR_LIT("col", 3), gem_int(0));
+    gem_table_set(_t20404, GEM_STR_LIT("scope", 5), gem_v_scope);
+    gem_table_set(_t20404, GEM_STR_LIT("params", 6), gem_v_params);
+    gem_table_set(_t20404, GEM_STR_LIT("rest_param", 10), GEM_NIL);
+    gem_table_set(_t20404, GEM_STR_LIT("kind", 4), GEM_STR_LIT("extern", 6));
+    GemVal _t20407[] = {_t20406, _t20404};
+            GemVal _t20408 = gem_push_fn(NULL, _t20407, 2);
+            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20408, 1);
             gem_pop_frame();
-            return _t20382;
+            return _t20408;
         } else {
-    GemVal _t20383 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20385;
-    if (!gem_truthy(_t20383)) {
-        _t20385 = _t20383;
+    GemVal _t20409 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20411;
+    if (!gem_truthy(_t20409)) {
+        _t20411 = _t20409;
     } else {
-    GemVal _t20384[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20385 = gem_has_key_fn(NULL, _t20384, 2);
+    GemVal _t20410[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20411 = gem_has_key_fn(NULL, _t20410, 2);
     }
-    GemVal _t20386;
-    if (!gem_truthy(_t20385)) {
-        _t20386 = _t20385;
+    GemVal _t20412;
+    if (!gem_truthy(_t20411)) {
+        _t20412 = _t20411;
     } else {
-        _t20386 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("let", 3));
+        _t20412 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("let", 3));
     }
-    GemVal _t20388;
-    if (!gem_truthy(_t20386)) {
-        _t20388 = _t20386;
+    GemVal _t20414;
+    if (!gem_truthy(_t20412)) {
+        _t20414 = _t20412;
     } else {
-    GemVal _t20387[] = {gem_v___match_548, GEM_STR_LIT("name", 4)};
-        _t20388 = gem_has_key_fn(NULL, _t20387, 2);
+    GemVal _t20413[] = {gem_v___match_548, GEM_STR_LIT("name", 4)};
+        _t20414 = gem_has_key_fn(NULL, _t20413, 2);
     }
-    GemVal _t20390;
-    if (!gem_truthy(_t20388)) {
-        _t20390 = _t20388;
+    GemVal _t20416;
+    if (!gem_truthy(_t20414)) {
+        _t20416 = _t20414;
     } else {
-    GemVal _t20389[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
-        _t20390 = gem_has_key_fn(NULL, _t20389, 2);
+    GemVal _t20415[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
+        _t20416 = gem_has_key_fn(NULL, _t20415, 2);
     }
-    GemVal _t20392;
-    if (!gem_truthy(_t20390)) {
-        _t20392 = _t20390;
+    GemVal _t20418;
+    if (!gem_truthy(_t20416)) {
+        _t20418 = _t20416;
     } else {
-    GemVal _t20391[] = {gem_v___match_548, GEM_STR_LIT("line", 4)};
-        _t20392 = gem_has_key_fn(NULL, _t20391, 2);
+    GemVal _t20417[] = {gem_v___match_548, GEM_STR_LIT("line", 4)};
+        _t20418 = gem_has_key_fn(NULL, _t20417, 2);
     }
-        if (gem_truthy(_t20392)) {
+        if (gem_truthy(_t20418)) {
 #line 119 "lsp/symbols.gem"
             gem_set_line(119);
             GemVal gem_v_name = gem_table_get(gem_v___match_548, GEM_STR_LIT("name", 4));
@@ -87650,107 +87747,107 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_line = gem_table_get(gem_v___match_548, GEM_STR_LIT("line", 4));
 #line 120 "lsp/symbols.gem"
             gem_set_line(120);
-    GemVal _t20393[] = {gem_v_name};
-            if (gem_truthy(gem_not(gem_fn___mod_symbols_is_gensym(NULL, _t20393, 1)))) {
+    GemVal _t20419[] = {gem_v_name};
+            if (gem_truthy(gem_not(gem_fn___mod_symbols_is_gensym(NULL, _t20419, 1)))) {
 #line 121 "lsp/symbols.gem"
                 gem_set_line(121);
-    GemVal _t20394 = gem_v_acc;
-    static GemICacheSlot _ic_3137 = {0};
-    GemVal _t20397 = gem_table_get_cached(_t20394, "vars", &_ic_3137);
-    GemVal _t20395 = gem_table_new_braces();
-    gem_table_set(_t20395, GEM_STR_LIT("name", 4), gem_v_name);
-    GemVal _t20396 = gem_v_acc;
-    static GemICacheSlot _ic_3138 = {0};
-    gem_table_set(_t20395, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20396, "file", &_ic_3138));
-    gem_table_set(_t20395, GEM_STR_LIT("line", 4), gem_v_line);
-    gem_table_set(_t20395, GEM_STR_LIT("col", 3), gem_int(0));
-    gem_table_set(_t20395, GEM_STR_LIT("scope", 5), gem_v_scope);
-    gem_table_set(_t20395, GEM_STR_LIT("kind", 4), GEM_STR_LIT("let", 3));
-    GemVal _t20398[] = {_t20397, _t20395};
-                (void)(gem_push_fn(NULL, _t20398, 2));
+    GemVal _t20420 = gem_v_acc;
+    static GemICacheSlot _ic_3143 = {0};
+    GemVal _t20423 = gem_table_get_cached(_t20420, "vars", &_ic_3143);
+    GemVal _t20421 = gem_table_new_braces();
+    gem_table_set(_t20421, GEM_STR_LIT("name", 4), gem_v_name);
+    GemVal _t20422 = gem_v_acc;
+    static GemICacheSlot _ic_3144 = {0};
+    gem_table_set(_t20421, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20422, "file", &_ic_3144));
+    gem_table_set(_t20421, GEM_STR_LIT("line", 4), gem_v_line);
+    gem_table_set(_t20421, GEM_STR_LIT("col", 3), gem_int(0));
+    gem_table_set(_t20421, GEM_STR_LIT("scope", 5), gem_v_scope);
+    gem_table_set(_t20421, GEM_STR_LIT("kind", 4), GEM_STR_LIT("let", 3));
+    GemVal _t20424[] = {_t20423, _t20421};
+                (void)(gem_push_fn(NULL, _t20424, 2));
             }
 #line 130 "lsp/symbols.gem"
             gem_set_line(130);
-            GemVal _t20399 = gem_v_value;
-            GemVal _t20400 = gem_v_scope;
-            GemVal _t20401 = gem_v_acc;
+            GemVal _t20425 = gem_v_value;
+            GemVal _t20426 = gem_v_scope;
+            GemVal _t20427 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20399, &_t20400, &_t20401};
+                GemVal *_rr[] = {&_t20425, &_t20426, &_t20427};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t20399;
-            gem_v_scope = _t20400;
-            gem_v_acc = _t20401;
+            gem_v_node = _t20425;
+            gem_v_scope = _t20426;
+            gem_v_acc = _t20427;
             continue;
         } else {
-    GemVal _t20402 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20404;
-    if (!gem_truthy(_t20402)) {
-        _t20404 = _t20402;
+    GemVal _t20428 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20430;
+    if (!gem_truthy(_t20428)) {
+        _t20430 = _t20428;
     } else {
-    GemVal _t20403[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20404 = gem_has_key_fn(NULL, _t20403, 2);
+    GemVal _t20429[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20430 = gem_has_key_fn(NULL, _t20429, 2);
     }
-    GemVal _t20405;
-    if (!gem_truthy(_t20404)) {
-        _t20405 = _t20404;
+    GemVal _t20431;
+    if (!gem_truthy(_t20430)) {
+        _t20431 = _t20430;
     } else {
-        _t20405 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("assign", 6));
+        _t20431 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("assign", 6));
     }
-    GemVal _t20407;
-    if (!gem_truthy(_t20405)) {
-        _t20407 = _t20405;
+    GemVal _t20433;
+    if (!gem_truthy(_t20431)) {
+        _t20433 = _t20431;
     } else {
-    GemVal _t20406[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
-        _t20407 = gem_has_key_fn(NULL, _t20406, 2);
+    GemVal _t20432[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
+        _t20433 = gem_has_key_fn(NULL, _t20432, 2);
     }
-        if (gem_truthy(_t20407)) {
+        if (gem_truthy(_t20433)) {
 #line 132 "lsp/symbols.gem"
             gem_set_line(132);
             GemVal gem_v_value = gem_table_get(gem_v___match_548, GEM_STR_LIT("value", 5));
 #line 133 "lsp/symbols.gem"
             gem_set_line(133);
-            GemVal _t20408 = gem_v_value;
-            GemVal _t20409 = gem_v_scope;
-            GemVal _t20410 = gem_v_acc;
+            GemVal _t20434 = gem_v_value;
+            GemVal _t20435 = gem_v_scope;
+            GemVal _t20436 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20408, &_t20409, &_t20410};
+                GemVal *_rr[] = {&_t20434, &_t20435, &_t20436};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t20408;
-            gem_v_scope = _t20409;
-            gem_v_acc = _t20410;
+            gem_v_node = _t20434;
+            gem_v_scope = _t20435;
+            gem_v_acc = _t20436;
             continue;
         } else {
-    GemVal _t20411 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20413;
-    if (!gem_truthy(_t20411)) {
-        _t20413 = _t20411;
+    GemVal _t20437 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20439;
+    if (!gem_truthy(_t20437)) {
+        _t20439 = _t20437;
     } else {
-    GemVal _t20412[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20413 = gem_has_key_fn(NULL, _t20412, 2);
+    GemVal _t20438[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20439 = gem_has_key_fn(NULL, _t20438, 2);
     }
-    GemVal _t20414;
-    if (!gem_truthy(_t20413)) {
-        _t20414 = _t20413;
+    GemVal _t20440;
+    if (!gem_truthy(_t20439)) {
+        _t20440 = _t20439;
     } else {
-        _t20414 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("dot_assign", 10));
+        _t20440 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("dot_assign", 10));
     }
-    GemVal _t20416;
-    if (!gem_truthy(_t20414)) {
-        _t20416 = _t20414;
+    GemVal _t20442;
+    if (!gem_truthy(_t20440)) {
+        _t20442 = _t20440;
     } else {
-    GemVal _t20415[] = {gem_v___match_548, GEM_STR_LIT("object", 6)};
-        _t20416 = gem_has_key_fn(NULL, _t20415, 2);
+    GemVal _t20441[] = {gem_v___match_548, GEM_STR_LIT("object", 6)};
+        _t20442 = gem_has_key_fn(NULL, _t20441, 2);
     }
-    GemVal _t20418;
-    if (!gem_truthy(_t20416)) {
-        _t20418 = _t20416;
+    GemVal _t20444;
+    if (!gem_truthy(_t20442)) {
+        _t20444 = _t20442;
     } else {
-    GemVal _t20417[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
-        _t20418 = gem_has_key_fn(NULL, _t20417, 2);
+    GemVal _t20443[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
+        _t20444 = gem_has_key_fn(NULL, _t20443, 2);
     }
-        if (gem_truthy(_t20418)) {
+        if (gem_truthy(_t20444)) {
 #line 135 "lsp/symbols.gem"
             gem_set_line(135);
             GemVal gem_v_object = gem_table_get(gem_v___match_548, GEM_STR_LIT("object", 6));
@@ -87759,60 +87856,60 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_value = gem_table_get(gem_v___match_548, GEM_STR_LIT("value", 5));
 #line 136 "lsp/symbols.gem"
             gem_set_line(136);
-    GemVal _t20420 = gem_v_object;
-    GemVal _t20419 = gem_v_scope;
-    GemVal _t20421[] = {_t20420, _t20419, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20421, 3));
+    GemVal _t20446 = gem_v_object;
+    GemVal _t20445 = gem_v_scope;
+    GemVal _t20447[] = {_t20446, _t20445, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20447, 3));
 #line 137 "lsp/symbols.gem"
             gem_set_line(137);
-            GemVal _t20422 = gem_v_value;
-            GemVal _t20423 = gem_v_scope;
-            GemVal _t20424 = gem_v_acc;
+            GemVal _t20448 = gem_v_value;
+            GemVal _t20449 = gem_v_scope;
+            GemVal _t20450 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20422, &_t20423, &_t20424};
+                GemVal *_rr[] = {&_t20448, &_t20449, &_t20450};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t20422;
-            gem_v_scope = _t20423;
-            gem_v_acc = _t20424;
+            gem_v_node = _t20448;
+            gem_v_scope = _t20449;
+            gem_v_acc = _t20450;
             continue;
         } else {
-    GemVal _t20425 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20427;
-    if (!gem_truthy(_t20425)) {
-        _t20427 = _t20425;
+    GemVal _t20451 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20453;
+    if (!gem_truthy(_t20451)) {
+        _t20453 = _t20451;
     } else {
-    GemVal _t20426[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20427 = gem_has_key_fn(NULL, _t20426, 2);
+    GemVal _t20452[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20453 = gem_has_key_fn(NULL, _t20452, 2);
     }
-    GemVal _t20428;
-    if (!gem_truthy(_t20427)) {
-        _t20428 = _t20427;
+    GemVal _t20454;
+    if (!gem_truthy(_t20453)) {
+        _t20454 = _t20453;
     } else {
-        _t20428 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("index_assign", 12));
+        _t20454 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("index_assign", 12));
     }
-    GemVal _t20430;
-    if (!gem_truthy(_t20428)) {
-        _t20430 = _t20428;
+    GemVal _t20456;
+    if (!gem_truthy(_t20454)) {
+        _t20456 = _t20454;
     } else {
-    GemVal _t20429[] = {gem_v___match_548, GEM_STR_LIT("object", 6)};
-        _t20430 = gem_has_key_fn(NULL, _t20429, 2);
+    GemVal _t20455[] = {gem_v___match_548, GEM_STR_LIT("object", 6)};
+        _t20456 = gem_has_key_fn(NULL, _t20455, 2);
     }
-    GemVal _t20432;
-    if (!gem_truthy(_t20430)) {
-        _t20432 = _t20430;
+    GemVal _t20458;
+    if (!gem_truthy(_t20456)) {
+        _t20458 = _t20456;
     } else {
-    GemVal _t20431[] = {gem_v___match_548, GEM_STR_LIT("key", 3)};
-        _t20432 = gem_has_key_fn(NULL, _t20431, 2);
+    GemVal _t20457[] = {gem_v___match_548, GEM_STR_LIT("key", 3)};
+        _t20458 = gem_has_key_fn(NULL, _t20457, 2);
     }
-    GemVal _t20434;
-    if (!gem_truthy(_t20432)) {
-        _t20434 = _t20432;
+    GemVal _t20460;
+    if (!gem_truthy(_t20458)) {
+        _t20460 = _t20458;
     } else {
-    GemVal _t20433[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
-        _t20434 = gem_has_key_fn(NULL, _t20433, 2);
+    GemVal _t20459[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
+        _t20460 = gem_has_key_fn(NULL, _t20459, 2);
     }
-        if (gem_truthy(_t20434)) {
+        if (gem_truthy(_t20460)) {
 #line 139 "lsp/symbols.gem"
             gem_set_line(139);
             GemVal gem_v_object = gem_table_get(gem_v___match_548, GEM_STR_LIT("object", 6));
@@ -87824,120 +87921,120 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_value = gem_table_get(gem_v___match_548, GEM_STR_LIT("value", 5));
 #line 140 "lsp/symbols.gem"
             gem_set_line(140);
-    GemVal _t20436 = gem_v_object;
-    GemVal _t20435 = gem_v_scope;
-    GemVal _t20437[] = {_t20436, _t20435, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20437, 3));
+    GemVal _t20462 = gem_v_object;
+    GemVal _t20461 = gem_v_scope;
+    GemVal _t20463[] = {_t20462, _t20461, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20463, 3));
 #line 141 "lsp/symbols.gem"
             gem_set_line(141);
-    GemVal _t20439 = gem_v_key;
-    GemVal _t20438 = gem_v_scope;
-    GemVal _t20440[] = {_t20439, _t20438, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20440, 3));
+    GemVal _t20465 = gem_v_key;
+    GemVal _t20464 = gem_v_scope;
+    GemVal _t20466[] = {_t20465, _t20464, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20466, 3));
 #line 142 "lsp/symbols.gem"
             gem_set_line(142);
-            GemVal _t20441 = gem_v_value;
-            GemVal _t20442 = gem_v_scope;
-            GemVal _t20443 = gem_v_acc;
+            GemVal _t20467 = gem_v_value;
+            GemVal _t20468 = gem_v_scope;
+            GemVal _t20469 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20441, &_t20442, &_t20443};
+                GemVal *_rr[] = {&_t20467, &_t20468, &_t20469};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t20441;
-            gem_v_scope = _t20442;
-            gem_v_acc = _t20443;
+            gem_v_node = _t20467;
+            gem_v_scope = _t20468;
+            gem_v_acc = _t20469;
             continue;
         } else {
-    GemVal _t20444 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20446;
-    if (!gem_truthy(_t20444)) {
-        _t20446 = _t20444;
+    GemVal _t20470 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20472;
+    if (!gem_truthy(_t20470)) {
+        _t20472 = _t20470;
     } else {
-    GemVal _t20445[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20446 = gem_has_key_fn(NULL, _t20445, 2);
+    GemVal _t20471[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20472 = gem_has_key_fn(NULL, _t20471, 2);
     }
-    GemVal _t20447;
-    if (!gem_truthy(_t20446)) {
-        _t20447 = _t20446;
+    GemVal _t20473;
+    if (!gem_truthy(_t20472)) {
+        _t20473 = _t20472;
     } else {
-        _t20447 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("if", 2));
+        _t20473 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("if", 2));
     }
-    GemVal _t20449;
-    if (!gem_truthy(_t20447)) {
-        _t20449 = _t20447;
+    GemVal _t20475;
+    if (!gem_truthy(_t20473)) {
+        _t20475 = _t20473;
     } else {
-    GemVal _t20448[] = {gem_v___match_548, GEM_STR_LIT("cond", 4)};
-        _t20449 = gem_has_key_fn(NULL, _t20448, 2);
+    GemVal _t20474[] = {gem_v___match_548, GEM_STR_LIT("cond", 4)};
+        _t20475 = gem_has_key_fn(NULL, _t20474, 2);
     }
-        if (gem_truthy(_t20449)) {
+        if (gem_truthy(_t20475)) {
 #line 144 "lsp/symbols.gem"
             gem_set_line(144);
             GemVal gem_v_cond = gem_table_get(gem_v___match_548, GEM_STR_LIT("cond", 4));
 #line 145 "lsp/symbols.gem"
             gem_set_line(145);
-    GemVal _t20451 = gem_v_cond;
-    GemVal _t20450 = gem_v_scope;
-    GemVal _t20452[] = {_t20451, _t20450, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20452, 3));
+    GemVal _t20477 = gem_v_cond;
+    GemVal _t20476 = gem_v_scope;
+    GemVal _t20478[] = {_t20477, _t20476, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20478, 3));
 #line 146 "lsp/symbols.gem"
             gem_set_line(146);
-    GemVal _t20453 = gem_v_node;
-    static GemICacheSlot _ic_3139 = {0};
-    GemVal _t20455 = gem_table_get_cached(_t20453, "then", &_ic_3139);
-    GemVal _t20454 = gem_v_scope;
-    GemVal _t20456[] = {_t20455, _t20454, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_stmts(NULL, _t20456, 3));
+    GemVal _t20479 = gem_v_node;
+    static GemICacheSlot _ic_3145 = {0};
+    GemVal _t20481 = gem_table_get_cached(_t20479, "then", &_ic_3145);
+    GemVal _t20480 = gem_v_scope;
+    GemVal _t20482[] = {_t20481, _t20480, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_stmts(NULL, _t20482, 3));
 #line 147 "lsp/symbols.gem"
             gem_set_line(147);
-    GemVal _t20457 = gem_v_node;
-    static GemICacheSlot _ic_3140 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t20457, "else", &_ic_3140), GEM_NIL))) {
+    GemVal _t20483 = gem_v_node;
+    static GemICacheSlot _ic_3146 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t20483, "else", &_ic_3146), GEM_NIL))) {
 #line 148 "lsp/symbols.gem"
                 gem_set_line(148);
-    GemVal _t20458 = gem_v_node;
-    static GemICacheSlot _ic_3141 = {0};
-    GemVal _t20460 = gem_table_get_cached(_t20458, "else", &_ic_3141);
-    GemVal _t20459 = gem_v_scope;
-    GemVal _t20461[] = {_t20460, _t20459, gem_v_acc};
-                GemVal _t20462 = gem_fn___mod_symbols_walk_stmts(NULL, _t20461, 3);
-                if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20462, 1);
+    GemVal _t20484 = gem_v_node;
+    static GemICacheSlot _ic_3147 = {0};
+    GemVal _t20486 = gem_table_get_cached(_t20484, "else", &_ic_3147);
+    GemVal _t20485 = gem_v_scope;
+    GemVal _t20487[] = {_t20486, _t20485, gem_v_acc};
+                GemVal _t20488 = gem_fn___mod_symbols_walk_stmts(NULL, _t20487, 3);
+                if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20488, 1);
                 gem_pop_frame();
-                return _t20462;
+                return _t20488;
             } else {
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t20463 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20465;
-    if (!gem_truthy(_t20463)) {
-        _t20465 = _t20463;
+    GemVal _t20489 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20491;
+    if (!gem_truthy(_t20489)) {
+        _t20491 = _t20489;
     } else {
-    GemVal _t20464[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20465 = gem_has_key_fn(NULL, _t20464, 2);
+    GemVal _t20490[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20491 = gem_has_key_fn(NULL, _t20490, 2);
     }
-    GemVal _t20466;
-    if (!gem_truthy(_t20465)) {
-        _t20466 = _t20465;
+    GemVal _t20492;
+    if (!gem_truthy(_t20491)) {
+        _t20492 = _t20491;
     } else {
-        _t20466 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("while", 5));
+        _t20492 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("while", 5));
     }
-    GemVal _t20468;
-    if (!gem_truthy(_t20466)) {
-        _t20468 = _t20466;
+    GemVal _t20494;
+    if (!gem_truthy(_t20492)) {
+        _t20494 = _t20492;
     } else {
-    GemVal _t20467[] = {gem_v___match_548, GEM_STR_LIT("cond", 4)};
-        _t20468 = gem_has_key_fn(NULL, _t20467, 2);
+    GemVal _t20493[] = {gem_v___match_548, GEM_STR_LIT("cond", 4)};
+        _t20494 = gem_has_key_fn(NULL, _t20493, 2);
     }
-    GemVal _t20470;
-    if (!gem_truthy(_t20468)) {
-        _t20470 = _t20468;
+    GemVal _t20496;
+    if (!gem_truthy(_t20494)) {
+        _t20496 = _t20494;
     } else {
-    GemVal _t20469[] = {gem_v___match_548, GEM_STR_LIT("body", 4)};
-        _t20470 = gem_has_key_fn(NULL, _t20469, 2);
+    GemVal _t20495[] = {gem_v___match_548, GEM_STR_LIT("body", 4)};
+        _t20496 = gem_has_key_fn(NULL, _t20495, 2);
     }
-        if (gem_truthy(_t20470)) {
+        if (gem_truthy(_t20496)) {
 #line 151 "lsp/symbols.gem"
             gem_set_line(151);
             GemVal gem_v_cond = gem_table_get(gem_v___match_548, GEM_STR_LIT("cond", 4));
@@ -87946,49 +88043,49 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_body = gem_table_get(gem_v___match_548, GEM_STR_LIT("body", 4));
 #line 152 "lsp/symbols.gem"
             gem_set_line(152);
-    GemVal _t20472 = gem_v_cond;
-    GemVal _t20471 = gem_v_scope;
-    GemVal _t20473[] = {_t20472, _t20471, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20473, 3));
+    GemVal _t20498 = gem_v_cond;
+    GemVal _t20497 = gem_v_scope;
+    GemVal _t20499[] = {_t20498, _t20497, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20499, 3));
 #line 153 "lsp/symbols.gem"
             gem_set_line(153);
-    GemVal _t20475 = gem_v_body;
-    GemVal _t20474 = gem_v_scope;
-    GemVal _t20476[] = {_t20475, _t20474, gem_v_acc};
-            GemVal _t20477 = gem_fn___mod_symbols_walk_stmts(NULL, _t20476, 3);
-            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20477, 1);
+    GemVal _t20501 = gem_v_body;
+    GemVal _t20500 = gem_v_scope;
+    GemVal _t20502[] = {_t20501, _t20500, gem_v_acc};
+            GemVal _t20503 = gem_fn___mod_symbols_walk_stmts(NULL, _t20502, 3);
+            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20503, 1);
             gem_pop_frame();
-            return _t20477;
+            return _t20503;
         } else {
-    GemVal _t20478 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20480;
-    if (!gem_truthy(_t20478)) {
-        _t20480 = _t20478;
+    GemVal _t20504 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20506;
+    if (!gem_truthy(_t20504)) {
+        _t20506 = _t20504;
     } else {
-    GemVal _t20479[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20480 = gem_has_key_fn(NULL, _t20479, 2);
+    GemVal _t20505[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20506 = gem_has_key_fn(NULL, _t20505, 2);
     }
-    GemVal _t20481;
-    if (!gem_truthy(_t20480)) {
-        _t20481 = _t20480;
+    GemVal _t20507;
+    if (!gem_truthy(_t20506)) {
+        _t20507 = _t20506;
     } else {
-        _t20481 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("match", 5));
+        _t20507 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("match", 5));
     }
-    GemVal _t20483;
-    if (!gem_truthy(_t20481)) {
-        _t20483 = _t20481;
+    GemVal _t20509;
+    if (!gem_truthy(_t20507)) {
+        _t20509 = _t20507;
     } else {
-    GemVal _t20482[] = {gem_v___match_548, GEM_STR_LIT("target", 6)};
-        _t20483 = gem_has_key_fn(NULL, _t20482, 2);
+    GemVal _t20508[] = {gem_v___match_548, GEM_STR_LIT("target", 6)};
+        _t20509 = gem_has_key_fn(NULL, _t20508, 2);
     }
-    GemVal _t20485;
-    if (!gem_truthy(_t20483)) {
-        _t20485 = _t20483;
+    GemVal _t20511;
+    if (!gem_truthy(_t20509)) {
+        _t20511 = _t20509;
     } else {
-    GemVal _t20484[] = {gem_v___match_548, GEM_STR_LIT("whens", 5)};
-        _t20485 = gem_has_key_fn(NULL, _t20484, 2);
+    GemVal _t20510[] = {gem_v___match_548, GEM_STR_LIT("whens", 5)};
+        _t20511 = gem_has_key_fn(NULL, _t20510, 2);
     }
-        if (gem_truthy(_t20485)) {
+        if (gem_truthy(_t20511)) {
 #line 155 "lsp/symbols.gem"
             gem_set_line(155);
             GemVal gem_v_target = gem_table_get(gem_v___match_548, GEM_STR_LIT("target", 6));
@@ -87997,127 +88094,127 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_whens = gem_table_get(gem_v___match_548, GEM_STR_LIT("whens", 5));
 #line 156 "lsp/symbols.gem"
             gem_set_line(156);
-    GemVal _t20487 = gem_v_target;
-    GemVal _t20486 = gem_v_scope;
-    GemVal _t20488[] = {_t20487, _t20486, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20488, 3));
+    GemVal _t20513 = gem_v_target;
+    GemVal _t20512 = gem_v_scope;
+    GemVal _t20514[] = {_t20513, _t20512, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20514, 3));
 #line 157 "lsp/symbols.gem"
             gem_set_line(157);
-    GemVal _t20490 = gem_v_whens;
-    GemVal _t20489 = gem_v_scope;
-    GemVal _t20491[] = {_t20490, _t20489, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_arms(NULL, _t20491, 3));
+    GemVal _t20516 = gem_v_whens;
+    GemVal _t20515 = gem_v_scope;
+    GemVal _t20517[] = {_t20516, _t20515, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_arms(NULL, _t20517, 3));
 #line 158 "lsp/symbols.gem"
             gem_set_line(158);
-    GemVal _t20492 = gem_v_node;
-    static GemICacheSlot _ic_3142 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t20492, "else", &_ic_3142), GEM_NIL))) {
+    GemVal _t20518 = gem_v_node;
+    static GemICacheSlot _ic_3148 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t20518, "else", &_ic_3148), GEM_NIL))) {
 #line 159 "lsp/symbols.gem"
                 gem_set_line(159);
-    GemVal _t20493 = gem_v_node;
-    static GemICacheSlot _ic_3143 = {0};
-    GemVal _t20495 = gem_table_get_cached(_t20493, "else", &_ic_3143);
-    GemVal _t20494 = gem_v_scope;
-    GemVal _t20496[] = {_t20495, _t20494, gem_v_acc};
-                GemVal _t20497 = gem_fn___mod_symbols_walk_stmts(NULL, _t20496, 3);
-                if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20497, 1);
+    GemVal _t20519 = gem_v_node;
+    static GemICacheSlot _ic_3149 = {0};
+    GemVal _t20521 = gem_table_get_cached(_t20519, "else", &_ic_3149);
+    GemVal _t20520 = gem_v_scope;
+    GemVal _t20522[] = {_t20521, _t20520, gem_v_acc};
+                GemVal _t20523 = gem_fn___mod_symbols_walk_stmts(NULL, _t20522, 3);
+                if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20523, 1);
                 gem_pop_frame();
-                return _t20497;
+                return _t20523;
             } else {
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t20498 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20500;
-    if (!gem_truthy(_t20498)) {
-        _t20500 = _t20498;
+    GemVal _t20524 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20526;
+    if (!gem_truthy(_t20524)) {
+        _t20526 = _t20524;
     } else {
-    GemVal _t20499[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20500 = gem_has_key_fn(NULL, _t20499, 2);
+    GemVal _t20525[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20526 = gem_has_key_fn(NULL, _t20525, 2);
     }
-    GemVal _t20501;
-    if (!gem_truthy(_t20500)) {
-        _t20501 = _t20500;
+    GemVal _t20527;
+    if (!gem_truthy(_t20526)) {
+        _t20527 = _t20526;
     } else {
-        _t20501 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("receive_match", 13));
+        _t20527 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("receive_match", 13));
     }
-    GemVal _t20503;
-    if (!gem_truthy(_t20501)) {
-        _t20503 = _t20501;
+    GemVal _t20529;
+    if (!gem_truthy(_t20527)) {
+        _t20529 = _t20527;
     } else {
-    GemVal _t20502[] = {gem_v___match_548, GEM_STR_LIT("arms", 4)};
-        _t20503 = gem_has_key_fn(NULL, _t20502, 2);
+    GemVal _t20528[] = {gem_v___match_548, GEM_STR_LIT("arms", 4)};
+        _t20529 = gem_has_key_fn(NULL, _t20528, 2);
     }
-        if (gem_truthy(_t20503)) {
+        if (gem_truthy(_t20529)) {
 #line 162 "lsp/symbols.gem"
             gem_set_line(162);
             GemVal gem_v_arms = gem_table_get(gem_v___match_548, GEM_STR_LIT("arms", 4));
 #line 163 "lsp/symbols.gem"
             gem_set_line(163);
-    GemVal _t20505 = gem_v_arms;
-    GemVal _t20504 = gem_v_scope;
-    GemVal _t20506[] = {_t20505, _t20504, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_arms(NULL, _t20506, 3));
+    GemVal _t20531 = gem_v_arms;
+    GemVal _t20530 = gem_v_scope;
+    GemVal _t20532[] = {_t20531, _t20530, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_arms(NULL, _t20532, 3));
 #line 164 "lsp/symbols.gem"
             gem_set_line(164);
-    GemVal _t20507 = gem_v_node;
-    static GemICacheSlot _ic_3144 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t20507, "after_ms", &_ic_3144), GEM_NIL))) {
+    GemVal _t20533 = gem_v_node;
+    static GemICacheSlot _ic_3150 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t20533, "after_ms", &_ic_3150), GEM_NIL))) {
 #line 165 "lsp/symbols.gem"
                 gem_set_line(165);
-    GemVal _t20508 = gem_v_node;
-    static GemICacheSlot _ic_3145 = {0};
-    GemVal _t20510 = gem_table_get_cached(_t20508, "after_ms", &_ic_3145);
-    GemVal _t20509 = gem_v_scope;
-    GemVal _t20511[] = {_t20510, _t20509, gem_v_acc};
-                (void)(gem_fn___mod_symbols_walk_node(NULL, _t20511, 3));
+    GemVal _t20534 = gem_v_node;
+    static GemICacheSlot _ic_3151 = {0};
+    GemVal _t20536 = gem_table_get_cached(_t20534, "after_ms", &_ic_3151);
+    GemVal _t20535 = gem_v_scope;
+    GemVal _t20537[] = {_t20536, _t20535, gem_v_acc};
+                (void)(gem_fn___mod_symbols_walk_node(NULL, _t20537, 3));
             }
 #line 167 "lsp/symbols.gem"
             gem_set_line(167);
-    GemVal _t20512 = gem_v_node;
-    static GemICacheSlot _ic_3146 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t20512, "after_body", &_ic_3146), GEM_NIL))) {
+    GemVal _t20538 = gem_v_node;
+    static GemICacheSlot _ic_3152 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t20538, "after_body", &_ic_3152), GEM_NIL))) {
 #line 168 "lsp/symbols.gem"
                 gem_set_line(168);
-    GemVal _t20513 = gem_v_node;
-    static GemICacheSlot _ic_3147 = {0};
-    GemVal _t20515 = gem_table_get_cached(_t20513, "after_body", &_ic_3147);
-    GemVal _t20514 = gem_v_scope;
-    GemVal _t20516[] = {_t20515, _t20514, gem_v_acc};
-                GemVal _t20517 = gem_fn___mod_symbols_walk_stmts(NULL, _t20516, 3);
-                if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20517, 1);
+    GemVal _t20539 = gem_v_node;
+    static GemICacheSlot _ic_3153 = {0};
+    GemVal _t20541 = gem_table_get_cached(_t20539, "after_body", &_ic_3153);
+    GemVal _t20540 = gem_v_scope;
+    GemVal _t20542[] = {_t20541, _t20540, gem_v_acc};
+                GemVal _t20543 = gem_fn___mod_symbols_walk_stmts(NULL, _t20542, 3);
+                if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20543, 1);
                 gem_pop_frame();
-                return _t20517;
+                return _t20543;
             } else {
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t20518 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20520;
-    if (!gem_truthy(_t20518)) {
-        _t20520 = _t20518;
+    GemVal _t20544 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20546;
+    if (!gem_truthy(_t20544)) {
+        _t20546 = _t20544;
     } else {
-    GemVal _t20519[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20520 = gem_has_key_fn(NULL, _t20519, 2);
+    GemVal _t20545[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20546 = gem_has_key_fn(NULL, _t20545, 2);
     }
-    GemVal _t20521;
-    if (!gem_truthy(_t20520)) {
-        _t20521 = _t20520;
+    GemVal _t20547;
+    if (!gem_truthy(_t20546)) {
+        _t20547 = _t20546;
     } else {
-        _t20521 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("return", 6));
+        _t20547 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("return", 6));
     }
-    GemVal _t20523;
-    if (!gem_truthy(_t20521)) {
-        _t20523 = _t20521;
+    GemVal _t20549;
+    if (!gem_truthy(_t20547)) {
+        _t20549 = _t20547;
     } else {
-    GemVal _t20522[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
-        _t20523 = gem_has_key_fn(NULL, _t20522, 2);
+    GemVal _t20548[] = {gem_v___match_548, GEM_STR_LIT("value", 5)};
+        _t20549 = gem_has_key_fn(NULL, _t20548, 2);
     }
-        if (gem_truthy(_t20523)) {
+        if (gem_truthy(_t20549)) {
 #line 171 "lsp/symbols.gem"
             gem_set_line(171);
             GemVal gem_v_value = gem_table_get(gem_v___match_548, GEM_STR_LIT("value", 5));
@@ -88126,16 +88223,16 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             if (gem_truthy(gem_neq(gem_v_value, GEM_NIL))) {
 #line 173 "lsp/symbols.gem"
                 gem_set_line(173);
-                GemVal _t20524 = gem_v_value;
-                GemVal _t20525 = gem_v_scope;
-                GemVal _t20526 = gem_v_acc;
+                GemVal _t20550 = gem_v_value;
+                GemVal _t20551 = gem_v_scope;
+                GemVal _t20552 = gem_v_acc;
                 if (gem_arena_reset_due(&_tco_mk)) {
-                    GemVal *_rr[] = {&_t20524, &_t20525, &_t20526};
+                    GemVal *_rr[] = {&_t20550, &_t20551, &_t20552};
                     gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
                 }
-                gem_v_node = _t20524;
-                gem_v_scope = _t20525;
-                gem_v_acc = _t20526;
+                gem_v_node = _t20550;
+                gem_v_scope = _t20551;
+                gem_v_acc = _t20552;
                 continue;
             } else {
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
@@ -88143,35 +88240,35 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
                 return GEM_NIL;
             }
         } else {
-    GemVal _t20527 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20529;
-    if (!gem_truthy(_t20527)) {
-        _t20529 = _t20527;
+    GemVal _t20553 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20555;
+    if (!gem_truthy(_t20553)) {
+        _t20555 = _t20553;
     } else {
-    GemVal _t20528[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20529 = gem_has_key_fn(NULL, _t20528, 2);
+    GemVal _t20554[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20555 = gem_has_key_fn(NULL, _t20554, 2);
     }
-    GemVal _t20530;
-    if (!gem_truthy(_t20529)) {
-        _t20530 = _t20529;
+    GemVal _t20556;
+    if (!gem_truthy(_t20555)) {
+        _t20556 = _t20555;
     } else {
-        _t20530 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("call", 4));
+        _t20556 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("call", 4));
     }
-    GemVal _t20532;
-    if (!gem_truthy(_t20530)) {
-        _t20532 = _t20530;
+    GemVal _t20558;
+    if (!gem_truthy(_t20556)) {
+        _t20558 = _t20556;
     } else {
-    GemVal _t20531[] = {gem_v___match_548, GEM_STR_LIT("func", 4)};
-        _t20532 = gem_has_key_fn(NULL, _t20531, 2);
+    GemVal _t20557[] = {gem_v___match_548, GEM_STR_LIT("func", 4)};
+        _t20558 = gem_has_key_fn(NULL, _t20557, 2);
     }
-    GemVal _t20534;
-    if (!gem_truthy(_t20532)) {
-        _t20534 = _t20532;
+    GemVal _t20560;
+    if (!gem_truthy(_t20558)) {
+        _t20560 = _t20558;
     } else {
-    GemVal _t20533[] = {gem_v___match_548, GEM_STR_LIT("args", 4)};
-        _t20534 = gem_has_key_fn(NULL, _t20533, 2);
+    GemVal _t20559[] = {gem_v___match_548, GEM_STR_LIT("args", 4)};
+        _t20560 = gem_has_key_fn(NULL, _t20559, 2);
     }
-        if (gem_truthy(_t20534)) {
+        if (gem_truthy(_t20560)) {
 #line 176 "lsp/symbols.gem"
             gem_set_line(176);
             GemVal gem_v_func = gem_table_get(gem_v___match_548, GEM_STR_LIT("func", 4));
@@ -88180,10 +88277,10 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_args = gem_table_get(gem_v___match_548, GEM_STR_LIT("args", 4));
 #line 177 "lsp/symbols.gem"
             gem_set_line(177);
-    GemVal _t20536 = gem_v_func;
-    GemVal _t20535 = gem_v_scope;
-    GemVal _t20537[] = {_t20536, _t20535, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20537, 3));
+    GemVal _t20562 = gem_v_func;
+    GemVal _t20561 = gem_v_scope;
+    GemVal _t20563[] = {_t20562, _t20561, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20563, 3));
             {
 #line 178 "lsp/symbols.gem"
                 gem_set_line(178);
@@ -88201,56 +88298,56 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
                         GemVal *_rr[] = {&gem_v___for_i_549, &gem_v_scope, &gem_v_acc, &gem_v___for_items_549};
                         gem_arena_reset_region(&_mk525, _rr, 4, NULL, 0);
                     }
-    GemVal _t20538 = gem_v___for_i_549;
-                    if (!gem_truthy(gem_lt(_t20538, gem_for_len_1(gem_v___for_items_549)))) break;
+    GemVal _t20564 = gem_v___for_i_549;
+                    if (!gem_truthy(gem_lt(_t20564, gem_for_len_1(gem_v___for_items_549)))) break;
 #line 178 "lsp/symbols.gem"
                     gem_set_line(178);
-    GemVal _t20539 = gem_v___for_items_549;
-                    GemVal gem_v_a = gem_table_get(_t20539, gem_v___for_i_549);
+    GemVal _t20565 = gem_v___for_items_549;
+                    GemVal gem_v_a = gem_table_get(_t20565, gem_v___for_i_549);
 #line 178 "lsp/symbols.gem"
                     gem_set_line(178);
                     gem_v___for_i_549 = gem_add(gem_v___for_i_549, gem_int(1));
 #line 179 "lsp/symbols.gem"
                     gem_set_line(179);
-    GemVal _t20541 = gem_v_a;
-    GemVal _t20540 = gem_v_scope;
-    GemVal _t20542[] = {_t20541, _t20540, gem_v_acc};
-                    (void)(gem_fn___mod_symbols_walk_node(NULL, _t20542, 3));
+    GemVal _t20567 = gem_v_a;
+    GemVal _t20566 = gem_v_scope;
+    GemVal _t20568[] = {_t20567, _t20566, gem_v_acc};
+                    (void)(gem_fn___mod_symbols_walk_node(NULL, _t20568, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t20543 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20545;
-    if (!gem_truthy(_t20543)) {
-        _t20545 = _t20543;
+    GemVal _t20569 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20571;
+    if (!gem_truthy(_t20569)) {
+        _t20571 = _t20569;
     } else {
-    GemVal _t20544[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20545 = gem_has_key_fn(NULL, _t20544, 2);
+    GemVal _t20570[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20571 = gem_has_key_fn(NULL, _t20570, 2);
     }
-    GemVal _t20546;
-    if (!gem_truthy(_t20545)) {
-        _t20546 = _t20545;
+    GemVal _t20572;
+    if (!gem_truthy(_t20571)) {
+        _t20572 = _t20571;
     } else {
-        _t20546 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("binop", 5));
+        _t20572 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("binop", 5));
     }
-    GemVal _t20548;
-    if (!gem_truthy(_t20546)) {
-        _t20548 = _t20546;
+    GemVal _t20574;
+    if (!gem_truthy(_t20572)) {
+        _t20574 = _t20572;
     } else {
-    GemVal _t20547[] = {gem_v___match_548, GEM_STR_LIT("left", 4)};
-        _t20548 = gem_has_key_fn(NULL, _t20547, 2);
+    GemVal _t20573[] = {gem_v___match_548, GEM_STR_LIT("left", 4)};
+        _t20574 = gem_has_key_fn(NULL, _t20573, 2);
     }
-    GemVal _t20550;
-    if (!gem_truthy(_t20548)) {
-        _t20550 = _t20548;
+    GemVal _t20576;
+    if (!gem_truthy(_t20574)) {
+        _t20576 = _t20574;
     } else {
-    GemVal _t20549[] = {gem_v___match_548, GEM_STR_LIT("right", 5)};
-        _t20550 = gem_has_key_fn(NULL, _t20549, 2);
+    GemVal _t20575[] = {gem_v___match_548, GEM_STR_LIT("right", 5)};
+        _t20576 = gem_has_key_fn(NULL, _t20575, 2);
     }
-        if (gem_truthy(_t20550)) {
+        if (gem_truthy(_t20576)) {
 #line 182 "lsp/symbols.gem"
             gem_set_line(182);
             GemVal gem_v_left = gem_table_get(gem_v___match_548, GEM_STR_LIT("left", 4));
@@ -88259,131 +88356,131 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_right = gem_table_get(gem_v___match_548, GEM_STR_LIT("right", 5));
 #line 183 "lsp/symbols.gem"
             gem_set_line(183);
-    GemVal _t20552 = gem_v_left;
-    GemVal _t20551 = gem_v_scope;
-    GemVal _t20553[] = {_t20552, _t20551, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20553, 3));
+    GemVal _t20578 = gem_v_left;
+    GemVal _t20577 = gem_v_scope;
+    GemVal _t20579[] = {_t20578, _t20577, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20579, 3));
 #line 184 "lsp/symbols.gem"
             gem_set_line(184);
-            GemVal _t20554 = gem_v_right;
-            GemVal _t20555 = gem_v_scope;
-            GemVal _t20556 = gem_v_acc;
+            GemVal _t20580 = gem_v_right;
+            GemVal _t20581 = gem_v_scope;
+            GemVal _t20582 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20554, &_t20555, &_t20556};
+                GemVal *_rr[] = {&_t20580, &_t20581, &_t20582};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t20554;
-            gem_v_scope = _t20555;
-            gem_v_acc = _t20556;
+            gem_v_node = _t20580;
+            gem_v_scope = _t20581;
+            gem_v_acc = _t20582;
             continue;
         } else {
-    GemVal _t20557 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20559;
-    if (!gem_truthy(_t20557)) {
-        _t20559 = _t20557;
+    GemVal _t20583 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20585;
+    if (!gem_truthy(_t20583)) {
+        _t20585 = _t20583;
     } else {
-    GemVal _t20558[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20559 = gem_has_key_fn(NULL, _t20558, 2);
+    GemVal _t20584[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20585 = gem_has_key_fn(NULL, _t20584, 2);
     }
-    GemVal _t20560;
-    if (!gem_truthy(_t20559)) {
-        _t20560 = _t20559;
+    GemVal _t20586;
+    if (!gem_truthy(_t20585)) {
+        _t20586 = _t20585;
     } else {
-        _t20560 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("unop", 4));
+        _t20586 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("unop", 4));
     }
-    GemVal _t20562;
-    if (!gem_truthy(_t20560)) {
-        _t20562 = _t20560;
+    GemVal _t20588;
+    if (!gem_truthy(_t20586)) {
+        _t20588 = _t20586;
     } else {
-    GemVal _t20561[] = {gem_v___match_548, GEM_STR_LIT("expr", 4)};
-        _t20562 = gem_has_key_fn(NULL, _t20561, 2);
+    GemVal _t20587[] = {gem_v___match_548, GEM_STR_LIT("expr", 4)};
+        _t20588 = gem_has_key_fn(NULL, _t20587, 2);
     }
-        if (gem_truthy(_t20562)) {
+        if (gem_truthy(_t20588)) {
 #line 186 "lsp/symbols.gem"
             gem_set_line(186);
             GemVal gem_v_expr = gem_table_get(gem_v___match_548, GEM_STR_LIT("expr", 4));
 #line 187 "lsp/symbols.gem"
             gem_set_line(187);
-            GemVal _t20563 = gem_v_expr;
-            GemVal _t20564 = gem_v_scope;
-            GemVal _t20565 = gem_v_acc;
+            GemVal _t20589 = gem_v_expr;
+            GemVal _t20590 = gem_v_scope;
+            GemVal _t20591 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20563, &_t20564, &_t20565};
+                GemVal *_rr[] = {&_t20589, &_t20590, &_t20591};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t20563;
-            gem_v_scope = _t20564;
-            gem_v_acc = _t20565;
+            gem_v_node = _t20589;
+            gem_v_scope = _t20590;
+            gem_v_acc = _t20591;
             continue;
         } else {
-    GemVal _t20566 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20568;
-    if (!gem_truthy(_t20566)) {
-        _t20568 = _t20566;
+    GemVal _t20592 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20594;
+    if (!gem_truthy(_t20592)) {
+        _t20594 = _t20592;
     } else {
-    GemVal _t20567[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20568 = gem_has_key_fn(NULL, _t20567, 2);
+    GemVal _t20593[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20594 = gem_has_key_fn(NULL, _t20593, 2);
     }
-    GemVal _t20569;
-    if (!gem_truthy(_t20568)) {
-        _t20569 = _t20568;
+    GemVal _t20595;
+    if (!gem_truthy(_t20594)) {
+        _t20595 = _t20594;
     } else {
-        _t20569 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("dot", 3));
+        _t20595 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("dot", 3));
     }
-    GemVal _t20571;
-    if (!gem_truthy(_t20569)) {
-        _t20571 = _t20569;
+    GemVal _t20597;
+    if (!gem_truthy(_t20595)) {
+        _t20597 = _t20595;
     } else {
-    GemVal _t20570[] = {gem_v___match_548, GEM_STR_LIT("object", 6)};
-        _t20571 = gem_has_key_fn(NULL, _t20570, 2);
+    GemVal _t20596[] = {gem_v___match_548, GEM_STR_LIT("object", 6)};
+        _t20597 = gem_has_key_fn(NULL, _t20596, 2);
     }
-        if (gem_truthy(_t20571)) {
+        if (gem_truthy(_t20597)) {
 #line 189 "lsp/symbols.gem"
             gem_set_line(189);
             GemVal gem_v_object = gem_table_get(gem_v___match_548, GEM_STR_LIT("object", 6));
 #line 190 "lsp/symbols.gem"
             gem_set_line(190);
-            GemVal _t20572 = gem_v_object;
-            GemVal _t20573 = gem_v_scope;
-            GemVal _t20574 = gem_v_acc;
+            GemVal _t20598 = gem_v_object;
+            GemVal _t20599 = gem_v_scope;
+            GemVal _t20600 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20572, &_t20573, &_t20574};
+                GemVal *_rr[] = {&_t20598, &_t20599, &_t20600};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t20572;
-            gem_v_scope = _t20573;
-            gem_v_acc = _t20574;
+            gem_v_node = _t20598;
+            gem_v_scope = _t20599;
+            gem_v_acc = _t20600;
             continue;
         } else {
-    GemVal _t20575 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20577;
-    if (!gem_truthy(_t20575)) {
-        _t20577 = _t20575;
+    GemVal _t20601 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20603;
+    if (!gem_truthy(_t20601)) {
+        _t20603 = _t20601;
     } else {
-    GemVal _t20576[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20577 = gem_has_key_fn(NULL, _t20576, 2);
+    GemVal _t20602[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20603 = gem_has_key_fn(NULL, _t20602, 2);
     }
-    GemVal _t20578;
-    if (!gem_truthy(_t20577)) {
-        _t20578 = _t20577;
+    GemVal _t20604;
+    if (!gem_truthy(_t20603)) {
+        _t20604 = _t20603;
     } else {
-        _t20578 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("index", 5));
+        _t20604 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("index", 5));
     }
-    GemVal _t20580;
-    if (!gem_truthy(_t20578)) {
-        _t20580 = _t20578;
+    GemVal _t20606;
+    if (!gem_truthy(_t20604)) {
+        _t20606 = _t20604;
     } else {
-    GemVal _t20579[] = {gem_v___match_548, GEM_STR_LIT("object", 6)};
-        _t20580 = gem_has_key_fn(NULL, _t20579, 2);
+    GemVal _t20605[] = {gem_v___match_548, GEM_STR_LIT("object", 6)};
+        _t20606 = gem_has_key_fn(NULL, _t20605, 2);
     }
-    GemVal _t20582;
-    if (!gem_truthy(_t20580)) {
-        _t20582 = _t20580;
+    GemVal _t20608;
+    if (!gem_truthy(_t20606)) {
+        _t20608 = _t20606;
     } else {
-    GemVal _t20581[] = {gem_v___match_548, GEM_STR_LIT("key", 3)};
-        _t20582 = gem_has_key_fn(NULL, _t20581, 2);
+    GemVal _t20607[] = {gem_v___match_548, GEM_STR_LIT("key", 3)};
+        _t20608 = gem_has_key_fn(NULL, _t20607, 2);
     }
-        if (gem_truthy(_t20582)) {
+        if (gem_truthy(_t20608)) {
 #line 192 "lsp/symbols.gem"
             gem_set_line(192);
             GemVal gem_v_object = gem_table_get(gem_v___match_548, GEM_STR_LIT("object", 6));
@@ -88392,46 +88489,46 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_key = gem_table_get(gem_v___match_548, GEM_STR_LIT("key", 3));
 #line 193 "lsp/symbols.gem"
             gem_set_line(193);
-    GemVal _t20584 = gem_v_object;
-    GemVal _t20583 = gem_v_scope;
-    GemVal _t20585[] = {_t20584, _t20583, gem_v_acc};
-            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20585, 3));
+    GemVal _t20610 = gem_v_object;
+    GemVal _t20609 = gem_v_scope;
+    GemVal _t20611[] = {_t20610, _t20609, gem_v_acc};
+            (void)(gem_fn___mod_symbols_walk_node(NULL, _t20611, 3));
 #line 194 "lsp/symbols.gem"
             gem_set_line(194);
-            GemVal _t20586 = gem_v_key;
-            GemVal _t20587 = gem_v_scope;
-            GemVal _t20588 = gem_v_acc;
+            GemVal _t20612 = gem_v_key;
+            GemVal _t20613 = gem_v_scope;
+            GemVal _t20614 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20586, &_t20587, &_t20588};
+                GemVal *_rr[] = {&_t20612, &_t20613, &_t20614};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t20586;
-            gem_v_scope = _t20587;
-            gem_v_acc = _t20588;
+            gem_v_node = _t20612;
+            gem_v_scope = _t20613;
+            gem_v_acc = _t20614;
             continue;
         } else {
-    GemVal _t20589 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20591;
-    if (!gem_truthy(_t20589)) {
-        _t20591 = _t20589;
+    GemVal _t20615 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20617;
+    if (!gem_truthy(_t20615)) {
+        _t20617 = _t20615;
     } else {
-    GemVal _t20590[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20591 = gem_has_key_fn(NULL, _t20590, 2);
+    GemVal _t20616[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20617 = gem_has_key_fn(NULL, _t20616, 2);
     }
-    GemVal _t20592;
-    if (!gem_truthy(_t20591)) {
-        _t20592 = _t20591;
+    GemVal _t20618;
+    if (!gem_truthy(_t20617)) {
+        _t20618 = _t20617;
     } else {
-        _t20592 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("table", 5));
+        _t20618 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("table", 5));
     }
-    GemVal _t20594;
-    if (!gem_truthy(_t20592)) {
-        _t20594 = _t20592;
+    GemVal _t20620;
+    if (!gem_truthy(_t20618)) {
+        _t20620 = _t20618;
     } else {
-    GemVal _t20593[] = {gem_v___match_548, GEM_STR_LIT("entries", 7)};
-        _t20594 = gem_has_key_fn(NULL, _t20593, 2);
+    GemVal _t20619[] = {gem_v___match_548, GEM_STR_LIT("entries", 7)};
+        _t20620 = gem_has_key_fn(NULL, _t20619, 2);
     }
-        if (gem_truthy(_t20594)) {
+        if (gem_truthy(_t20620)) {
 #line 196 "lsp/symbols.gem"
             gem_set_line(196);
             GemVal gem_v_entries = gem_table_get(gem_v___match_548, GEM_STR_LIT("entries", 7));
@@ -88452,51 +88549,51 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
                         GemVal *_rr[] = {&gem_v___for_i_550, &gem_v_scope, &gem_v_acc, &gem_v___for_items_550};
                         gem_arena_reset_region(&_mk526, _rr, 4, NULL, 0);
                     }
-    GemVal _t20595 = gem_v___for_i_550;
-                    if (!gem_truthy(gem_lt(_t20595, gem_for_len_1(gem_v___for_items_550)))) break;
+    GemVal _t20621 = gem_v___for_i_550;
+                    if (!gem_truthy(gem_lt(_t20621, gem_for_len_1(gem_v___for_items_550)))) break;
 #line 197 "lsp/symbols.gem"
                     gem_set_line(197);
-    GemVal _t20596 = gem_v___for_items_550;
-                    GemVal gem_v_e = gem_table_get(_t20596, gem_v___for_i_550);
+    GemVal _t20622 = gem_v___for_items_550;
+                    GemVal gem_v_e = gem_table_get(_t20622, gem_v___for_i_550);
 #line 197 "lsp/symbols.gem"
                     gem_set_line(197);
                     gem_v___for_i_550 = gem_add(gem_v___for_i_550, gem_int(1));
 #line 198 "lsp/symbols.gem"
                     gem_set_line(198);
-    GemVal _t20597 = gem_v_e;
-    static GemICacheSlot _ic_3148 = {0};
-    GemVal _t20599 = gem_table_get_cached(_t20597, "value", &_ic_3148);
-    GemVal _t20598 = gem_v_scope;
-    GemVal _t20600[] = {_t20599, _t20598, gem_v_acc};
-                    (void)(gem_fn___mod_symbols_walk_node(NULL, _t20600, 3));
+    GemVal _t20623 = gem_v_e;
+    static GemICacheSlot _ic_3154 = {0};
+    GemVal _t20625 = gem_table_get_cached(_t20623, "value", &_ic_3154);
+    GemVal _t20624 = gem_v_scope;
+    GemVal _t20626[] = {_t20625, _t20624, gem_v_acc};
+                    (void)(gem_fn___mod_symbols_walk_node(NULL, _t20626, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t20601 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20603;
-    if (!gem_truthy(_t20601)) {
-        _t20603 = _t20601;
+    GemVal _t20627 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20629;
+    if (!gem_truthy(_t20627)) {
+        _t20629 = _t20627;
     } else {
-    GemVal _t20602[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20603 = gem_has_key_fn(NULL, _t20602, 2);
+    GemVal _t20628[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20629 = gem_has_key_fn(NULL, _t20628, 2);
     }
-    GemVal _t20604;
-    if (!gem_truthy(_t20603)) {
-        _t20604 = _t20603;
+    GemVal _t20630;
+    if (!gem_truthy(_t20629)) {
+        _t20630 = _t20629;
     } else {
-        _t20604 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("array", 5));
+        _t20630 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("array", 5));
     }
-    GemVal _t20606;
-    if (!gem_truthy(_t20604)) {
-        _t20606 = _t20604;
+    GemVal _t20632;
+    if (!gem_truthy(_t20630)) {
+        _t20632 = _t20630;
     } else {
-    GemVal _t20605[] = {gem_v___match_548, GEM_STR_LIT("elements", 8)};
-        _t20606 = gem_has_key_fn(NULL, _t20605, 2);
+    GemVal _t20631[] = {gem_v___match_548, GEM_STR_LIT("elements", 8)};
+        _t20632 = gem_has_key_fn(NULL, _t20631, 2);
     }
-        if (gem_truthy(_t20606)) {
+        if (gem_truthy(_t20632)) {
 #line 201 "lsp/symbols.gem"
             gem_set_line(201);
             GemVal gem_v_elements = gem_table_get(gem_v___match_548, GEM_STR_LIT("elements", 8));
@@ -88517,49 +88614,49 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
                         GemVal *_rr[] = {&gem_v___for_i_551, &gem_v_scope, &gem_v_acc, &gem_v___for_items_551};
                         gem_arena_reset_region(&_mk527, _rr, 4, NULL, 0);
                     }
-    GemVal _t20607 = gem_v___for_i_551;
-                    if (!gem_truthy(gem_lt(_t20607, gem_for_len_1(gem_v___for_items_551)))) break;
+    GemVal _t20633 = gem_v___for_i_551;
+                    if (!gem_truthy(gem_lt(_t20633, gem_for_len_1(gem_v___for_items_551)))) break;
 #line 202 "lsp/symbols.gem"
                     gem_set_line(202);
-    GemVal _t20608 = gem_v___for_items_551;
-                    GemVal gem_v_e = gem_table_get(_t20608, gem_v___for_i_551);
+    GemVal _t20634 = gem_v___for_items_551;
+                    GemVal gem_v_e = gem_table_get(_t20634, gem_v___for_i_551);
 #line 202 "lsp/symbols.gem"
                     gem_set_line(202);
                     gem_v___for_i_551 = gem_add(gem_v___for_i_551, gem_int(1));
 #line 203 "lsp/symbols.gem"
                     gem_set_line(203);
-    GemVal _t20610 = gem_v_e;
-    GemVal _t20609 = gem_v_scope;
-    GemVal _t20611[] = {_t20610, _t20609, gem_v_acc};
-                    (void)(gem_fn___mod_symbols_walk_node(NULL, _t20611, 3));
+    GemVal _t20636 = gem_v_e;
+    GemVal _t20635 = gem_v_scope;
+    GemVal _t20637[] = {_t20636, _t20635, gem_v_acc};
+                    (void)(gem_fn___mod_symbols_walk_node(NULL, _t20637, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t20612 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20614;
-    if (!gem_truthy(_t20612)) {
-        _t20614 = _t20612;
+    GemVal _t20638 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20640;
+    if (!gem_truthy(_t20638)) {
+        _t20640 = _t20638;
     } else {
-    GemVal _t20613[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20614 = gem_has_key_fn(NULL, _t20613, 2);
+    GemVal _t20639[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20640 = gem_has_key_fn(NULL, _t20639, 2);
     }
-    GemVal _t20615;
-    if (!gem_truthy(_t20614)) {
-        _t20615 = _t20614;
+    GemVal _t20641;
+    if (!gem_truthy(_t20640)) {
+        _t20641 = _t20640;
     } else {
-        _t20615 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("interp", 6));
+        _t20641 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("interp", 6));
     }
-    GemVal _t20617;
-    if (!gem_truthy(_t20615)) {
-        _t20617 = _t20615;
+    GemVal _t20643;
+    if (!gem_truthy(_t20641)) {
+        _t20643 = _t20641;
     } else {
-    GemVal _t20616[] = {gem_v___match_548, GEM_STR_LIT("parts", 5)};
-        _t20617 = gem_has_key_fn(NULL, _t20616, 2);
+    GemVal _t20642[] = {gem_v___match_548, GEM_STR_LIT("parts", 5)};
+        _t20643 = gem_has_key_fn(NULL, _t20642, 2);
     }
-        if (gem_truthy(_t20617)) {
+        if (gem_truthy(_t20643)) {
 #line 206 "lsp/symbols.gem"
             gem_set_line(206);
             GemVal gem_v_parts = gem_table_get(gem_v___match_548, GEM_STR_LIT("parts", 5));
@@ -88580,84 +88677,84 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
                         GemVal *_rr[] = {&gem_v___for_i_552, &gem_v_scope, &gem_v_acc, &gem_v___for_items_552};
                         gem_arena_reset_region(&_mk528, _rr, 4, NULL, 0);
                     }
-    GemVal _t20618 = gem_v___for_i_552;
-                    if (!gem_truthy(gem_lt(_t20618, gem_for_len_1(gem_v___for_items_552)))) break;
+    GemVal _t20644 = gem_v___for_i_552;
+                    if (!gem_truthy(gem_lt(_t20644, gem_for_len_1(gem_v___for_items_552)))) break;
 #line 207 "lsp/symbols.gem"
                     gem_set_line(207);
-    GemVal _t20619 = gem_v___for_items_552;
-                    GemVal gem_v_p = gem_table_get(_t20619, gem_v___for_i_552);
+    GemVal _t20645 = gem_v___for_items_552;
+                    GemVal gem_v_p = gem_table_get(_t20645, gem_v___for_i_552);
 #line 207 "lsp/symbols.gem"
                     gem_set_line(207);
                     gem_v___for_i_552 = gem_add(gem_v___for_i_552, gem_int(1));
 #line 208 "lsp/symbols.gem"
                     gem_set_line(208);
-    GemVal _t20621 = gem_v_p;
-    GemVal _t20620 = gem_v_scope;
-    GemVal _t20622[] = {_t20621, _t20620, gem_v_acc};
-                    (void)(gem_fn___mod_symbols_walk_node(NULL, _t20622, 3));
+    GemVal _t20647 = gem_v_p;
+    GemVal _t20646 = gem_v_scope;
+    GemVal _t20648[] = {_t20647, _t20646, gem_v_acc};
+                    (void)(gem_fn___mod_symbols_walk_node(NULL, _t20648, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t20623 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20625;
-    if (!gem_truthy(_t20623)) {
-        _t20625 = _t20623;
+    GemVal _t20649 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20651;
+    if (!gem_truthy(_t20649)) {
+        _t20651 = _t20649;
     } else {
-    GemVal _t20624[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20625 = gem_has_key_fn(NULL, _t20624, 2);
+    GemVal _t20650[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20651 = gem_has_key_fn(NULL, _t20650, 2);
     }
-    GemVal _t20626;
-    if (!gem_truthy(_t20625)) {
-        _t20626 = _t20625;
+    GemVal _t20652;
+    if (!gem_truthy(_t20651)) {
+        _t20652 = _t20651;
     } else {
-        _t20626 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("block", 5));
+        _t20652 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("block", 5));
     }
-    GemVal _t20628;
-    if (!gem_truthy(_t20626)) {
-        _t20628 = _t20626;
+    GemVal _t20654;
+    if (!gem_truthy(_t20652)) {
+        _t20654 = _t20652;
     } else {
-    GemVal _t20627[] = {gem_v___match_548, GEM_STR_LIT("stmts", 5)};
-        _t20628 = gem_has_key_fn(NULL, _t20627, 2);
+    GemVal _t20653[] = {gem_v___match_548, GEM_STR_LIT("stmts", 5)};
+        _t20654 = gem_has_key_fn(NULL, _t20653, 2);
     }
-        if (gem_truthy(_t20628)) {
+        if (gem_truthy(_t20654)) {
 #line 211 "lsp/symbols.gem"
             gem_set_line(211);
             GemVal gem_v_stmts = gem_table_get(gem_v___match_548, GEM_STR_LIT("stmts", 5));
 #line 212 "lsp/symbols.gem"
             gem_set_line(212);
-    GemVal _t20630 = gem_v_stmts;
-    GemVal _t20629 = gem_v_scope;
-    GemVal _t20631[] = {_t20630, _t20629, gem_v_acc};
-            GemVal _t20632 = gem_fn___mod_symbols_walk_stmts(NULL, _t20631, 3);
-            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20632, 1);
+    GemVal _t20656 = gem_v_stmts;
+    GemVal _t20655 = gem_v_scope;
+    GemVal _t20657[] = {_t20656, _t20655, gem_v_acc};
+            GemVal _t20658 = gem_fn___mod_symbols_walk_stmts(NULL, _t20657, 3);
+            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20658, 1);
             gem_pop_frame();
-            return _t20632;
+            return _t20658;
         } else {
-    GemVal _t20633 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
-    GemVal _t20635;
-    if (!gem_truthy(_t20633)) {
-        _t20635 = _t20633;
+    GemVal _t20659 = gem_eq(gem_type_1(gem_v___match_548), GEM_STR_LIT("table", 5));
+    GemVal _t20661;
+    if (!gem_truthy(_t20659)) {
+        _t20661 = _t20659;
     } else {
-    GemVal _t20634[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
-        _t20635 = gem_has_key_fn(NULL, _t20634, 2);
+    GemVal _t20660[] = {gem_v___match_548, GEM_STR_LIT("tag", 3)};
+        _t20661 = gem_has_key_fn(NULL, _t20660, 2);
     }
-    GemVal _t20636;
-    if (!gem_truthy(_t20635)) {
-        _t20636 = _t20635;
+    GemVal _t20662;
+    if (!gem_truthy(_t20661)) {
+        _t20662 = _t20661;
     } else {
-        _t20636 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("load", 4));
+        _t20662 = gem_eq(gem_table_get(gem_v___match_548, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("load", 4));
     }
-    GemVal _t20638;
-    if (!gem_truthy(_t20636)) {
-        _t20638 = _t20636;
+    GemVal _t20664;
+    if (!gem_truthy(_t20662)) {
+        _t20664 = _t20662;
     } else {
-    GemVal _t20637[] = {gem_v___match_548, GEM_STR_LIT("path", 4)};
-        _t20638 = gem_has_key_fn(NULL, _t20637, 2);
+    GemVal _t20663[] = {gem_v___match_548, GEM_STR_LIT("path", 4)};
+        _t20664 = gem_has_key_fn(NULL, _t20663, 2);
     }
-        if (gem_truthy(_t20638)) {
+        if (gem_truthy(_t20664)) {
 #line 214 "lsp/symbols.gem"
             gem_set_line(214);
             GemVal gem_v_path = gem_table_get(gem_v___match_548, GEM_STR_LIT("path", 4));
@@ -88666,24 +88763,24 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             GemVal gem_v_resolved = GEM_NIL;
 #line 217 "lsp/symbols.gem"
             gem_set_line(217);
-    struct _closure___anon_255 _t20648;
-    _t20648._num_captures = 3;
-    _t20648.gem_v_acc = &gem_v_acc;
-    _t20648.gem_v_path = &gem_v_path;
-    _t20648.gem_v_resolved = &gem_v_resolved;
-    GemVal _t20649[] = {gem_make_fn(__anon_255, &_t20648)};
-            GemVal gem_v_res = gem_pcall_fn(NULL, _t20649, 1);
+    struct _closure___anon_256 _t20674;
+    _t20674._num_captures = 3;
+    _t20674.gem_v_acc = &gem_v_acc;
+    _t20674.gem_v_path = &gem_v_path;
+    _t20674.gem_v_resolved = &gem_v_resolved;
+    GemVal _t20675[] = {gem_make_fn(__anon_256, &_t20674)};
+            GemVal gem_v_res = gem_pcall_fn(NULL, _t20675, 1);
 #line 220 "lsp/symbols.gem"
             gem_set_line(220);
-    GemVal _t20650 = gem_v_node;
-    static GemICacheSlot _ic_3152 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t20650, "selective", &_ic_3152), GEM_NIL))) {
+    GemVal _t20676 = gem_v_node;
+    static GemICacheSlot _ic_3158 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t20676, "selective", &_ic_3158), GEM_NIL))) {
                 {
 #line 222 "lsp/symbols.gem"
                     gem_set_line(222);
-    GemVal _t20651 = gem_v_node;
-    static GemICacheSlot _ic_3153 = {0};
-                    GemVal gem_v___for_items_553 = gem_for_items_1(gem_table_get_cached(_t20651, "selective", &_ic_3153));
+    GemVal _t20677 = gem_v_node;
+    static GemICacheSlot _ic_3159 = {0};
+                    GemVal gem_v___for_items_553 = gem_for_items_1(gem_table_get_cached(_t20677, "selective", &_ic_3159));
 #line 222 "lsp/symbols.gem"
                     gem_set_line(222);
                     GemVal gem_v___for_i_553 = gem_int(0);
@@ -88697,34 +88794,34 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
                             GemVal *_rr[] = {&gem_v_acc, &gem_v___for_i_553, &gem_v_scope, &gem_v_path, &gem_v_resolved, &gem_v___for_items_553};
                             gem_arena_reset_region(&_mk529, _rr, 6, NULL, 0);
                         }
-    GemVal _t20652 = gem_v___for_i_553;
-                        if (!gem_truthy(gem_lt(_t20652, gem_for_len_1(gem_v___for_items_553)))) break;
+    GemVal _t20678 = gem_v___for_i_553;
+                        if (!gem_truthy(gem_lt(_t20678, gem_for_len_1(gem_v___for_items_553)))) break;
 #line 222 "lsp/symbols.gem"
                         gem_set_line(222);
-    GemVal _t20653 = gem_v___for_items_553;
-                        GemVal gem_v_sel_name = gem_table_get(_t20653, gem_v___for_i_553);
+    GemVal _t20679 = gem_v___for_items_553;
+                        GemVal gem_v_sel_name = gem_table_get(_t20679, gem_v___for_i_553);
 #line 222 "lsp/symbols.gem"
                         gem_set_line(222);
                         gem_v___for_i_553 = gem_add(gem_v___for_i_553, gem_int(1));
 #line 223 "lsp/symbols.gem"
                         gem_set_line(223);
-    GemVal _t20654 = gem_v_acc;
-    static GemICacheSlot _ic_3154 = {0};
-    GemVal _t20657 = gem_table_get_cached(_t20654, "imports", &_ic_3154);
-    GemVal _t20655 = gem_table_new_braces();
-    gem_table_set(_t20655, GEM_STR_LIT("name", 4), gem_v_sel_name);
-    GemVal _t20656 = gem_v_acc;
-    static GemICacheSlot _ic_3155 = {0};
-    gem_table_set(_t20655, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20656, "file", &_ic_3155));
-    gem_table_set(_t20655, GEM_STR_LIT("line", 4), GEM_NIL);
-    gem_table_set(_t20655, GEM_STR_LIT("col", 3), gem_int(0));
-    gem_table_set(_t20655, GEM_STR_LIT("scope", 5), gem_v_scope);
-    gem_table_set(_t20655, GEM_STR_LIT("path", 4), gem_v_path);
-    gem_table_set(_t20655, GEM_STR_LIT("resolved_path", 13), gem_v_resolved);
-    gem_table_set(_t20655, GEM_STR_LIT("kind", 4), GEM_STR_LIT("selective", 9));
-    gem_table_set(_t20655, GEM_STR_LIT("imported_name", 13), gem_v_sel_name);
-    GemVal _t20658[] = {_t20657, _t20655};
-                        (void)(gem_push_fn(NULL, _t20658, 2));
+    GemVal _t20680 = gem_v_acc;
+    static GemICacheSlot _ic_3160 = {0};
+    GemVal _t20683 = gem_table_get_cached(_t20680, "imports", &_ic_3160);
+    GemVal _t20681 = gem_table_new_braces();
+    gem_table_set(_t20681, GEM_STR_LIT("name", 4), gem_v_sel_name);
+    GemVal _t20682 = gem_v_acc;
+    static GemICacheSlot _ic_3161 = {0};
+    gem_table_set(_t20681, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20682, "file", &_ic_3161));
+    gem_table_set(_t20681, GEM_STR_LIT("line", 4), GEM_NIL);
+    gem_table_set(_t20681, GEM_STR_LIT("col", 3), gem_int(0));
+    gem_table_set(_t20681, GEM_STR_LIT("scope", 5), gem_v_scope);
+    gem_table_set(_t20681, GEM_STR_LIT("path", 4), gem_v_path);
+    gem_table_set(_t20681, GEM_STR_LIT("resolved_path", 13), gem_v_resolved);
+    gem_table_set(_t20681, GEM_STR_LIT("kind", 4), GEM_STR_LIT("selective", 9));
+    gem_table_set(_t20681, GEM_STR_LIT("imported_name", 13), gem_v_sel_name);
+    GemVal _t20684[] = {_t20683, _t20681};
+                        (void)(gem_push_fn(NULL, _t20684, 2));
                     }
                     if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                     gem_pop_frame();
@@ -88733,49 +88830,49 @@ static GemVal gem_fn___mod_symbols_walk_node(void *_env, GemVal *args, int argc)
             } else {
 #line 237 "lsp/symbols.gem"
                 gem_set_line(237);
-    GemVal _t20659 = gem_v_node;
-    static GemICacheSlot _ic_3156 = {0};
-                GemVal gem_v_binding_name = gem_table_get_cached(_t20659, "alias", &_ic_3156);
+    GemVal _t20685 = gem_v_node;
+    static GemICacheSlot _ic_3162 = {0};
+                GemVal gem_v_binding_name = gem_table_get_cached(_t20685, "alias", &_ic_3162);
 #line 238 "lsp/symbols.gem"
                 gem_set_line(238);
                 if (gem_truthy(gem_eq(gem_v_binding_name, GEM_NIL))) {
 #line 239 "lsp/symbols.gem"
                     gem_set_line(239);
-    GemVal _t20660[] = {gem_v_path};
-                    gem_v_binding_name = gem_fn___mod_symbols_module_name_from_path(NULL, _t20660, 1);
+    GemVal _t20686[] = {gem_v_path};
+                    gem_v_binding_name = gem_fn___mod_symbols_module_name_from_path(NULL, _t20686, 1);
                 }
 #line 241 "lsp/symbols.gem"
                 gem_set_line(241);
-    GemVal _t20661 = gem_v_acc;
-    static GemICacheSlot _ic_3157 = {0};
-    GemVal _t20665 = gem_table_get_cached(_t20661, "imports", &_ic_3157);
-    GemVal _t20662 = gem_table_new_braces();
-    gem_table_set(_t20662, GEM_STR_LIT("name", 4), gem_v_binding_name);
-    GemVal _t20663 = gem_v_acc;
-    static GemICacheSlot _ic_3158 = {0};
-    gem_table_set(_t20662, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20663, "file", &_ic_3158));
-    gem_table_set(_t20662, GEM_STR_LIT("line", 4), GEM_NIL);
-    gem_table_set(_t20662, GEM_STR_LIT("col", 3), gem_int(0));
-    gem_table_set(_t20662, GEM_STR_LIT("scope", 5), gem_v_scope);
-    gem_table_set(_t20662, GEM_STR_LIT("path", 4), gem_v_path);
-    gem_table_set(_t20662, GEM_STR_LIT("resolved_path", 13), gem_v_resolved);
-    gem_table_set(_t20662, GEM_STR_LIT("kind", 4), GEM_STR_LIT("module", 6));
-    GemVal _t20664 = gem_v_node;
-    static GemICacheSlot _ic_3159 = {0};
-    gem_table_set(_t20662, GEM_STR_LIT("alias", 5), gem_table_get_cached(_t20664, "alias", &_ic_3159));
-    GemVal _t20666[] = {_t20665, _t20662};
-                GemVal _t20667 = gem_push_fn(NULL, _t20666, 2);
-                if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20667, 1);
+    GemVal _t20687 = gem_v_acc;
+    static GemICacheSlot _ic_3163 = {0};
+    GemVal _t20691 = gem_table_get_cached(_t20687, "imports", &_ic_3163);
+    GemVal _t20688 = gem_table_new_braces();
+    gem_table_set(_t20688, GEM_STR_LIT("name", 4), gem_v_binding_name);
+    GemVal _t20689 = gem_v_acc;
+    static GemICacheSlot _ic_3164 = {0};
+    gem_table_set(_t20688, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20689, "file", &_ic_3164));
+    gem_table_set(_t20688, GEM_STR_LIT("line", 4), GEM_NIL);
+    gem_table_set(_t20688, GEM_STR_LIT("col", 3), gem_int(0));
+    gem_table_set(_t20688, GEM_STR_LIT("scope", 5), gem_v_scope);
+    gem_table_set(_t20688, GEM_STR_LIT("path", 4), gem_v_path);
+    gem_table_set(_t20688, GEM_STR_LIT("resolved_path", 13), gem_v_resolved);
+    gem_table_set(_t20688, GEM_STR_LIT("kind", 4), GEM_STR_LIT("module", 6));
+    GemVal _t20690 = gem_v_node;
+    static GemICacheSlot _ic_3165 = {0};
+    gem_table_set(_t20688, GEM_STR_LIT("alias", 5), gem_table_get_cached(_t20690, "alias", &_ic_3165));
+    GemVal _t20692[] = {_t20691, _t20688};
+                GemVal _t20693 = gem_push_fn(NULL, _t20692, 2);
+                if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20693, 1);
                 gem_pop_frame();
-                return _t20667;
+                return _t20693;
             }
         } else {
 #line 254 "lsp/symbols.gem"
             gem_set_line(254);
-            GemVal _t20668 = GEM_NIL;
-            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20668, 1);
+            GemVal _t20694 = GEM_NIL;
+            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t20694, 1);
             gem_pop_frame();
-            return _t20668;
+            return _t20694;
         }
         }
         }
@@ -88825,67 +88922,67 @@ static GemVal gem_fn___mod_symbols_record_params(void *_env, GemVal *args, int a
             GemVal *_rr[] = {&gem_v_acc, &gem_v_rest_param, &gem_v_line, &gem_v_scope, &gem_v___for_i_554, &gem_v___for_items_554};
             gem_arena_reset_region(&_mk530, _rr, 6, NULL, 0);
         }
-    GemVal _t20669 = gem_v___for_i_554;
-        if (!gem_truthy(gem_lt(_t20669, gem_for_len_1(gem_v___for_items_554)))) break;
+    GemVal _t20695 = gem_v___for_i_554;
+        if (!gem_truthy(gem_lt(_t20695, gem_for_len_1(gem_v___for_items_554)))) break;
 #line 259 "lsp/symbols.gem"
         gem_set_line(259);
-    GemVal _t20670 = gem_v___for_items_554;
-        GemVal gem_v_p = gem_table_get(_t20670, gem_v___for_i_554);
+    GemVal _t20696 = gem_v___for_items_554;
+        GemVal gem_v_p = gem_table_get(_t20696, gem_v___for_i_554);
 #line 259 "lsp/symbols.gem"
         gem_set_line(259);
         gem_v___for_i_554 = gem_add(gem_v___for_i_554, gem_int(1));
 #line 260 "lsp/symbols.gem"
         gem_set_line(260);
-    GemVal _t20671[] = {gem_v_p};
-        if (gem_truthy(gem_not(gem_fn___mod_symbols_is_gensym(NULL, _t20671, 1)))) {
+    GemVal _t20697[] = {gem_v_p};
+        if (gem_truthy(gem_not(gem_fn___mod_symbols_is_gensym(NULL, _t20697, 1)))) {
 #line 261 "lsp/symbols.gem"
             gem_set_line(261);
-    GemVal _t20672 = gem_v_acc;
-    static GemICacheSlot _ic_3160 = {0};
-    GemVal _t20675 = gem_table_get_cached(_t20672, "vars", &_ic_3160);
-    GemVal _t20673 = gem_table_new_braces();
-    gem_table_set(_t20673, GEM_STR_LIT("name", 4), gem_v_p);
-    GemVal _t20674 = gem_v_acc;
-    static GemICacheSlot _ic_3161 = {0};
-    gem_table_set(_t20673, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20674, "file", &_ic_3161));
-    gem_table_set(_t20673, GEM_STR_LIT("line", 4), gem_v_line);
-    gem_table_set(_t20673, GEM_STR_LIT("col", 3), gem_int(0));
-    gem_table_set(_t20673, GEM_STR_LIT("scope", 5), gem_v_scope);
-    gem_table_set(_t20673, GEM_STR_LIT("kind", 4), GEM_STR_LIT("param", 5));
-    GemVal _t20676[] = {_t20675, _t20673};
-            (void)(gem_push_fn(NULL, _t20676, 2));
+    GemVal _t20698 = gem_v_acc;
+    static GemICacheSlot _ic_3166 = {0};
+    GemVal _t20701 = gem_table_get_cached(_t20698, "vars", &_ic_3166);
+    GemVal _t20699 = gem_table_new_braces();
+    gem_table_set(_t20699, GEM_STR_LIT("name", 4), gem_v_p);
+    GemVal _t20700 = gem_v_acc;
+    static GemICacheSlot _ic_3167 = {0};
+    gem_table_set(_t20699, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20700, "file", &_ic_3167));
+    gem_table_set(_t20699, GEM_STR_LIT("line", 4), gem_v_line);
+    gem_table_set(_t20699, GEM_STR_LIT("col", 3), gem_int(0));
+    gem_table_set(_t20699, GEM_STR_LIT("scope", 5), gem_v_scope);
+    gem_table_set(_t20699, GEM_STR_LIT("kind", 4), GEM_STR_LIT("param", 5));
+    GemVal _t20702[] = {_t20701, _t20699};
+            (void)(gem_push_fn(NULL, _t20702, 2));
         }
     }
 
 #line 271 "lsp/symbols.gem"
     gem_set_line(271);
-    GemVal _t20677 = gem_neq(gem_v_rest_param, GEM_NIL);
-    GemVal _t20679;
-    if (!gem_truthy(_t20677)) {
-        _t20679 = _t20677;
+    GemVal _t20703 = gem_neq(gem_v_rest_param, GEM_NIL);
+    GemVal _t20705;
+    if (!gem_truthy(_t20703)) {
+        _t20705 = _t20703;
     } else {
-    GemVal _t20678[] = {gem_v_rest_param};
-        _t20679 = gem_not(gem_fn___mod_symbols_is_gensym(NULL, _t20678, 1));
+    GemVal _t20704[] = {gem_v_rest_param};
+        _t20705 = gem_not(gem_fn___mod_symbols_is_gensym(NULL, _t20704, 1));
     }
-    if (gem_truthy(_t20679)) {
+    if (gem_truthy(_t20705)) {
 #line 272 "lsp/symbols.gem"
         gem_set_line(272);
-    GemVal _t20680 = gem_v_acc;
-    static GemICacheSlot _ic_3162 = {0};
-    GemVal _t20683 = gem_table_get_cached(_t20680, "vars", &_ic_3162);
-    GemVal _t20681 = gem_table_new_braces();
-    gem_table_set(_t20681, GEM_STR_LIT("name", 4), gem_v_rest_param);
-    GemVal _t20682 = gem_v_acc;
-    static GemICacheSlot _ic_3163 = {0};
-    gem_table_set(_t20681, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20682, "file", &_ic_3163));
-    gem_table_set(_t20681, GEM_STR_LIT("line", 4), gem_v_line);
-    gem_table_set(_t20681, GEM_STR_LIT("col", 3), gem_int(0));
-    gem_table_set(_t20681, GEM_STR_LIT("scope", 5), gem_v_scope);
-    gem_table_set(_t20681, GEM_STR_LIT("kind", 4), GEM_STR_LIT("rest_param", 10));
-    GemVal _t20684[] = {_t20683, _t20681};
-        GemVal _t20685 = gem_push_fn(NULL, _t20684, 2);
+    GemVal _t20706 = gem_v_acc;
+    static GemICacheSlot _ic_3168 = {0};
+    GemVal _t20709 = gem_table_get_cached(_t20706, "vars", &_ic_3168);
+    GemVal _t20707 = gem_table_new_braces();
+    gem_table_set(_t20707, GEM_STR_LIT("name", 4), gem_v_rest_param);
+    GemVal _t20708 = gem_v_acc;
+    static GemICacheSlot _ic_3169 = {0};
+    gem_table_set(_t20707, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20708, "file", &_ic_3169));
+    gem_table_set(_t20707, GEM_STR_LIT("line", 4), gem_v_line);
+    gem_table_set(_t20707, GEM_STR_LIT("col", 3), gem_int(0));
+    gem_table_set(_t20707, GEM_STR_LIT("scope", 5), gem_v_scope);
+    gem_table_set(_t20707, GEM_STR_LIT("kind", 4), GEM_STR_LIT("rest_param", 10));
+    GemVal _t20710[] = {_t20709, _t20707};
+        GemVal _t20711 = gem_push_fn(NULL, _t20710, 2);
         gem_pop_frame();
-        return _t20685;
+        return _t20711;
     } else {
         gem_pop_frame();
         return GEM_NIL;
@@ -88916,41 +89013,41 @@ static GemVal gem_fn___mod_symbols_record_match_binding(void *_env, GemVal *args
     }
 #line 286 "lsp/symbols.gem"
     gem_set_line(286);
-    GemVal _t20686 = gem_v_b;
-    static GemICacheSlot _ic_3164 = {0};
-    GemVal _t20687 = gem_eq(gem_table_get_cached(_t20686, "tag", &_ic_3164), GEM_STR_LIT("let", 3));
-    GemVal _t20690;
-    if (!gem_truthy(_t20687)) {
-        _t20690 = _t20687;
+    GemVal _t20712 = gem_v_b;
+    static GemICacheSlot _ic_3170 = {0};
+    GemVal _t20713 = gem_eq(gem_table_get_cached(_t20712, "tag", &_ic_3170), GEM_STR_LIT("let", 3));
+    GemVal _t20716;
+    if (!gem_truthy(_t20713)) {
+        _t20716 = _t20713;
     } else {
-    GemVal _t20688 = gem_v_b;
-    static GemICacheSlot _ic_3165 = {0};
-    GemVal _t20689[] = {gem_table_get_cached(_t20688, "name", &_ic_3165)};
-        _t20690 = gem_not(gem_fn___mod_symbols_is_gensym(NULL, _t20689, 1));
+    GemVal _t20714 = gem_v_b;
+    static GemICacheSlot _ic_3171 = {0};
+    GemVal _t20715[] = {gem_table_get_cached(_t20714, "name", &_ic_3171)};
+        _t20716 = gem_not(gem_fn___mod_symbols_is_gensym(NULL, _t20715, 1));
     }
-    if (gem_truthy(_t20690)) {
+    if (gem_truthy(_t20716)) {
 #line 287 "lsp/symbols.gem"
         gem_set_line(287);
-    GemVal _t20691 = gem_v_acc;
-    static GemICacheSlot _ic_3166 = {0};
-    GemVal _t20696 = gem_table_get_cached(_t20691, "vars", &_ic_3166);
-    GemVal _t20692 = gem_table_new_braces();
-    GemVal _t20693 = gem_v_b;
-    static GemICacheSlot _ic_3167 = {0};
-    gem_table_set(_t20692, GEM_STR_LIT("name", 4), gem_table_get_cached(_t20693, "name", &_ic_3167));
-    GemVal _t20694 = gem_v_acc;
-    static GemICacheSlot _ic_3168 = {0};
-    gem_table_set(_t20692, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20694, "file", &_ic_3168));
-    GemVal _t20695 = gem_v_b;
-    static GemICacheSlot _ic_3169 = {0};
-    gem_table_set(_t20692, GEM_STR_LIT("line", 4), gem_table_get_cached(_t20695, "line", &_ic_3169));
-    gem_table_set(_t20692, GEM_STR_LIT("col", 3), gem_int(0));
-    gem_table_set(_t20692, GEM_STR_LIT("scope", 5), gem_v_scope);
-    gem_table_set(_t20692, GEM_STR_LIT("kind", 4), GEM_STR_LIT("match_binding", 13));
-    GemVal _t20697[] = {_t20696, _t20692};
-        GemVal _t20698 = gem_push_fn(NULL, _t20697, 2);
+    GemVal _t20717 = gem_v_acc;
+    static GemICacheSlot _ic_3172 = {0};
+    GemVal _t20722 = gem_table_get_cached(_t20717, "vars", &_ic_3172);
+    GemVal _t20718 = gem_table_new_braces();
+    GemVal _t20719 = gem_v_b;
+    static GemICacheSlot _ic_3173 = {0};
+    gem_table_set(_t20718, GEM_STR_LIT("name", 4), gem_table_get_cached(_t20719, "name", &_ic_3173));
+    GemVal _t20720 = gem_v_acc;
+    static GemICacheSlot _ic_3174 = {0};
+    gem_table_set(_t20718, GEM_STR_LIT("file", 4), gem_table_get_cached(_t20720, "file", &_ic_3174));
+    GemVal _t20721 = gem_v_b;
+    static GemICacheSlot _ic_3175 = {0};
+    gem_table_set(_t20718, GEM_STR_LIT("line", 4), gem_table_get_cached(_t20721, "line", &_ic_3175));
+    gem_table_set(_t20718, GEM_STR_LIT("col", 3), gem_int(0));
+    gem_table_set(_t20718, GEM_STR_LIT("scope", 5), gem_v_scope);
+    gem_table_set(_t20718, GEM_STR_LIT("kind", 4), GEM_STR_LIT("match_binding", 13));
+    GemVal _t20723[] = {_t20722, _t20718};
+        GemVal _t20724 = gem_push_fn(NULL, _t20723, 2);
         gem_pop_frame();
-        return _t20698;
+        return _t20724;
     } else {
         gem_pop_frame();
         return GEM_NIL;
@@ -88963,9 +89060,9 @@ static GemVal gem_fn___mod_doc_install_root(void *_env, GemVal *args, int argc) 
     gem_leaf_site = &_leaf_site;
 #line 16 "lsp/doc.gem"
     gem_leaf_line = 16;
-    GemVal _t20699 = gem_g___mod_doc__install_root_path;
+    GemVal _t20725 = gem_g___mod_doc__install_root_path;
     gem_leaf_site = NULL;
-    return _t20699;
+    return _t20725;
 }
 
 static GemVal gem_fn___mod_doc_uri_to_path(void *_env, GemVal *args, int argc) {
@@ -88974,36 +89071,36 @@ static GemVal gem_fn___mod_doc_uri_to_path(void *_env, GemVal *args, int argc) {
     GemVal gem_v_uri = (argc > 0) ? args[0] : GEM_NIL;
 #line 21 "lsp/doc.gem"
     gem_set_line(21);
-    GemVal _t20700 = gem_g___mod_doc_string;
-    static GemICacheSlot _ic_3170 = {0};
-    GemVal _t20702 = gem_table_get_cached(_t20700, "starts_with", &_ic_3170);
-    GemVal _t20701[] = {gem_v_uri, GEM_STR_LIT("file://", 7)};
-    gem_check_callable_field(_t20702, "starts_with", "lsp/doc.gem", 21);
-    if (gem_truthy(_t20702.fn(_t20702.env, _t20701, 2))) {
+    GemVal _t20726 = gem_g___mod_doc_string;
+    static GemICacheSlot _ic_3176 = {0};
+    GemVal _t20728 = gem_table_get_cached(_t20726, "starts_with", &_ic_3176);
+    GemVal _t20727[] = {gem_v_uri, GEM_STR_LIT("file://", 7)};
+    gem_check_callable_field(_t20728, "starts_with", "lsp/doc.gem", 21);
+    if (gem_truthy(_t20728.fn(_t20728.env, _t20727, 2))) {
 #line 22 "lsp/doc.gem"
         gem_set_line(22);
-    GemVal _t20703 = gem_v_uri;
-    GemVal _t20704[] = {_t20703, gem_int(7), gem_sub(gem_len_1(gem_v_uri), gem_int(7))};
-        GemVal _t20705 = gem_substr_fn(NULL, _t20704, 3);
+    GemVal _t20729 = gem_v_uri;
+    GemVal _t20730[] = {_t20729, gem_int(7), gem_sub(gem_len_1(gem_v_uri), gem_int(7))};
+        GemVal _t20731 = gem_substr_fn(NULL, _t20730, 3);
         gem_pop_frame();
-        return _t20705;
+        return _t20731;
     }
 #line 24 "lsp/doc.gem"
     gem_set_line(24);
-    GemVal _t20706 = gem_v_uri;
+    GemVal _t20732 = gem_v_uri;
     gem_pop_frame();
-    return _t20706;
+    return _t20732;
 }
 
-struct _closure___anon_256 {
+struct _closure___anon_257 {
     intptr_t _num_captures;
     GemVal *gem_v_base_dir;
     GemVal *gem_v_project_root;
     GemVal *gem_v_stdlib_root;
     GemVal *gem_v_stmt;
 };
-static GemVal __anon_256(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_256 *_cls = (struct _closure___anon_256 *)_env;
+static GemVal __anon_257(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_257 *_cls = (struct _closure___anon_257 *)_env;
     GemVal *gem_v_base_dir = _cls->gem_v_base_dir;
     GemVal *gem_v_project_root = _cls->gem_v_project_root;
     GemVal *gem_v_stdlib_root = _cls->gem_v_stdlib_root;
@@ -89011,17 +89108,17 @@ static GemVal __anon_256(void *_env, GemVal *args, int argc) {
     gem_push_frame("anonymous fn", "lsp/doc.gem", 34);
 #line 34 "lsp/doc.gem"
     gem_set_line(34);
-    GemVal _t20721 = gem_g___mod_doc_resolve_load_path;
-    GemVal _t20716 = (*gem_v_stmt);
-    static GemICacheSlot _ic_3173 = {0};
-    GemVal _t20719 = gem_table_get_cached(_t20716, "path", &_ic_3173);
-    GemVal _t20718 = (*gem_v_base_dir);
-    GemVal _t20717 = (*gem_v_project_root);
-    GemVal _t20720[] = {_t20719, _t20718, _t20717, (*gem_v_stdlib_root)};
-    gem_check_callable(_t20721, "lsp/doc.gem", 34);
-    GemVal _t20722 = _t20721.fn(_t20721.env, _t20720, 4);
+    GemVal _t20747 = gem_g___mod_doc_resolve_load_path;
+    GemVal _t20742 = (*gem_v_stmt);
+    static GemICacheSlot _ic_3179 = {0};
+    GemVal _t20745 = gem_table_get_cached(_t20742, "path", &_ic_3179);
+    GemVal _t20744 = (*gem_v_base_dir);
+    GemVal _t20743 = (*gem_v_project_root);
+    GemVal _t20746[] = {_t20745, _t20744, _t20743, (*gem_v_stdlib_root)};
+    gem_check_callable(_t20747, "lsp/doc.gem", 34);
+    GemVal _t20748 = _t20747.fn(_t20747.env, _t20746, 4);
     gem_pop_frame();
-    return _t20722;
+    return _t20748;
 }
 
 static GemVal gem_fn___mod_doc_report_load_problems(void *_env, GemVal *args, int argc) {
@@ -89036,17 +89133,17 @@ static GemVal gem_fn___mod_doc_report_load_problems(void *_env, GemVal *args, in
     GemVal gem_v_sink = (argc > 6) ? args[6] : GEM_NIL;
 #line 29 "lsp/doc.gem"
     gem_set_line(29);
-    GemVal _t20709 = gem_g___mod_doc_make_show_path;
-    GemVal _t20707 = gem_v_path;
-    GemVal _t20708[] = {_t20707, gem_v_project_root};
-    gem_check_callable(_t20709, "lsp/doc.gem", 29);
-    GemVal gem_v___sh9_show_path = _t20709.fn(_t20709.env, _t20708, 2);
+    GemVal _t20735 = gem_g___mod_doc_make_show_path;
+    GemVal _t20733 = gem_v_path;
+    GemVal _t20734[] = {_t20733, gem_v_project_root};
+    gem_check_callable(_t20735, "lsp/doc.gem", 29);
+    GemVal gem_v___sh9_show_path = _t20735.fn(_t20735.env, _t20734, 2);
     {
 #line 30 "lsp/doc.gem"
         gem_set_line(30);
-    GemVal _t20710 = gem_v_ast;
-    static GemICacheSlot _ic_3171 = {0};
-        GemVal gem_v___for_items_555 = gem_for_items_1(gem_table_get_cached(_t20710, "stmts", &_ic_3171));
+    GemVal _t20736 = gem_v_ast;
+    static GemICacheSlot _ic_3177 = {0};
+        GemVal gem_v___for_items_555 = gem_for_items_1(gem_table_get_cached(_t20736, "stmts", &_ic_3177));
 #line 30 "lsp/doc.gem"
         gem_set_line(30);
         GemVal gem_v___for_i_555 = gem_int(0);
@@ -89060,83 +89157,83 @@ static GemVal gem_fn___mod_doc_report_load_problems(void *_env, GemVal *args, in
                 GemVal *_rr[] = {&gem_v_base_dir, &gem_v_project_root, &gem_v_stdlib_root, &gem_v_sink, &gem_v_text, &gem_v_path, &gem_v___for_i_555, &gem_v___sh9_show_path, &gem_v___for_items_555};
                 gem_arena_reset_region(&_mk531, _rr, 9, NULL, 0);
             }
-    GemVal _t20711 = gem_v___for_i_555;
-            if (!gem_truthy(gem_lt(_t20711, gem_for_len_1(gem_v___for_items_555)))) break;
+    GemVal _t20737 = gem_v___for_i_555;
+            if (!gem_truthy(gem_lt(_t20737, gem_for_len_1(gem_v___for_items_555)))) break;
 #line 30 "lsp/doc.gem"
             gem_set_line(30);
-    GemVal _t20712 = gem_v___for_items_555;
-            GemVal gem_v_stmt = gem_table_get(_t20712, gem_v___for_i_555);
+    GemVal _t20738 = gem_v___for_items_555;
+            GemVal gem_v_stmt = gem_table_get(_t20738, gem_v___for_i_555);
 #line 30 "lsp/doc.gem"
             gem_set_line(30);
             gem_v___for_i_555 = gem_add(gem_v___for_i_555, gem_int(1));
 #line 31 "lsp/doc.gem"
             gem_set_line(31);
-    GemVal _t20713 = gem_neq(gem_type_1(gem_v_stmt), GEM_STR_LIT("table", 5));
-    GemVal _t20715;
-    if (gem_truthy(_t20713)) {
-        _t20715 = _t20713;
+    GemVal _t20739 = gem_neq(gem_type_1(gem_v_stmt), GEM_STR_LIT("table", 5));
+    GemVal _t20741;
+    if (gem_truthy(_t20739)) {
+        _t20741 = _t20739;
     } else {
-    GemVal _t20714 = gem_v_stmt;
-    static GemICacheSlot _ic_3172 = {0};
-        _t20715 = gem_neq(gem_table_get_cached(_t20714, "tag", &_ic_3172), GEM_STR_LIT("load", 4));
+    GemVal _t20740 = gem_v_stmt;
+    static GemICacheSlot _ic_3178 = {0};
+        _t20741 = gem_neq(gem_table_get_cached(_t20740, "tag", &_ic_3178), GEM_STR_LIT("load", 4));
     }
-            if (gem_truthy(_t20715)) {
+            if (gem_truthy(_t20741)) {
                 continue;
             }
 #line 34 "lsp/doc.gem"
             gem_set_line(34);
-    struct _closure___anon_256 _t20723;
-    _t20723._num_captures = 4;
-    _t20723.gem_v_base_dir = &gem_v_base_dir;
-    _t20723.gem_v_project_root = &gem_v_project_root;
-    _t20723.gem_v_stdlib_root = &gem_v_stdlib_root;
-    _t20723.gem_v_stmt = &gem_v_stmt;
-    GemVal _t20724[] = {gem_make_fn(__anon_256, &_t20723)};
-            GemVal gem_v_res = gem_pcall_fn(NULL, _t20724, 1);
+    struct _closure___anon_257 _t20749;
+    _t20749._num_captures = 4;
+    _t20749.gem_v_base_dir = &gem_v_base_dir;
+    _t20749.gem_v_project_root = &gem_v_project_root;
+    _t20749.gem_v_stdlib_root = &gem_v_stdlib_root;
+    _t20749.gem_v_stmt = &gem_v_stmt;
+    GemVal _t20750[] = {gem_make_fn(__anon_257, &_t20749)};
+            GemVal gem_v_res = gem_pcall_fn(NULL, _t20750, 1);
 #line 35 "lsp/doc.gem"
             gem_set_line(35);
-    GemVal _t20725 = gem_v_res;
-    static GemICacheSlot _ic_3174 = {0};
-            if (gem_truthy(gem_not(gem_table_get_cached(_t20725, "ok", &_ic_3174)))) {
+    GemVal _t20751 = gem_v_res;
+    static GemICacheSlot _ic_3180 = {0};
+            if (gem_truthy(gem_not(gem_table_get_cached(_t20751, "ok", &_ic_3180)))) {
                 continue;
             }
 #line 38 "lsp/doc.gem"
             gem_set_line(38);
-    GemVal _t20731 = gem_g___mod_doc_load_target_problem;
-    GemVal _t20726 = gem_v_stmt;
-    static GemICacheSlot _ic_3175 = {0};
-    GemVal _t20729 = gem_table_get_cached(_t20726, "path", &_ic_3175);
-    GemVal _t20727 = gem_v_res;
-    static GemICacheSlot _ic_3176 = {0};
-    GemVal _t20728 = gem_table_get_cached(_t20727, "value", &_ic_3176);
-    GemVal _t20730[] = {_t20729, _t20728, gem_v___sh9_show_path};
-    gem_check_callable(_t20731, "lsp/doc.gem", 38);
-            GemVal gem_v_problem = _t20731.fn(_t20731.env, _t20730, 3);
+    GemVal _t20757 = gem_g___mod_doc_load_target_problem;
+    GemVal _t20752 = gem_v_stmt;
+    static GemICacheSlot _ic_3181 = {0};
+    GemVal _t20755 = gem_table_get_cached(_t20752, "path", &_ic_3181);
+    GemVal _t20753 = gem_v_res;
+    static GemICacheSlot _ic_3182 = {0};
+    GemVal _t20754 = gem_table_get_cached(_t20753, "value", &_ic_3182);
+    GemVal _t20756[] = {_t20755, _t20754, gem_v___sh9_show_path};
+    gem_check_callable(_t20757, "lsp/doc.gem", 38);
+            GemVal gem_v_problem = _t20757.fn(_t20757.env, _t20756, 3);
 #line 39 "lsp/doc.gem"
             gem_set_line(39);
             if (gem_truthy(gem_neq(gem_v_problem, GEM_NIL))) {
 #line 40 "lsp/doc.gem"
                 gem_set_line(40);
-    GemVal _t20732 = gem_v_sink;
-    static GemICacheSlot _ic_3177 = {0};
-    GemVal _t20744 = gem_table_get_cached(_t20732, "report", &_ic_3177);
-    GemVal _t20742 = gem_v_text;
-    GemVal _t20741 = gem_v_path;
-    GemVal _t20733 = gem_v_stmt;
-    static GemICacheSlot _ic_3178 = {0};
-    GemVal _t20740 = gem_table_get_cached(_t20733, "line", &_ic_3178);
-    GemVal _t20734 = gem_v_stmt;
-    static GemICacheSlot _ic_3179 = {0};
-    GemVal _t20739 = gem_table_get_cached(_t20734, "col", &_ic_3179);
-    GemVal _t20738 = gem_len_1(GEM_STR_LIT("load", 4));
-    GemVal _t20735 = gem_v_problem;
-    static GemICacheSlot _ic_3180 = {0};
-    GemVal _t20737 = gem_table_get_cached(_t20735, "msg", &_ic_3180);
-    GemVal _t20736 = gem_v_problem;
-    static GemICacheSlot _ic_3181 = {0};
-    GemVal _t20743[] = {_t20742, _t20741, _t20740, _t20739, _t20738, _t20737, gem_table_get_cached(_t20736, "hint", &_ic_3181)};
-    gem_check_callable_field(_t20744, "report", "lsp/doc.gem", 40);
-                (void)(_t20744.fn(_t20744.env, _t20743, 7));
+    GemVal _t20758 = gem_v_sink;
+    static GemICacheSlot _ic_3183 = {0};
+    GemVal _t20770 = gem_table_get_cached(_t20758, "report", &_ic_3183);
+    GemVal _t20768 = gem_v_text;
+    GemVal _t20767 = gem_v_path;
+    GemVal _t20759 = gem_v_stmt;
+    static GemICacheSlot _ic_3184 = {0};
+    GemVal _t20766 = gem_table_get_cached(_t20759, "line", &_ic_3184);
+    GemVal _t20760 = gem_v_stmt;
+    static GemICacheSlot _ic_3185 = {0};
+    GemVal _t20765 = gem_table_get_cached(_t20760, "col", &_ic_3185);
+    GemVal _t20764 = gem_len_1(GEM_STR_LIT("load", 4));
+    GemVal _t20761 = gem_v_problem;
+    static GemICacheSlot _ic_3186 = {0};
+    GemVal _t20763 = gem_table_get_cached(_t20761, "msg", &_ic_3186);
+    GemVal _t20762 = gem_v_problem;
+    static GemICacheSlot _ic_3187 = {0};
+    GemVal _t20769[] = {_t20768, _t20767, _t20766, _t20765, _t20764, _t20763, gem_table_get_cached(_t20762, "hint", &_ic_3187)};
+    gem_check_callable_field(_t20770, "report", "lsp/doc.gem", 40);
+                (void)(_t20770.fn(_t20770.env, _t20769, 7));
             }
         }
         gem_pop_frame();
@@ -89151,96 +89248,96 @@ static GemVal gem_fn___mod_doc_analyze(void *_env, GemVal *args, int argc) {
     GemVal gem_v_text = (argc > 1) ? args[1] : GEM_NIL;
 #line 47 "lsp/doc.gem"
     gem_set_line(47);
-    GemVal _t20745[] = {gem_v_uri};
-    GemVal gem_v_path = gem_fn___mod_doc_uri_to_path(NULL, _t20745, 1);
+    GemVal _t20771[] = {gem_v_uri};
+    GemVal gem_v_path = gem_fn___mod_doc_uri_to_path(NULL, _t20771, 1);
 #line 48 "lsp/doc.gem"
     gem_set_line(48);
-    GemVal _t20746[] = {gem_v_path};
-    GemVal gem_v___sh10_base_dir = gem_dirname_fn(NULL, _t20746, 1);
+    GemVal _t20772[] = {gem_v_path};
+    GemVal gem_v___sh10_base_dir = gem_dirname_fn(NULL, _t20772, 1);
 #line 49 "lsp/doc.gem"
     gem_set_line(49);
-    GemVal _t20748 = gem_g___mod_doc_find_project_root;
-    GemVal _t20747[] = {gem_v___sh10_base_dir};
-    gem_check_callable(_t20748, "lsp/doc.gem", 49);
-    GemVal gem_v___sh11_project_root = _t20748.fn(_t20748.env, _t20747, 1);
+    GemVal _t20774 = gem_g___mod_doc_find_project_root;
+    GemVal _t20773[] = {gem_v___sh10_base_dir};
+    gem_check_callable(_t20774, "lsp/doc.gem", 49);
+    GemVal gem_v___sh11_project_root = _t20774.fn(_t20774.env, _t20773, 1);
 #line 50 "lsp/doc.gem"
     gem_set_line(50);
     if (gem_truthy(gem_neq(gem_v___sh11_project_root, GEM_NIL))) {
 #line 51 "lsp/doc.gem"
         gem_set_line(51);
-    GemVal _t20749[] = {gem_v___sh11_project_root};
-        gem_v___sh11_project_root = gem_normalize_path_fn(NULL, _t20749, 1);
+    GemVal _t20775[] = {gem_v___sh11_project_root};
+        gem_v___sh11_project_root = gem_normalize_path_fn(NULL, _t20775, 1);
     }
 #line 53 "lsp/doc.gem"
     gem_set_line(53);
-    GemVal _t20752 = gem_g___mod_doc_compute_stdlib_root;
-    GemVal _t20750 = gem_fn___mod_doc_install_root(NULL, NULL, 0);
-    GemVal _t20751[] = {_t20750, gem_v___sh11_project_root};
-    gem_check_callable(_t20752, "lsp/doc.gem", 53);
-    GemVal gem_v___sh12_stdlib_root = _t20752.fn(_t20752.env, _t20751, 2);
+    GemVal _t20778 = gem_g___mod_doc_compute_stdlib_root;
+    GemVal _t20776 = gem_fn___mod_doc_install_root(NULL, NULL, 0);
+    GemVal _t20777[] = {_t20776, gem_v___sh11_project_root};
+    gem_check_callable(_t20778, "lsp/doc.gem", 53);
+    GemVal gem_v___sh12_stdlib_root = _t20778.fn(_t20778.env, _t20777, 2);
 #line 54 "lsp/doc.gem"
     gem_set_line(54);
-    GemVal _t20753 = gem_g___mod_doc_make_error_sink;
-    gem_check_callable(_t20753, "lsp/doc.gem", 54);
-    GemVal gem_v___sh13_sink = _t20753.fn(_t20753.env, NULL, 0);
+    GemVal _t20779 = gem_g___mod_doc_make_error_sink;
+    gem_check_callable(_t20779, "lsp/doc.gem", 54);
+    GemVal gem_v___sh13_sink = _t20779.fn(_t20779.env, NULL, 0);
 #line 55 "lsp/doc.gem"
     gem_set_line(55);
-    GemVal _t20754 = gem_g___mod_doc_make_error_sink;
-    gem_check_callable(_t20754, "lsp/doc.gem", 55);
-    GemVal gem_v_token_sink = _t20754.fn(_t20754.env, NULL, 0);
+    GemVal _t20780 = gem_g___mod_doc_make_error_sink;
+    gem_check_callable(_t20780, "lsp/doc.gem", 55);
+    GemVal gem_v_token_sink = _t20780.fn(_t20780.env, NULL, 0);
 #line 56 "lsp/doc.gem"
     gem_set_line(56);
-    GemVal _t20758 = gem_g___mod_doc_tokenize;
-    GemVal _t20756 = gem_v_text;
-    GemVal _t20755 = gem_v_path;
-    GemVal _t20757[] = {_t20756, _t20755, gem_v_token_sink};
-    gem_check_callable(_t20758, "lsp/doc.gem", 56);
-    GemVal gem_v_tokens = _t20758.fn(_t20758.env, _t20757, 3);
+    GemVal _t20784 = gem_g___mod_doc_tokenize;
+    GemVal _t20782 = gem_v_text;
+    GemVal _t20781 = gem_v_path;
+    GemVal _t20783[] = {_t20782, _t20781, gem_v_token_sink};
+    gem_check_callable(_t20784, "lsp/doc.gem", 56);
+    GemVal gem_v_tokens = _t20784.fn(_t20784.env, _t20783, 3);
 #line 58 "lsp/doc.gem"
     gem_set_line(58);
-    GemVal _t20764 = gem_g___mod_doc_lower;
-    GemVal _t20762 = gem_g___mod_doc_parse_source;
-    GemVal _t20760 = gem_v_text;
-    GemVal _t20759 = gem_v_path;
-    GemVal _t20761[] = {_t20760, _t20759, gem_v___sh13_sink};
-    gem_check_callable(_t20762, "lsp/doc.gem", 58);
-    GemVal _t20763[] = {_t20762.fn(_t20762.env, _t20761, 3)};
-    gem_check_callable(_t20764, "lsp/doc.gem", 58);
-    GemVal gem_v___sh14_ast = _t20764.fn(_t20764.env, _t20763, 1);
+    GemVal _t20790 = gem_g___mod_doc_lower;
+    GemVal _t20788 = gem_g___mod_doc_parse_source;
+    GemVal _t20786 = gem_v_text;
+    GemVal _t20785 = gem_v_path;
+    GemVal _t20787[] = {_t20786, _t20785, gem_v___sh13_sink};
+    gem_check_callable(_t20788, "lsp/doc.gem", 58);
+    GemVal _t20789[] = {_t20788.fn(_t20788.env, _t20787, 3)};
+    gem_check_callable(_t20790, "lsp/doc.gem", 58);
+    GemVal gem_v___sh14_ast = _t20790.fn(_t20790.env, _t20789, 1);
 #line 59 "lsp/doc.gem"
     gem_set_line(59);
-    GemVal _t20770 = gem_v___sh14_ast;
-    GemVal _t20769 = gem_v_text;
-    GemVal _t20768 = gem_v_path;
-    GemVal _t20767 = gem_v___sh10_base_dir;
-    GemVal _t20766 = gem_v___sh11_project_root;
-    GemVal _t20765 = gem_v___sh12_stdlib_root;
-    GemVal _t20771[] = {_t20770, _t20769, _t20768, _t20767, _t20766, _t20765, gem_v___sh13_sink};
-    (void)(gem_fn___mod_doc_report_load_problems(NULL, _t20771, 7));
+    GemVal _t20796 = gem_v___sh14_ast;
+    GemVal _t20795 = gem_v_text;
+    GemVal _t20794 = gem_v_path;
+    GemVal _t20793 = gem_v___sh10_base_dir;
+    GemVal _t20792 = gem_v___sh11_project_root;
+    GemVal _t20791 = gem_v___sh12_stdlib_root;
+    GemVal _t20797[] = {_t20796, _t20795, _t20794, _t20793, _t20792, _t20791, gem_v___sh13_sink};
+    (void)(gem_fn___mod_doc_report_load_problems(NULL, _t20797, 7));
 #line 60 "lsp/doc.gem"
     gem_set_line(60);
-    GemVal _t20777 = gem_g___mod_doc_build_symbols;
-    GemVal _t20775 = gem_v___sh14_ast;
-    GemVal _t20774 = gem_v_path;
-    GemVal _t20773 = gem_v___sh10_base_dir;
-    GemVal _t20772 = gem_v___sh11_project_root;
-    GemVal _t20776[] = {_t20775, _t20774, _t20773, _t20772, gem_v___sh12_stdlib_root};
-    gem_check_callable(_t20777, "lsp/doc.gem", 60);
-    GemVal gem_v_syms = _t20777.fn(_t20777.env, _t20776, 5);
+    GemVal _t20803 = gem_g___mod_doc_build_symbols;
+    GemVal _t20801 = gem_v___sh14_ast;
+    GemVal _t20800 = gem_v_path;
+    GemVal _t20799 = gem_v___sh10_base_dir;
+    GemVal _t20798 = gem_v___sh11_project_root;
+    GemVal _t20802[] = {_t20801, _t20800, _t20799, _t20798, gem_v___sh12_stdlib_root};
+    gem_check_callable(_t20803, "lsp/doc.gem", 60);
+    GemVal gem_v_syms = _t20803.fn(_t20803.env, _t20802, 5);
 #line 61 "lsp/doc.gem"
     gem_set_line(61);
-    GemVal _t20778 = gem_table_new_braces();
-    gem_table_set(_t20778, GEM_STR_LIT("ast", 3), gem_v___sh14_ast);
-    gem_table_set(_t20778, GEM_STR_LIT("tokens", 6), gem_v_tokens);
-    gem_table_set(_t20778, GEM_STR_LIT("sink", 4), gem_v___sh13_sink);
-    gem_table_set(_t20778, GEM_STR_LIT("symbols", 7), gem_v_syms);
-    gem_table_set(_t20778, GEM_STR_LIT("text", 4), gem_v_text);
-    gem_table_set(_t20778, GEM_STR_LIT("base_dir", 8), gem_v___sh10_base_dir);
-    gem_table_set(_t20778, GEM_STR_LIT("project_root", 12), gem_v___sh11_project_root);
-    gem_table_set(_t20778, GEM_STR_LIT("stdlib_root", 11), gem_v___sh12_stdlib_root);
-    GemVal _t20779 = _t20778;
+    GemVal _t20804 = gem_table_new_braces();
+    gem_table_set(_t20804, GEM_STR_LIT("ast", 3), gem_v___sh14_ast);
+    gem_table_set(_t20804, GEM_STR_LIT("tokens", 6), gem_v_tokens);
+    gem_table_set(_t20804, GEM_STR_LIT("sink", 4), gem_v___sh13_sink);
+    gem_table_set(_t20804, GEM_STR_LIT("symbols", 7), gem_v_syms);
+    gem_table_set(_t20804, GEM_STR_LIT("text", 4), gem_v_text);
+    gem_table_set(_t20804, GEM_STR_LIT("base_dir", 8), gem_v___sh10_base_dir);
+    gem_table_set(_t20804, GEM_STR_LIT("project_root", 12), gem_v___sh11_project_root);
+    gem_table_set(_t20804, GEM_STR_LIT("stdlib_root", 11), gem_v___sh12_stdlib_root);
+    GemVal _t20805 = _t20804;
     gem_pop_frame();
-    return _t20779;
+    return _t20805;
 }
 
 static GemVal gem_fn___mod_doc_doc_loop(void *_env, GemVal *args, int argc) {
@@ -89257,156 +89354,156 @@ static GemVal gem_fn___mod_doc_doc_loop(void *_env, GemVal *args, int argc) {
 #line 66 "lsp/doc.gem"
         gem_set_line(66);
         GemVal gem_v___recv_556 = GEM_NIL;
-        int _t20780 = -1;
+        int _t20806 = -1;
         while (1) {
-            GemProcess *_t20784 = &gem_proc_table[gem_current_pid];
-            GemMsgNode *_t20781 = NULL;
-            GemMsgNode *_t20782 = _t20784->mailbox.head;
-            _t20780 = -1;
-            while (_t20782) {
-                gem_v___recv_556 = _t20782->value;
-                uint64_t _t20785 = _t20784->mailbox.removals;
-    GemVal _t20786 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
-    GemVal _t20788;
-    if (!gem_truthy(_t20786)) {
-        _t20788 = _t20786;
-    } else {
-    GemVal _t20787[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
-        _t20788 = gem_has_key_fn(NULL, _t20787, 2);
-    }
-    GemVal _t20789;
-    if (!gem_truthy(_t20788)) {
-        _t20789 = _t20788;
-    } else {
-        _t20789 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("set_text", 8));
-    }
-    GemVal _t20791;
-    if (!gem_truthy(_t20789)) {
-        _t20791 = _t20789;
-    } else {
-    GemVal _t20790[] = {gem_v___recv_556, GEM_STR_LIT("text", 4)};
-        _t20791 = gem_has_key_fn(NULL, _t20790, 2);
-    }
-    GemVal _t20793;
-    if (!gem_truthy(_t20791)) {
-        _t20793 = _t20791;
-    } else {
-    GemVal _t20792[] = {gem_v___recv_556, GEM_STR_LIT("version", 7)};
-        _t20793 = gem_has_key_fn(NULL, _t20792, 2);
-    }
-                if (gem_truthy(_t20793)) {
-                    _t20780 = 0;
-                } else {
-    GemVal _t20794 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
-    GemVal _t20796;
-    if (!gem_truthy(_t20794)) {
-        _t20796 = _t20794;
-    } else {
-    GemVal _t20795[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
-        _t20796 = gem_has_key_fn(NULL, _t20795, 2);
-    }
-    GemVal _t20797;
-    if (!gem_truthy(_t20796)) {
-        _t20797 = _t20796;
-    } else {
-        _t20797 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("close", 5));
-    }
-                if (gem_truthy(_t20797)) {
-                    _t20780 = 1;
-                } else {
-    GemVal _t20798 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
-    GemVal _t20800;
-    if (!gem_truthy(_t20798)) {
-        _t20800 = _t20798;
-    } else {
-    GemVal _t20799[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
-        _t20800 = gem_has_key_fn(NULL, _t20799, 2);
-    }
-    GemVal _t20801;
-    if (!gem_truthy(_t20800)) {
-        _t20801 = _t20800;
-    } else {
-        _t20801 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("get_text", 8));
-    }
-    GemVal _t20803;
-    if (!gem_truthy(_t20801)) {
-        _t20803 = _t20801;
-    } else {
-    GemVal _t20802[] = {gem_v___recv_556, GEM_STR_LIT("from", 4)};
-        _t20803 = gem_has_key_fn(NULL, _t20802, 2);
-    }
-                if (gem_truthy(_t20803)) {
-                    _t20780 = 2;
-                } else {
-    GemVal _t20804 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
-    GemVal _t20806;
-    if (!gem_truthy(_t20804)) {
-        _t20806 = _t20804;
-    } else {
-    GemVal _t20805[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
-        _t20806 = gem_has_key_fn(NULL, _t20805, 2);
-    }
-    GemVal _t20807;
-    if (!gem_truthy(_t20806)) {
-        _t20807 = _t20806;
-    } else {
-        _t20807 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("get_symbols", 11));
-    }
-    GemVal _t20809;
-    if (!gem_truthy(_t20807)) {
-        _t20809 = _t20807;
-    } else {
-    GemVal _t20808[] = {gem_v___recv_556, GEM_STR_LIT("from", 4)};
-        _t20809 = gem_has_key_fn(NULL, _t20808, 2);
-    }
-                if (gem_truthy(_t20809)) {
-                    _t20780 = 3;
-                } else {
-    GemVal _t20810 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
-    GemVal _t20812;
-    if (!gem_truthy(_t20810)) {
-        _t20812 = _t20810;
-    } else {
-    GemVal _t20811[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
-        _t20812 = gem_has_key_fn(NULL, _t20811, 2);
-    }
-    GemVal _t20813;
+            GemProcess *_t20810 = &gem_proc_table[gem_current_pid];
+            GemMsgNode *_t20807 = NULL;
+            GemMsgNode *_t20808 = _t20810->mailbox.head;
+            _t20806 = -1;
+            while (_t20808) {
+                gem_v___recv_556 = _t20808->value;
+                uint64_t _t20811 = _t20810->mailbox.removals;
+    GemVal _t20812 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
+    GemVal _t20814;
     if (!gem_truthy(_t20812)) {
-        _t20813 = _t20812;
+        _t20814 = _t20812;
     } else {
-        _t20813 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("get_cache", 9));
+    GemVal _t20813[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
+        _t20814 = gem_has_key_fn(NULL, _t20813, 2);
     }
     GemVal _t20815;
-    if (!gem_truthy(_t20813)) {
-        _t20815 = _t20813;
+    if (!gem_truthy(_t20814)) {
+        _t20815 = _t20814;
     } else {
-    GemVal _t20814[] = {gem_v___recv_556, GEM_STR_LIT("from", 4)};
-        _t20815 = gem_has_key_fn(NULL, _t20814, 2);
+        _t20815 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("set_text", 8));
     }
-                if (gem_truthy(_t20815)) {
-                    _t20780 = 4;
+    GemVal _t20817;
+    if (!gem_truthy(_t20815)) {
+        _t20817 = _t20815;
+    } else {
+    GemVal _t20816[] = {gem_v___recv_556, GEM_STR_LIT("text", 4)};
+        _t20817 = gem_has_key_fn(NULL, _t20816, 2);
+    }
+    GemVal _t20819;
+    if (!gem_truthy(_t20817)) {
+        _t20819 = _t20817;
+    } else {
+    GemVal _t20818[] = {gem_v___recv_556, GEM_STR_LIT("version", 7)};
+        _t20819 = gem_has_key_fn(NULL, _t20818, 2);
+    }
+                if (gem_truthy(_t20819)) {
+                    _t20806 = 0;
+                } else {
+    GemVal _t20820 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
+    GemVal _t20822;
+    if (!gem_truthy(_t20820)) {
+        _t20822 = _t20820;
+    } else {
+    GemVal _t20821[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
+        _t20822 = gem_has_key_fn(NULL, _t20821, 2);
+    }
+    GemVal _t20823;
+    if (!gem_truthy(_t20822)) {
+        _t20823 = _t20822;
+    } else {
+        _t20823 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("close", 5));
+    }
+                if (gem_truthy(_t20823)) {
+                    _t20806 = 1;
+                } else {
+    GemVal _t20824 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
+    GemVal _t20826;
+    if (!gem_truthy(_t20824)) {
+        _t20826 = _t20824;
+    } else {
+    GemVal _t20825[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
+        _t20826 = gem_has_key_fn(NULL, _t20825, 2);
+    }
+    GemVal _t20827;
+    if (!gem_truthy(_t20826)) {
+        _t20827 = _t20826;
+    } else {
+        _t20827 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("get_text", 8));
+    }
+    GemVal _t20829;
+    if (!gem_truthy(_t20827)) {
+        _t20829 = _t20827;
+    } else {
+    GemVal _t20828[] = {gem_v___recv_556, GEM_STR_LIT("from", 4)};
+        _t20829 = gem_has_key_fn(NULL, _t20828, 2);
+    }
+                if (gem_truthy(_t20829)) {
+                    _t20806 = 2;
+                } else {
+    GemVal _t20830 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
+    GemVal _t20832;
+    if (!gem_truthy(_t20830)) {
+        _t20832 = _t20830;
+    } else {
+    GemVal _t20831[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
+        _t20832 = gem_has_key_fn(NULL, _t20831, 2);
+    }
+    GemVal _t20833;
+    if (!gem_truthy(_t20832)) {
+        _t20833 = _t20832;
+    } else {
+        _t20833 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("get_symbols", 11));
+    }
+    GemVal _t20835;
+    if (!gem_truthy(_t20833)) {
+        _t20835 = _t20833;
+    } else {
+    GemVal _t20834[] = {gem_v___recv_556, GEM_STR_LIT("from", 4)};
+        _t20835 = gem_has_key_fn(NULL, _t20834, 2);
+    }
+                if (gem_truthy(_t20835)) {
+                    _t20806 = 3;
+                } else {
+    GemVal _t20836 = gem_eq(gem_type_1(gem_v___recv_556), GEM_STR_LIT("table", 5));
+    GemVal _t20838;
+    if (!gem_truthy(_t20836)) {
+        _t20838 = _t20836;
+    } else {
+    GemVal _t20837[] = {gem_v___recv_556, GEM_STR_LIT("tag", 3)};
+        _t20838 = gem_has_key_fn(NULL, _t20837, 2);
+    }
+    GemVal _t20839;
+    if (!gem_truthy(_t20838)) {
+        _t20839 = _t20838;
+    } else {
+        _t20839 = gem_eq(gem_table_get(gem_v___recv_556, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("get_cache", 9));
+    }
+    GemVal _t20841;
+    if (!gem_truthy(_t20839)) {
+        _t20841 = _t20839;
+    } else {
+    GemVal _t20840[] = {gem_v___recv_556, GEM_STR_LIT("from", 4)};
+        _t20841 = gem_has_key_fn(NULL, _t20840, 2);
+    }
+                if (gem_truthy(_t20841)) {
+                    _t20806 = 4;
                 }
                 }
                 }
                 }
                 }
-                if (_t20784->mailbox.removals != _t20785 && !gem_mailbox_relink(&_t20784->mailbox, &_t20781, _t20782)) {
-                    _t20781 = NULL;
-                    _t20782 = _t20784->mailbox.head;
-                    _t20780 = -1;
+                if (_t20810->mailbox.removals != _t20811 && !gem_mailbox_relink(&_t20810->mailbox, &_t20807, _t20808)) {
+                    _t20807 = NULL;
+                    _t20808 = _t20810->mailbox.head;
+                    _t20806 = -1;
                     continue;
                 }
-                if (_t20780 >= 0) {
-                    gem_mailbox_remove(&_t20784->mailbox, _t20781, _t20782);
+                if (_t20806 >= 0) {
+                    gem_mailbox_remove(&_t20810->mailbox, _t20807, _t20808);
                     break;
                 }
-                _t20781 = _t20782;
-                _t20782 = _t20782->next;
+                _t20807 = _t20808;
+                _t20808 = _t20808->next;
             }
-            if (_t20780 >= 0) break;
+            if (_t20806 >= 0) break;
             gem_selective_yield(-1);
         }
-        if (_t20780 == 0) {
+        if (_t20806 == 0) {
 #line 67 "lsp/doc.gem"
             gem_set_line(67);
             GemVal gem_v_new_text = gem_table_get(gem_v___recv_556, GEM_STR_LIT("text", 4));
@@ -89415,127 +89512,127 @@ static GemVal gem_fn___mod_doc_doc_loop(void *_env, GemVal *args, int argc) {
             GemVal gem_v_new_version = gem_table_get(gem_v___recv_556, GEM_STR_LIT("version", 7));
 #line 68 "lsp/doc.gem"
             gem_set_line(68);
-    GemVal _t20816 = gem_v_uri;
-    GemVal _t20817[] = {_t20816, gem_v_new_text};
-            GemVal gem_v_new_cache = gem_fn___mod_doc_analyze(NULL, _t20817, 2);
+    GemVal _t20842 = gem_v_uri;
+    GemVal _t20843[] = {_t20842, gem_v_new_text};
+            GemVal gem_v_new_cache = gem_fn___mod_doc_analyze(NULL, _t20843, 2);
 #line 69 "lsp/doc.gem"
             gem_set_line(69);
-            GemVal _t20818 = gem_v_uri;
-            GemVal _t20819 = gem_v_new_text;
-            GemVal _t20820 = gem_v_new_version;
-            GemVal _t20821 = gem_v_new_cache;
+            GemVal _t20844 = gem_v_uri;
+            GemVal _t20845 = gem_v_new_text;
+            GemVal _t20846 = gem_v_new_version;
+            GemVal _t20847 = gem_v_new_cache;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20818, &_t20819, &_t20820, &_t20821};
+                GemVal *_rr[] = {&_t20844, &_t20845, &_t20846, &_t20847};
                 gem_arena_reset_region(&_tco_mk, _rr, 4, NULL, 0);
             }
-            gem_v_uri = _t20818;
-            gem_v_text = _t20819;
-            gem_v_version = _t20820;
-            gem_v_cache = _t20821;
+            gem_v_uri = _t20844;
+            gem_v_text = _t20845;
+            gem_v_version = _t20846;
+            gem_v_cache = _t20847;
             continue;
-        } else if (_t20780 == 1) {
+        } else if (_t20806 == 1) {
 #line 71 "lsp/doc.gem"
             gem_set_line(71);
             if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
             gem_pop_frame();
             return GEM_NIL;
-        } else if (_t20780 == 2) {
+        } else if (_t20806 == 2) {
 #line 72 "lsp/doc.gem"
             gem_set_line(72);
             GemVal gem_v_from = gem_table_get(gem_v___recv_556, GEM_STR_LIT("from", 4));
 #line 73 "lsp/doc.gem"
             gem_set_line(73);
-    GemVal _t20822 = gem_v_from;
-    static GemICacheSlot _ic_3182 = {0};
-    GemVal _t20825 = gem_table_get_cached(_t20822, "pid", &_ic_3182);
-    GemVal _t20823 = gem_table_new_braces();
-    gem_table_set(_t20823, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_reply", 9));
-    GemVal _t20824 = gem_v_from;
-    static GemICacheSlot _ic_3183 = {0};
-    gem_table_set(_t20823, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t20824, "ref", &_ic_3183));
-    gem_table_set(_t20823, GEM_STR_LIT("text", 4), gem_v_text);
-    GemVal _t20826[] = {_t20825, _t20823};
-            (void)(gem_send_builtin(NULL, _t20826, 2));
+    GemVal _t20848 = gem_v_from;
+    static GemICacheSlot _ic_3188 = {0};
+    GemVal _t20851 = gem_table_get_cached(_t20848, "pid", &_ic_3188);
+    GemVal _t20849 = gem_table_new_braces();
+    gem_table_set(_t20849, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_reply", 9));
+    GemVal _t20850 = gem_v_from;
+    static GemICacheSlot _ic_3189 = {0};
+    gem_table_set(_t20849, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t20850, "ref", &_ic_3189));
+    gem_table_set(_t20849, GEM_STR_LIT("text", 4), gem_v_text);
+    GemVal _t20852[] = {_t20851, _t20849};
+            (void)(gem_send_builtin(NULL, _t20852, 2));
 #line 74 "lsp/doc.gem"
             gem_set_line(74);
-            GemVal _t20827 = gem_v_uri;
-            GemVal _t20828 = gem_v_text;
-            GemVal _t20829 = gem_v_version;
-            GemVal _t20830 = gem_v_cache;
+            GemVal _t20853 = gem_v_uri;
+            GemVal _t20854 = gem_v_text;
+            GemVal _t20855 = gem_v_version;
+            GemVal _t20856 = gem_v_cache;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20827, &_t20828, &_t20829, &_t20830};
+                GemVal *_rr[] = {&_t20853, &_t20854, &_t20855, &_t20856};
                 gem_arena_reset_region(&_tco_mk, _rr, 4, NULL, 0);
             }
-            gem_v_uri = _t20827;
-            gem_v_text = _t20828;
-            gem_v_version = _t20829;
-            gem_v_cache = _t20830;
+            gem_v_uri = _t20853;
+            gem_v_text = _t20854;
+            gem_v_version = _t20855;
+            gem_v_cache = _t20856;
             continue;
-        } else if (_t20780 == 3) {
+        } else if (_t20806 == 3) {
 #line 75 "lsp/doc.gem"
             gem_set_line(75);
             GemVal gem_v_from = gem_table_get(gem_v___recv_556, GEM_STR_LIT("from", 4));
 #line 76 "lsp/doc.gem"
             gem_set_line(76);
-    GemVal _t20831 = gem_v_from;
-    static GemICacheSlot _ic_3184 = {0};
-    GemVal _t20835 = gem_table_get_cached(_t20831, "pid", &_ic_3184);
-    GemVal _t20832 = gem_table_new_braces();
-    gem_table_set(_t20832, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_reply", 9));
-    GemVal _t20833 = gem_v_from;
-    static GemICacheSlot _ic_3185 = {0};
-    gem_table_set(_t20832, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t20833, "ref", &_ic_3185));
-    GemVal _t20834 = gem_v_cache;
-    static GemICacheSlot _ic_3186 = {0};
-    gem_table_set(_t20832, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t20834, "symbols", &_ic_3186));
-    GemVal _t20836[] = {_t20835, _t20832};
-            (void)(gem_send_builtin(NULL, _t20836, 2));
+    GemVal _t20857 = gem_v_from;
+    static GemICacheSlot _ic_3190 = {0};
+    GemVal _t20861 = gem_table_get_cached(_t20857, "pid", &_ic_3190);
+    GemVal _t20858 = gem_table_new_braces();
+    gem_table_set(_t20858, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_reply", 9));
+    GemVal _t20859 = gem_v_from;
+    static GemICacheSlot _ic_3191 = {0};
+    gem_table_set(_t20858, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t20859, "ref", &_ic_3191));
+    GemVal _t20860 = gem_v_cache;
+    static GemICacheSlot _ic_3192 = {0};
+    gem_table_set(_t20858, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t20860, "symbols", &_ic_3192));
+    GemVal _t20862[] = {_t20861, _t20858};
+            (void)(gem_send_builtin(NULL, _t20862, 2));
 #line 77 "lsp/doc.gem"
             gem_set_line(77);
-            GemVal _t20837 = gem_v_uri;
-            GemVal _t20838 = gem_v_text;
-            GemVal _t20839 = gem_v_version;
-            GemVal _t20840 = gem_v_cache;
+            GemVal _t20863 = gem_v_uri;
+            GemVal _t20864 = gem_v_text;
+            GemVal _t20865 = gem_v_version;
+            GemVal _t20866 = gem_v_cache;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20837, &_t20838, &_t20839, &_t20840};
+                GemVal *_rr[] = {&_t20863, &_t20864, &_t20865, &_t20866};
                 gem_arena_reset_region(&_tco_mk, _rr, 4, NULL, 0);
             }
-            gem_v_uri = _t20837;
-            gem_v_text = _t20838;
-            gem_v_version = _t20839;
-            gem_v_cache = _t20840;
+            gem_v_uri = _t20863;
+            gem_v_text = _t20864;
+            gem_v_version = _t20865;
+            gem_v_cache = _t20866;
             continue;
-        } else if (_t20780 == 4) {
+        } else if (_t20806 == 4) {
 #line 78 "lsp/doc.gem"
             gem_set_line(78);
             GemVal gem_v_from = gem_table_get(gem_v___recv_556, GEM_STR_LIT("from", 4));
 #line 79 "lsp/doc.gem"
             gem_set_line(79);
-    GemVal _t20841 = gem_v_from;
-    static GemICacheSlot _ic_3187 = {0};
-    GemVal _t20844 = gem_table_get_cached(_t20841, "pid", &_ic_3187);
-    GemVal _t20842 = gem_table_new_braces();
-    gem_table_set(_t20842, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_reply", 9));
-    GemVal _t20843 = gem_v_from;
-    static GemICacheSlot _ic_3188 = {0};
-    gem_table_set(_t20842, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t20843, "ref", &_ic_3188));
-    gem_table_set(_t20842, GEM_STR_LIT("cache", 5), gem_v_cache);
-    GemVal _t20845[] = {_t20844, _t20842};
-            (void)(gem_send_builtin(NULL, _t20845, 2));
+    GemVal _t20867 = gem_v_from;
+    static GemICacheSlot _ic_3193 = {0};
+    GemVal _t20870 = gem_table_get_cached(_t20867, "pid", &_ic_3193);
+    GemVal _t20868 = gem_table_new_braces();
+    gem_table_set(_t20868, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_reply", 9));
+    GemVal _t20869 = gem_v_from;
+    static GemICacheSlot _ic_3194 = {0};
+    gem_table_set(_t20868, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t20869, "ref", &_ic_3194));
+    gem_table_set(_t20868, GEM_STR_LIT("cache", 5), gem_v_cache);
+    GemVal _t20871[] = {_t20870, _t20868};
+            (void)(gem_send_builtin(NULL, _t20871, 2));
 #line 80 "lsp/doc.gem"
             gem_set_line(80);
-            GemVal _t20846 = gem_v_uri;
-            GemVal _t20847 = gem_v_text;
-            GemVal _t20848 = gem_v_version;
-            GemVal _t20849 = gem_v_cache;
+            GemVal _t20872 = gem_v_uri;
+            GemVal _t20873 = gem_v_text;
+            GemVal _t20874 = gem_v_version;
+            GemVal _t20875 = gem_v_cache;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t20846, &_t20847, &_t20848, &_t20849};
+                GemVal *_rr[] = {&_t20872, &_t20873, &_t20874, &_t20875};
                 gem_arena_reset_region(&_tco_mk, _rr, 4, NULL, 0);
             }
-            gem_v_uri = _t20846;
-            gem_v_text = _t20847;
-            gem_v_version = _t20848;
-            gem_v_cache = _t20849;
+            gem_v_uri = _t20872;
+            gem_v_text = _t20873;
+            gem_v_version = _t20874;
+            gem_v_cache = _t20875;
             continue;
         } else {
             if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
@@ -89545,15 +89642,15 @@ static GemVal gem_fn___mod_doc_doc_loop(void *_env, GemVal *args, int argc) {
     }
 }
 
-struct _closure___anon_257 {
+struct _closure___anon_258 {
     intptr_t _num_captures;
     GemVal *gem_v_name;
     GemVal *gem_v_parent_pid;
     GemVal *gem_v_ref;
     GemVal *gem_v_td;
 };
-static GemVal __anon_257(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_257 *_cls = (struct _closure___anon_257 *)_env;
+static GemVal __anon_258(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_258 *_cls = (struct _closure___anon_258 *)_env;
     GemVal *gem_v_name = _cls->gem_v_name;
     GemVal *gem_v_parent_pid = _cls->gem_v_parent_pid;
     GemVal *gem_v_ref = _cls->gem_v_ref;
@@ -89561,41 +89658,41 @@ static GemVal __anon_257(void *_env, GemVal *args, int argc) {
     gem_push_frame("anonymous fn", "lsp/doc.gem", 95);
 #line 96 "lsp/doc.gem"
     gem_set_line(96);
-    GemVal _t20858 = (*gem_v_name);
-    GemVal _t20859[] = {_t20858, gem_self_builtin(NULL, NULL, 0)};
-    (void)(gem_register_builtin(NULL, _t20859, 2));
+    GemVal _t20884 = (*gem_v_name);
+    GemVal _t20885[] = {_t20884, gem_self_builtin(NULL, NULL, 0)};
+    (void)(gem_register_builtin(NULL, _t20885, 2));
 #line 97 "lsp/doc.gem"
     gem_set_line(97);
-    GemVal _t20860 = (*gem_v_td);
-    static GemICacheSlot _ic_3192 = {0};
-    GemVal _t20862 = gem_table_get_cached(_t20860, "uri", &_ic_3192);
-    GemVal _t20861 = (*gem_v_td);
-    static GemICacheSlot _ic_3193 = {0};
-    GemVal _t20863[] = {_t20862, gem_table_get_cached(_t20861, "text", &_ic_3193)};
-    GemVal gem_v_cache = gem_fn___mod_doc_analyze(NULL, _t20863, 2);
+    GemVal _t20886 = (*gem_v_td);
+    static GemICacheSlot _ic_3198 = {0};
+    GemVal _t20888 = gem_table_get_cached(_t20886, "uri", &_ic_3198);
+    GemVal _t20887 = (*gem_v_td);
+    static GemICacheSlot _ic_3199 = {0};
+    GemVal _t20889[] = {_t20888, gem_table_get_cached(_t20887, "text", &_ic_3199)};
+    GemVal gem_v_cache = gem_fn___mod_doc_analyze(NULL, _t20889, 2);
 #line 98 "lsp/doc.gem"
     gem_set_line(98);
-    GemVal _t20865 = (*gem_v_parent_pid);
-    GemVal _t20864 = gem_table_new_braces();
-    gem_table_set(_t20864, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_ready", 9));
-    gem_table_set(_t20864, GEM_STR_LIT("ref", 3), (*gem_v_ref));
-    GemVal _t20866[] = {_t20865, _t20864};
-    (void)(gem_send_builtin(NULL, _t20866, 2));
+    GemVal _t20891 = (*gem_v_parent_pid);
+    GemVal _t20890 = gem_table_new_braces();
+    gem_table_set(_t20890, GEM_STR_LIT("tag", 3), GEM_STR_LIT("doc_ready", 9));
+    gem_table_set(_t20890, GEM_STR_LIT("ref", 3), (*gem_v_ref));
+    GemVal _t20892[] = {_t20891, _t20890};
+    (void)(gem_send_builtin(NULL, _t20892, 2));
 #line 99 "lsp/doc.gem"
     gem_set_line(99);
-    GemVal _t20867 = (*gem_v_td);
-    static GemICacheSlot _ic_3194 = {0};
-    GemVal _t20872 = gem_table_get_cached(_t20867, "uri", &_ic_3194);
-    GemVal _t20868 = (*gem_v_td);
-    static GemICacheSlot _ic_3195 = {0};
-    GemVal _t20871 = gem_table_get_cached(_t20868, "text", &_ic_3195);
-    GemVal _t20869 = (*gem_v_td);
-    static GemICacheSlot _ic_3196 = {0};
-    GemVal _t20870 = gem_table_get_cached(_t20869, "version", &_ic_3196);
-    GemVal _t20873[] = {_t20872, _t20871, _t20870, gem_v_cache};
-    GemVal _t20874 = gem_fn___mod_doc_doc_loop(NULL, _t20873, 4);
+    GemVal _t20893 = (*gem_v_td);
+    static GemICacheSlot _ic_3200 = {0};
+    GemVal _t20898 = gem_table_get_cached(_t20893, "uri", &_ic_3200);
+    GemVal _t20894 = (*gem_v_td);
+    static GemICacheSlot _ic_3201 = {0};
+    GemVal _t20897 = gem_table_get_cached(_t20894, "text", &_ic_3201);
+    GemVal _t20895 = (*gem_v_td);
+    static GemICacheSlot _ic_3202 = {0};
+    GemVal _t20896 = gem_table_get_cached(_t20895, "version", &_ic_3202);
+    GemVal _t20899[] = {_t20898, _t20897, _t20896, gem_v_cache};
+    GemVal _t20900 = gem_fn___mod_doc_doc_loop(NULL, _t20899, 4);
     gem_pop_frame();
-    return _t20874;
+    return _t20900;
 }
 
 static GemVal gem_fn___mod_doc_open(void *_env, GemVal *args, int argc) {
@@ -89604,31 +89701,31 @@ static GemVal gem_fn___mod_doc_open(void *_env, GemVal *args, int argc) {
     GemVal gem_v_td = (argc > 0) ? args[0] : GEM_NIL;
 #line 85 "lsp/doc.gem"
     gem_set_line(85);
-    GemVal _t20850 = gem_v_td;
-    static GemICacheSlot _ic_3189 = {0};
-    GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t20850, "uri", &_ic_3189));
+    GemVal _t20876 = gem_v_td;
+    static GemICacheSlot _ic_3195 = {0};
+    GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t20876, "uri", &_ic_3195));
 #line 86 "lsp/doc.gem"
     gem_set_line(86);
-    GemVal _t20851[] = {gem_v_name};
-    if (gem_truthy(gem_neq(gem_whereis_builtin(NULL, _t20851, 1), GEM_NIL))) {
+    GemVal _t20877[] = {gem_v_name};
+    if (gem_truthy(gem_neq(gem_whereis_builtin(NULL, _t20877, 1), GEM_NIL))) {
 #line 88 "lsp/doc.gem"
         gem_set_line(88);
-    GemVal _t20855 = gem_v_name;
-    GemVal _t20852 = gem_table_new_braces();
-    gem_table_set(_t20852, GEM_STR_LIT("tag", 3), GEM_STR_LIT("set_text", 8));
-    GemVal _t20853 = gem_v_td;
-    static GemICacheSlot _ic_3190 = {0};
-    gem_table_set(_t20852, GEM_STR_LIT("text", 4), gem_table_get_cached(_t20853, "text", &_ic_3190));
-    GemVal _t20854 = gem_v_td;
-    static GemICacheSlot _ic_3191 = {0};
-    gem_table_set(_t20852, GEM_STR_LIT("version", 7), gem_table_get_cached(_t20854, "version", &_ic_3191));
-    GemVal _t20856[] = {_t20855, _t20852};
-        (void)(gem_send_builtin(NULL, _t20856, 2));
+    GemVal _t20881 = gem_v_name;
+    GemVal _t20878 = gem_table_new_braces();
+    gem_table_set(_t20878, GEM_STR_LIT("tag", 3), GEM_STR_LIT("set_text", 8));
+    GemVal _t20879 = gem_v_td;
+    static GemICacheSlot _ic_3196 = {0};
+    gem_table_set(_t20878, GEM_STR_LIT("text", 4), gem_table_get_cached(_t20879, "text", &_ic_3196));
+    GemVal _t20880 = gem_v_td;
+    static GemICacheSlot _ic_3197 = {0};
+    gem_table_set(_t20878, GEM_STR_LIT("version", 7), gem_table_get_cached(_t20880, "version", &_ic_3197));
+    GemVal _t20882[] = {_t20881, _t20878};
+        (void)(gem_send_builtin(NULL, _t20882, 2));
 #line 89 "lsp/doc.gem"
         gem_set_line(89);
-        GemVal _t20857 = GEM_NIL;
+        GemVal _t20883 = GEM_NIL;
         gem_pop_frame();
-        return _t20857;
+        return _t20883;
     }
 #line 93 "lsp/doc.gem"
     gem_set_line(93);
@@ -89638,91 +89735,91 @@ static GemVal gem_fn___mod_doc_open(void *_env, GemVal *args, int argc) {
     GemVal gem_v_ref = gem_make_ref_builtin(NULL, NULL, 0);
 #line 95 "lsp/doc.gem"
     gem_set_line(95);
-    struct _closure___anon_257 *_t20875 = gem_alloc(sizeof(struct _closure___anon_257));
-    _t20875->_num_captures = 4;
-    GemVal *_t20876 = gem_alloc(sizeof(GemVal));
-    *_t20876 = gem_v_name;
-    _t20875->gem_v_name = _t20876;
-    GemVal *_t20877 = gem_alloc(sizeof(GemVal));
-    *_t20877 = gem_v_parent_pid;
-    _t20875->gem_v_parent_pid = _t20877;
-    GemVal *_t20878 = gem_alloc(sizeof(GemVal));
-    *_t20878 = gem_v_ref;
-    _t20875->gem_v_ref = _t20878;
-    GemVal *_t20879 = gem_alloc(sizeof(GemVal));
-    *_t20879 = gem_v_td;
-    _t20875->gem_v_td = _t20879;
-    GemVal _t20880[] = {gem_make_fn(__anon_257, _t20875)};
-    (void)(gem_spawn_builtin(NULL, _t20880, 1));
+    struct _closure___anon_258 *_t20901 = gem_alloc(sizeof(struct _closure___anon_258));
+    _t20901->_num_captures = 4;
+    GemVal *_t20902 = gem_alloc(sizeof(GemVal));
+    *_t20902 = gem_v_name;
+    _t20901->gem_v_name = _t20902;
+    GemVal *_t20903 = gem_alloc(sizeof(GemVal));
+    *_t20903 = gem_v_parent_pid;
+    _t20901->gem_v_parent_pid = _t20903;
+    GemVal *_t20904 = gem_alloc(sizeof(GemVal));
+    *_t20904 = gem_v_ref;
+    _t20901->gem_v_ref = _t20904;
+    GemVal *_t20905 = gem_alloc(sizeof(GemVal));
+    *_t20905 = gem_v_td;
+    _t20901->gem_v_td = _t20905;
+    GemVal _t20906[] = {gem_make_fn(__anon_258, _t20901)};
+    (void)(gem_spawn_builtin(NULL, _t20906, 1));
 #line 101 "lsp/doc.gem"
     gem_set_line(101);
     GemVal gem_v___recv_557 = GEM_NIL;
-    int _t20881 = -1;
-    int64_t _t20884 = gem_after_deadline(gem_int(5000));
+    int _t20907 = -1;
+    int64_t _t20910 = gem_after_deadline(gem_int(5000));
     while (1) {
-        GemProcess *_t20885 = &gem_proc_table[gem_current_pid];
-        GemMsgNode *_t20882 = NULL;
-        GemMsgNode *_t20883 = _t20885->mailbox.head;
-        _t20881 = -1;
-        while (_t20883) {
-            gem_v___recv_557 = _t20883->value;
-            uint64_t _t20886 = _t20885->mailbox.removals;
-    GemVal _t20887 = gem_eq(gem_type_1(gem_v___recv_557), GEM_STR_LIT("table", 5));
-    GemVal _t20889;
-    if (!gem_truthy(_t20887)) {
-        _t20889 = _t20887;
+        GemProcess *_t20911 = &gem_proc_table[gem_current_pid];
+        GemMsgNode *_t20908 = NULL;
+        GemMsgNode *_t20909 = _t20911->mailbox.head;
+        _t20907 = -1;
+        while (_t20909) {
+            gem_v___recv_557 = _t20909->value;
+            uint64_t _t20912 = _t20911->mailbox.removals;
+    GemVal _t20913 = gem_eq(gem_type_1(gem_v___recv_557), GEM_STR_LIT("table", 5));
+    GemVal _t20915;
+    if (!gem_truthy(_t20913)) {
+        _t20915 = _t20913;
     } else {
-    GemVal _t20888[] = {gem_v___recv_557, GEM_STR_LIT("tag", 3)};
-        _t20889 = gem_has_key_fn(NULL, _t20888, 2);
+    GemVal _t20914[] = {gem_v___recv_557, GEM_STR_LIT("tag", 3)};
+        _t20915 = gem_has_key_fn(NULL, _t20914, 2);
     }
-    GemVal _t20890;
-    if (!gem_truthy(_t20889)) {
-        _t20890 = _t20889;
+    GemVal _t20916;
+    if (!gem_truthy(_t20915)) {
+        _t20916 = _t20915;
     } else {
-        _t20890 = gem_eq(gem_table_get(gem_v___recv_557, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("doc_ready", 9));
+        _t20916 = gem_eq(gem_table_get(gem_v___recv_557, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("doc_ready", 9));
     }
-    GemVal _t20892;
-    if (!gem_truthy(_t20890)) {
-        _t20892 = _t20890;
+    GemVal _t20918;
+    if (!gem_truthy(_t20916)) {
+        _t20918 = _t20916;
     } else {
-    GemVal _t20891[] = {gem_v___recv_557, GEM_STR_LIT("ref", 3)};
-        _t20892 = gem_has_key_fn(NULL, _t20891, 2);
+    GemVal _t20917[] = {gem_v___recv_557, GEM_STR_LIT("ref", 3)};
+        _t20918 = gem_has_key_fn(NULL, _t20917, 2);
     }
-    GemVal _t20894;
-    if (!gem_truthy(_t20892)) {
-        _t20894 = _t20892;
+    GemVal _t20920;
+    if (!gem_truthy(_t20918)) {
+        _t20920 = _t20918;
     } else {
-    GemVal _t20893 = gem_table_get(gem_v___recv_557, GEM_STR_LIT("ref", 3));
-        _t20894 = gem_eq(_t20893, gem_v_ref);
+    GemVal _t20919 = gem_table_get(gem_v___recv_557, GEM_STR_LIT("ref", 3));
+        _t20920 = gem_eq(_t20919, gem_v_ref);
     }
-            if (gem_truthy(_t20894)) {
-                _t20881 = 0;
+            if (gem_truthy(_t20920)) {
+                _t20907 = 0;
             }
-            if (_t20885->mailbox.removals != _t20886 && !gem_mailbox_relink(&_t20885->mailbox, &_t20882, _t20883)) {
-                _t20882 = NULL;
-                _t20883 = _t20885->mailbox.head;
-                _t20881 = -1;
+            if (_t20911->mailbox.removals != _t20912 && !gem_mailbox_relink(&_t20911->mailbox, &_t20908, _t20909)) {
+                _t20908 = NULL;
+                _t20909 = _t20911->mailbox.head;
+                _t20907 = -1;
                 continue;
             }
-            if (_t20881 >= 0) {
-                gem_mailbox_remove(&_t20885->mailbox, _t20882, _t20883);
+            if (_t20907 >= 0) {
+                gem_mailbox_remove(&_t20911->mailbox, _t20908, _t20909);
                 break;
             }
-            _t20882 = _t20883;
-            _t20883 = _t20883->next;
+            _t20908 = _t20909;
+            _t20909 = _t20909->next;
         }
-        if (_t20881 >= 0) break;
-        if (gem_now_ms() >= _t20884) {
-            _t20881 = -2;
+        if (_t20907 >= 0) break;
+        if (gem_now_ms() >= _t20910) {
+            _t20907 = -2;
             break;
         }
-        gem_selective_yield(_t20884);
-        if (_t20885->timed_out) {
-            _t20881 = -2;
+        gem_selective_yield(_t20910);
+        if (_t20911->timed_out) {
+            _t20907 = -2;
             break;
         }
     }
-    if (_t20881 == 0) {
+    if (_t20907 == 0) {
 #line 103 "lsp/doc.gem"
         gem_set_line(103);
         (void)(GEM_NIL);
@@ -89733,9 +89830,9 @@ static GemVal gem_fn___mod_doc_open(void *_env, GemVal *args, int argc) {
     }
 #line 107 "lsp/doc.gem"
     gem_set_line(107);
-    GemVal _t20895 = GEM_NIL;
+    GemVal _t20921 = GEM_NIL;
     gem_pop_frame();
-    return _t20895;
+    return _t20921;
 }
 
 static GemVal gem_fn___mod_doc_change(void *_env, GemVal *args, int argc) {
@@ -89748,36 +89845,36 @@ static GemVal gem_fn___mod_doc_change(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_gt(gem_len_1(gem_v_content_changes), gem_int(0)))) {
 #line 113 "lsp/doc.gem"
         gem_set_line(113);
-    GemVal _t20896 = gem_table_get(gem_v_content_changes, gem_int(0));
-    static GemICacheSlot _ic_3197 = {0};
-        GemVal gem_v_new_text = gem_table_get_cached(_t20896, "text", &_ic_3197);
+    GemVal _t20922 = gem_table_get(gem_v_content_changes, gem_int(0));
+    static GemICacheSlot _ic_3203 = {0};
+        GemVal gem_v_new_text = gem_table_get_cached(_t20922, "text", &_ic_3203);
 #line 114 "lsp/doc.gem"
         gem_set_line(114);
-    GemVal _t20897 = gem_v_td;
-    static GemICacheSlot _ic_3198 = {0};
-        GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t20897, "uri", &_ic_3198));
+    GemVal _t20923 = gem_v_td;
+    static GemICacheSlot _ic_3204 = {0};
+        GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t20923, "uri", &_ic_3204));
 #line 115 "lsp/doc.gem"
         gem_set_line(115);
-    GemVal _t20898[] = {gem_v_name};
-        if (gem_truthy(gem_neq(gem_whereis_builtin(NULL, _t20898, 1), GEM_NIL))) {
+    GemVal _t20924[] = {gem_v_name};
+        if (gem_truthy(gem_neq(gem_whereis_builtin(NULL, _t20924, 1), GEM_NIL))) {
 #line 116 "lsp/doc.gem"
             gem_set_line(116);
-    GemVal _t20901 = gem_v_name;
-    GemVal _t20899 = gem_table_new_braces();
-    gem_table_set(_t20899, GEM_STR_LIT("tag", 3), GEM_STR_LIT("set_text", 8));
-    gem_table_set(_t20899, GEM_STR_LIT("text", 4), gem_v_new_text);
-    GemVal _t20900 = gem_v_td;
-    static GemICacheSlot _ic_3199 = {0};
-    gem_table_set(_t20899, GEM_STR_LIT("version", 7), gem_table_get_cached(_t20900, "version", &_ic_3199));
-    GemVal _t20902[] = {_t20901, _t20899};
-            (void)(gem_send_builtin(NULL, _t20902, 2));
+    GemVal _t20927 = gem_v_name;
+    GemVal _t20925 = gem_table_new_braces();
+    gem_table_set(_t20925, GEM_STR_LIT("tag", 3), GEM_STR_LIT("set_text", 8));
+    gem_table_set(_t20925, GEM_STR_LIT("text", 4), gem_v_new_text);
+    GemVal _t20926 = gem_v_td;
+    static GemICacheSlot _ic_3205 = {0};
+    gem_table_set(_t20925, GEM_STR_LIT("version", 7), gem_table_get_cached(_t20926, "version", &_ic_3205));
+    GemVal _t20928[] = {_t20927, _t20925};
+            (void)(gem_send_builtin(NULL, _t20928, 2));
         }
     }
 #line 119 "lsp/doc.gem"
     gem_set_line(119);
-    GemVal _t20903 = GEM_NIL;
+    GemVal _t20929 = GEM_NIL;
     gem_pop_frame();
-    return _t20903;
+    return _t20929;
 }
 
 static GemVal gem_fn___mod_doc_close(void *_env, GemVal *args, int argc) {
@@ -89786,26 +89883,26 @@ static GemVal gem_fn___mod_doc_close(void *_env, GemVal *args, int argc) {
     GemVal gem_v_td = (argc > 0) ? args[0] : GEM_NIL;
 #line 123 "lsp/doc.gem"
     gem_set_line(123);
-    GemVal _t20904 = gem_v_td;
-    static GemICacheSlot _ic_3200 = {0};
-    GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t20904, "uri", &_ic_3200));
+    GemVal _t20930 = gem_v_td;
+    static GemICacheSlot _ic_3206 = {0};
+    GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_table_get_cached(_t20930, "uri", &_ic_3206));
 #line 124 "lsp/doc.gem"
     gem_set_line(124);
-    GemVal _t20905[] = {gem_v_name};
-    if (gem_truthy(gem_neq(gem_whereis_builtin(NULL, _t20905, 1), GEM_NIL))) {
+    GemVal _t20931[] = {gem_v_name};
+    if (gem_truthy(gem_neq(gem_whereis_builtin(NULL, _t20931, 1), GEM_NIL))) {
 #line 125 "lsp/doc.gem"
         gem_set_line(125);
-    GemVal _t20907 = gem_v_name;
-    GemVal _t20906 = gem_table_new_braces();
-    gem_table_set(_t20906, GEM_STR_LIT("tag", 3), GEM_STR_LIT("close", 5));
-    GemVal _t20908[] = {_t20907, _t20906};
-        (void)(gem_send_builtin(NULL, _t20908, 2));
+    GemVal _t20933 = gem_v_name;
+    GemVal _t20932 = gem_table_new_braces();
+    gem_table_set(_t20932, GEM_STR_LIT("tag", 3), GEM_STR_LIT("close", 5));
+    GemVal _t20934[] = {_t20933, _t20932};
+        (void)(gem_send_builtin(NULL, _t20934, 2));
     }
 #line 127 "lsp/doc.gem"
     gem_set_line(127);
-    GemVal _t20909 = GEM_NIL;
+    GemVal _t20935 = GEM_NIL;
     gem_pop_frame();
-    return _t20909;
+    return _t20935;
 }
 
 static GemVal gem_fn___mod_doc_get_text(void *_env, GemVal *args, int argc) {
@@ -89817,118 +89914,118 @@ static GemVal gem_fn___mod_doc_get_text(void *_env, GemVal *args, int argc) {
     GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_v_uri);
 #line 133 "lsp/doc.gem"
     gem_set_line(133);
-    GemVal _t20910[] = {gem_v_name};
-    if (gem_truthy(gem_eq(gem_whereis_builtin(NULL, _t20910, 1), GEM_NIL))) {
+    GemVal _t20936[] = {gem_v_name};
+    if (gem_truthy(gem_eq(gem_whereis_builtin(NULL, _t20936, 1), GEM_NIL))) {
 #line 134 "lsp/doc.gem"
         gem_set_line(134);
-        GemVal _t20911 = GEM_NIL;
+        GemVal _t20937 = GEM_NIL;
         gem_pop_frame();
-        return _t20911;
+        return _t20937;
     }
 #line 136 "lsp/doc.gem"
     gem_set_line(136);
     GemVal gem_v_ref = gem_make_ref_builtin(NULL, NULL, 0);
 #line 137 "lsp/doc.gem"
     gem_set_line(137);
-    GemVal _t20914 = gem_v_name;
-    GemVal _t20912 = gem_table_new_braces();
-    gem_table_set(_t20912, GEM_STR_LIT("tag", 3), GEM_STR_LIT("get_text", 8));
-    GemVal _t20913 = gem_table_new_braces();
-    gem_table_set(_t20913, GEM_STR_LIT("pid", 3), gem_self_builtin(NULL, NULL, 0));
-    gem_table_set(_t20913, GEM_STR_LIT("ref", 3), gem_v_ref);
-    gem_table_set(_t20912, GEM_STR_LIT("from", 4), _t20913);
-    GemVal _t20915[] = {_t20914, _t20912};
-    (void)(gem_send_builtin(NULL, _t20915, 2));
+    GemVal _t20940 = gem_v_name;
+    GemVal _t20938 = gem_table_new_braces();
+    gem_table_set(_t20938, GEM_STR_LIT("tag", 3), GEM_STR_LIT("get_text", 8));
+    GemVal _t20939 = gem_table_new_braces();
+    gem_table_set(_t20939, GEM_STR_LIT("pid", 3), gem_self_builtin(NULL, NULL, 0));
+    gem_table_set(_t20939, GEM_STR_LIT("ref", 3), gem_v_ref);
+    gem_table_set(_t20938, GEM_STR_LIT("from", 4), _t20939);
+    GemVal _t20941[] = {_t20940, _t20938};
+    (void)(gem_send_builtin(NULL, _t20941, 2));
 #line 138 "lsp/doc.gem"
     gem_set_line(138);
     GemVal gem_v___recv_558 = GEM_NIL;
-    int _t20916 = -1;
-    int64_t _t20919 = gem_after_deadline(gem_int(5000));
+    int _t20942 = -1;
+    int64_t _t20945 = gem_after_deadline(gem_int(5000));
     while (1) {
-        GemProcess *_t20920 = &gem_proc_table[gem_current_pid];
-        GemMsgNode *_t20917 = NULL;
-        GemMsgNode *_t20918 = _t20920->mailbox.head;
-        _t20916 = -1;
-        while (_t20918) {
-            gem_v___recv_558 = _t20918->value;
-            uint64_t _t20921 = _t20920->mailbox.removals;
-    GemVal _t20922 = gem_eq(gem_type_1(gem_v___recv_558), GEM_STR_LIT("table", 5));
-    GemVal _t20924;
-    if (!gem_truthy(_t20922)) {
-        _t20924 = _t20922;
+        GemProcess *_t20946 = &gem_proc_table[gem_current_pid];
+        GemMsgNode *_t20943 = NULL;
+        GemMsgNode *_t20944 = _t20946->mailbox.head;
+        _t20942 = -1;
+        while (_t20944) {
+            gem_v___recv_558 = _t20944->value;
+            uint64_t _t20947 = _t20946->mailbox.removals;
+    GemVal _t20948 = gem_eq(gem_type_1(gem_v___recv_558), GEM_STR_LIT("table", 5));
+    GemVal _t20950;
+    if (!gem_truthy(_t20948)) {
+        _t20950 = _t20948;
     } else {
-    GemVal _t20923[] = {gem_v___recv_558, GEM_STR_LIT("tag", 3)};
-        _t20924 = gem_has_key_fn(NULL, _t20923, 2);
+    GemVal _t20949[] = {gem_v___recv_558, GEM_STR_LIT("tag", 3)};
+        _t20950 = gem_has_key_fn(NULL, _t20949, 2);
     }
-    GemVal _t20925;
-    if (!gem_truthy(_t20924)) {
-        _t20925 = _t20924;
+    GemVal _t20951;
+    if (!gem_truthy(_t20950)) {
+        _t20951 = _t20950;
     } else {
-        _t20925 = gem_eq(gem_table_get(gem_v___recv_558, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("doc_reply", 9));
+        _t20951 = gem_eq(gem_table_get(gem_v___recv_558, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("doc_reply", 9));
     }
-    GemVal _t20927;
-    if (!gem_truthy(_t20925)) {
-        _t20927 = _t20925;
+    GemVal _t20953;
+    if (!gem_truthy(_t20951)) {
+        _t20953 = _t20951;
     } else {
-    GemVal _t20926[] = {gem_v___recv_558, GEM_STR_LIT("ref", 3)};
-        _t20927 = gem_has_key_fn(NULL, _t20926, 2);
+    GemVal _t20952[] = {gem_v___recv_558, GEM_STR_LIT("ref", 3)};
+        _t20953 = gem_has_key_fn(NULL, _t20952, 2);
     }
-    GemVal _t20929;
-    if (!gem_truthy(_t20927)) {
-        _t20929 = _t20927;
+    GemVal _t20955;
+    if (!gem_truthy(_t20953)) {
+        _t20955 = _t20953;
     } else {
-    GemVal _t20928 = gem_table_get(gem_v___recv_558, GEM_STR_LIT("ref", 3));
-        _t20929 = gem_eq(_t20928, gem_v_ref);
+    GemVal _t20954 = gem_table_get(gem_v___recv_558, GEM_STR_LIT("ref", 3));
+        _t20955 = gem_eq(_t20954, gem_v_ref);
     }
-    GemVal _t20931;
-    if (!gem_truthy(_t20929)) {
-        _t20931 = _t20929;
+    GemVal _t20957;
+    if (!gem_truthy(_t20955)) {
+        _t20957 = _t20955;
     } else {
-    GemVal _t20930[] = {gem_v___recv_558, GEM_STR_LIT("text", 4)};
-        _t20931 = gem_has_key_fn(NULL, _t20930, 2);
+    GemVal _t20956[] = {gem_v___recv_558, GEM_STR_LIT("text", 4)};
+        _t20957 = gem_has_key_fn(NULL, _t20956, 2);
     }
-            if (gem_truthy(_t20931)) {
-                _t20916 = 0;
+            if (gem_truthy(_t20957)) {
+                _t20942 = 0;
             }
-            if (_t20920->mailbox.removals != _t20921 && !gem_mailbox_relink(&_t20920->mailbox, &_t20917, _t20918)) {
-                _t20917 = NULL;
-                _t20918 = _t20920->mailbox.head;
-                _t20916 = -1;
+            if (_t20946->mailbox.removals != _t20947 && !gem_mailbox_relink(&_t20946->mailbox, &_t20943, _t20944)) {
+                _t20943 = NULL;
+                _t20944 = _t20946->mailbox.head;
+                _t20942 = -1;
                 continue;
             }
-            if (_t20916 >= 0) {
-                gem_mailbox_remove(&_t20920->mailbox, _t20917, _t20918);
+            if (_t20942 >= 0) {
+                gem_mailbox_remove(&_t20946->mailbox, _t20943, _t20944);
                 break;
             }
-            _t20917 = _t20918;
-            _t20918 = _t20918->next;
+            _t20943 = _t20944;
+            _t20944 = _t20944->next;
         }
-        if (_t20916 >= 0) break;
-        if (gem_now_ms() >= _t20919) {
-            _t20916 = -2;
+        if (_t20942 >= 0) break;
+        if (gem_now_ms() >= _t20945) {
+            _t20942 = -2;
             break;
         }
-        gem_selective_yield(_t20919);
-        if (_t20920->timed_out) {
-            _t20916 = -2;
+        gem_selective_yield(_t20945);
+        if (_t20946->timed_out) {
+            _t20942 = -2;
             break;
         }
     }
-    if (_t20916 == 0) {
+    if (_t20942 == 0) {
 #line 139 "lsp/doc.gem"
         gem_set_line(139);
         GemVal gem_v_text = gem_table_get(gem_v___recv_558, GEM_STR_LIT("text", 4));
 #line 140 "lsp/doc.gem"
         gem_set_line(140);
-        GemVal _t20932 = gem_v_text;
+        GemVal _t20958 = gem_v_text;
         gem_pop_frame();
-        return _t20932;
+        return _t20958;
     } else {
 #line 142 "lsp/doc.gem"
         gem_set_line(142);
-        GemVal _t20933 = GEM_NIL;
+        GemVal _t20959 = GEM_NIL;
         gem_pop_frame();
-        return _t20933;
+        return _t20959;
     }
 }
 
@@ -89941,118 +90038,118 @@ static GemVal gem_fn___mod_doc_get_symbols(void *_env, GemVal *args, int argc) {
     GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_v_uri);
 #line 148 "lsp/doc.gem"
     gem_set_line(148);
-    GemVal _t20934[] = {gem_v_name};
-    if (gem_truthy(gem_eq(gem_whereis_builtin(NULL, _t20934, 1), GEM_NIL))) {
+    GemVal _t20960[] = {gem_v_name};
+    if (gem_truthy(gem_eq(gem_whereis_builtin(NULL, _t20960, 1), GEM_NIL))) {
 #line 149 "lsp/doc.gem"
         gem_set_line(149);
-        GemVal _t20935 = GEM_NIL;
+        GemVal _t20961 = GEM_NIL;
         gem_pop_frame();
-        return _t20935;
+        return _t20961;
     }
 #line 151 "lsp/doc.gem"
     gem_set_line(151);
     GemVal gem_v_ref = gem_make_ref_builtin(NULL, NULL, 0);
 #line 152 "lsp/doc.gem"
     gem_set_line(152);
-    GemVal _t20938 = gem_v_name;
-    GemVal _t20936 = gem_table_new_braces();
-    gem_table_set(_t20936, GEM_STR_LIT("tag", 3), GEM_STR_LIT("get_symbols", 11));
-    GemVal _t20937 = gem_table_new_braces();
-    gem_table_set(_t20937, GEM_STR_LIT("pid", 3), gem_self_builtin(NULL, NULL, 0));
-    gem_table_set(_t20937, GEM_STR_LIT("ref", 3), gem_v_ref);
-    gem_table_set(_t20936, GEM_STR_LIT("from", 4), _t20937);
-    GemVal _t20939[] = {_t20938, _t20936};
-    (void)(gem_send_builtin(NULL, _t20939, 2));
+    GemVal _t20964 = gem_v_name;
+    GemVal _t20962 = gem_table_new_braces();
+    gem_table_set(_t20962, GEM_STR_LIT("tag", 3), GEM_STR_LIT("get_symbols", 11));
+    GemVal _t20963 = gem_table_new_braces();
+    gem_table_set(_t20963, GEM_STR_LIT("pid", 3), gem_self_builtin(NULL, NULL, 0));
+    gem_table_set(_t20963, GEM_STR_LIT("ref", 3), gem_v_ref);
+    gem_table_set(_t20962, GEM_STR_LIT("from", 4), _t20963);
+    GemVal _t20965[] = {_t20964, _t20962};
+    (void)(gem_send_builtin(NULL, _t20965, 2));
 #line 153 "lsp/doc.gem"
     gem_set_line(153);
     GemVal gem_v___recv_559 = GEM_NIL;
-    int _t20940 = -1;
-    int64_t _t20943 = gem_after_deadline(gem_int(5000));
+    int _t20966 = -1;
+    int64_t _t20969 = gem_after_deadline(gem_int(5000));
     while (1) {
-        GemProcess *_t20944 = &gem_proc_table[gem_current_pid];
-        GemMsgNode *_t20941 = NULL;
-        GemMsgNode *_t20942 = _t20944->mailbox.head;
-        _t20940 = -1;
-        while (_t20942) {
-            gem_v___recv_559 = _t20942->value;
-            uint64_t _t20945 = _t20944->mailbox.removals;
-    GemVal _t20946 = gem_eq(gem_type_1(gem_v___recv_559), GEM_STR_LIT("table", 5));
-    GemVal _t20948;
-    if (!gem_truthy(_t20946)) {
-        _t20948 = _t20946;
+        GemProcess *_t20970 = &gem_proc_table[gem_current_pid];
+        GemMsgNode *_t20967 = NULL;
+        GemMsgNode *_t20968 = _t20970->mailbox.head;
+        _t20966 = -1;
+        while (_t20968) {
+            gem_v___recv_559 = _t20968->value;
+            uint64_t _t20971 = _t20970->mailbox.removals;
+    GemVal _t20972 = gem_eq(gem_type_1(gem_v___recv_559), GEM_STR_LIT("table", 5));
+    GemVal _t20974;
+    if (!gem_truthy(_t20972)) {
+        _t20974 = _t20972;
     } else {
-    GemVal _t20947[] = {gem_v___recv_559, GEM_STR_LIT("tag", 3)};
-        _t20948 = gem_has_key_fn(NULL, _t20947, 2);
+    GemVal _t20973[] = {gem_v___recv_559, GEM_STR_LIT("tag", 3)};
+        _t20974 = gem_has_key_fn(NULL, _t20973, 2);
     }
-    GemVal _t20949;
-    if (!gem_truthy(_t20948)) {
-        _t20949 = _t20948;
+    GemVal _t20975;
+    if (!gem_truthy(_t20974)) {
+        _t20975 = _t20974;
     } else {
-        _t20949 = gem_eq(gem_table_get(gem_v___recv_559, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("doc_reply", 9));
+        _t20975 = gem_eq(gem_table_get(gem_v___recv_559, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("doc_reply", 9));
     }
-    GemVal _t20951;
-    if (!gem_truthy(_t20949)) {
-        _t20951 = _t20949;
+    GemVal _t20977;
+    if (!gem_truthy(_t20975)) {
+        _t20977 = _t20975;
     } else {
-    GemVal _t20950[] = {gem_v___recv_559, GEM_STR_LIT("ref", 3)};
-        _t20951 = gem_has_key_fn(NULL, _t20950, 2);
+    GemVal _t20976[] = {gem_v___recv_559, GEM_STR_LIT("ref", 3)};
+        _t20977 = gem_has_key_fn(NULL, _t20976, 2);
     }
-    GemVal _t20953;
-    if (!gem_truthy(_t20951)) {
-        _t20953 = _t20951;
+    GemVal _t20979;
+    if (!gem_truthy(_t20977)) {
+        _t20979 = _t20977;
     } else {
-    GemVal _t20952 = gem_table_get(gem_v___recv_559, GEM_STR_LIT("ref", 3));
-        _t20953 = gem_eq(_t20952, gem_v_ref);
+    GemVal _t20978 = gem_table_get(gem_v___recv_559, GEM_STR_LIT("ref", 3));
+        _t20979 = gem_eq(_t20978, gem_v_ref);
     }
-    GemVal _t20955;
-    if (!gem_truthy(_t20953)) {
-        _t20955 = _t20953;
+    GemVal _t20981;
+    if (!gem_truthy(_t20979)) {
+        _t20981 = _t20979;
     } else {
-    GemVal _t20954[] = {gem_v___recv_559, GEM_STR_LIT("symbols", 7)};
-        _t20955 = gem_has_key_fn(NULL, _t20954, 2);
+    GemVal _t20980[] = {gem_v___recv_559, GEM_STR_LIT("symbols", 7)};
+        _t20981 = gem_has_key_fn(NULL, _t20980, 2);
     }
-            if (gem_truthy(_t20955)) {
-                _t20940 = 0;
+            if (gem_truthy(_t20981)) {
+                _t20966 = 0;
             }
-            if (_t20944->mailbox.removals != _t20945 && !gem_mailbox_relink(&_t20944->mailbox, &_t20941, _t20942)) {
-                _t20941 = NULL;
-                _t20942 = _t20944->mailbox.head;
-                _t20940 = -1;
+            if (_t20970->mailbox.removals != _t20971 && !gem_mailbox_relink(&_t20970->mailbox, &_t20967, _t20968)) {
+                _t20967 = NULL;
+                _t20968 = _t20970->mailbox.head;
+                _t20966 = -1;
                 continue;
             }
-            if (_t20940 >= 0) {
-                gem_mailbox_remove(&_t20944->mailbox, _t20941, _t20942);
+            if (_t20966 >= 0) {
+                gem_mailbox_remove(&_t20970->mailbox, _t20967, _t20968);
                 break;
             }
-            _t20941 = _t20942;
-            _t20942 = _t20942->next;
+            _t20967 = _t20968;
+            _t20968 = _t20968->next;
         }
-        if (_t20940 >= 0) break;
-        if (gem_now_ms() >= _t20943) {
-            _t20940 = -2;
+        if (_t20966 >= 0) break;
+        if (gem_now_ms() >= _t20969) {
+            _t20966 = -2;
             break;
         }
-        gem_selective_yield(_t20943);
-        if (_t20944->timed_out) {
-            _t20940 = -2;
+        gem_selective_yield(_t20969);
+        if (_t20970->timed_out) {
+            _t20966 = -2;
             break;
         }
     }
-    if (_t20940 == 0) {
+    if (_t20966 == 0) {
 #line 154 "lsp/doc.gem"
         gem_set_line(154);
         GemVal gem_v_syms = gem_table_get(gem_v___recv_559, GEM_STR_LIT("symbols", 7));
 #line 155 "lsp/doc.gem"
         gem_set_line(155);
-        GemVal _t20956 = gem_v_syms;
+        GemVal _t20982 = gem_v_syms;
         gem_pop_frame();
-        return _t20956;
+        return _t20982;
     } else {
 #line 157 "lsp/doc.gem"
         gem_set_line(157);
-        GemVal _t20957 = GEM_NIL;
+        GemVal _t20983 = GEM_NIL;
         gem_pop_frame();
-        return _t20957;
+        return _t20983;
     }
 }
 
@@ -90065,118 +90162,118 @@ static GemVal gem_fn___mod_doc_get_cache(void *_env, GemVal *args, int argc) {
     GemVal gem_v_name = gem_add(GEM_STR_LIT("lsp_doc:", 8), gem_v_uri);
 #line 164 "lsp/doc.gem"
     gem_set_line(164);
-    GemVal _t20958[] = {gem_v_name};
-    if (gem_truthy(gem_eq(gem_whereis_builtin(NULL, _t20958, 1), GEM_NIL))) {
+    GemVal _t20984[] = {gem_v_name};
+    if (gem_truthy(gem_eq(gem_whereis_builtin(NULL, _t20984, 1), GEM_NIL))) {
 #line 165 "lsp/doc.gem"
         gem_set_line(165);
-        GemVal _t20959 = GEM_NIL;
+        GemVal _t20985 = GEM_NIL;
         gem_pop_frame();
-        return _t20959;
+        return _t20985;
     }
 #line 167 "lsp/doc.gem"
     gem_set_line(167);
     GemVal gem_v_ref = gem_make_ref_builtin(NULL, NULL, 0);
 #line 168 "lsp/doc.gem"
     gem_set_line(168);
-    GemVal _t20962 = gem_v_name;
-    GemVal _t20960 = gem_table_new_braces();
-    gem_table_set(_t20960, GEM_STR_LIT("tag", 3), GEM_STR_LIT("get_cache", 9));
-    GemVal _t20961 = gem_table_new_braces();
-    gem_table_set(_t20961, GEM_STR_LIT("pid", 3), gem_self_builtin(NULL, NULL, 0));
-    gem_table_set(_t20961, GEM_STR_LIT("ref", 3), gem_v_ref);
-    gem_table_set(_t20960, GEM_STR_LIT("from", 4), _t20961);
-    GemVal _t20963[] = {_t20962, _t20960};
-    (void)(gem_send_builtin(NULL, _t20963, 2));
+    GemVal _t20988 = gem_v_name;
+    GemVal _t20986 = gem_table_new_braces();
+    gem_table_set(_t20986, GEM_STR_LIT("tag", 3), GEM_STR_LIT("get_cache", 9));
+    GemVal _t20987 = gem_table_new_braces();
+    gem_table_set(_t20987, GEM_STR_LIT("pid", 3), gem_self_builtin(NULL, NULL, 0));
+    gem_table_set(_t20987, GEM_STR_LIT("ref", 3), gem_v_ref);
+    gem_table_set(_t20986, GEM_STR_LIT("from", 4), _t20987);
+    GemVal _t20989[] = {_t20988, _t20986};
+    (void)(gem_send_builtin(NULL, _t20989, 2));
 #line 169 "lsp/doc.gem"
     gem_set_line(169);
     GemVal gem_v___recv_560 = GEM_NIL;
-    int _t20964 = -1;
-    int64_t _t20967 = gem_after_deadline(gem_int(5000));
+    int _t20990 = -1;
+    int64_t _t20993 = gem_after_deadline(gem_int(5000));
     while (1) {
-        GemProcess *_t20968 = &gem_proc_table[gem_current_pid];
-        GemMsgNode *_t20965 = NULL;
-        GemMsgNode *_t20966 = _t20968->mailbox.head;
-        _t20964 = -1;
-        while (_t20966) {
-            gem_v___recv_560 = _t20966->value;
-            uint64_t _t20969 = _t20968->mailbox.removals;
-    GemVal _t20970 = gem_eq(gem_type_1(gem_v___recv_560), GEM_STR_LIT("table", 5));
-    GemVal _t20972;
-    if (!gem_truthy(_t20970)) {
-        _t20972 = _t20970;
+        GemProcess *_t20994 = &gem_proc_table[gem_current_pid];
+        GemMsgNode *_t20991 = NULL;
+        GemMsgNode *_t20992 = _t20994->mailbox.head;
+        _t20990 = -1;
+        while (_t20992) {
+            gem_v___recv_560 = _t20992->value;
+            uint64_t _t20995 = _t20994->mailbox.removals;
+    GemVal _t20996 = gem_eq(gem_type_1(gem_v___recv_560), GEM_STR_LIT("table", 5));
+    GemVal _t20998;
+    if (!gem_truthy(_t20996)) {
+        _t20998 = _t20996;
     } else {
-    GemVal _t20971[] = {gem_v___recv_560, GEM_STR_LIT("tag", 3)};
-        _t20972 = gem_has_key_fn(NULL, _t20971, 2);
+    GemVal _t20997[] = {gem_v___recv_560, GEM_STR_LIT("tag", 3)};
+        _t20998 = gem_has_key_fn(NULL, _t20997, 2);
     }
-    GemVal _t20973;
-    if (!gem_truthy(_t20972)) {
-        _t20973 = _t20972;
+    GemVal _t20999;
+    if (!gem_truthy(_t20998)) {
+        _t20999 = _t20998;
     } else {
-        _t20973 = gem_eq(gem_table_get(gem_v___recv_560, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("doc_reply", 9));
+        _t20999 = gem_eq(gem_table_get(gem_v___recv_560, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("doc_reply", 9));
     }
-    GemVal _t20975;
-    if (!gem_truthy(_t20973)) {
-        _t20975 = _t20973;
+    GemVal _t21001;
+    if (!gem_truthy(_t20999)) {
+        _t21001 = _t20999;
     } else {
-    GemVal _t20974[] = {gem_v___recv_560, GEM_STR_LIT("ref", 3)};
-        _t20975 = gem_has_key_fn(NULL, _t20974, 2);
+    GemVal _t21000[] = {gem_v___recv_560, GEM_STR_LIT("ref", 3)};
+        _t21001 = gem_has_key_fn(NULL, _t21000, 2);
     }
-    GemVal _t20977;
-    if (!gem_truthy(_t20975)) {
-        _t20977 = _t20975;
+    GemVal _t21003;
+    if (!gem_truthy(_t21001)) {
+        _t21003 = _t21001;
     } else {
-    GemVal _t20976 = gem_table_get(gem_v___recv_560, GEM_STR_LIT("ref", 3));
-        _t20977 = gem_eq(_t20976, gem_v_ref);
+    GemVal _t21002 = gem_table_get(gem_v___recv_560, GEM_STR_LIT("ref", 3));
+        _t21003 = gem_eq(_t21002, gem_v_ref);
     }
-    GemVal _t20979;
-    if (!gem_truthy(_t20977)) {
-        _t20979 = _t20977;
+    GemVal _t21005;
+    if (!gem_truthy(_t21003)) {
+        _t21005 = _t21003;
     } else {
-    GemVal _t20978[] = {gem_v___recv_560, GEM_STR_LIT("cache", 5)};
-        _t20979 = gem_has_key_fn(NULL, _t20978, 2);
+    GemVal _t21004[] = {gem_v___recv_560, GEM_STR_LIT("cache", 5)};
+        _t21005 = gem_has_key_fn(NULL, _t21004, 2);
     }
-            if (gem_truthy(_t20979)) {
-                _t20964 = 0;
+            if (gem_truthy(_t21005)) {
+                _t20990 = 0;
             }
-            if (_t20968->mailbox.removals != _t20969 && !gem_mailbox_relink(&_t20968->mailbox, &_t20965, _t20966)) {
-                _t20965 = NULL;
-                _t20966 = _t20968->mailbox.head;
-                _t20964 = -1;
+            if (_t20994->mailbox.removals != _t20995 && !gem_mailbox_relink(&_t20994->mailbox, &_t20991, _t20992)) {
+                _t20991 = NULL;
+                _t20992 = _t20994->mailbox.head;
+                _t20990 = -1;
                 continue;
             }
-            if (_t20964 >= 0) {
-                gem_mailbox_remove(&_t20968->mailbox, _t20965, _t20966);
+            if (_t20990 >= 0) {
+                gem_mailbox_remove(&_t20994->mailbox, _t20991, _t20992);
                 break;
             }
-            _t20965 = _t20966;
-            _t20966 = _t20966->next;
+            _t20991 = _t20992;
+            _t20992 = _t20992->next;
         }
-        if (_t20964 >= 0) break;
-        if (gem_now_ms() >= _t20967) {
-            _t20964 = -2;
+        if (_t20990 >= 0) break;
+        if (gem_now_ms() >= _t20993) {
+            _t20990 = -2;
             break;
         }
-        gem_selective_yield(_t20967);
-        if (_t20968->timed_out) {
-            _t20964 = -2;
+        gem_selective_yield(_t20993);
+        if (_t20994->timed_out) {
+            _t20990 = -2;
             break;
         }
     }
-    if (_t20964 == 0) {
+    if (_t20990 == 0) {
 #line 170 "lsp/doc.gem"
         gem_set_line(170);
         GemVal gem_v_c = gem_table_get(gem_v___recv_560, GEM_STR_LIT("cache", 5));
 #line 171 "lsp/doc.gem"
         gem_set_line(171);
-        GemVal _t20980 = gem_v_c;
+        GemVal _t21006 = gem_v_c;
         gem_pop_frame();
-        return _t20980;
+        return _t21006;
     } else {
 #line 173 "lsp/doc.gem"
         gem_set_line(173);
-        GemVal _t20981 = GEM_NIL;
+        GemVal _t21007 = GEM_NIL;
         gem_pop_frame();
-        return _t20981;
+        return _t21007;
     }
 }
 
@@ -90189,26 +90286,26 @@ static GemVal gem_fn___mod_doc_publish_diagnostics(void *_env, GemVal *args, int
     gem_arena_point(&_ret_pt);
 #line 178 "lsp/doc.gem"
     gem_set_line(178);
-    GemVal _t20982 = gem_g___mod_doc_rpc;
-    static GemICacheSlot _ic_3201 = {0};
-    GemVal _t20988 = gem_table_get_cached(_t20982, "write_message", &_ic_3201);
-    GemVal _t20983 = gem_g___mod_doc_rpc;
-    static GemICacheSlot _ic_3202 = {0};
-    GemVal _t20986 = gem_table_get_cached(_t20983, "make_notification", &_ic_3202);
-    GemVal _t20984 = gem_table_new_braces();
-    gem_table_set(_t20984, GEM_STR_LIT("uri", 3), gem_v_uri);
-    gem_table_set(_t20984, GEM_STR_LIT("diagnostics", 11), gem_v_diagnostics);
-    GemVal _t20985[] = {GEM_STR_LIT("textDocument/publishDiagnostics", 31), _t20984};
-    gem_check_callable_field(_t20986, "make_notification", "lsp/doc.gem", 178);
-    GemVal _t20987[] = {_t20986.fn(_t20986.env, _t20985, 2)};
-    gem_check_callable_field(_t20988, "write_message", "lsp/doc.gem", 178);
-    (void)(_t20988.fn(_t20988.env, _t20987, 1));
+    GemVal _t21008 = gem_g___mod_doc_rpc;
+    static GemICacheSlot _ic_3207 = {0};
+    GemVal _t21014 = gem_table_get_cached(_t21008, "write_message", &_ic_3207);
+    GemVal _t21009 = gem_g___mod_doc_rpc;
+    static GemICacheSlot _ic_3208 = {0};
+    GemVal _t21012 = gem_table_get_cached(_t21009, "make_notification", &_ic_3208);
+    GemVal _t21010 = gem_table_new_braces();
+    gem_table_set(_t21010, GEM_STR_LIT("uri", 3), gem_v_uri);
+    gem_table_set(_t21010, GEM_STR_LIT("diagnostics", 11), gem_v_diagnostics);
+    GemVal _t21011[] = {GEM_STR_LIT("textDocument/publishDiagnostics", 31), _t21010};
+    gem_check_callable_field(_t21012, "make_notification", "lsp/doc.gem", 178);
+    GemVal _t21013[] = {_t21012.fn(_t21012.env, _t21011, 2)};
+    gem_check_callable_field(_t21014, "write_message", "lsp/doc.gem", 178);
+    (void)(_t21014.fn(_t21014.env, _t21013, 1));
 #line 182 "lsp/doc.gem"
     gem_set_line(182);
-    GemVal _t20989 = GEM_NIL;
-    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t20989, 1);
+    GemVal _t21015 = GEM_NIL;
+    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t21015, 1);
     gem_pop_frame();
-    return _t20989;
+    return _t21015;
 }
 
 static GemVal gem_fn___mod_workspace_install_root(void *_env, GemVal *args, int argc) {
@@ -90217,25 +90314,25 @@ static GemVal gem_fn___mod_workspace_install_root(void *_env, GemVal *args, int 
     gem_leaf_site = &_leaf_site;
 #line 15 "lsp/workspace.gem"
     gem_leaf_line = 15;
-    GemVal _t20990 = gem_g___mod_workspace__install_root_path;
+    GemVal _t21016 = gem_g___mod_workspace__install_root_path;
     gem_leaf_site = NULL;
-    return _t20990;
+    return _t21016;
 }
 
-struct _closure___anon_258 {
+struct _closure___anon_259 {
     intptr_t _num_captures;
     GemVal *gem_v_path;
 };
-static GemVal __anon_258(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_258 *_cls = (struct _closure___anon_258 *)_env;
+static GemVal __anon_259(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_259 *_cls = (struct _closure___anon_259 *)_env;
     GemVal *gem_v_path = _cls->gem_v_path;
     gem_push_frame("anonymous fn", "lsp/workspace.gem", 20);
 #line 21 "lsp/workspace.gem"
     gem_set_line(21);
-    GemVal _t20991[] = {(*gem_v_path)};
-    GemVal _t20992 = gem_read_file_fn(NULL, _t20991, 1);
+    GemVal _t21017[] = {(*gem_v_path)};
+    GemVal _t21018 = gem_read_file_fn(NULL, _t21017, 1);
     gem_pop_frame();
-    return _t20992;
+    return _t21018;
 }
 
 static GemVal gem_fn___mod_workspace_parse_file(void *_env, GemVal *args, int argc) {
@@ -90244,101 +90341,101 @@ static GemVal gem_fn___mod_workspace_parse_file(void *_env, GemVal *args, int ar
     GemVal gem_v_path = (argc > 0) ? args[0] : GEM_NIL;
 #line 20 "lsp/workspace.gem"
     gem_set_line(20);
-    struct _closure___anon_258 _t20993;
-    _t20993._num_captures = 1;
-    _t20993.gem_v_path = &gem_v_path;
-    GemVal _t20994[] = {gem_make_fn(__anon_258, &_t20993)};
-    GemVal gem_v_pres = gem_pcall_fn(NULL, _t20994, 1);
+    struct _closure___anon_259 _t21019;
+    _t21019._num_captures = 1;
+    _t21019.gem_v_path = &gem_v_path;
+    GemVal _t21020[] = {gem_make_fn(__anon_259, &_t21019)};
+    GemVal gem_v_pres = gem_pcall_fn(NULL, _t21020, 1);
 #line 23 "lsp/workspace.gem"
     gem_set_line(23);
-    GemVal _t20995 = gem_v_pres;
-    static GemICacheSlot _ic_3203 = {0};
-    if (gem_truthy(gem_not(gem_table_get_cached(_t20995, "ok", &_ic_3203)))) {
+    GemVal _t21021 = gem_v_pres;
+    static GemICacheSlot _ic_3209 = {0};
+    if (gem_truthy(gem_not(gem_table_get_cached(_t21021, "ok", &_ic_3209)))) {
 #line 24 "lsp/workspace.gem"
         gem_set_line(24);
-        GemVal _t20996 = GEM_NIL;
+        GemVal _t21022 = GEM_NIL;
         gem_pop_frame();
-        return _t20996;
+        return _t21022;
     }
 #line 26 "lsp/workspace.gem"
     gem_set_line(26);
-    GemVal _t20997 = gem_v_pres;
-    static GemICacheSlot _ic_3204 = {0};
-    GemVal gem_v_text = gem_table_get_cached(_t20997, "value", &_ic_3204);
+    GemVal _t21023 = gem_v_pres;
+    static GemICacheSlot _ic_3210 = {0};
+    GemVal gem_v_text = gem_table_get_cached(_t21023, "value", &_ic_3210);
 #line 27 "lsp/workspace.gem"
     gem_set_line(27);
-    GemVal _t20998[] = {gem_v_path};
-    GemVal gem_v___sh15_base_dir = gem_dirname_fn(NULL, _t20998, 1);
+    GemVal _t21024[] = {gem_v_path};
+    GemVal gem_v___sh15_base_dir = gem_dirname_fn(NULL, _t21024, 1);
 #line 28 "lsp/workspace.gem"
     gem_set_line(28);
-    GemVal _t21000 = gem_g___mod_workspace_find_project_root;
-    GemVal _t20999[] = {gem_v___sh15_base_dir};
-    gem_check_callable(_t21000, "lsp/workspace.gem", 28);
-    GemVal gem_v___sh16_project_root = _t21000.fn(_t21000.env, _t20999, 1);
+    GemVal _t21026 = gem_g___mod_workspace_find_project_root;
+    GemVal _t21025[] = {gem_v___sh15_base_dir};
+    gem_check_callable(_t21026, "lsp/workspace.gem", 28);
+    GemVal gem_v___sh16_project_root = _t21026.fn(_t21026.env, _t21025, 1);
 #line 29 "lsp/workspace.gem"
     gem_set_line(29);
     if (gem_truthy(gem_neq(gem_v___sh16_project_root, GEM_NIL))) {
 #line 30 "lsp/workspace.gem"
         gem_set_line(30);
-    GemVal _t21001[] = {gem_v___sh16_project_root};
-        gem_v___sh16_project_root = gem_normalize_path_fn(NULL, _t21001, 1);
+    GemVal _t21027[] = {gem_v___sh16_project_root};
+        gem_v___sh16_project_root = gem_normalize_path_fn(NULL, _t21027, 1);
     }
 #line 32 "lsp/workspace.gem"
     gem_set_line(32);
-    GemVal _t21004 = gem_g___mod_workspace_compute_stdlib_root;
-    GemVal _t21002 = gem_fn___mod_workspace_install_root(NULL, NULL, 0);
-    GemVal _t21003[] = {_t21002, gem_v___sh16_project_root};
-    gem_check_callable(_t21004, "lsp/workspace.gem", 32);
-    GemVal gem_v___sh17_stdlib_root = _t21004.fn(_t21004.env, _t21003, 2);
+    GemVal _t21030 = gem_g___mod_workspace_compute_stdlib_root;
+    GemVal _t21028 = gem_fn___mod_workspace_install_root(NULL, NULL, 0);
+    GemVal _t21029[] = {_t21028, gem_v___sh16_project_root};
+    gem_check_callable(_t21030, "lsp/workspace.gem", 32);
+    GemVal gem_v___sh17_stdlib_root = _t21030.fn(_t21030.env, _t21029, 2);
 #line 33 "lsp/workspace.gem"
     gem_set_line(33);
-    GemVal _t21005 = gem_g___mod_workspace_make_error_sink;
-    gem_check_callable(_t21005, "lsp/workspace.gem", 33);
-    GemVal gem_v___sh18_sink = _t21005.fn(_t21005.env, NULL, 0);
+    GemVal _t21031 = gem_g___mod_workspace_make_error_sink;
+    gem_check_callable(_t21031, "lsp/workspace.gem", 33);
+    GemVal gem_v___sh18_sink = _t21031.fn(_t21031.env, NULL, 0);
 #line 34 "lsp/workspace.gem"
     gem_set_line(34);
-    GemVal _t21006 = gem_g___mod_workspace_make_error_sink;
-    gem_check_callable(_t21006, "lsp/workspace.gem", 34);
-    GemVal gem_v_token_sink = _t21006.fn(_t21006.env, NULL, 0);
+    GemVal _t21032 = gem_g___mod_workspace_make_error_sink;
+    gem_check_callable(_t21032, "lsp/workspace.gem", 34);
+    GemVal gem_v_token_sink = _t21032.fn(_t21032.env, NULL, 0);
 #line 35 "lsp/workspace.gem"
     gem_set_line(35);
-    GemVal _t21010 = gem_g___mod_workspace_tokenize;
-    GemVal _t21008 = gem_v_text;
-    GemVal _t21007 = gem_v_path;
-    GemVal _t21009[] = {_t21008, _t21007, gem_v_token_sink};
-    gem_check_callable(_t21010, "lsp/workspace.gem", 35);
-    GemVal gem_v_tokens = _t21010.fn(_t21010.env, _t21009, 3);
+    GemVal _t21036 = gem_g___mod_workspace_tokenize;
+    GemVal _t21034 = gem_v_text;
+    GemVal _t21033 = gem_v_path;
+    GemVal _t21035[] = {_t21034, _t21033, gem_v_token_sink};
+    gem_check_callable(_t21036, "lsp/workspace.gem", 35);
+    GemVal gem_v_tokens = _t21036.fn(_t21036.env, _t21035, 3);
 #line 36 "lsp/workspace.gem"
     gem_set_line(36);
-    GemVal _t21016 = gem_g___mod_workspace_lower;
-    GemVal _t21014 = gem_g___mod_workspace_parse_source;
-    GemVal _t21012 = gem_v_text;
-    GemVal _t21011 = gem_v_path;
-    GemVal _t21013[] = {_t21012, _t21011, gem_v___sh18_sink};
-    gem_check_callable(_t21014, "lsp/workspace.gem", 36);
-    GemVal _t21015[] = {_t21014.fn(_t21014.env, _t21013, 3)};
-    gem_check_callable(_t21016, "lsp/workspace.gem", 36);
-    GemVal gem_v___sh19_ast = _t21016.fn(_t21016.env, _t21015, 1);
+    GemVal _t21042 = gem_g___mod_workspace_lower;
+    GemVal _t21040 = gem_g___mod_workspace_parse_source;
+    GemVal _t21038 = gem_v_text;
+    GemVal _t21037 = gem_v_path;
+    GemVal _t21039[] = {_t21038, _t21037, gem_v___sh18_sink};
+    gem_check_callable(_t21040, "lsp/workspace.gem", 36);
+    GemVal _t21041[] = {_t21040.fn(_t21040.env, _t21039, 3)};
+    gem_check_callable(_t21042, "lsp/workspace.gem", 36);
+    GemVal gem_v___sh19_ast = _t21042.fn(_t21042.env, _t21041, 1);
 #line 37 "lsp/workspace.gem"
     gem_set_line(37);
-    GemVal _t21022 = gem_g___mod_workspace_build_symbols;
-    GemVal _t21020 = gem_v___sh19_ast;
-    GemVal _t21019 = gem_v_path;
-    GemVal _t21018 = gem_v___sh15_base_dir;
-    GemVal _t21017 = gem_v___sh16_project_root;
-    GemVal _t21021[] = {_t21020, _t21019, _t21018, _t21017, gem_v___sh17_stdlib_root};
-    gem_check_callable(_t21022, "lsp/workspace.gem", 37);
-    GemVal gem_v_syms = _t21022.fn(_t21022.env, _t21021, 5);
+    GemVal _t21048 = gem_g___mod_workspace_build_symbols;
+    GemVal _t21046 = gem_v___sh19_ast;
+    GemVal _t21045 = gem_v_path;
+    GemVal _t21044 = gem_v___sh15_base_dir;
+    GemVal _t21043 = gem_v___sh16_project_root;
+    GemVal _t21047[] = {_t21046, _t21045, _t21044, _t21043, gem_v___sh17_stdlib_root};
+    gem_check_callable(_t21048, "lsp/workspace.gem", 37);
+    GemVal gem_v_syms = _t21048.fn(_t21048.env, _t21047, 5);
 #line 38 "lsp/workspace.gem"
     gem_set_line(38);
-    GemVal _t21023 = gem_table_new_braces();
-    gem_table_set(_t21023, GEM_STR_LIT("ast", 3), gem_v___sh19_ast);
-    gem_table_set(_t21023, GEM_STR_LIT("tokens", 6), gem_v_tokens);
-    gem_table_set(_t21023, GEM_STR_LIT("symbols", 7), gem_v_syms);
-    gem_table_set(_t21023, GEM_STR_LIT("text", 4), gem_v_text);
-    GemVal _t21024 = _t21023;
+    GemVal _t21049 = gem_table_new_braces();
+    gem_table_set(_t21049, GEM_STR_LIT("ast", 3), gem_v___sh19_ast);
+    gem_table_set(_t21049, GEM_STR_LIT("tokens", 6), gem_v_tokens);
+    gem_table_set(_t21049, GEM_STR_LIT("symbols", 7), gem_v_syms);
+    gem_table_set(_t21049, GEM_STR_LIT("text", 4), gem_v_text);
+    GemVal _t21050 = _t21049;
     gem_pop_frame();
-    return _t21024;
+    return _t21050;
 }
 
 static GemVal gem_fn___mod_workspace_workspace_loop(void *_env, GemVal *args, int argc) {
@@ -90352,106 +90449,106 @@ static GemVal gem_fn___mod_workspace_workspace_loop(void *_env, GemVal *args, in
 #line 42 "lsp/workspace.gem"
         gem_set_line(42);
         GemVal gem_v___recv_561 = GEM_NIL;
-        int _t21025 = -1;
+        int _t21051 = -1;
         while (1) {
-            GemProcess *_t21029 = &gem_proc_table[gem_current_pid];
-            GemMsgNode *_t21026 = NULL;
-            GemMsgNode *_t21027 = _t21029->mailbox.head;
-            _t21025 = -1;
-            while (_t21027) {
-                gem_v___recv_561 = _t21027->value;
-                uint64_t _t21030 = _t21029->mailbox.removals;
-    GemVal _t21031 = gem_eq(gem_type_1(gem_v___recv_561), GEM_STR_LIT("table", 5));
-    GemVal _t21033;
-    if (!gem_truthy(_t21031)) {
-        _t21033 = _t21031;
+            GemProcess *_t21055 = &gem_proc_table[gem_current_pid];
+            GemMsgNode *_t21052 = NULL;
+            GemMsgNode *_t21053 = _t21055->mailbox.head;
+            _t21051 = -1;
+            while (_t21053) {
+                gem_v___recv_561 = _t21053->value;
+                uint64_t _t21056 = _t21055->mailbox.removals;
+    GemVal _t21057 = gem_eq(gem_type_1(gem_v___recv_561), GEM_STR_LIT("table", 5));
+    GemVal _t21059;
+    if (!gem_truthy(_t21057)) {
+        _t21059 = _t21057;
     } else {
-    GemVal _t21032[] = {gem_v___recv_561, GEM_STR_LIT("tag", 3)};
-        _t21033 = gem_has_key_fn(NULL, _t21032, 2);
+    GemVal _t21058[] = {gem_v___recv_561, GEM_STR_LIT("tag", 3)};
+        _t21059 = gem_has_key_fn(NULL, _t21058, 2);
     }
-    GemVal _t21034;
-    if (!gem_truthy(_t21033)) {
-        _t21034 = _t21033;
+    GemVal _t21060;
+    if (!gem_truthy(_t21059)) {
+        _t21060 = _t21059;
     } else {
-        _t21034 = gem_eq(gem_table_get(gem_v___recv_561, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("lookup", 6));
+        _t21060 = gem_eq(gem_table_get(gem_v___recv_561, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("lookup", 6));
     }
-    GemVal _t21036;
-    if (!gem_truthy(_t21034)) {
-        _t21036 = _t21034;
+    GemVal _t21062;
+    if (!gem_truthy(_t21060)) {
+        _t21062 = _t21060;
     } else {
-    GemVal _t21035[] = {gem_v___recv_561, GEM_STR_LIT("path", 4)};
-        _t21036 = gem_has_key_fn(NULL, _t21035, 2);
+    GemVal _t21061[] = {gem_v___recv_561, GEM_STR_LIT("path", 4)};
+        _t21062 = gem_has_key_fn(NULL, _t21061, 2);
     }
-    GemVal _t21038;
-    if (!gem_truthy(_t21036)) {
-        _t21038 = _t21036;
+    GemVal _t21064;
+    if (!gem_truthy(_t21062)) {
+        _t21064 = _t21062;
     } else {
-    GemVal _t21037[] = {gem_v___recv_561, GEM_STR_LIT("from", 4)};
-        _t21038 = gem_has_key_fn(NULL, _t21037, 2);
+    GemVal _t21063[] = {gem_v___recv_561, GEM_STR_LIT("from", 4)};
+        _t21064 = gem_has_key_fn(NULL, _t21063, 2);
     }
-                if (gem_truthy(_t21038)) {
-                    _t21025 = 0;
+                if (gem_truthy(_t21064)) {
+                    _t21051 = 0;
                 } else {
-    GemVal _t21039 = gem_eq(gem_type_1(gem_v___recv_561), GEM_STR_LIT("table", 5));
-    GemVal _t21041;
-    if (!gem_truthy(_t21039)) {
-        _t21041 = _t21039;
+    GemVal _t21065 = gem_eq(gem_type_1(gem_v___recv_561), GEM_STR_LIT("table", 5));
+    GemVal _t21067;
+    if (!gem_truthy(_t21065)) {
+        _t21067 = _t21065;
     } else {
-    GemVal _t21040[] = {gem_v___recv_561, GEM_STR_LIT("tag", 3)};
-        _t21041 = gem_has_key_fn(NULL, _t21040, 2);
+    GemVal _t21066[] = {gem_v___recv_561, GEM_STR_LIT("tag", 3)};
+        _t21067 = gem_has_key_fn(NULL, _t21066, 2);
     }
-    GemVal _t21042;
-    if (!gem_truthy(_t21041)) {
-        _t21042 = _t21041;
+    GemVal _t21068;
+    if (!gem_truthy(_t21067)) {
+        _t21068 = _t21067;
     } else {
-        _t21042 = gem_eq(gem_table_get(gem_v___recv_561, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("invalidate", 10));
+        _t21068 = gem_eq(gem_table_get(gem_v___recv_561, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("invalidate", 10));
     }
-    GemVal _t21044;
-    if (!gem_truthy(_t21042)) {
-        _t21044 = _t21042;
+    GemVal _t21070;
+    if (!gem_truthy(_t21068)) {
+        _t21070 = _t21068;
     } else {
-    GemVal _t21043[] = {gem_v___recv_561, GEM_STR_LIT("path", 4)};
-        _t21044 = gem_has_key_fn(NULL, _t21043, 2);
+    GemVal _t21069[] = {gem_v___recv_561, GEM_STR_LIT("path", 4)};
+        _t21070 = gem_has_key_fn(NULL, _t21069, 2);
     }
-                if (gem_truthy(_t21044)) {
-                    _t21025 = 1;
+                if (gem_truthy(_t21070)) {
+                    _t21051 = 1;
                 } else {
-    GemVal _t21045 = gem_eq(gem_type_1(gem_v___recv_561), GEM_STR_LIT("table", 5));
-    GemVal _t21047;
-    if (!gem_truthy(_t21045)) {
-        _t21047 = _t21045;
+    GemVal _t21071 = gem_eq(gem_type_1(gem_v___recv_561), GEM_STR_LIT("table", 5));
+    GemVal _t21073;
+    if (!gem_truthy(_t21071)) {
+        _t21073 = _t21071;
     } else {
-    GemVal _t21046[] = {gem_v___recv_561, GEM_STR_LIT("tag", 3)};
-        _t21047 = gem_has_key_fn(NULL, _t21046, 2);
+    GemVal _t21072[] = {gem_v___recv_561, GEM_STR_LIT("tag", 3)};
+        _t21073 = gem_has_key_fn(NULL, _t21072, 2);
     }
-    GemVal _t21048;
-    if (!gem_truthy(_t21047)) {
-        _t21048 = _t21047;
+    GemVal _t21074;
+    if (!gem_truthy(_t21073)) {
+        _t21074 = _t21073;
     } else {
-        _t21048 = gem_eq(gem_table_get(gem_v___recv_561, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("stop", 4));
+        _t21074 = gem_eq(gem_table_get(gem_v___recv_561, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("stop", 4));
     }
-                if (gem_truthy(_t21048)) {
-                    _t21025 = 2;
+                if (gem_truthy(_t21074)) {
+                    _t21051 = 2;
                 }
                 }
                 }
-                if (_t21029->mailbox.removals != _t21030 && !gem_mailbox_relink(&_t21029->mailbox, &_t21026, _t21027)) {
-                    _t21026 = NULL;
-                    _t21027 = _t21029->mailbox.head;
-                    _t21025 = -1;
+                if (_t21055->mailbox.removals != _t21056 && !gem_mailbox_relink(&_t21055->mailbox, &_t21052, _t21053)) {
+                    _t21052 = NULL;
+                    _t21053 = _t21055->mailbox.head;
+                    _t21051 = -1;
                     continue;
                 }
-                if (_t21025 >= 0) {
-                    gem_mailbox_remove(&_t21029->mailbox, _t21026, _t21027);
+                if (_t21051 >= 0) {
+                    gem_mailbox_remove(&_t21055->mailbox, _t21052, _t21053);
                     break;
                 }
-                _t21026 = _t21027;
-                _t21027 = _t21027->next;
+                _t21052 = _t21053;
+                _t21053 = _t21053->next;
             }
-            if (_t21025 >= 0) break;
+            if (_t21051 >= 0) break;
             gem_selective_yield(-1);
         }
-        if (_t21025 == 0) {
+        if (_t21051 == 0) {
 #line 43 "lsp/workspace.gem"
             gem_set_line(43);
             GemVal gem_v_path = gem_table_get(gem_v___recv_561, GEM_STR_LIT("path", 4));
@@ -90463,26 +90560,26 @@ static GemVal gem_fn___mod_workspace_workspace_loop(void *_env, GemVal *args, in
             GemVal gem_v___val_562 = GEM_NIL;
 #line 44 "lsp/workspace.gem"
             gem_set_line(44);
-    GemVal _t21049 = gem_v_cache;
-    GemVal _t21050[] = {_t21049, gem_v_path};
-            if (gem_truthy(gem_has_key_fn(NULL, _t21050, 2))) {
+    GemVal _t21075 = gem_v_cache;
+    GemVal _t21076[] = {_t21075, gem_v_path};
+            if (gem_truthy(gem_has_key_fn(NULL, _t21076, 2))) {
 #line 45 "lsp/workspace.gem"
                 gem_set_line(45);
-    GemVal _t21051 = gem_v_cache;
-                gem_v___val_562 = gem_table_get(_t21051, gem_v_path);
+    GemVal _t21077 = gem_v_cache;
+                gem_v___val_562 = gem_table_get(_t21077, gem_v_path);
             } else {
 #line 47 "lsp/workspace.gem"
                 gem_set_line(47);
-    GemVal _t21052[] = {gem_v_path};
-                GemVal gem_v_parsed = gem_fn___mod_workspace_parse_file(NULL, _t21052, 1);
+    GemVal _t21078[] = {gem_v_path};
+                GemVal gem_v_parsed = gem_fn___mod_workspace_parse_file(NULL, _t21078, 1);
 #line 48 "lsp/workspace.gem"
                 gem_set_line(48);
                 if (gem_truthy(gem_neq(gem_v_parsed, GEM_NIL))) {
 #line 49 "lsp/workspace.gem"
                     gem_set_line(49);
-    GemVal _t21054 = gem_v_cache;
-    GemVal _t21053 = gem_v_path;
-                    gem_table_set(_t21054, _t21053, gem_v_parsed);
+    GemVal _t21080 = gem_v_cache;
+    GemVal _t21079 = gem_v_path;
+                    gem_table_set(_t21080, _t21079, gem_v_parsed);
                 }
 #line 51 "lsp/workspace.gem"
                 gem_set_line(51);
@@ -90493,51 +90590,51 @@ static GemVal gem_fn___mod_workspace_workspace_loop(void *_env, GemVal *args, in
             GemVal gem_v_entry = gem_v___val_562;
 #line 53 "lsp/workspace.gem"
             gem_set_line(53);
-    GemVal _t21055 = gem_v_from;
-    static GemICacheSlot _ic_3205 = {0};
-    GemVal _t21058 = gem_table_get_cached(_t21055, "pid", &_ic_3205);
-    GemVal _t21056 = gem_table_new_braces();
-    gem_table_set(_t21056, GEM_STR_LIT("tag", 3), GEM_STR_LIT("ws_reply", 8));
-    GemVal _t21057 = gem_v_from;
-    static GemICacheSlot _ic_3206 = {0};
-    gem_table_set(_t21056, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t21057, "ref", &_ic_3206));
-    gem_table_set(_t21056, GEM_STR_LIT("entry", 5), gem_v_entry);
-    GemVal _t21059[] = {_t21058, _t21056};
-            (void)(gem_send_builtin(NULL, _t21059, 2));
+    GemVal _t21081 = gem_v_from;
+    static GemICacheSlot _ic_3211 = {0};
+    GemVal _t21084 = gem_table_get_cached(_t21081, "pid", &_ic_3211);
+    GemVal _t21082 = gem_table_new_braces();
+    gem_table_set(_t21082, GEM_STR_LIT("tag", 3), GEM_STR_LIT("ws_reply", 8));
+    GemVal _t21083 = gem_v_from;
+    static GemICacheSlot _ic_3212 = {0};
+    gem_table_set(_t21082, GEM_STR_LIT("ref", 3), gem_table_get_cached(_t21083, "ref", &_ic_3212));
+    gem_table_set(_t21082, GEM_STR_LIT("entry", 5), gem_v_entry);
+    GemVal _t21085[] = {_t21084, _t21082};
+            (void)(gem_send_builtin(NULL, _t21085, 2));
 #line 54 "lsp/workspace.gem"
             gem_set_line(54);
-            GemVal _t21060 = gem_v_cache;
+            GemVal _t21086 = gem_v_cache;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t21060};
+                GemVal *_rr[] = {&_t21086};
                 gem_arena_reset_region(&_tco_mk, _rr, 1, NULL, 0);
             }
-            gem_v_cache = _t21060;
+            gem_v_cache = _t21086;
             continue;
-        } else if (_t21025 == 1) {
+        } else if (_t21051 == 1) {
 #line 55 "lsp/workspace.gem"
             gem_set_line(55);
             GemVal gem_v_path = gem_table_get(gem_v___recv_561, GEM_STR_LIT("path", 4));
 #line 56 "lsp/workspace.gem"
             gem_set_line(56);
-    GemVal _t21061 = gem_v_cache;
-    GemVal _t21062[] = {_t21061, gem_v_path};
-            if (gem_truthy(gem_has_key_fn(NULL, _t21062, 2))) {
+    GemVal _t21087 = gem_v_cache;
+    GemVal _t21088[] = {_t21087, gem_v_path};
+            if (gem_truthy(gem_has_key_fn(NULL, _t21088, 2))) {
 #line 57 "lsp/workspace.gem"
                 gem_set_line(57);
-    GemVal _t21063 = gem_v_cache;
-    GemVal _t21064[] = {_t21063, gem_v_path};
-                (void)(gem_delete_fn(NULL, _t21064, 2));
+    GemVal _t21089 = gem_v_cache;
+    GemVal _t21090[] = {_t21089, gem_v_path};
+                (void)(gem_delete_fn(NULL, _t21090, 2));
             }
 #line 59 "lsp/workspace.gem"
             gem_set_line(59);
-            GemVal _t21065 = gem_v_cache;
+            GemVal _t21091 = gem_v_cache;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t21065};
+                GemVal *_rr[] = {&_t21091};
                 gem_arena_reset_region(&_tco_mk, _rr, 1, NULL, 0);
             }
-            gem_v_cache = _t21065;
+            gem_v_cache = _t21091;
             continue;
-        } else if (_t21025 == 2) {
+        } else if (_t21051 == 2) {
 #line 61 "lsp/workspace.gem"
             gem_set_line(61);
             if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
@@ -90551,35 +90648,35 @@ static GemVal gem_fn___mod_workspace_workspace_loop(void *_env, GemVal *args, in
     }
 }
 
-struct _closure___anon_259 {
+struct _closure___anon_260 {
     intptr_t _num_captures;
     GemVal *gem_v_parent_pid;
     GemVal *gem_v_ref;
 };
-static GemVal __anon_259(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_259 *_cls = (struct _closure___anon_259 *)_env;
+static GemVal __anon_260(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_260 *_cls = (struct _closure___anon_260 *)_env;
     GemVal *gem_v_parent_pid = _cls->gem_v_parent_pid;
     GemVal *gem_v_ref = _cls->gem_v_ref;
     gem_push_frame("anonymous fn", "lsp/workspace.gem", 72);
 #line 73 "lsp/workspace.gem"
     gem_set_line(73);
-    GemVal _t21068[] = {GEM_STR_LIT("lsp_workspace", 13), gem_self_builtin(NULL, NULL, 0)};
-    (void)(gem_register_builtin(NULL, _t21068, 2));
+    GemVal _t21094[] = {GEM_STR_LIT("lsp_workspace", 13), gem_self_builtin(NULL, NULL, 0)};
+    (void)(gem_register_builtin(NULL, _t21094, 2));
 #line 74 "lsp/workspace.gem"
     gem_set_line(74);
-    GemVal _t21070 = (*gem_v_parent_pid);
-    GemVal _t21069 = gem_table_new_braces();
-    gem_table_set(_t21069, GEM_STR_LIT("tag", 3), GEM_STR_LIT("ws_ready", 8));
-    gem_table_set(_t21069, GEM_STR_LIT("ref", 3), (*gem_v_ref));
-    GemVal _t21071[] = {_t21070, _t21069};
-    (void)(gem_send_builtin(NULL, _t21071, 2));
+    GemVal _t21096 = (*gem_v_parent_pid);
+    GemVal _t21095 = gem_table_new_braces();
+    gem_table_set(_t21095, GEM_STR_LIT("tag", 3), GEM_STR_LIT("ws_ready", 8));
+    gem_table_set(_t21095, GEM_STR_LIT("ref", 3), (*gem_v_ref));
+    GemVal _t21097[] = {_t21096, _t21095};
+    (void)(gem_send_builtin(NULL, _t21097, 2));
 #line 75 "lsp/workspace.gem"
     gem_set_line(75);
-    GemVal _t21072 = gem_table_new_braces();
-    GemVal _t21073[] = {_t21072};
-    GemVal _t21074 = gem_fn___mod_workspace_workspace_loop(NULL, _t21073, 1);
+    GemVal _t21098 = gem_table_new_braces();
+    GemVal _t21099[] = {_t21098};
+    GemVal _t21100 = gem_fn___mod_workspace_workspace_loop(NULL, _t21099, 1);
     gem_pop_frame();
-    return _t21074;
+    return _t21100;
 }
 
 static GemVal gem_fn___mod_workspace_start(void *_env, GemVal *args, int argc) {
@@ -90587,13 +90684,13 @@ static GemVal gem_fn___mod_workspace_start(void *_env, GemVal *args, int argc) {
     gem_push_frame("workspace.start", "lsp/workspace.gem", 66);
 #line 67 "lsp/workspace.gem"
     gem_set_line(67);
-    GemVal _t21066[] = {GEM_STR_LIT("lsp_workspace", 13)};
-    if (gem_truthy(gem_neq(gem_whereis_builtin(NULL, _t21066, 1), GEM_NIL))) {
+    GemVal _t21092[] = {GEM_STR_LIT("lsp_workspace", 13)};
+    if (gem_truthy(gem_neq(gem_whereis_builtin(NULL, _t21092, 1), GEM_NIL))) {
 #line 68 "lsp/workspace.gem"
         gem_set_line(68);
-        GemVal _t21067 = GEM_NIL;
+        GemVal _t21093 = GEM_NIL;
         gem_pop_frame();
-        return _t21067;
+        return _t21093;
     }
 #line 70 "lsp/workspace.gem"
     gem_set_line(70);
@@ -90603,85 +90700,85 @@ static GemVal gem_fn___mod_workspace_start(void *_env, GemVal *args, int argc) {
     GemVal gem_v_ref = gem_make_ref_builtin(NULL, NULL, 0);
 #line 72 "lsp/workspace.gem"
     gem_set_line(72);
-    struct _closure___anon_259 *_t21075 = gem_alloc(sizeof(struct _closure___anon_259));
-    _t21075->_num_captures = 2;
-    GemVal *_t21076 = gem_alloc(sizeof(GemVal));
-    *_t21076 = gem_v_parent_pid;
-    _t21075->gem_v_parent_pid = _t21076;
-    GemVal *_t21077 = gem_alloc(sizeof(GemVal));
-    *_t21077 = gem_v_ref;
-    _t21075->gem_v_ref = _t21077;
-    GemVal _t21078[] = {gem_make_fn(__anon_259, _t21075)};
-    (void)(gem_spawn_builtin(NULL, _t21078, 1));
+    struct _closure___anon_260 *_t21101 = gem_alloc(sizeof(struct _closure___anon_260));
+    _t21101->_num_captures = 2;
+    GemVal *_t21102 = gem_alloc(sizeof(GemVal));
+    *_t21102 = gem_v_parent_pid;
+    _t21101->gem_v_parent_pid = _t21102;
+    GemVal *_t21103 = gem_alloc(sizeof(GemVal));
+    *_t21103 = gem_v_ref;
+    _t21101->gem_v_ref = _t21103;
+    GemVal _t21104[] = {gem_make_fn(__anon_260, _t21101)};
+    (void)(gem_spawn_builtin(NULL, _t21104, 1));
 #line 77 "lsp/workspace.gem"
     gem_set_line(77);
     GemVal gem_v___recv_563 = GEM_NIL;
-    int _t21079 = -1;
-    int64_t _t21082 = gem_after_deadline(gem_int(5000));
+    int _t21105 = -1;
+    int64_t _t21108 = gem_after_deadline(gem_int(5000));
     while (1) {
-        GemProcess *_t21083 = &gem_proc_table[gem_current_pid];
-        GemMsgNode *_t21080 = NULL;
-        GemMsgNode *_t21081 = _t21083->mailbox.head;
-        _t21079 = -1;
-        while (_t21081) {
-            gem_v___recv_563 = _t21081->value;
-            uint64_t _t21084 = _t21083->mailbox.removals;
-    GemVal _t21085 = gem_eq(gem_type_1(gem_v___recv_563), GEM_STR_LIT("table", 5));
-    GemVal _t21087;
-    if (!gem_truthy(_t21085)) {
-        _t21087 = _t21085;
+        GemProcess *_t21109 = &gem_proc_table[gem_current_pid];
+        GemMsgNode *_t21106 = NULL;
+        GemMsgNode *_t21107 = _t21109->mailbox.head;
+        _t21105 = -1;
+        while (_t21107) {
+            gem_v___recv_563 = _t21107->value;
+            uint64_t _t21110 = _t21109->mailbox.removals;
+    GemVal _t21111 = gem_eq(gem_type_1(gem_v___recv_563), GEM_STR_LIT("table", 5));
+    GemVal _t21113;
+    if (!gem_truthy(_t21111)) {
+        _t21113 = _t21111;
     } else {
-    GemVal _t21086[] = {gem_v___recv_563, GEM_STR_LIT("tag", 3)};
-        _t21087 = gem_has_key_fn(NULL, _t21086, 2);
+    GemVal _t21112[] = {gem_v___recv_563, GEM_STR_LIT("tag", 3)};
+        _t21113 = gem_has_key_fn(NULL, _t21112, 2);
     }
-    GemVal _t21088;
-    if (!gem_truthy(_t21087)) {
-        _t21088 = _t21087;
+    GemVal _t21114;
+    if (!gem_truthy(_t21113)) {
+        _t21114 = _t21113;
     } else {
-        _t21088 = gem_eq(gem_table_get(gem_v___recv_563, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("ws_ready", 8));
+        _t21114 = gem_eq(gem_table_get(gem_v___recv_563, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("ws_ready", 8));
     }
-    GemVal _t21090;
-    if (!gem_truthy(_t21088)) {
-        _t21090 = _t21088;
+    GemVal _t21116;
+    if (!gem_truthy(_t21114)) {
+        _t21116 = _t21114;
     } else {
-    GemVal _t21089[] = {gem_v___recv_563, GEM_STR_LIT("ref", 3)};
-        _t21090 = gem_has_key_fn(NULL, _t21089, 2);
+    GemVal _t21115[] = {gem_v___recv_563, GEM_STR_LIT("ref", 3)};
+        _t21116 = gem_has_key_fn(NULL, _t21115, 2);
     }
-    GemVal _t21092;
-    if (!gem_truthy(_t21090)) {
-        _t21092 = _t21090;
+    GemVal _t21118;
+    if (!gem_truthy(_t21116)) {
+        _t21118 = _t21116;
     } else {
-    GemVal _t21091 = gem_table_get(gem_v___recv_563, GEM_STR_LIT("ref", 3));
-        _t21092 = gem_eq(_t21091, gem_v_ref);
+    GemVal _t21117 = gem_table_get(gem_v___recv_563, GEM_STR_LIT("ref", 3));
+        _t21118 = gem_eq(_t21117, gem_v_ref);
     }
-            if (gem_truthy(_t21092)) {
-                _t21079 = 0;
+            if (gem_truthy(_t21118)) {
+                _t21105 = 0;
             }
-            if (_t21083->mailbox.removals != _t21084 && !gem_mailbox_relink(&_t21083->mailbox, &_t21080, _t21081)) {
-                _t21080 = NULL;
-                _t21081 = _t21083->mailbox.head;
-                _t21079 = -1;
+            if (_t21109->mailbox.removals != _t21110 && !gem_mailbox_relink(&_t21109->mailbox, &_t21106, _t21107)) {
+                _t21106 = NULL;
+                _t21107 = _t21109->mailbox.head;
+                _t21105 = -1;
                 continue;
             }
-            if (_t21079 >= 0) {
-                gem_mailbox_remove(&_t21083->mailbox, _t21080, _t21081);
+            if (_t21105 >= 0) {
+                gem_mailbox_remove(&_t21109->mailbox, _t21106, _t21107);
                 break;
             }
-            _t21080 = _t21081;
-            _t21081 = _t21081->next;
+            _t21106 = _t21107;
+            _t21107 = _t21107->next;
         }
-        if (_t21079 >= 0) break;
-        if (gem_now_ms() >= _t21082) {
-            _t21079 = -2;
+        if (_t21105 >= 0) break;
+        if (gem_now_ms() >= _t21108) {
+            _t21105 = -2;
             break;
         }
-        gem_selective_yield(_t21082);
-        if (_t21083->timed_out) {
-            _t21079 = -2;
+        gem_selective_yield(_t21108);
+        if (_t21109->timed_out) {
+            _t21105 = -2;
             break;
         }
     }
-    if (_t21079 == 0) {
+    if (_t21105 == 0) {
 #line 79 "lsp/workspace.gem"
         gem_set_line(79);
         (void)(GEM_NIL);
@@ -90692,9 +90789,9 @@ static GemVal gem_fn___mod_workspace_start(void *_env, GemVal *args, int argc) {
     }
 #line 83 "lsp/workspace.gem"
     gem_set_line(83);
-    GemVal _t21093 = GEM_NIL;
+    GemVal _t21119 = GEM_NIL;
     gem_pop_frame();
-    return _t21093;
+    return _t21119;
 }
 
 static GemVal gem_fn___mod_workspace_lookup(void *_env, GemVal *args, int argc) {
@@ -90703,118 +90800,118 @@ static GemVal gem_fn___mod_workspace_lookup(void *_env, GemVal *args, int argc) 
     GemVal gem_v_path = (argc > 0) ? args[0] : GEM_NIL;
 #line 88 "lsp/workspace.gem"
     gem_set_line(88);
-    GemVal _t21094[] = {GEM_STR_LIT("lsp_workspace", 13)};
-    if (gem_truthy(gem_eq(gem_whereis_builtin(NULL, _t21094, 1), GEM_NIL))) {
+    GemVal _t21120[] = {GEM_STR_LIT("lsp_workspace", 13)};
+    if (gem_truthy(gem_eq(gem_whereis_builtin(NULL, _t21120, 1), GEM_NIL))) {
 #line 89 "lsp/workspace.gem"
         gem_set_line(89);
-        GemVal _t21095 = GEM_NIL;
+        GemVal _t21121 = GEM_NIL;
         gem_pop_frame();
-        return _t21095;
+        return _t21121;
     }
 #line 91 "lsp/workspace.gem"
     gem_set_line(91);
     GemVal gem_v_ref = gem_make_ref_builtin(NULL, NULL, 0);
 #line 92 "lsp/workspace.gem"
     gem_set_line(92);
-    GemVal _t21096 = gem_table_new_braces();
-    gem_table_set(_t21096, GEM_STR_LIT("tag", 3), GEM_STR_LIT("lookup", 6));
-    gem_table_set(_t21096, GEM_STR_LIT("path", 4), gem_v_path);
-    GemVal _t21097 = gem_table_new_braces();
-    gem_table_set(_t21097, GEM_STR_LIT("pid", 3), gem_self_builtin(NULL, NULL, 0));
-    gem_table_set(_t21097, GEM_STR_LIT("ref", 3), gem_v_ref);
-    gem_table_set(_t21096, GEM_STR_LIT("from", 4), _t21097);
-    GemVal _t21098[] = {GEM_STR_LIT("lsp_workspace", 13), _t21096};
-    (void)(gem_send_builtin(NULL, _t21098, 2));
+    GemVal _t21122 = gem_table_new_braces();
+    gem_table_set(_t21122, GEM_STR_LIT("tag", 3), GEM_STR_LIT("lookup", 6));
+    gem_table_set(_t21122, GEM_STR_LIT("path", 4), gem_v_path);
+    GemVal _t21123 = gem_table_new_braces();
+    gem_table_set(_t21123, GEM_STR_LIT("pid", 3), gem_self_builtin(NULL, NULL, 0));
+    gem_table_set(_t21123, GEM_STR_LIT("ref", 3), gem_v_ref);
+    gem_table_set(_t21122, GEM_STR_LIT("from", 4), _t21123);
+    GemVal _t21124[] = {GEM_STR_LIT("lsp_workspace", 13), _t21122};
+    (void)(gem_send_builtin(NULL, _t21124, 2));
 #line 93 "lsp/workspace.gem"
     gem_set_line(93);
     GemVal gem_v___recv_564 = GEM_NIL;
-    int _t21099 = -1;
-    int64_t _t21102 = gem_after_deadline(gem_int(5000));
+    int _t21125 = -1;
+    int64_t _t21128 = gem_after_deadline(gem_int(5000));
     while (1) {
-        GemProcess *_t21103 = &gem_proc_table[gem_current_pid];
-        GemMsgNode *_t21100 = NULL;
-        GemMsgNode *_t21101 = _t21103->mailbox.head;
-        _t21099 = -1;
-        while (_t21101) {
-            gem_v___recv_564 = _t21101->value;
-            uint64_t _t21104 = _t21103->mailbox.removals;
-    GemVal _t21105 = gem_eq(gem_type_1(gem_v___recv_564), GEM_STR_LIT("table", 5));
-    GemVal _t21107;
-    if (!gem_truthy(_t21105)) {
-        _t21107 = _t21105;
+        GemProcess *_t21129 = &gem_proc_table[gem_current_pid];
+        GemMsgNode *_t21126 = NULL;
+        GemMsgNode *_t21127 = _t21129->mailbox.head;
+        _t21125 = -1;
+        while (_t21127) {
+            gem_v___recv_564 = _t21127->value;
+            uint64_t _t21130 = _t21129->mailbox.removals;
+    GemVal _t21131 = gem_eq(gem_type_1(gem_v___recv_564), GEM_STR_LIT("table", 5));
+    GemVal _t21133;
+    if (!gem_truthy(_t21131)) {
+        _t21133 = _t21131;
     } else {
-    GemVal _t21106[] = {gem_v___recv_564, GEM_STR_LIT("tag", 3)};
-        _t21107 = gem_has_key_fn(NULL, _t21106, 2);
+    GemVal _t21132[] = {gem_v___recv_564, GEM_STR_LIT("tag", 3)};
+        _t21133 = gem_has_key_fn(NULL, _t21132, 2);
     }
-    GemVal _t21108;
-    if (!gem_truthy(_t21107)) {
-        _t21108 = _t21107;
+    GemVal _t21134;
+    if (!gem_truthy(_t21133)) {
+        _t21134 = _t21133;
     } else {
-        _t21108 = gem_eq(gem_table_get(gem_v___recv_564, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("ws_reply", 8));
+        _t21134 = gem_eq(gem_table_get(gem_v___recv_564, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("ws_reply", 8));
     }
-    GemVal _t21110;
-    if (!gem_truthy(_t21108)) {
-        _t21110 = _t21108;
+    GemVal _t21136;
+    if (!gem_truthy(_t21134)) {
+        _t21136 = _t21134;
     } else {
-    GemVal _t21109[] = {gem_v___recv_564, GEM_STR_LIT("ref", 3)};
-        _t21110 = gem_has_key_fn(NULL, _t21109, 2);
+    GemVal _t21135[] = {gem_v___recv_564, GEM_STR_LIT("ref", 3)};
+        _t21136 = gem_has_key_fn(NULL, _t21135, 2);
     }
-    GemVal _t21112;
-    if (!gem_truthy(_t21110)) {
-        _t21112 = _t21110;
+    GemVal _t21138;
+    if (!gem_truthy(_t21136)) {
+        _t21138 = _t21136;
     } else {
-    GemVal _t21111 = gem_table_get(gem_v___recv_564, GEM_STR_LIT("ref", 3));
-        _t21112 = gem_eq(_t21111, gem_v_ref);
+    GemVal _t21137 = gem_table_get(gem_v___recv_564, GEM_STR_LIT("ref", 3));
+        _t21138 = gem_eq(_t21137, gem_v_ref);
     }
-    GemVal _t21114;
-    if (!gem_truthy(_t21112)) {
-        _t21114 = _t21112;
+    GemVal _t21140;
+    if (!gem_truthy(_t21138)) {
+        _t21140 = _t21138;
     } else {
-    GemVal _t21113[] = {gem_v___recv_564, GEM_STR_LIT("entry", 5)};
-        _t21114 = gem_has_key_fn(NULL, _t21113, 2);
+    GemVal _t21139[] = {gem_v___recv_564, GEM_STR_LIT("entry", 5)};
+        _t21140 = gem_has_key_fn(NULL, _t21139, 2);
     }
-            if (gem_truthy(_t21114)) {
-                _t21099 = 0;
+            if (gem_truthy(_t21140)) {
+                _t21125 = 0;
             }
-            if (_t21103->mailbox.removals != _t21104 && !gem_mailbox_relink(&_t21103->mailbox, &_t21100, _t21101)) {
-                _t21100 = NULL;
-                _t21101 = _t21103->mailbox.head;
-                _t21099 = -1;
+            if (_t21129->mailbox.removals != _t21130 && !gem_mailbox_relink(&_t21129->mailbox, &_t21126, _t21127)) {
+                _t21126 = NULL;
+                _t21127 = _t21129->mailbox.head;
+                _t21125 = -1;
                 continue;
             }
-            if (_t21099 >= 0) {
-                gem_mailbox_remove(&_t21103->mailbox, _t21100, _t21101);
+            if (_t21125 >= 0) {
+                gem_mailbox_remove(&_t21129->mailbox, _t21126, _t21127);
                 break;
             }
-            _t21100 = _t21101;
-            _t21101 = _t21101->next;
+            _t21126 = _t21127;
+            _t21127 = _t21127->next;
         }
-        if (_t21099 >= 0) break;
-        if (gem_now_ms() >= _t21102) {
-            _t21099 = -2;
+        if (_t21125 >= 0) break;
+        if (gem_now_ms() >= _t21128) {
+            _t21125 = -2;
             break;
         }
-        gem_selective_yield(_t21102);
-        if (_t21103->timed_out) {
-            _t21099 = -2;
+        gem_selective_yield(_t21128);
+        if (_t21129->timed_out) {
+            _t21125 = -2;
             break;
         }
     }
-    if (_t21099 == 0) {
+    if (_t21125 == 0) {
 #line 94 "lsp/workspace.gem"
         gem_set_line(94);
         GemVal gem_v_e = gem_table_get(gem_v___recv_564, GEM_STR_LIT("entry", 5));
 #line 95 "lsp/workspace.gem"
         gem_set_line(95);
-        GemVal _t21115 = gem_v_e;
+        GemVal _t21141 = gem_v_e;
         gem_pop_frame();
-        return _t21115;
+        return _t21141;
     } else {
 #line 97 "lsp/workspace.gem"
         gem_set_line(97);
-        GemVal _t21116 = GEM_NIL;
+        GemVal _t21142 = GEM_NIL;
         gem_pop_frame();
-        return _t21116;
+        return _t21142;
     }
 }
 
@@ -90841,64 +90938,64 @@ static GemVal gem_fn___mod_position_identifier_at(void *_env, GemVal *args, int 
             GemVal *_rr[] = {&gem_v_i, &gem_v_n, &gem_v_col_1, &gem_v_line_1, &gem_v_tokens};
             gem_arena_reset_region(&_mk532, _rr, 5, NULL, 0);
         }
-    GemVal _t21117 = gem_v_i;
-        if (!gem_truthy(gem_lt(_t21117, gem_v_n))) break;
+    GemVal _t21143 = gem_v_i;
+        if (!gem_truthy(gem_lt(_t21143, gem_v_n))) break;
 #line 8 "lsp/position.gem"
         gem_leaf_line = 8;
-    GemVal _t21118 = gem_v_tokens;
-        GemVal gem_v_t = gem_table_get(_t21118, gem_v_i);
+    GemVal _t21144 = gem_v_tokens;
+        GemVal gem_v_t = gem_table_get(_t21144, gem_v_i);
 #line 9 "lsp/position.gem"
         gem_leaf_line = 9;
-    GemVal _t21119 = gem_v_t;
-    static GemICacheSlot _ic_3207 = {0};
-    GemVal _t21120 = gem_eq(gem_table_get_cached(_t21119, "type", &_ic_3207), GEM_STR_LIT("NAME", 4));
-    GemVal _t21123;
-    if (!gem_truthy(_t21120)) {
-        _t21123 = _t21120;
+    GemVal _t21145 = gem_v_t;
+    static GemICacheSlot _ic_3213 = {0};
+    GemVal _t21146 = gem_eq(gem_table_get_cached(_t21145, "type", &_ic_3213), GEM_STR_LIT("NAME", 4));
+    GemVal _t21149;
+    if (!gem_truthy(_t21146)) {
+        _t21149 = _t21146;
     } else {
-    GemVal _t21121 = gem_v_t;
-    static GemICacheSlot _ic_3208 = {0};
-    GemVal _t21122 = gem_table_get_cached(_t21121, "line", &_ic_3208);
-        _t21123 = gem_eq(_t21122, gem_v_line_1);
+    GemVal _t21147 = gem_v_t;
+    static GemICacheSlot _ic_3214 = {0};
+    GemVal _t21148 = gem_table_get_cached(_t21147, "line", &_ic_3214);
+        _t21149 = gem_eq(_t21148, gem_v_line_1);
     }
-        if (gem_truthy(_t21123)) {
+        if (gem_truthy(_t21149)) {
 #line 10 "lsp/position.gem"
             gem_leaf_line = 10;
-    GemVal _t21124 = gem_v_t;
-    static GemICacheSlot _ic_3209 = {0};
-            GemVal gem_v_start_col = gem_table_get_cached(_t21124, "col", &_ic_3209);
+    GemVal _t21150 = gem_v_t;
+    static GemICacheSlot _ic_3215 = {0};
+            GemVal gem_v_start_col = gem_table_get_cached(_t21150, "col", &_ic_3215);
 #line 11 "lsp/position.gem"
             gem_leaf_line = 11;
-    GemVal _t21126 = gem_v_start_col;
-    GemVal _t21125 = gem_v_t;
-    static GemICacheSlot _ic_3210 = {0};
-            GemVal gem_v_end_col = gem_add(_t21126, gem_len_1(gem_table_get_cached(_t21125, "value", &_ic_3210)));
+    GemVal _t21152 = gem_v_start_col;
+    GemVal _t21151 = gem_v_t;
+    static GemICacheSlot _ic_3216 = {0};
+            GemVal gem_v_end_col = gem_add(_t21152, gem_len_1(gem_table_get_cached(_t21151, "value", &_ic_3216)));
 #line 12 "lsp/position.gem"
             gem_leaf_line = 12;
-    GemVal _t21127 = gem_v_col_1;
-    GemVal _t21128 = gem_ge(_t21127, gem_v_start_col);
-    GemVal _t21130;
-    if (!gem_truthy(_t21128)) {
-        _t21130 = _t21128;
+    GemVal _t21153 = gem_v_col_1;
+    GemVal _t21154 = gem_ge(_t21153, gem_v_start_col);
+    GemVal _t21156;
+    if (!gem_truthy(_t21154)) {
+        _t21156 = _t21154;
     } else {
-    GemVal _t21129 = gem_v_col_1;
-        _t21130 = gem_le(_t21129, gem_v_end_col);
+    GemVal _t21155 = gem_v_col_1;
+        _t21156 = gem_le(_t21155, gem_v_end_col);
     }
-            if (gem_truthy(_t21130)) {
+            if (gem_truthy(_t21156)) {
 #line 13 "lsp/position.gem"
                 gem_leaf_line = 13;
-                GemVal _t21131 = gem_v_i;
+                GemVal _t21157 = gem_v_i;
                 gem_leaf_site = NULL;
-                return _t21131;
+                return _t21157;
             }
         }
 #line 16 "lsp/position.gem"
         gem_leaf_line = 16;
         gem_v_i = gem_add(gem_v_i, gem_int(1));
     }
-    GemVal _t21132 = gem_int(-1);
+    GemVal _t21158 = gem_int(-1);
     gem_leaf_site = NULL;
-    return _t21132;
+    return _t21158;
 }
 
 static GemVal gem_fn___mod_position_line_col_to_offset(void *_env, GemVal *args, int argc) {
@@ -90930,20 +91027,20 @@ static GemVal gem_fn___mod_position_line_col_to_offset(void *_env, GemVal *args,
             GemVal *_rr[] = {&gem_v_blen, &gem_v_i, &gem_v_text, &gem_v_byte_col, &gem_v_line_0, &gem_v_line, &gem_v_line_start};
             gem_arena_reset_region(&_mk533, _rr, 7, NULL, 0);
         }
-    GemVal _t21133 = gem_v_i;
-    GemVal _t21134 = gem_lt(_t21133, gem_v_blen);
-    GemVal _t21136;
-    if (!gem_truthy(_t21134)) {
-        _t21136 = _t21134;
+    GemVal _t21159 = gem_v_i;
+    GemVal _t21160 = gem_lt(_t21159, gem_v_blen);
+    GemVal _t21162;
+    if (!gem_truthy(_t21160)) {
+        _t21162 = _t21160;
     } else {
-    GemVal _t21135 = gem_v_line;
-        _t21136 = gem_lt(_t21135, gem_v_line_0);
+    GemVal _t21161 = gem_v_line;
+        _t21162 = gem_lt(_t21161, gem_v_line_0);
     }
-        if (!gem_truthy(_t21136)) break;
+        if (!gem_truthy(_t21162)) break;
 #line 28 "lsp/position.gem"
         gem_leaf_line = 28;
-    GemVal _t21137 = gem_v_text;
-        if (gem_truthy(gem_eq(gem_ord_2(_t21137, gem_v_i), gem_int(10)))) {
+    GemVal _t21163 = gem_v_text;
+        if (gem_truthy(gem_eq(gem_ord_2(_t21163, gem_v_i), gem_int(10)))) {
 #line 29 "lsp/position.gem"
             gem_leaf_line = 29;
             gem_v_line = gem_add(gem_v_line, gem_int(1));
@@ -90957,18 +91054,18 @@ static GemVal gem_fn___mod_position_line_col_to_offset(void *_env, GemVal *args,
     }
 #line 34 "lsp/position.gem"
     gem_leaf_line = 34;
-    GemVal _t21138 = gem_v_line;
-    if (gem_truthy(gem_lt(_t21138, gem_v_line_0))) {
+    GemVal _t21164 = gem_v_line;
+    if (gem_truthy(gem_lt(_t21164, gem_v_line_0))) {
 #line 35 "lsp/position.gem"
         gem_leaf_line = 35;
-        GemVal _t21139 = gem_int(-1);
+        GemVal _t21165 = gem_int(-1);
         gem_leaf_site = NULL;
-        return _t21139;
+        return _t21165;
     }
 #line 37 "lsp/position.gem"
     gem_leaf_line = 37;
-    GemVal _t21140 = gem_v_line_start;
-    GemVal gem_v_off = gem_add(_t21140, gem_v_byte_col);
+    GemVal _t21166 = gem_v_line_start;
+    GemVal gem_v_off = gem_add(_t21166, gem_v_byte_col);
 #line 38 "lsp/position.gem"
     gem_leaf_line = 38;
     GemVal gem_v_scan = gem_v_line_start;
@@ -90982,41 +91079,41 @@ static GemVal gem_fn___mod_position_line_col_to_offset(void *_env, GemVal *args,
             GemVal *_rr[] = {&gem_v_blen, &gem_v_off, &gem_v_text, &gem_v_scan};
             gem_arena_reset_region(&_mk534, _rr, 4, NULL, 0);
         }
-    GemVal _t21141 = gem_v_scan;
-    GemVal _t21142 = gem_lt(_t21141, gem_v_blen);
-    GemVal _t21144;
-    if (!gem_truthy(_t21142)) {
-        _t21144 = _t21142;
+    GemVal _t21167 = gem_v_scan;
+    GemVal _t21168 = gem_lt(_t21167, gem_v_blen);
+    GemVal _t21170;
+    if (!gem_truthy(_t21168)) {
+        _t21170 = _t21168;
     } else {
-    GemVal _t21143 = gem_v_text;
-        _t21144 = gem_neq(gem_ord_2(_t21143, gem_v_scan), gem_int(10));
+    GemVal _t21169 = gem_v_text;
+        _t21170 = gem_neq(gem_ord_2(_t21169, gem_v_scan), gem_int(10));
     }
-        if (!gem_truthy(_t21144)) break;
+        if (!gem_truthy(_t21170)) break;
 #line 40 "lsp/position.gem"
         gem_leaf_line = 40;
         gem_v_scan = gem_add(gem_v_scan, gem_int(1));
     }
 #line 42 "lsp/position.gem"
     gem_leaf_line = 42;
-    GemVal _t21145 = gem_v_off;
-    if (gem_truthy(gem_gt(_t21145, gem_v_scan))) {
+    GemVal _t21171 = gem_v_off;
+    if (gem_truthy(gem_gt(_t21171, gem_v_scan))) {
 #line 42 "lsp/position.gem"
         gem_leaf_line = 42;
         gem_v_off = gem_v_scan;
     }
 #line 43 "lsp/position.gem"
     gem_leaf_line = 43;
-    GemVal _t21146 = gem_v_off;
-    if (gem_truthy(gem_gt(_t21146, gem_v_blen))) {
+    GemVal _t21172 = gem_v_off;
+    if (gem_truthy(gem_gt(_t21172, gem_v_blen))) {
 #line 43 "lsp/position.gem"
         gem_leaf_line = 43;
         gem_v_off = gem_v_blen;
     }
 #line 44 "lsp/position.gem"
     gem_leaf_line = 44;
-    GemVal _t21147 = gem_v_off;
+    GemVal _t21173 = gem_v_off;
     gem_leaf_site = NULL;
-    return _t21147;
+    return _t21173;
 }
 
 static GemVal gem_fn___mod_position_is_ident_char(void *_env, GemVal *args, int argc) {
@@ -91029,63 +91126,63 @@ static GemVal gem_fn___mod_position_is_ident_char(void *_env, GemVal *args, int 
     if (gem_truthy(gem_eq(gem_v_c, gem_int(95)))) {
 #line 49 "lsp/position.gem"
         gem_leaf_line = 49;
-        GemVal _t21148 = gem_bool(1);
+        GemVal _t21174 = gem_bool(1);
         gem_leaf_site = NULL;
-        return _t21148;
+        return _t21174;
     }
 #line 50 "lsp/position.gem"
     gem_leaf_line = 50;
-    GemVal _t21149 = gem_ge(gem_v_c, gem_int(48));
-    GemVal _t21150;
-    if (!gem_truthy(_t21149)) {
-        _t21150 = _t21149;
+    GemVal _t21175 = gem_ge(gem_v_c, gem_int(48));
+    GemVal _t21176;
+    if (!gem_truthy(_t21175)) {
+        _t21176 = _t21175;
     } else {
-        _t21150 = gem_le(gem_v_c, gem_int(57));
+        _t21176 = gem_le(gem_v_c, gem_int(57));
     }
-    if (gem_truthy(_t21150)) {
+    if (gem_truthy(_t21176)) {
 #line 50 "lsp/position.gem"
         gem_leaf_line = 50;
-        GemVal _t21151 = gem_bool(1);
+        GemVal _t21177 = gem_bool(1);
         gem_leaf_site = NULL;
-        return _t21151;
+        return _t21177;
     }
 #line 51 "lsp/position.gem"
     gem_leaf_line = 51;
-    GemVal _t21152 = gem_ge(gem_v_c, gem_int(65));
-    GemVal _t21153;
-    if (!gem_truthy(_t21152)) {
-        _t21153 = _t21152;
+    GemVal _t21178 = gem_ge(gem_v_c, gem_int(65));
+    GemVal _t21179;
+    if (!gem_truthy(_t21178)) {
+        _t21179 = _t21178;
     } else {
-        _t21153 = gem_le(gem_v_c, gem_int(90));
+        _t21179 = gem_le(gem_v_c, gem_int(90));
     }
-    if (gem_truthy(_t21153)) {
+    if (gem_truthy(_t21179)) {
 #line 51 "lsp/position.gem"
         gem_leaf_line = 51;
-        GemVal _t21154 = gem_bool(1);
+        GemVal _t21180 = gem_bool(1);
         gem_leaf_site = NULL;
-        return _t21154;
+        return _t21180;
     }
 #line 52 "lsp/position.gem"
     gem_leaf_line = 52;
-    GemVal _t21155 = gem_ge(gem_v_c, gem_int(97));
-    GemVal _t21156;
-    if (!gem_truthy(_t21155)) {
-        _t21156 = _t21155;
+    GemVal _t21181 = gem_ge(gem_v_c, gem_int(97));
+    GemVal _t21182;
+    if (!gem_truthy(_t21181)) {
+        _t21182 = _t21181;
     } else {
-        _t21156 = gem_le(gem_v_c, gem_int(122));
+        _t21182 = gem_le(gem_v_c, gem_int(122));
     }
-    if (gem_truthy(_t21156)) {
+    if (gem_truthy(_t21182)) {
 #line 52 "lsp/position.gem"
         gem_leaf_line = 52;
-        GemVal _t21157 = gem_bool(1);
+        GemVal _t21183 = gem_bool(1);
         gem_leaf_site = NULL;
-        return _t21157;
+        return _t21183;
     }
 #line 53 "lsp/position.gem"
     gem_leaf_line = 53;
-    GemVal _t21158 = gem_bool(0);
+    GemVal _t21184 = gem_bool(0);
     gem_leaf_site = NULL;
-    return _t21158;
+    return _t21184;
 }
 
 static GemVal gem_fn___mod_position_is_ident_start(void *_env, GemVal *args, int argc) {
@@ -91098,47 +91195,47 @@ static GemVal gem_fn___mod_position_is_ident_start(void *_env, GemVal *args, int
     if (gem_truthy(gem_eq(gem_v_c, gem_int(95)))) {
 #line 57 "lsp/position.gem"
         gem_leaf_line = 57;
-        GemVal _t21159 = gem_bool(1);
+        GemVal _t21185 = gem_bool(1);
         gem_leaf_site = NULL;
-        return _t21159;
+        return _t21185;
     }
 #line 58 "lsp/position.gem"
     gem_leaf_line = 58;
-    GemVal _t21160 = gem_ge(gem_v_c, gem_int(65));
-    GemVal _t21161;
-    if (!gem_truthy(_t21160)) {
-        _t21161 = _t21160;
+    GemVal _t21186 = gem_ge(gem_v_c, gem_int(65));
+    GemVal _t21187;
+    if (!gem_truthy(_t21186)) {
+        _t21187 = _t21186;
     } else {
-        _t21161 = gem_le(gem_v_c, gem_int(90));
+        _t21187 = gem_le(gem_v_c, gem_int(90));
     }
-    if (gem_truthy(_t21161)) {
+    if (gem_truthy(_t21187)) {
 #line 58 "lsp/position.gem"
         gem_leaf_line = 58;
-        GemVal _t21162 = gem_bool(1);
+        GemVal _t21188 = gem_bool(1);
         gem_leaf_site = NULL;
-        return _t21162;
+        return _t21188;
     }
 #line 59 "lsp/position.gem"
     gem_leaf_line = 59;
-    GemVal _t21163 = gem_ge(gem_v_c, gem_int(97));
-    GemVal _t21164;
-    if (!gem_truthy(_t21163)) {
-        _t21164 = _t21163;
+    GemVal _t21189 = gem_ge(gem_v_c, gem_int(97));
+    GemVal _t21190;
+    if (!gem_truthy(_t21189)) {
+        _t21190 = _t21189;
     } else {
-        _t21164 = gem_le(gem_v_c, gem_int(122));
+        _t21190 = gem_le(gem_v_c, gem_int(122));
     }
-    if (gem_truthy(_t21164)) {
+    if (gem_truthy(_t21190)) {
 #line 59 "lsp/position.gem"
         gem_leaf_line = 59;
-        GemVal _t21165 = gem_bool(1);
+        GemVal _t21191 = gem_bool(1);
         gem_leaf_site = NULL;
-        return _t21165;
+        return _t21191;
     }
 #line 60 "lsp/position.gem"
     gem_leaf_line = 60;
-    GemVal _t21166 = gem_bool(0);
+    GemVal _t21192 = gem_bool(0);
     gem_leaf_site = NULL;
-    return _t21166;
+    return _t21192;
 }
 
 static GemVal gem_fn___mod_position_prefix_at(void *_env, GemVal *args, int argc) {
@@ -91155,8 +91252,8 @@ static GemVal gem_fn___mod_position_prefix_at(void *_env, GemVal *args, int argc
     }
 #line 67 "lsp/position.gem"
     gem_set_line(67);
-    GemVal _t21167 = gem_v_offset;
-    if (gem_truthy(gem_gt(_t21167, gem_len_1(gem_v_text)))) {
+    GemVal _t21193 = gem_v_offset;
+    if (gem_truthy(gem_gt(_t21193, gem_len_1(gem_v_text)))) {
 #line 67 "lsp/position.gem"
         gem_set_line(67);
         gem_v_offset = gem_len_1(gem_v_text);
@@ -91177,27 +91274,27 @@ static GemVal gem_fn___mod_position_prefix_at(void *_env, GemVal *args, int argc
             GemVal *_rr[] = {&gem_v_text, &gem_v_prefix_end, &gem_v_prefix_start};
             gem_arena_reset_region(&_mk535, _rr, 3, NULL, 0);
         }
-    GemVal _t21168 = gem_gt(gem_v_prefix_start, gem_int(0));
-    GemVal _t21171;
-    if (!gem_truthy(_t21168)) {
-        _t21171 = _t21168;
+    GemVal _t21194 = gem_gt(gem_v_prefix_start, gem_int(0));
+    GemVal _t21197;
+    if (!gem_truthy(_t21194)) {
+        _t21197 = _t21194;
     } else {
-    GemVal _t21169 = gem_v_text;
-    GemVal _t21170[] = {gem_ord_2(_t21169, gem_sub(gem_v_prefix_start, gem_int(1)))};
-        _t21171 = gem_fn___mod_position_is_ident_char(NULL, _t21170, 1);
+    GemVal _t21195 = gem_v_text;
+    GemVal _t21196[] = {gem_ord_2(_t21195, gem_sub(gem_v_prefix_start, gem_int(1)))};
+        _t21197 = gem_fn___mod_position_is_ident_char(NULL, _t21196, 1);
     }
-        if (!gem_truthy(_t21171)) break;
+        if (!gem_truthy(_t21197)) break;
 #line 71 "lsp/position.gem"
         gem_set_line(71);
         gem_v_prefix_start = gem_sub(gem_v_prefix_start, gem_int(1));
     }
 #line 73 "lsp/position.gem"
     gem_set_line(73);
-    GemVal _t21174 = gem_v_text;
-    GemVal _t21173 = gem_v_prefix_start;
-    GemVal _t21172 = gem_v_prefix_end;
-    GemVal _t21175[] = {_t21174, _t21173, gem_sub(_t21172, gem_v_prefix_start)};
-    GemVal gem_v_prefix = gem_substr_fn(NULL, _t21175, 3);
+    GemVal _t21200 = gem_v_text;
+    GemVal _t21199 = gem_v_prefix_start;
+    GemVal _t21198 = gem_v_prefix_end;
+    GemVal _t21201[] = {_t21200, _t21199, gem_sub(_t21198, gem_v_prefix_start)};
+    GemVal gem_v_prefix = gem_substr_fn(NULL, _t21201, 3);
 #line 75 "lsp/position.gem"
     gem_set_line(75);
     if (gem_truthy(gem_gt(gem_len_1(gem_v_prefix), gem_int(0)))) {
@@ -91206,35 +91303,35 @@ static GemVal gem_fn___mod_position_prefix_at(void *_env, GemVal *args, int argc
         GemVal gem_v_first = gem_ord_2(gem_v_prefix, gem_int(0));
 #line 77 "lsp/position.gem"
         gem_set_line(77);
-    GemVal _t21176 = gem_ge(gem_v_first, gem_int(48));
-    GemVal _t21177;
-    if (!gem_truthy(_t21176)) {
-        _t21177 = _t21176;
+    GemVal _t21202 = gem_ge(gem_v_first, gem_int(48));
+    GemVal _t21203;
+    if (!gem_truthy(_t21202)) {
+        _t21203 = _t21202;
     } else {
-        _t21177 = gem_le(gem_v_first, gem_int(57));
+        _t21203 = gem_le(gem_v_first, gem_int(57));
     }
-        if (gem_truthy(_t21177)) {
+        if (gem_truthy(_t21203)) {
 #line 78 "lsp/position.gem"
             gem_set_line(78);
-    GemVal _t21178 = gem_table_new_braces();
-    gem_table_set(_t21178, GEM_STR_LIT("kind", 4), GEM_STR_LIT("ident", 5));
-    gem_table_set(_t21178, GEM_STR_LIT("prefix", 6), GEM_STR_LIT("", 0));
-            GemVal _t21179 = _t21178;
+    GemVal _t21204 = gem_table_new_braces();
+    gem_table_set(_t21204, GEM_STR_LIT("kind", 4), GEM_STR_LIT("ident", 5));
+    gem_table_set(_t21204, GEM_STR_LIT("prefix", 6), GEM_STR_LIT("", 0));
+            GemVal _t21205 = _t21204;
             gem_pop_frame();
-            return _t21179;
+            return _t21205;
         }
     }
 #line 81 "lsp/position.gem"
     gem_set_line(81);
-    GemVal _t21180 = gem_gt(gem_v_prefix_start, gem_int(0));
-    GemVal _t21182;
-    if (!gem_truthy(_t21180)) {
-        _t21182 = _t21180;
+    GemVal _t21206 = gem_gt(gem_v_prefix_start, gem_int(0));
+    GemVal _t21208;
+    if (!gem_truthy(_t21206)) {
+        _t21208 = _t21206;
     } else {
-    GemVal _t21181 = gem_v_text;
-        _t21182 = gem_eq(gem_ord_2(_t21181, gem_sub(gem_v_prefix_start, gem_int(1))), gem_int(46));
+    GemVal _t21207 = gem_v_text;
+        _t21208 = gem_eq(gem_ord_2(_t21207, gem_sub(gem_v_prefix_start, gem_int(1))), gem_int(46));
     }
-    if (gem_truthy(_t21182)) {
+    if (gem_truthy(_t21208)) {
 #line 82 "lsp/position.gem"
         gem_set_line(82);
         GemVal gem_v_recv_end = gem_sub(gem_v_prefix_start, gem_int(1));
@@ -91251,64 +91348,64 @@ static GemVal gem_fn___mod_position_prefix_at(void *_env, GemVal *args, int argc
                 GemVal *_rr[] = {&gem_v_prefix, &gem_v_text, &gem_v_recv_end, &gem_v_recv_start};
                 gem_arena_reset_region(&_mk536, _rr, 4, NULL, 0);
             }
-    GemVal _t21183 = gem_gt(gem_v_recv_start, gem_int(0));
-    GemVal _t21186;
-    if (!gem_truthy(_t21183)) {
-        _t21186 = _t21183;
+    GemVal _t21209 = gem_gt(gem_v_recv_start, gem_int(0));
+    GemVal _t21212;
+    if (!gem_truthy(_t21209)) {
+        _t21212 = _t21209;
     } else {
-    GemVal _t21184 = gem_v_text;
-    GemVal _t21185[] = {gem_ord_2(_t21184, gem_sub(gem_v_recv_start, gem_int(1)))};
-        _t21186 = gem_fn___mod_position_is_ident_char(NULL, _t21185, 1);
+    GemVal _t21210 = gem_v_text;
+    GemVal _t21211[] = {gem_ord_2(_t21210, gem_sub(gem_v_recv_start, gem_int(1)))};
+        _t21212 = gem_fn___mod_position_is_ident_char(NULL, _t21211, 1);
     }
-            if (!gem_truthy(_t21186)) break;
+            if (!gem_truthy(_t21212)) break;
 #line 85 "lsp/position.gem"
             gem_set_line(85);
             gem_v_recv_start = gem_sub(gem_v_recv_start, gem_int(1));
         }
 #line 87 "lsp/position.gem"
         gem_set_line(87);
-    GemVal _t21187 = gem_v_recv_start;
-        if (gem_truthy(gem_lt(_t21187, gem_v_recv_end))) {
+    GemVal _t21213 = gem_v_recv_start;
+        if (gem_truthy(gem_lt(_t21213, gem_v_recv_end))) {
 #line 88 "lsp/position.gem"
             gem_set_line(88);
-    GemVal _t21190 = gem_v_text;
-    GemVal _t21189 = gem_v_recv_start;
-    GemVal _t21188 = gem_v_recv_end;
-    GemVal _t21191[] = {_t21190, _t21189, gem_sub(_t21188, gem_v_recv_start)};
-            GemVal gem_v_recv = gem_substr_fn(NULL, _t21191, 3);
+    GemVal _t21216 = gem_v_text;
+    GemVal _t21215 = gem_v_recv_start;
+    GemVal _t21214 = gem_v_recv_end;
+    GemVal _t21217[] = {_t21216, _t21215, gem_sub(_t21214, gem_v_recv_start)};
+            GemVal gem_v_recv = gem_substr_fn(NULL, _t21217, 3);
 #line 89 "lsp/position.gem"
             gem_set_line(89);
             GemVal gem_v_first = gem_ord_2(gem_v_recv, gem_int(0));
 #line 90 "lsp/position.gem"
             gem_set_line(90);
-    GemVal _t21192 = gem_lt(gem_v_first, gem_int(48));
-    GemVal _t21193;
-    if (gem_truthy(_t21192)) {
-        _t21193 = _t21192;
+    GemVal _t21218 = gem_lt(gem_v_first, gem_int(48));
+    GemVal _t21219;
+    if (gem_truthy(_t21218)) {
+        _t21219 = _t21218;
     } else {
-        _t21193 = gem_gt(gem_v_first, gem_int(57));
+        _t21219 = gem_gt(gem_v_first, gem_int(57));
     }
-            if (gem_truthy(_t21193)) {
+            if (gem_truthy(_t21219)) {
 #line 91 "lsp/position.gem"
                 gem_set_line(91);
-    GemVal _t21194 = gem_table_new_braces();
-    gem_table_set(_t21194, GEM_STR_LIT("kind", 4), GEM_STR_LIT("field", 5));
-    gem_table_set(_t21194, GEM_STR_LIT("recv", 4), gem_v_recv);
-    gem_table_set(_t21194, GEM_STR_LIT("prefix", 6), gem_v_prefix);
-                GemVal _t21195 = _t21194;
+    GemVal _t21220 = gem_table_new_braces();
+    gem_table_set(_t21220, GEM_STR_LIT("kind", 4), GEM_STR_LIT("field", 5));
+    gem_table_set(_t21220, GEM_STR_LIT("recv", 4), gem_v_recv);
+    gem_table_set(_t21220, GEM_STR_LIT("prefix", 6), gem_v_prefix);
+                GemVal _t21221 = _t21220;
                 gem_pop_frame();
-                return _t21195;
+                return _t21221;
             }
         }
     }
 #line 95 "lsp/position.gem"
     gem_set_line(95);
-    GemVal _t21196 = gem_table_new_braces();
-    gem_table_set(_t21196, GEM_STR_LIT("kind", 4), GEM_STR_LIT("ident", 5));
-    gem_table_set(_t21196, GEM_STR_LIT("prefix", 6), gem_v_prefix);
-    GemVal _t21197 = _t21196;
+    GemVal _t21222 = gem_table_new_braces();
+    gem_table_set(_t21222, GEM_STR_LIT("kind", 4), GEM_STR_LIT("ident", 5));
+    gem_table_set(_t21222, GEM_STR_LIT("prefix", 6), gem_v_prefix);
+    GemVal _t21223 = _t21222;
     gem_pop_frame();
-    return _t21197;
+    return _t21223;
 }
 
 static GemVal gem_fn___mod_definition_file_uri(void *_env, GemVal *args, int argc) {
@@ -91318,9 +91415,9 @@ static GemVal gem_fn___mod_definition_file_uri(void *_env, GemVal *args, int arg
     GemVal gem_v_path = (argc > 0) ? args[0] : GEM_NIL;
 #line 9 "lsp/definition.gem"
     gem_leaf_line = 9;
-    GemVal _t21198 = gem_add(GEM_STR_LIT("file://", 7), gem_v_path);
+    GemVal _t21224 = gem_add(GEM_STR_LIT("file://", 7), gem_v_path);
     gem_leaf_site = NULL;
-    return _t21198;
+    return _t21224;
 }
 
 static GemVal gem_fn___mod_definition_find_var_for_cursor(void *_env, GemVal *args, int argc) {
@@ -91349,26 +91446,26 @@ static GemVal gem_fn___mod_definition_find_var_for_cursor(void *_env, GemVal *ar
             GemVal *_rr[] = {&gem_v_best, &gem_v_cursor_line, &gem_v_name, &gem_v___for_items_565, &gem_v___for_i_565};
             gem_arena_reset_region(&_mk537, _rr, 5, NULL, 0);
         }
-    GemVal _t21199 = gem_v___for_i_565;
-        if (!gem_truthy(gem_lt(_t21199, gem_for_len_1(gem_v___for_items_565)))) break;
+    GemVal _t21225 = gem_v___for_i_565;
+        if (!gem_truthy(gem_lt(_t21225, gem_for_len_1(gem_v___for_items_565)))) break;
 #line 15 "lsp/definition.gem"
         gem_leaf_line = 15;
-    GemVal _t21200 = gem_v___for_items_565;
-        GemVal gem_v_v = gem_table_get(_t21200, gem_v___for_i_565);
+    GemVal _t21226 = gem_v___for_items_565;
+        GemVal gem_v_v = gem_table_get(_t21226, gem_v___for_i_565);
 #line 15 "lsp/definition.gem"
         gem_leaf_line = 15;
         gem_v___for_i_565 = gem_add(gem_v___for_i_565, gem_int(1));
 #line 16 "lsp/definition.gem"
         gem_leaf_line = 16;
-    GemVal _t21201 = gem_v_v;
-    static GemICacheSlot _ic_3211 = {0};
-    GemVal _t21202 = gem_table_get_cached(_t21201, "name", &_ic_3211);
-        if (gem_truthy(gem_eq(_t21202, gem_v_name))) {
+    GemVal _t21227 = gem_v_v;
+    static GemICacheSlot _ic_3217 = {0};
+    GemVal _t21228 = gem_table_get_cached(_t21227, "name", &_ic_3217);
+        if (gem_truthy(gem_eq(_t21228, gem_v_name))) {
 #line 17 "lsp/definition.gem"
             gem_leaf_line = 17;
-    GemVal _t21203 = gem_v_v;
-    static GemICacheSlot _ic_3212 = {0};
-            if (gem_truthy(gem_eq(gem_table_get_cached(_t21203, "line", &_ic_3212), GEM_NIL))) {
+    GemVal _t21229 = gem_v_v;
+    static GemICacheSlot _ic_3218 = {0};
+            if (gem_truthy(gem_eq(gem_table_get_cached(_t21229, "line", &_ic_3218), GEM_NIL))) {
 #line 18 "lsp/definition.gem"
                 gem_leaf_line = 18;
                 if (gem_truthy(gem_eq(gem_v_best, GEM_NIL))) {
@@ -91379,33 +91476,33 @@ static GemVal gem_fn___mod_definition_find_var_for_cursor(void *_env, GemVal *ar
             } else {
 #line 19 "lsp/definition.gem"
                 gem_leaf_line = 19;
-    GemVal _t21204 = gem_v_v;
-    static GemICacheSlot _ic_3213 = {0};
-    GemVal _t21205 = gem_table_get_cached(_t21204, "line", &_ic_3213);
-                if (gem_truthy(gem_le(_t21205, gem_v_cursor_line))) {
+    GemVal _t21230 = gem_v_v;
+    static GemICacheSlot _ic_3219 = {0};
+    GemVal _t21231 = gem_table_get_cached(_t21230, "line", &_ic_3219);
+                if (gem_truthy(gem_le(_t21231, gem_v_cursor_line))) {
 #line 20 "lsp/definition.gem"
                     gem_leaf_line = 20;
-    GemVal _t21206 = gem_eq(gem_v_best, GEM_NIL);
-    GemVal _t21208;
-    if (gem_truthy(_t21206)) {
-        _t21208 = _t21206;
+    GemVal _t21232 = gem_eq(gem_v_best, GEM_NIL);
+    GemVal _t21234;
+    if (gem_truthy(_t21232)) {
+        _t21234 = _t21232;
     } else {
-    GemVal _t21207 = gem_v_best;
-    static GemICacheSlot _ic_3214 = {0};
-        _t21208 = gem_eq(gem_table_get_cached(_t21207, "line", &_ic_3214), GEM_NIL);
+    GemVal _t21233 = gem_v_best;
+    static GemICacheSlot _ic_3220 = {0};
+        _t21234 = gem_eq(gem_table_get_cached(_t21233, "line", &_ic_3220), GEM_NIL);
     }
-    GemVal _t21212;
-    if (gem_truthy(_t21208)) {
-        _t21212 = _t21208;
+    GemVal _t21238;
+    if (gem_truthy(_t21234)) {
+        _t21238 = _t21234;
     } else {
-    GemVal _t21209 = gem_v_v;
-    static GemICacheSlot _ic_3215 = {0};
-    GemVal _t21211 = gem_table_get_cached(_t21209, "line", &_ic_3215);
-    GemVal _t21210 = gem_v_best;
-    static GemICacheSlot _ic_3216 = {0};
-        _t21212 = gem_ge(_t21211, gem_table_get_cached(_t21210, "line", &_ic_3216));
+    GemVal _t21235 = gem_v_v;
+    static GemICacheSlot _ic_3221 = {0};
+    GemVal _t21237 = gem_table_get_cached(_t21235, "line", &_ic_3221);
+    GemVal _t21236 = gem_v_best;
+    static GemICacheSlot _ic_3222 = {0};
+        _t21238 = gem_ge(_t21237, gem_table_get_cached(_t21236, "line", &_ic_3222));
     }
-                    if (gem_truthy(_t21212)) {
+                    if (gem_truthy(_t21238)) {
 #line 21 "lsp/definition.gem"
                         gem_leaf_line = 21;
                         gem_v_best = gem_v_v;
@@ -91417,9 +91514,9 @@ static GemVal gem_fn___mod_definition_find_var_for_cursor(void *_env, GemVal *ar
 
 #line 26 "lsp/definition.gem"
     gem_leaf_line = 26;
-    GemVal _t21213 = gem_v_best;
+    GemVal _t21239 = gem_v_best;
     gem_leaf_site = NULL;
-    return _t21213;
+    return _t21239;
 }
 
 static GemVal gem_fn___mod_definition_find_first_by_name(void *_env, GemVal *args, int argc) {
@@ -91445,34 +91542,34 @@ static GemVal gem_fn___mod_definition_find_first_by_name(void *_env, GemVal *arg
             GemVal *_rr[] = {&gem_v___for_i_566, &gem_v_name, &gem_v___for_items_566};
             gem_arena_reset_region(&_mk538, _rr, 3, NULL, 0);
         }
-    GemVal _t21214 = gem_v___for_i_566;
-        if (!gem_truthy(gem_lt(_t21214, gem_for_len_1(gem_v___for_items_566)))) break;
+    GemVal _t21240 = gem_v___for_i_566;
+        if (!gem_truthy(gem_lt(_t21240, gem_for_len_1(gem_v___for_items_566)))) break;
 #line 30 "lsp/definition.gem"
         gem_leaf_line = 30;
-    GemVal _t21215 = gem_v___for_items_566;
-        GemVal gem_v_entry = gem_table_get(_t21215, gem_v___for_i_566);
+    GemVal _t21241 = gem_v___for_items_566;
+        GemVal gem_v_entry = gem_table_get(_t21241, gem_v___for_i_566);
 #line 30 "lsp/definition.gem"
         gem_leaf_line = 30;
         gem_v___for_i_566 = gem_add(gem_v___for_i_566, gem_int(1));
 #line 31 "lsp/definition.gem"
         gem_leaf_line = 31;
-    GemVal _t21216 = gem_v_entry;
-    static GemICacheSlot _ic_3217 = {0};
-    GemVal _t21217 = gem_table_get_cached(_t21216, "name", &_ic_3217);
-        if (gem_truthy(gem_eq(_t21217, gem_v_name))) {
+    GemVal _t21242 = gem_v_entry;
+    static GemICacheSlot _ic_3223 = {0};
+    GemVal _t21243 = gem_table_get_cached(_t21242, "name", &_ic_3223);
+        if (gem_truthy(gem_eq(_t21243, gem_v_name))) {
 #line 32 "lsp/definition.gem"
             gem_leaf_line = 32;
-            GemVal _t21218 = gem_v_entry;
+            GemVal _t21244 = gem_v_entry;
             gem_leaf_site = NULL;
-            return _t21218;
+            return _t21244;
         }
     }
 
 #line 35 "lsp/definition.gem"
     gem_leaf_line = 35;
-    GemVal _t21219 = GEM_NIL;
+    GemVal _t21245 = GEM_NIL;
     gem_leaf_site = NULL;
-    return _t21219;
+    return _t21245;
 }
 
 static GemVal gem_fn___mod_definition_location_for(void *_env, GemVal *args, int argc) {
@@ -91485,14 +91582,14 @@ static GemVal gem_fn___mod_definition_location_for(void *_env, GemVal *args, int
     GemVal gem_v___val_567 = GEM_NIL;
 #line 40 "lsp/definition.gem"
     gem_set_line(40);
-    GemVal _t21220 = gem_neq(gem_v_line, GEM_NIL);
-    GemVal _t21221;
-    if (!gem_truthy(_t21220)) {
-        _t21221 = _t21220;
+    GemVal _t21246 = gem_neq(gem_v_line, GEM_NIL);
+    GemVal _t21247;
+    if (!gem_truthy(_t21246)) {
+        _t21247 = _t21246;
     } else {
-        _t21221 = gem_gt(gem_v_line, gem_int(0));
+        _t21247 = gem_gt(gem_v_line, gem_int(0));
     }
-    if (gem_truthy(_t21221)) {
+    if (gem_truthy(_t21247)) {
 #line 40 "lsp/definition.gem"
         gem_set_line(40);
         gem_v___val_567 = gem_sub(gem_v_line, gem_int(1));
@@ -91506,30 +91603,30 @@ static GemVal gem_fn___mod_definition_location_for(void *_env, GemVal *args, int
     GemVal gem_v_lsp_line = gem_v___val_567;
 #line 41 "lsp/definition.gem"
     gem_set_line(41);
-    GemVal _t21222 = gem_g___mod_definition_rpc;
-    static GemICacheSlot _ic_3218 = {0};
-    GemVal _t21224 = gem_table_get_cached(_t21222, "make_position", &_ic_3218);
-    GemVal _t21223[] = {gem_v_lsp_line, gem_int(0)};
-    gem_check_callable_field(_t21224, "make_position", "lsp/definition.gem", 41);
-    GemVal gem_v_pos = _t21224.fn(_t21224.env, _t21223, 2);
+    GemVal _t21248 = gem_g___mod_definition_rpc;
+    static GemICacheSlot _ic_3224 = {0};
+    GemVal _t21250 = gem_table_get_cached(_t21248, "make_position", &_ic_3224);
+    GemVal _t21249[] = {gem_v_lsp_line, gem_int(0)};
+    gem_check_callable_field(_t21250, "make_position", "lsp/definition.gem", 41);
+    GemVal gem_v_pos = _t21250.fn(_t21250.env, _t21249, 2);
 #line 42 "lsp/definition.gem"
     gem_set_line(42);
-    GemVal _t21225 = gem_g___mod_definition_rpc;
-    static GemICacheSlot _ic_3219 = {0};
-    GemVal _t21233 = gem_table_get_cached(_t21225, "make_location", &_ic_3219);
-    GemVal _t21226[] = {gem_v_path};
-    GemVal _t21231 = gem_fn___mod_definition_file_uri(NULL, _t21226, 1);
-    GemVal _t21227 = gem_g___mod_definition_rpc;
-    static GemICacheSlot _ic_3220 = {0};
-    GemVal _t21230 = gem_table_get_cached(_t21227, "make_range", &_ic_3220);
-    GemVal _t21228 = gem_v_pos;
-    GemVal _t21229[] = {_t21228, gem_v_pos};
-    gem_check_callable_field(_t21230, "make_range", "lsp/definition.gem", 42);
-    GemVal _t21232[] = {_t21231, _t21230.fn(_t21230.env, _t21229, 2)};
-    gem_check_callable_field(_t21233, "make_location", "lsp/definition.gem", 42);
-    GemVal _t21234 = _t21233.fn(_t21233.env, _t21232, 2);
+    GemVal _t21251 = gem_g___mod_definition_rpc;
+    static GemICacheSlot _ic_3225 = {0};
+    GemVal _t21259 = gem_table_get_cached(_t21251, "make_location", &_ic_3225);
+    GemVal _t21252[] = {gem_v_path};
+    GemVal _t21257 = gem_fn___mod_definition_file_uri(NULL, _t21252, 1);
+    GemVal _t21253 = gem_g___mod_definition_rpc;
+    static GemICacheSlot _ic_3226 = {0};
+    GemVal _t21256 = gem_table_get_cached(_t21253, "make_range", &_ic_3226);
+    GemVal _t21254 = gem_v_pos;
+    GemVal _t21255[] = {_t21254, gem_v_pos};
+    gem_check_callable_field(_t21256, "make_range", "lsp/definition.gem", 42);
+    GemVal _t21258[] = {_t21257, _t21256.fn(_t21256.env, _t21255, 2)};
+    gem_check_callable_field(_t21259, "make_location", "lsp/definition.gem", 42);
+    GemVal _t21260 = _t21259.fn(_t21259.env, _t21258, 2);
     gem_pop_frame();
-    return _t21234;
+    return _t21260;
 }
 
 static GemVal gem_fn___mod_definition_resolve_local(void *_env, GemVal *args, int argc) {
@@ -91540,56 +91637,56 @@ static GemVal gem_fn___mod_definition_resolve_local(void *_env, GemVal *args, in
     GemVal gem_v_cursor_line = (argc > 2) ? args[2] : GEM_NIL;
 #line 47 "lsp/definition.gem"
     gem_set_line(47);
-    GemVal _t21235 = gem_v_symbols;
-    static GemICacheSlot _ic_3221 = {0};
-    GemVal _t21237 = gem_table_get_cached(_t21235, "vars", &_ic_3221);
-    GemVal _t21236 = gem_v_name;
-    GemVal _t21238[] = {_t21237, _t21236, gem_v_cursor_line};
-    GemVal gem_v_v = gem_fn___mod_definition_find_var_for_cursor(NULL, _t21238, 3);
+    GemVal _t21261 = gem_v_symbols;
+    static GemICacheSlot _ic_3227 = {0};
+    GemVal _t21263 = gem_table_get_cached(_t21261, "vars", &_ic_3227);
+    GemVal _t21262 = gem_v_name;
+    GemVal _t21264[] = {_t21263, _t21262, gem_v_cursor_line};
+    GemVal gem_v_v = gem_fn___mod_definition_find_var_for_cursor(NULL, _t21264, 3);
 #line 48 "lsp/definition.gem"
     gem_set_line(48);
     if (gem_truthy(gem_neq(gem_v_v, GEM_NIL))) {
 #line 49 "lsp/definition.gem"
         gem_set_line(49);
-    GemVal _t21239 = gem_table_new_braces();
-    GemVal _t21240 = gem_v_v;
-    static GemICacheSlot _ic_3222 = {0};
-    gem_table_set(_t21239, GEM_STR_LIT("path", 4), gem_table_get_cached(_t21240, "file", &_ic_3222));
-    GemVal _t21241 = gem_v_v;
-    static GemICacheSlot _ic_3223 = {0};
-    gem_table_set(_t21239, GEM_STR_LIT("line", 4), gem_table_get_cached(_t21241, "line", &_ic_3223));
-        GemVal _t21242 = _t21239;
+    GemVal _t21265 = gem_table_new_braces();
+    GemVal _t21266 = gem_v_v;
+    static GemICacheSlot _ic_3228 = {0};
+    gem_table_set(_t21265, GEM_STR_LIT("path", 4), gem_table_get_cached(_t21266, "file", &_ic_3228));
+    GemVal _t21267 = gem_v_v;
+    static GemICacheSlot _ic_3229 = {0};
+    gem_table_set(_t21265, GEM_STR_LIT("line", 4), gem_table_get_cached(_t21267, "line", &_ic_3229));
+        GemVal _t21268 = _t21265;
         gem_pop_frame();
-        return _t21242;
+        return _t21268;
     }
 #line 51 "lsp/definition.gem"
     gem_set_line(51);
-    GemVal _t21243 = gem_v_symbols;
-    static GemICacheSlot _ic_3224 = {0};
-    GemVal _t21244 = gem_table_get_cached(_t21243, "functions", &_ic_3224);
-    GemVal _t21245[] = {_t21244, gem_v_name};
-    GemVal gem_v_f = gem_fn___mod_definition_find_first_by_name(NULL, _t21245, 2);
+    GemVal _t21269 = gem_v_symbols;
+    static GemICacheSlot _ic_3230 = {0};
+    GemVal _t21270 = gem_table_get_cached(_t21269, "functions", &_ic_3230);
+    GemVal _t21271[] = {_t21270, gem_v_name};
+    GemVal gem_v_f = gem_fn___mod_definition_find_first_by_name(NULL, _t21271, 2);
 #line 52 "lsp/definition.gem"
     gem_set_line(52);
     if (gem_truthy(gem_neq(gem_v_f, GEM_NIL))) {
 #line 53 "lsp/definition.gem"
         gem_set_line(53);
-    GemVal _t21246 = gem_table_new_braces();
-    GemVal _t21247 = gem_v_f;
-    static GemICacheSlot _ic_3225 = {0};
-    gem_table_set(_t21246, GEM_STR_LIT("path", 4), gem_table_get_cached(_t21247, "file", &_ic_3225));
-    GemVal _t21248 = gem_v_f;
-    static GemICacheSlot _ic_3226 = {0};
-    gem_table_set(_t21246, GEM_STR_LIT("line", 4), gem_table_get_cached(_t21248, "line", &_ic_3226));
-        GemVal _t21249 = _t21246;
+    GemVal _t21272 = gem_table_new_braces();
+    GemVal _t21273 = gem_v_f;
+    static GemICacheSlot _ic_3231 = {0};
+    gem_table_set(_t21272, GEM_STR_LIT("path", 4), gem_table_get_cached(_t21273, "file", &_ic_3231));
+    GemVal _t21274 = gem_v_f;
+    static GemICacheSlot _ic_3232 = {0};
+    gem_table_set(_t21272, GEM_STR_LIT("line", 4), gem_table_get_cached(_t21274, "line", &_ic_3232));
+        GemVal _t21275 = _t21272;
         gem_pop_frame();
-        return _t21249;
+        return _t21275;
     }
 #line 55 "lsp/definition.gem"
     gem_set_line(55);
-    GemVal _t21250 = GEM_NIL;
+    GemVal _t21276 = GEM_NIL;
     gem_pop_frame();
-    return _t21250;
+    return _t21276;
 }
 
 static GemVal gem_fn___mod_definition_symbols_for_path(void *_env, GemVal *args, int argc) {
@@ -91598,51 +91695,51 @@ static GemVal gem_fn___mod_definition_symbols_for_path(void *_env, GemVal *args,
     GemVal gem_v_path = (argc > 0) ? args[0] : GEM_NIL;
 #line 60 "lsp/definition.gem"
     gem_set_line(60);
-    GemVal _t21251[] = {gem_v_path};
-    GemVal gem_v_uri = gem_fn___mod_definition_file_uri(NULL, _t21251, 1);
+    GemVal _t21277[] = {gem_v_path};
+    GemVal gem_v_uri = gem_fn___mod_definition_file_uri(NULL, _t21277, 1);
 #line 61 "lsp/definition.gem"
     gem_set_line(61);
-    GemVal _t21252 = gem_g___mod_definition_doc;
-    static GemICacheSlot _ic_3227 = {0};
-    GemVal _t21254 = gem_table_get_cached(_t21252, "get_cache", &_ic_3227);
-    GemVal _t21253[] = {gem_v_uri};
-    gem_check_callable_field(_t21254, "get_cache", "lsp/definition.gem", 61);
-    GemVal gem_v_cache = _t21254.fn(_t21254.env, _t21253, 1);
+    GemVal _t21278 = gem_g___mod_definition_doc;
+    static GemICacheSlot _ic_3233 = {0};
+    GemVal _t21280 = gem_table_get_cached(_t21278, "get_cache", &_ic_3233);
+    GemVal _t21279[] = {gem_v_uri};
+    gem_check_callable_field(_t21280, "get_cache", "lsp/definition.gem", 61);
+    GemVal gem_v_cache = _t21280.fn(_t21280.env, _t21279, 1);
 #line 62 "lsp/definition.gem"
     gem_set_line(62);
     if (gem_truthy(gem_neq(gem_v_cache, GEM_NIL))) {
 #line 63 "lsp/definition.gem"
         gem_set_line(63);
-    GemVal _t21255 = gem_v_cache;
-    static GemICacheSlot _ic_3228 = {0};
-        GemVal _t21256 = gem_table_get_cached(_t21255, "symbols", &_ic_3228);
+    GemVal _t21281 = gem_v_cache;
+    static GemICacheSlot _ic_3234 = {0};
+        GemVal _t21282 = gem_table_get_cached(_t21281, "symbols", &_ic_3234);
         gem_pop_frame();
-        return _t21256;
+        return _t21282;
     }
 #line 65 "lsp/definition.gem"
     gem_set_line(65);
-    GemVal _t21257 = gem_g___mod_definition_workspace;
-    static GemICacheSlot _ic_3229 = {0};
-    GemVal _t21259 = gem_table_get_cached(_t21257, "lookup", &_ic_3229);
-    GemVal _t21258[] = {gem_v_path};
-    gem_check_callable_field(_t21259, "lookup", "lsp/definition.gem", 65);
-    GemVal gem_v_entry = _t21259.fn(_t21259.env, _t21258, 1);
+    GemVal _t21283 = gem_g___mod_definition_workspace;
+    static GemICacheSlot _ic_3235 = {0};
+    GemVal _t21285 = gem_table_get_cached(_t21283, "lookup", &_ic_3235);
+    GemVal _t21284[] = {gem_v_path};
+    gem_check_callable_field(_t21285, "lookup", "lsp/definition.gem", 65);
+    GemVal gem_v_entry = _t21285.fn(_t21285.env, _t21284, 1);
 #line 66 "lsp/definition.gem"
     gem_set_line(66);
     if (gem_truthy(gem_eq(gem_v_entry, GEM_NIL))) {
 #line 67 "lsp/definition.gem"
         gem_set_line(67);
-        GemVal _t21260 = GEM_NIL;
+        GemVal _t21286 = GEM_NIL;
         gem_pop_frame();
-        return _t21260;
+        return _t21286;
     }
 #line 69 "lsp/definition.gem"
     gem_set_line(69);
-    GemVal _t21261 = gem_v_entry;
-    static GemICacheSlot _ic_3230 = {0};
-    GemVal _t21262 = gem_table_get_cached(_t21261, "symbols", &_ic_3230);
+    GemVal _t21287 = gem_v_entry;
+    static GemICacheSlot _ic_3236 = {0};
+    GemVal _t21288 = gem_table_get_cached(_t21287, "symbols", &_ic_3236);
     gem_pop_frame();
-    return _t21262;
+    return _t21288;
 }
 
 static GemVal gem_fn___mod_definition_prev_significant(void *_env, GemVal *args, int argc) {
@@ -91667,35 +91764,35 @@ static GemVal gem_fn___mod_definition_prev_significant(void *_env, GemVal *args,
         if (!gem_truthy(gem_ge(gem_v_j, gem_int(0)))) break;
 #line 75 "lsp/definition.gem"
         gem_leaf_line = 75;
-    GemVal _t21263 = gem_v_tokens;
-        GemVal gem_v_t = gem_table_get(_t21263, gem_v_j);
+    GemVal _t21289 = gem_v_tokens;
+        GemVal gem_v_t = gem_table_get(_t21289, gem_v_j);
 #line 76 "lsp/definition.gem"
         gem_leaf_line = 76;
-    GemVal _t21264 = gem_v_t;
-    static GemICacheSlot _ic_3231 = {0};
-    GemVal _t21265 = gem_neq(gem_table_get_cached(_t21264, "type", &_ic_3231), GEM_STR_LIT("NEWLINE", 7));
-    GemVal _t21267;
-    if (!gem_truthy(_t21265)) {
-        _t21267 = _t21265;
+    GemVal _t21290 = gem_v_t;
+    static GemICacheSlot _ic_3237 = {0};
+    GemVal _t21291 = gem_neq(gem_table_get_cached(_t21290, "type", &_ic_3237), GEM_STR_LIT("NEWLINE", 7));
+    GemVal _t21293;
+    if (!gem_truthy(_t21291)) {
+        _t21293 = _t21291;
     } else {
-    GemVal _t21266 = gem_v_t;
-    static GemICacheSlot _ic_3232 = {0};
-        _t21267 = gem_neq(gem_table_get_cached(_t21266, "type", &_ic_3232), GEM_STR_LIT("INTERP_START", 12));
+    GemVal _t21292 = gem_v_t;
+    static GemICacheSlot _ic_3238 = {0};
+        _t21293 = gem_neq(gem_table_get_cached(_t21292, "type", &_ic_3238), GEM_STR_LIT("INTERP_START", 12));
     }
-        if (gem_truthy(_t21267)) {
+        if (gem_truthy(_t21293)) {
 #line 77 "lsp/definition.gem"
             gem_leaf_line = 77;
-            GemVal _t21268 = gem_v_j;
+            GemVal _t21294 = gem_v_j;
             gem_leaf_site = NULL;
-            return _t21268;
+            return _t21294;
         }
 #line 79 "lsp/definition.gem"
         gem_leaf_line = 79;
         gem_v_j = gem_sub(gem_v_j, gem_int(1));
     }
-    GemVal _t21269 = gem_int(-1);
+    GemVal _t21295 = gem_int(-1);
     gem_leaf_site = NULL;
-    return _t21269;
+    return _t21295;
 }
 
 static GemVal gem_fn___mod_definition_resolve_field(void *_env, GemVal *args, int argc) {
@@ -91707,53 +91804,53 @@ static GemVal gem_fn___mod_definition_resolve_field(void *_env, GemVal *args, in
     GemVal gem_v_cursor_line = (argc > 3) ? args[3] : GEM_NIL;
 #line 86 "lsp/definition.gem"
     gem_set_line(86);
-    GemVal _t21270 = gem_v_symbols;
-    static GemICacheSlot _ic_3233 = {0};
-    GemVal _t21271 = gem_table_get_cached(_t21270, "imports", &_ic_3233);
-    GemVal _t21272[] = {_t21271, gem_v_recv};
-    GemVal gem_v_imp = gem_fn___mod_definition_find_first_by_name(NULL, _t21272, 2);
+    GemVal _t21296 = gem_v_symbols;
+    static GemICacheSlot _ic_3239 = {0};
+    GemVal _t21297 = gem_table_get_cached(_t21296, "imports", &_ic_3239);
+    GemVal _t21298[] = {_t21297, gem_v_recv};
+    GemVal gem_v_imp = gem_fn___mod_definition_find_first_by_name(NULL, _t21298, 2);
 #line 87 "lsp/definition.gem"
     gem_set_line(87);
     if (gem_truthy(gem_eq(gem_v_imp, GEM_NIL))) {
 #line 88 "lsp/definition.gem"
         gem_set_line(88);
-        GemVal _t21273 = GEM_NIL;
+        GemVal _t21299 = GEM_NIL;
         gem_pop_frame();
-        return _t21273;
+        return _t21299;
     }
 #line 90 "lsp/definition.gem"
     gem_set_line(90);
-    GemVal _t21274 = gem_v_imp;
-    static GemICacheSlot _ic_3234 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t21274, "resolved_path", &_ic_3234), GEM_NIL))) {
+    GemVal _t21300 = gem_v_imp;
+    static GemICacheSlot _ic_3240 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t21300, "resolved_path", &_ic_3240), GEM_NIL))) {
 #line 91 "lsp/definition.gem"
         gem_set_line(91);
-        GemVal _t21275 = GEM_NIL;
+        GemVal _t21301 = GEM_NIL;
         gem_pop_frame();
-        return _t21275;
+        return _t21301;
     }
 #line 93 "lsp/definition.gem"
     gem_set_line(93);
-    GemVal _t21276 = gem_v_imp;
-    static GemICacheSlot _ic_3235 = {0};
-    GemVal _t21277[] = {gem_table_get_cached(_t21276, "resolved_path", &_ic_3235)};
-    GemVal gem_v_mod_syms = gem_fn___mod_definition_symbols_for_path(NULL, _t21277, 1);
+    GemVal _t21302 = gem_v_imp;
+    static GemICacheSlot _ic_3241 = {0};
+    GemVal _t21303[] = {gem_table_get_cached(_t21302, "resolved_path", &_ic_3241)};
+    GemVal gem_v_mod_syms = gem_fn___mod_definition_symbols_for_path(NULL, _t21303, 1);
 #line 94 "lsp/definition.gem"
     gem_set_line(94);
     if (gem_truthy(gem_eq(gem_v_mod_syms, GEM_NIL))) {
 #line 95 "lsp/definition.gem"
         gem_set_line(95);
-        GemVal _t21278 = GEM_NIL;
+        GemVal _t21304 = GEM_NIL;
         gem_pop_frame();
-        return _t21278;
+        return _t21304;
     }
 #line 97 "lsp/definition.gem"
     gem_set_line(97);
-    GemVal _t21279 = gem_v_mod_syms;
-    GemVal _t21280[] = {_t21279, gem_v_field, gem_int(999999999)};
-    GemVal _t21281 = gem_fn___mod_definition_resolve_local(NULL, _t21280, 3);
+    GemVal _t21305 = gem_v_mod_syms;
+    GemVal _t21306[] = {_t21305, gem_v_field, gem_int(999999999)};
+    GemVal _t21307 = gem_fn___mod_definition_resolve_local(NULL, _t21306, 3);
     gem_pop_frame();
-    return _t21281;
+    return _t21307;
 }
 
 static GemVal gem_fn___mod_definition_resolve_identifier(void *_env, GemVal *args, int argc) {
@@ -91764,104 +91861,104 @@ static GemVal gem_fn___mod_definition_resolve_identifier(void *_env, GemVal *arg
     GemVal gem_v_cursor_line = (argc > 2) ? args[2] : GEM_NIL;
 #line 102 "lsp/definition.gem"
     gem_set_line(102);
-    GemVal _t21283 = gem_v_symbols;
-    GemVal _t21282 = gem_v_name;
-    GemVal _t21284[] = {_t21283, _t21282, gem_v_cursor_line};
-    GemVal gem_v_local = gem_fn___mod_definition_resolve_local(NULL, _t21284, 3);
+    GemVal _t21309 = gem_v_symbols;
+    GemVal _t21308 = gem_v_name;
+    GemVal _t21310[] = {_t21309, _t21308, gem_v_cursor_line};
+    GemVal gem_v_local = gem_fn___mod_definition_resolve_local(NULL, _t21310, 3);
 #line 103 "lsp/definition.gem"
     gem_set_line(103);
     if (gem_truthy(gem_neq(gem_v_local, GEM_NIL))) {
 #line 104 "lsp/definition.gem"
         gem_set_line(104);
-        GemVal _t21285 = gem_v_local;
+        GemVal _t21311 = gem_v_local;
         gem_pop_frame();
-        return _t21285;
+        return _t21311;
     }
 #line 106 "lsp/definition.gem"
     gem_set_line(106);
-    GemVal _t21286 = gem_v_symbols;
-    static GemICacheSlot _ic_3236 = {0};
-    GemVal _t21287 = gem_table_get_cached(_t21286, "imports", &_ic_3236);
-    GemVal _t21288[] = {_t21287, gem_v_name};
-    GemVal gem_v_imp = gem_fn___mod_definition_find_first_by_name(NULL, _t21288, 2);
+    GemVal _t21312 = gem_v_symbols;
+    static GemICacheSlot _ic_3242 = {0};
+    GemVal _t21313 = gem_table_get_cached(_t21312, "imports", &_ic_3242);
+    GemVal _t21314[] = {_t21313, gem_v_name};
+    GemVal gem_v_imp = gem_fn___mod_definition_find_first_by_name(NULL, _t21314, 2);
 #line 107 "lsp/definition.gem"
     gem_set_line(107);
     if (gem_truthy(gem_eq(gem_v_imp, GEM_NIL))) {
 #line 108 "lsp/definition.gem"
         gem_set_line(108);
-        GemVal _t21289 = GEM_NIL;
+        GemVal _t21315 = GEM_NIL;
         gem_pop_frame();
-        return _t21289;
+        return _t21315;
     }
 #line 110 "lsp/definition.gem"
     gem_set_line(110);
-    GemVal _t21290 = gem_v_imp;
-    static GemICacheSlot _ic_3237 = {0};
-    GemVal _t21291 = gem_eq(gem_table_get_cached(_t21290, "kind", &_ic_3237), GEM_STR_LIT("selective", 9));
-    GemVal _t21293;
-    if (!gem_truthy(_t21291)) {
-        _t21293 = _t21291;
+    GemVal _t21316 = gem_v_imp;
+    static GemICacheSlot _ic_3243 = {0};
+    GemVal _t21317 = gem_eq(gem_table_get_cached(_t21316, "kind", &_ic_3243), GEM_STR_LIT("selective", 9));
+    GemVal _t21319;
+    if (!gem_truthy(_t21317)) {
+        _t21319 = _t21317;
     } else {
-    GemVal _t21292 = gem_v_imp;
-    static GemICacheSlot _ic_3238 = {0};
-        _t21293 = gem_neq(gem_table_get_cached(_t21292, "resolved_path", &_ic_3238), GEM_NIL);
+    GemVal _t21318 = gem_v_imp;
+    static GemICacheSlot _ic_3244 = {0};
+        _t21319 = gem_neq(gem_table_get_cached(_t21318, "resolved_path", &_ic_3244), GEM_NIL);
     }
-    if (gem_truthy(_t21293)) {
+    if (gem_truthy(_t21319)) {
 #line 111 "lsp/definition.gem"
         gem_set_line(111);
-    GemVal _t21294 = gem_v_imp;
-    static GemICacheSlot _ic_3239 = {0};
-    GemVal _t21295[] = {gem_table_get_cached(_t21294, "resolved_path", &_ic_3239)};
-        GemVal gem_v_mod_syms = gem_fn___mod_definition_symbols_for_path(NULL, _t21295, 1);
+    GemVal _t21320 = gem_v_imp;
+    static GemICacheSlot _ic_3245 = {0};
+    GemVal _t21321[] = {gem_table_get_cached(_t21320, "resolved_path", &_ic_3245)};
+        GemVal gem_v_mod_syms = gem_fn___mod_definition_symbols_for_path(NULL, _t21321, 1);
 #line 112 "lsp/definition.gem"
         gem_set_line(112);
         if (gem_truthy(gem_eq(gem_v_mod_syms, GEM_NIL))) {
 #line 113 "lsp/definition.gem"
             gem_set_line(113);
-            GemVal _t21296 = GEM_NIL;
+            GemVal _t21322 = GEM_NIL;
             gem_pop_frame();
-            return _t21296;
+            return _t21322;
         }
 #line 115 "lsp/definition.gem"
         gem_set_line(115);
-    GemVal _t21298 = gem_v_mod_syms;
-    GemVal _t21297 = gem_v_imp;
-    static GemICacheSlot _ic_3240 = {0};
-    GemVal _t21299[] = {_t21298, gem_table_get_cached(_t21297, "imported_name", &_ic_3240), gem_int(999999999)};
-        GemVal _t21300 = gem_fn___mod_definition_resolve_local(NULL, _t21299, 3);
+    GemVal _t21324 = gem_v_mod_syms;
+    GemVal _t21323 = gem_v_imp;
+    static GemICacheSlot _ic_3246 = {0};
+    GemVal _t21325[] = {_t21324, gem_table_get_cached(_t21323, "imported_name", &_ic_3246), gem_int(999999999)};
+        GemVal _t21326 = gem_fn___mod_definition_resolve_local(NULL, _t21325, 3);
         gem_pop_frame();
-        return _t21300;
+        return _t21326;
     }
 #line 117 "lsp/definition.gem"
     gem_set_line(117);
-    GemVal _t21301 = gem_v_imp;
-    static GemICacheSlot _ic_3241 = {0};
-    GemVal _t21302 = gem_eq(gem_table_get_cached(_t21301, "kind", &_ic_3241), GEM_STR_LIT("module", 6));
-    GemVal _t21304;
-    if (!gem_truthy(_t21302)) {
-        _t21304 = _t21302;
+    GemVal _t21327 = gem_v_imp;
+    static GemICacheSlot _ic_3247 = {0};
+    GemVal _t21328 = gem_eq(gem_table_get_cached(_t21327, "kind", &_ic_3247), GEM_STR_LIT("module", 6));
+    GemVal _t21330;
+    if (!gem_truthy(_t21328)) {
+        _t21330 = _t21328;
     } else {
-    GemVal _t21303 = gem_v_imp;
-    static GemICacheSlot _ic_3242 = {0};
-        _t21304 = gem_neq(gem_table_get_cached(_t21303, "resolved_path", &_ic_3242), GEM_NIL);
+    GemVal _t21329 = gem_v_imp;
+    static GemICacheSlot _ic_3248 = {0};
+        _t21330 = gem_neq(gem_table_get_cached(_t21329, "resolved_path", &_ic_3248), GEM_NIL);
     }
-    if (gem_truthy(_t21304)) {
+    if (gem_truthy(_t21330)) {
 #line 118 "lsp/definition.gem"
         gem_set_line(118);
-    GemVal _t21305 = gem_table_new_braces();
-    GemVal _t21306 = gem_v_imp;
-    static GemICacheSlot _ic_3243 = {0};
-    gem_table_set(_t21305, GEM_STR_LIT("path", 4), gem_table_get_cached(_t21306, "resolved_path", &_ic_3243));
-    gem_table_set(_t21305, GEM_STR_LIT("line", 4), gem_int(1));
-        GemVal _t21307 = _t21305;
+    GemVal _t21331 = gem_table_new_braces();
+    GemVal _t21332 = gem_v_imp;
+    static GemICacheSlot _ic_3249 = {0};
+    gem_table_set(_t21331, GEM_STR_LIT("path", 4), gem_table_get_cached(_t21332, "resolved_path", &_ic_3249));
+    gem_table_set(_t21331, GEM_STR_LIT("line", 4), gem_int(1));
+        GemVal _t21333 = _t21331;
         gem_pop_frame();
-        return _t21307;
+        return _t21333;
     }
 #line 120 "lsp/definition.gem"
     gem_set_line(120);
-    GemVal _t21308 = GEM_NIL;
+    GemVal _t21334 = GEM_NIL;
     gem_pop_frame();
-    return _t21308;
+    return _t21334;
 }
 
 static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc) {
@@ -91870,51 +91967,51 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
     GemVal gem_v_params = (argc > 0) ? args[0] : GEM_NIL;
 #line 124 "lsp/definition.gem"
     gem_set_line(124);
-    GemVal _t21309 = gem_v_params;
-    static GemICacheSlot _ic_3244 = {0};
-    GemVal _t21310 = gem_table_get_cached(_t21309, "textDocument", &_ic_3244);
-    static GemICacheSlot _ic_3245 = {0};
-    GemVal gem_v_uri = gem_table_get_cached(_t21310, "uri", &_ic_3245);
+    GemVal _t21335 = gem_v_params;
+    static GemICacheSlot _ic_3250 = {0};
+    GemVal _t21336 = gem_table_get_cached(_t21335, "textDocument", &_ic_3250);
+    static GemICacheSlot _ic_3251 = {0};
+    GemVal gem_v_uri = gem_table_get_cached(_t21336, "uri", &_ic_3251);
 #line 125 "lsp/definition.gem"
     gem_set_line(125);
-    GemVal _t21311 = gem_v_params;
-    static GemICacheSlot _ic_3246 = {0};
-    GemVal gem_v_pos = gem_table_get_cached(_t21311, "position", &_ic_3246);
+    GemVal _t21337 = gem_v_params;
+    static GemICacheSlot _ic_3252 = {0};
+    GemVal gem_v_pos = gem_table_get_cached(_t21337, "position", &_ic_3252);
 #line 126 "lsp/definition.gem"
     gem_set_line(126);
-    GemVal _t21312 = gem_g___mod_definition_doc;
-    static GemICacheSlot _ic_3247 = {0};
-    GemVal _t21314 = gem_table_get_cached(_t21312, "get_cache", &_ic_3247);
-    GemVal _t21313[] = {gem_v_uri};
-    gem_check_callable_field(_t21314, "get_cache", "lsp/definition.gem", 126);
-    GemVal gem_v_cache = _t21314.fn(_t21314.env, _t21313, 1);
+    GemVal _t21338 = gem_g___mod_definition_doc;
+    static GemICacheSlot _ic_3253 = {0};
+    GemVal _t21340 = gem_table_get_cached(_t21338, "get_cache", &_ic_3253);
+    GemVal _t21339[] = {gem_v_uri};
+    gem_check_callable_field(_t21340, "get_cache", "lsp/definition.gem", 126);
+    GemVal gem_v_cache = _t21340.fn(_t21340.env, _t21339, 1);
 #line 127 "lsp/definition.gem"
     gem_set_line(127);
     if (gem_truthy(gem_eq(gem_v_cache, GEM_NIL))) {
 #line 128 "lsp/definition.gem"
         gem_set_line(128);
-        GemVal _t21315 = GEM_NIL;
+        GemVal _t21341 = GEM_NIL;
         gem_pop_frame();
-        return _t21315;
+        return _t21341;
     }
 #line 130 "lsp/definition.gem"
     gem_set_line(130);
-    GemVal _t21316 = gem_v_pos;
-    static GemICacheSlot _ic_3248 = {0};
-    GemVal gem_v_lsp_line = gem_table_get_cached(_t21316, "line", &_ic_3248);
+    GemVal _t21342 = gem_v_pos;
+    static GemICacheSlot _ic_3254 = {0};
+    GemVal gem_v_lsp_line = gem_table_get_cached(_t21342, "line", &_ic_3254);
 #line 131 "lsp/definition.gem"
     gem_set_line(131);
-    GemVal _t21317 = gem_v_pos;
-    static GemICacheSlot _ic_3249 = {0};
-    GemVal gem_v_lsp_char = gem_table_get_cached(_t21317, "character", &_ic_3249);
+    GemVal _t21343 = gem_v_pos;
+    static GemICacheSlot _ic_3255 = {0};
+    GemVal gem_v_lsp_char = gem_table_get_cached(_t21343, "character", &_ic_3255);
 #line 132 "lsp/definition.gem"
     gem_set_line(132);
     GemVal gem_v_line_text = GEM_STR_LIT("", 0);
 #line 133 "lsp/definition.gem"
     gem_set_line(133);
-    GemVal _t21318 = gem_v_cache;
-    static GemICacheSlot _ic_3250 = {0};
-    GemVal gem_v_blen = gem_len_1(gem_table_get_cached(_t21318, "text", &_ic_3250));
+    GemVal _t21344 = gem_v_cache;
+    static GemICacheSlot _ic_3256 = {0};
+    GemVal gem_v_blen = gem_len_1(gem_table_get_cached(_t21344, "text", &_ic_3256));
 #line 134 "lsp/definition.gem"
     gem_set_line(134);
     GemVal gem_v_line = gem_int(0);
@@ -91934,22 +92031,22 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
             GemVal *_rr[] = {&gem_v_cache, &gem_v_lsp_line, &gem_v_lsp_char, &gem_v_i, &gem_v_blen, &gem_v_line, &gem_v_line_start};
             gem_arena_reset_region(&_mk540, _rr, 7, NULL, 0);
         }
-    GemVal _t21319 = gem_v_i;
-    GemVal _t21320 = gem_lt(_t21319, gem_v_blen);
-    GemVal _t21322;
-    if (!gem_truthy(_t21320)) {
-        _t21322 = _t21320;
+    GemVal _t21345 = gem_v_i;
+    GemVal _t21346 = gem_lt(_t21345, gem_v_blen);
+    GemVal _t21348;
+    if (!gem_truthy(_t21346)) {
+        _t21348 = _t21346;
     } else {
-    GemVal _t21321 = gem_v_line;
-        _t21322 = gem_lt(_t21321, gem_v_lsp_line);
+    GemVal _t21347 = gem_v_line;
+        _t21348 = gem_lt(_t21347, gem_v_lsp_line);
     }
-        if (!gem_truthy(_t21322)) break;
+        if (!gem_truthy(_t21348)) break;
 #line 138 "lsp/definition.gem"
         gem_set_line(138);
-    GemVal _t21323 = gem_v_cache;
-    static GemICacheSlot _ic_3251 = {0};
-    GemVal _t21324 = gem_table_get_cached(_t21323, "text", &_ic_3251);
-        if (gem_truthy(gem_eq(gem_ord_2(_t21324, gem_v_i), gem_int(10)))) {
+    GemVal _t21349 = gem_v_cache;
+    static GemICacheSlot _ic_3257 = {0};
+    GemVal _t21350 = gem_table_get_cached(_t21349, "text", &_ic_3257);
+        if (gem_truthy(gem_eq(gem_ord_2(_t21350, gem_v_i), gem_int(10)))) {
 #line 139 "lsp/definition.gem"
             gem_set_line(139);
             gem_v_line = gem_add(gem_v_line, gem_int(1));
@@ -91974,182 +92071,182 @@ static GemVal gem_fn___mod_definition_handle(void *_env, GemVal *args, int argc)
             GemVal *_rr[] = {&gem_v_cache, &gem_v_lsp_line, &gem_v_lsp_char, &gem_v_line_start, &gem_v_blen, &gem_v_line_end};
             gem_arena_reset_region(&_mk541, _rr, 6, NULL, 0);
         }
-    GemVal _t21325 = gem_v_line_end;
-    GemVal _t21326 = gem_lt(_t21325, gem_v_blen);
-    GemVal _t21329;
-    if (!gem_truthy(_t21326)) {
-        _t21329 = _t21326;
+    GemVal _t21351 = gem_v_line_end;
+    GemVal _t21352 = gem_lt(_t21351, gem_v_blen);
+    GemVal _t21355;
+    if (!gem_truthy(_t21352)) {
+        _t21355 = _t21352;
     } else {
-    GemVal _t21327 = gem_v_cache;
-    static GemICacheSlot _ic_3252 = {0};
-    GemVal _t21328 = gem_table_get_cached(_t21327, "text", &_ic_3252);
-        _t21329 = gem_neq(gem_ord_2(_t21328, gem_v_line_end), gem_int(10));
+    GemVal _t21353 = gem_v_cache;
+    static GemICacheSlot _ic_3258 = {0};
+    GemVal _t21354 = gem_table_get_cached(_t21353, "text", &_ic_3258);
+        _t21355 = gem_neq(gem_ord_2(_t21354, gem_v_line_end), gem_int(10));
     }
-        if (!gem_truthy(_t21329)) break;
+        if (!gem_truthy(_t21355)) break;
 #line 146 "lsp/definition.gem"
         gem_set_line(146);
         gem_v_line_end = gem_add(gem_v_line_end, gem_int(1));
     }
 #line 148 "lsp/definition.gem"
     gem_set_line(148);
-    GemVal _t21330 = gem_v_cache;
-    static GemICacheSlot _ic_3253 = {0};
-    GemVal _t21333 = gem_table_get_cached(_t21330, "text", &_ic_3253);
-    GemVal _t21332 = gem_v_line_start;
-    GemVal _t21331 = gem_v_line_end;
-    GemVal _t21334[] = {_t21333, _t21332, gem_sub(_t21331, gem_v_line_start)};
-    gem_v_line_text = gem_substr_fn(NULL, _t21334, 3);
+    GemVal _t21356 = gem_v_cache;
+    static GemICacheSlot _ic_3259 = {0};
+    GemVal _t21359 = gem_table_get_cached(_t21356, "text", &_ic_3259);
+    GemVal _t21358 = gem_v_line_start;
+    GemVal _t21357 = gem_v_line_end;
+    GemVal _t21360[] = {_t21359, _t21358, gem_sub(_t21357, gem_v_line_start)};
+    gem_v_line_text = gem_substr_fn(NULL, _t21360, 3);
 #line 149 "lsp/definition.gem"
     gem_set_line(149);
-    GemVal _t21335 = gem_g___mod_definition_rpc;
-    static GemICacheSlot _ic_3254 = {0};
-    GemVal _t21338 = gem_table_get_cached(_t21335, "utf16_col_to_byte_col", &_ic_3254);
-    GemVal _t21336 = gem_v_line_text;
-    GemVal _t21337[] = {_t21336, gem_v_lsp_char};
-    gem_check_callable_field(_t21338, "utf16_col_to_byte_col", "lsp/definition.gem", 149);
-    GemVal gem_v_byte_col = _t21338.fn(_t21338.env, _t21337, 2);
+    GemVal _t21361 = gem_g___mod_definition_rpc;
+    static GemICacheSlot _ic_3260 = {0};
+    GemVal _t21364 = gem_table_get_cached(_t21361, "utf16_col_to_byte_col", &_ic_3260);
+    GemVal _t21362 = gem_v_line_text;
+    GemVal _t21363[] = {_t21362, gem_v_lsp_char};
+    gem_check_callable_field(_t21364, "utf16_col_to_byte_col", "lsp/definition.gem", 149);
+    GemVal gem_v_byte_col = _t21364.fn(_t21364.env, _t21363, 2);
 #line 150 "lsp/definition.gem"
     gem_set_line(150);
-    GemVal _t21339 = gem_g___mod_definition_position;
-    static GemICacheSlot _ic_3255 = {0};
-    GemVal _t21344 = gem_table_get_cached(_t21339, "identifier_at", &_ic_3255);
-    GemVal _t21340 = gem_v_cache;
-    static GemICacheSlot _ic_3256 = {0};
-    GemVal _t21342 = gem_table_get_cached(_t21340, "tokens", &_ic_3256);
-    GemVal _t21341 = gem_add(gem_v_lsp_line, gem_int(1));
-    GemVal _t21343[] = {_t21342, _t21341, gem_add(gem_v_byte_col, gem_int(1))};
-    gem_check_callable_field(_t21344, "identifier_at", "lsp/definition.gem", 150);
-    GemVal gem_v_idx = _t21344.fn(_t21344.env, _t21343, 3);
+    GemVal _t21365 = gem_g___mod_definition_position;
+    static GemICacheSlot _ic_3261 = {0};
+    GemVal _t21370 = gem_table_get_cached(_t21365, "identifier_at", &_ic_3261);
+    GemVal _t21366 = gem_v_cache;
+    static GemICacheSlot _ic_3262 = {0};
+    GemVal _t21368 = gem_table_get_cached(_t21366, "tokens", &_ic_3262);
+    GemVal _t21367 = gem_add(gem_v_lsp_line, gem_int(1));
+    GemVal _t21369[] = {_t21368, _t21367, gem_add(gem_v_byte_col, gem_int(1))};
+    gem_check_callable_field(_t21370, "identifier_at", "lsp/definition.gem", 150);
+    GemVal gem_v_idx = _t21370.fn(_t21370.env, _t21369, 3);
 #line 151 "lsp/definition.gem"
     gem_set_line(151);
     if (gem_truthy(gem_lt(gem_v_idx, gem_int(0)))) {
 #line 152 "lsp/definition.gem"
         gem_set_line(152);
-        GemVal _t21345 = GEM_NIL;
+        GemVal _t21371 = GEM_NIL;
         gem_pop_frame();
-        return _t21345;
+        return _t21371;
     }
 #line 154 "lsp/definition.gem"
     gem_set_line(154);
-    GemVal _t21346 = gem_v_cache;
-    static GemICacheSlot _ic_3257 = {0};
-    GemVal _t21347 = gem_table_get_cached(_t21346, "tokens", &_ic_3257);
-    GemVal gem_v_tok = gem_table_get(_t21347, gem_v_idx);
+    GemVal _t21372 = gem_v_cache;
+    static GemICacheSlot _ic_3263 = {0};
+    GemVal _t21373 = gem_table_get_cached(_t21372, "tokens", &_ic_3263);
+    GemVal gem_v_tok = gem_table_get(_t21373, gem_v_idx);
 #line 156 "lsp/definition.gem"
     gem_set_line(156);
-    GemVal _t21348 = gem_v_cache;
-    static GemICacheSlot _ic_3258 = {0};
-    GemVal _t21349 = gem_table_get_cached(_t21348, "tokens", &_ic_3258);
-    GemVal _t21350[] = {_t21349, gem_v_idx};
-    GemVal gem_v_prev_idx = gem_fn___mod_definition_prev_significant(NULL, _t21350, 2);
+    GemVal _t21374 = gem_v_cache;
+    static GemICacheSlot _ic_3264 = {0};
+    GemVal _t21375 = gem_table_get_cached(_t21374, "tokens", &_ic_3264);
+    GemVal _t21376[] = {_t21375, gem_v_idx};
+    GemVal gem_v_prev_idx = gem_fn___mod_definition_prev_significant(NULL, _t21376, 2);
 #line 157 "lsp/definition.gem"
     gem_set_line(157);
-    GemVal _t21351 = gem_ge(gem_v_prev_idx, gem_int(0));
-    GemVal _t21355;
-    if (!gem_truthy(_t21351)) {
-        _t21355 = _t21351;
+    GemVal _t21377 = gem_ge(gem_v_prev_idx, gem_int(0));
+    GemVal _t21381;
+    if (!gem_truthy(_t21377)) {
+        _t21381 = _t21377;
     } else {
-    GemVal _t21352 = gem_v_cache;
-    static GemICacheSlot _ic_3259 = {0};
-    GemVal _t21353 = gem_table_get_cached(_t21352, "tokens", &_ic_3259);
-    GemVal _t21354 = gem_table_get(_t21353, gem_v_prev_idx);
-    static GemICacheSlot _ic_3260 = {0};
-        _t21355 = gem_eq(gem_table_get_cached(_t21354, "type", &_ic_3260), GEM_STR_LIT(".", 1));
+    GemVal _t21378 = gem_v_cache;
+    static GemICacheSlot _ic_3265 = {0};
+    GemVal _t21379 = gem_table_get_cached(_t21378, "tokens", &_ic_3265);
+    GemVal _t21380 = gem_table_get(_t21379, gem_v_prev_idx);
+    static GemICacheSlot _ic_3266 = {0};
+        _t21381 = gem_eq(gem_table_get_cached(_t21380, "type", &_ic_3266), GEM_STR_LIT(".", 1));
     }
-    if (gem_truthy(_t21355)) {
+    if (gem_truthy(_t21381)) {
 #line 158 "lsp/definition.gem"
         gem_set_line(158);
-    GemVal _t21356 = gem_v_cache;
-    static GemICacheSlot _ic_3261 = {0};
-    GemVal _t21357 = gem_table_get_cached(_t21356, "tokens", &_ic_3261);
-    GemVal _t21358[] = {_t21357, gem_v_prev_idx};
-        GemVal gem_v_recv_idx = gem_fn___mod_definition_prev_significant(NULL, _t21358, 2);
+    GemVal _t21382 = gem_v_cache;
+    static GemICacheSlot _ic_3267 = {0};
+    GemVal _t21383 = gem_table_get_cached(_t21382, "tokens", &_ic_3267);
+    GemVal _t21384[] = {_t21383, gem_v_prev_idx};
+        GemVal gem_v_recv_idx = gem_fn___mod_definition_prev_significant(NULL, _t21384, 2);
 #line 159 "lsp/definition.gem"
         gem_set_line(159);
-    GemVal _t21359 = gem_ge(gem_v_recv_idx, gem_int(0));
-    GemVal _t21363;
-    if (!gem_truthy(_t21359)) {
-        _t21363 = _t21359;
+    GemVal _t21385 = gem_ge(gem_v_recv_idx, gem_int(0));
+    GemVal _t21389;
+    if (!gem_truthy(_t21385)) {
+        _t21389 = _t21385;
     } else {
-    GemVal _t21360 = gem_v_cache;
-    static GemICacheSlot _ic_3262 = {0};
-    GemVal _t21361 = gem_table_get_cached(_t21360, "tokens", &_ic_3262);
-    GemVal _t21362 = gem_table_get(_t21361, gem_v_recv_idx);
-    static GemICacheSlot _ic_3263 = {0};
-        _t21363 = gem_eq(gem_table_get_cached(_t21362, "type", &_ic_3263), GEM_STR_LIT("NAME", 4));
+    GemVal _t21386 = gem_v_cache;
+    static GemICacheSlot _ic_3268 = {0};
+    GemVal _t21387 = gem_table_get_cached(_t21386, "tokens", &_ic_3268);
+    GemVal _t21388 = gem_table_get(_t21387, gem_v_recv_idx);
+    static GemICacheSlot _ic_3269 = {0};
+        _t21389 = gem_eq(gem_table_get_cached(_t21388, "type", &_ic_3269), GEM_STR_LIT("NAME", 4));
     }
-        if (gem_truthy(_t21363)) {
+        if (gem_truthy(_t21389)) {
 #line 160 "lsp/definition.gem"
             gem_set_line(160);
-    GemVal _t21364 = gem_v_cache;
-    static GemICacheSlot _ic_3264 = {0};
-    GemVal _t21365 = gem_table_get_cached(_t21364, "tokens", &_ic_3264);
-    GemVal _t21366 = gem_table_get(_t21365, gem_v_recv_idx);
-    static GemICacheSlot _ic_3265 = {0};
-            GemVal gem_v_recv = gem_table_get_cached(_t21366, "value", &_ic_3265);
+    GemVal _t21390 = gem_v_cache;
+    static GemICacheSlot _ic_3270 = {0};
+    GemVal _t21391 = gem_table_get_cached(_t21390, "tokens", &_ic_3270);
+    GemVal _t21392 = gem_table_get(_t21391, gem_v_recv_idx);
+    static GemICacheSlot _ic_3271 = {0};
+            GemVal gem_v_recv = gem_table_get_cached(_t21392, "value", &_ic_3271);
 #line 161 "lsp/definition.gem"
             gem_set_line(161);
-    GemVal _t21367 = gem_v_cache;
-    static GemICacheSlot _ic_3266 = {0};
-    GemVal _t21371 = gem_table_get_cached(_t21367, "symbols", &_ic_3266);
-    GemVal _t21370 = gem_v_recv;
-    GemVal _t21368 = gem_v_tok;
-    static GemICacheSlot _ic_3267 = {0};
-    GemVal _t21369 = gem_table_get_cached(_t21368, "value", &_ic_3267);
-    GemVal _t21372[] = {_t21371, _t21370, _t21369, gem_add(gem_v_lsp_line, gem_int(1))};
-            GemVal gem_v_field_target = gem_fn___mod_definition_resolve_field(NULL, _t21372, 4);
+    GemVal _t21393 = gem_v_cache;
+    static GemICacheSlot _ic_3272 = {0};
+    GemVal _t21397 = gem_table_get_cached(_t21393, "symbols", &_ic_3272);
+    GemVal _t21396 = gem_v_recv;
+    GemVal _t21394 = gem_v_tok;
+    static GemICacheSlot _ic_3273 = {0};
+    GemVal _t21395 = gem_table_get_cached(_t21394, "value", &_ic_3273);
+    GemVal _t21398[] = {_t21397, _t21396, _t21395, gem_add(gem_v_lsp_line, gem_int(1))};
+            GemVal gem_v_field_target = gem_fn___mod_definition_resolve_field(NULL, _t21398, 4);
 #line 162 "lsp/definition.gem"
             gem_set_line(162);
             if (gem_truthy(gem_eq(gem_v_field_target, GEM_NIL))) {
 #line 163 "lsp/definition.gem"
                 gem_set_line(163);
-                GemVal _t21373 = GEM_NIL;
+                GemVal _t21399 = GEM_NIL;
                 gem_pop_frame();
-                return _t21373;
+                return _t21399;
             }
 #line 165 "lsp/definition.gem"
             gem_set_line(165);
-    GemVal _t21374 = gem_v_field_target;
-    static GemICacheSlot _ic_3268 = {0};
-    GemVal _t21376 = gem_table_get_cached(_t21374, "path", &_ic_3268);
-    GemVal _t21375 = gem_v_field_target;
-    static GemICacheSlot _ic_3269 = {0};
-    GemVal _t21377[] = {_t21376, gem_table_get_cached(_t21375, "line", &_ic_3269)};
-            GemVal _t21378 = gem_fn___mod_definition_location_for(NULL, _t21377, 2);
+    GemVal _t21400 = gem_v_field_target;
+    static GemICacheSlot _ic_3274 = {0};
+    GemVal _t21402 = gem_table_get_cached(_t21400, "path", &_ic_3274);
+    GemVal _t21401 = gem_v_field_target;
+    static GemICacheSlot _ic_3275 = {0};
+    GemVal _t21403[] = {_t21402, gem_table_get_cached(_t21401, "line", &_ic_3275)};
+            GemVal _t21404 = gem_fn___mod_definition_location_for(NULL, _t21403, 2);
             gem_pop_frame();
-            return _t21378;
+            return _t21404;
         }
     }
 #line 168 "lsp/definition.gem"
     gem_set_line(168);
-    GemVal _t21379 = gem_v_cache;
-    static GemICacheSlot _ic_3270 = {0};
-    GemVal _t21382 = gem_table_get_cached(_t21379, "symbols", &_ic_3270);
-    GemVal _t21380 = gem_v_tok;
-    static GemICacheSlot _ic_3271 = {0};
-    GemVal _t21381 = gem_table_get_cached(_t21380, "value", &_ic_3271);
-    GemVal _t21383[] = {_t21382, _t21381, gem_add(gem_v_lsp_line, gem_int(1))};
-    GemVal gem_v_target = gem_fn___mod_definition_resolve_identifier(NULL, _t21383, 3);
+    GemVal _t21405 = gem_v_cache;
+    static GemICacheSlot _ic_3276 = {0};
+    GemVal _t21408 = gem_table_get_cached(_t21405, "symbols", &_ic_3276);
+    GemVal _t21406 = gem_v_tok;
+    static GemICacheSlot _ic_3277 = {0};
+    GemVal _t21407 = gem_table_get_cached(_t21406, "value", &_ic_3277);
+    GemVal _t21409[] = {_t21408, _t21407, gem_add(gem_v_lsp_line, gem_int(1))};
+    GemVal gem_v_target = gem_fn___mod_definition_resolve_identifier(NULL, _t21409, 3);
 #line 169 "lsp/definition.gem"
     gem_set_line(169);
     if (gem_truthy(gem_eq(gem_v_target, GEM_NIL))) {
 #line 170 "lsp/definition.gem"
         gem_set_line(170);
-        GemVal _t21384 = GEM_NIL;
+        GemVal _t21410 = GEM_NIL;
         gem_pop_frame();
-        return _t21384;
+        return _t21410;
     }
 #line 172 "lsp/definition.gem"
     gem_set_line(172);
-    GemVal _t21385 = gem_v_target;
-    static GemICacheSlot _ic_3272 = {0};
-    GemVal _t21387 = gem_table_get_cached(_t21385, "path", &_ic_3272);
-    GemVal _t21386 = gem_v_target;
-    static GemICacheSlot _ic_3273 = {0};
-    GemVal _t21388[] = {_t21387, gem_table_get_cached(_t21386, "line", &_ic_3273)};
-    GemVal _t21389 = gem_fn___mod_definition_location_for(NULL, _t21388, 2);
+    GemVal _t21411 = gem_v_target;
+    static GemICacheSlot _ic_3278 = {0};
+    GemVal _t21413 = gem_table_get_cached(_t21411, "path", &_ic_3278);
+    GemVal _t21412 = gem_v_target;
+    static GemICacheSlot _ic_3279 = {0};
+    GemVal _t21414[] = {_t21413, gem_table_get_cached(_t21412, "line", &_ic_3279)};
+    GemVal _t21415 = gem_fn___mod_definition_location_for(NULL, _t21414, 2);
     gem_pop_frame();
-    return _t21389;
+    return _t21415;
 }
 
 static GemVal gem_fn___mod_completion_find_export_names(void *_env, GemVal *args, int argc) {
@@ -92159,32 +92256,32 @@ static GemVal gem_fn___mod_completion_find_export_names(void *_env, GemVal *args
     GemVal gem_v_ast = (argc > 0) ? args[0] : GEM_NIL;
 #line 15 "lsp/completion.gem"
     gem_leaf_line = 15;
-    GemVal _t21390 = gem_eq(gem_v_ast, GEM_NIL);
-    GemVal _t21392;
-    if (gem_truthy(_t21390)) {
-        _t21392 = _t21390;
+    GemVal _t21416 = gem_eq(gem_v_ast, GEM_NIL);
+    GemVal _t21418;
+    if (gem_truthy(_t21416)) {
+        _t21418 = _t21416;
     } else {
-    GemVal _t21391 = gem_v_ast;
-    static GemICacheSlot _ic_3274 = {0};
-        _t21392 = gem_neq(gem_table_get_cached(_t21391, "tag", &_ic_3274), GEM_STR_LIT("program", 7));
+    GemVal _t21417 = gem_v_ast;
+    static GemICacheSlot _ic_3280 = {0};
+        _t21418 = gem_neq(gem_table_get_cached(_t21417, "tag", &_ic_3280), GEM_STR_LIT("program", 7));
     }
-    if (gem_truthy(_t21392)) {
+    if (gem_truthy(_t21418)) {
 #line 16 "lsp/completion.gem"
         gem_leaf_line = 16;
-    GemVal _t21393 = gem_table_new();
-        GemVal _t21394 = _t21393;
+    GemVal _t21419 = gem_table_new();
+        GemVal _t21420 = _t21419;
         gem_leaf_site = NULL;
-        return _t21394;
+        return _t21420;
     }
 #line 18 "lsp/completion.gem"
     gem_leaf_line = 18;
-    GemVal _t21395 = gem_table_new();
-    GemVal gem_v_names = _t21395;
+    GemVal _t21421 = gem_table_new();
+    GemVal gem_v_names = _t21421;
 #line 19 "lsp/completion.gem"
     gem_leaf_line = 19;
-    GemVal _t21396 = gem_v_ast;
-    static GemICacheSlot _ic_3275 = {0};
-    GemVal gem_v___for_items_569 = gem_for_items_1(gem_table_get_cached(_t21396, "stmts", &_ic_3275));
+    GemVal _t21422 = gem_v_ast;
+    static GemICacheSlot _ic_3281 = {0};
+    GemVal gem_v___for_items_569 = gem_for_items_1(gem_table_get_cached(_t21422, "stmts", &_ic_3281));
 #line 19 "lsp/completion.gem"
     gem_leaf_line = 19;
     GemVal gem_v___for_i_569 = gem_int(0);
@@ -92198,25 +92295,25 @@ static GemVal gem_fn___mod_completion_find_export_names(void *_env, GemVal *args
             GemVal *_rr[] = {&gem_v_names, &gem_v___for_i_569, &gem_v___for_items_569};
             gem_arena_reset_region(&_mk542, _rr, 3, NULL, 0);
         }
-    GemVal _t21397 = gem_v___for_i_569;
-        if (!gem_truthy(gem_lt(_t21397, gem_for_len_1(gem_v___for_items_569)))) break;
+    GemVal _t21423 = gem_v___for_i_569;
+        if (!gem_truthy(gem_lt(_t21423, gem_for_len_1(gem_v___for_items_569)))) break;
 #line 19 "lsp/completion.gem"
         gem_leaf_line = 19;
-    GemVal _t21398 = gem_v___for_items_569;
-        GemVal gem_v_stmt = gem_table_get(_t21398, gem_v___for_i_569);
+    GemVal _t21424 = gem_v___for_items_569;
+        GemVal gem_v_stmt = gem_table_get(_t21424, gem_v___for_i_569);
 #line 19 "lsp/completion.gem"
         gem_leaf_line = 19;
         gem_v___for_i_569 = gem_add(gem_v___for_i_569, gem_int(1));
 #line 20 "lsp/completion.gem"
         gem_leaf_line = 20;
-    GemVal _t21399 = gem_v_stmt;
-    static GemICacheSlot _ic_3276 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t21399, "tag", &_ic_3276), GEM_STR_LIT("export", 6)))) {
+    GemVal _t21425 = gem_v_stmt;
+    static GemICacheSlot _ic_3282 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t21425, "tag", &_ic_3282), GEM_STR_LIT("export", 6)))) {
 #line 21 "lsp/completion.gem"
             gem_leaf_line = 21;
-    GemVal _t21400 = gem_v_stmt;
-    static GemICacheSlot _ic_3277 = {0};
-            GemVal gem_v___for_items_568 = gem_for_items_1(gem_table_get_cached(_t21400, "names", &_ic_3277));
+    GemVal _t21426 = gem_v_stmt;
+    static GemICacheSlot _ic_3283 = {0};
+            GemVal gem_v___for_items_568 = gem_for_items_1(gem_table_get_cached(_t21426, "names", &_ic_3283));
 #line 21 "lsp/completion.gem"
             gem_leaf_line = 21;
             GemVal gem_v___for_i_568 = gem_int(0);
@@ -92230,20 +92327,20 @@ static GemVal gem_fn___mod_completion_find_export_names(void *_env, GemVal *args
                     GemVal *_rr[] = {&gem_v_names, &gem_v___for_i_569, &gem_v___for_items_569, &gem_v___for_i_568, &gem_v___for_items_568};
                     gem_arena_reset_region(&_mk543, _rr, 5, NULL, 0);
                 }
-    GemVal _t21401 = gem_v___for_i_568;
-                if (!gem_truthy(gem_lt(_t21401, gem_for_len_1(gem_v___for_items_568)))) break;
+    GemVal _t21427 = gem_v___for_i_568;
+                if (!gem_truthy(gem_lt(_t21427, gem_for_len_1(gem_v___for_items_568)))) break;
 #line 21 "lsp/completion.gem"
                 gem_leaf_line = 21;
-    GemVal _t21402 = gem_v___for_items_568;
-                GemVal gem_v_name = gem_table_get(_t21402, gem_v___for_i_568);
+    GemVal _t21428 = gem_v___for_items_568;
+                GemVal gem_v_name = gem_table_get(_t21428, gem_v___for_i_568);
 #line 21 "lsp/completion.gem"
                 gem_leaf_line = 21;
                 gem_v___for_i_568 = gem_add(gem_v___for_i_568, gem_int(1));
 #line 22 "lsp/completion.gem"
                 gem_leaf_line = 22;
-    GemVal _t21403 = gem_v_names;
-    GemVal _t21404[] = {_t21403, gem_v_name};
-                (void)(gem_push_fn(NULL, _t21404, 2));
+    GemVal _t21429 = gem_v_names;
+    GemVal _t21430[] = {_t21429, gem_v_name};
+                (void)(gem_push_fn(NULL, _t21430, 2));
             }
 
         }
@@ -92251,9 +92348,9 @@ static GemVal gem_fn___mod_completion_find_export_names(void *_env, GemVal *args
 
 #line 26 "lsp/completion.gem"
     gem_leaf_line = 26;
-    GemVal _t21405 = gem_v_names;
+    GemVal _t21431 = gem_v_names;
     gem_leaf_site = NULL;
-    return _t21405;
+    return _t21431;
 }
 
 static GemVal gem_fn___mod_completion_collect_table_literal_keys(void *_env, GemVal *args, int argc) {
@@ -92263,34 +92360,34 @@ static GemVal gem_fn___mod_completion_collect_table_literal_keys(void *_env, Gem
     GemVal gem_v_node = (argc > 0) ? args[0] : GEM_NIL;
 #line 32 "lsp/completion.gem"
     gem_leaf_line = 32;
-    GemVal _t21406 = gem_table_new();
-    GemVal gem_v___sh20_keys = _t21406;
+    GemVal _t21432 = gem_table_new();
+    GemVal gem_v___sh20_keys = _t21432;
 #line 33 "lsp/completion.gem"
     gem_leaf_line = 33;
-    GemVal _t21407 = gem_eq(gem_v_node, GEM_NIL);
-    GemVal _t21408;
-    if (gem_truthy(_t21407)) {
-        _t21408 = _t21407;
+    GemVal _t21433 = gem_eq(gem_v_node, GEM_NIL);
+    GemVal _t21434;
+    if (gem_truthy(_t21433)) {
+        _t21434 = _t21433;
     } else {
-        _t21408 = gem_neq(gem_type_1(gem_v_node), GEM_STR_LIT("table", 5));
+        _t21434 = gem_neq(gem_type_1(gem_v_node), GEM_STR_LIT("table", 5));
     }
-    if (gem_truthy(_t21408)) {
+    if (gem_truthy(_t21434)) {
 #line 33 "lsp/completion.gem"
         gem_leaf_line = 33;
-        GemVal _t21409 = gem_v___sh20_keys;
+        GemVal _t21435 = gem_v___sh20_keys;
         gem_leaf_site = NULL;
-        return _t21409;
+        return _t21435;
     }
 #line 34 "lsp/completion.gem"
     gem_leaf_line = 34;
-    GemVal _t21410 = gem_v_node;
-    static GemICacheSlot _ic_3278 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t21410, "tag", &_ic_3278), GEM_STR_LIT("table", 5)))) {
+    GemVal _t21436 = gem_v_node;
+    static GemICacheSlot _ic_3284 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t21436, "tag", &_ic_3284), GEM_STR_LIT("table", 5)))) {
 #line 35 "lsp/completion.gem"
         gem_leaf_line = 35;
-    GemVal _t21411 = gem_v_node;
-    static GemICacheSlot _ic_3279 = {0};
-        GemVal gem_v___for_items_570 = gem_for_items_1(gem_table_get_cached(_t21411, "entries", &_ic_3279));
+    GemVal _t21437 = gem_v_node;
+    static GemICacheSlot _ic_3285 = {0};
+        GemVal gem_v___for_items_570 = gem_for_items_1(gem_table_get_cached(_t21437, "entries", &_ic_3285));
 #line 35 "lsp/completion.gem"
         gem_leaf_line = 35;
         GemVal gem_v___for_i_570 = gem_int(0);
@@ -92304,30 +92401,30 @@ static GemVal gem_fn___mod_completion_collect_table_literal_keys(void *_env, Gem
                 GemVal *_rr[] = {&gem_v___sh20_keys, &gem_v___for_i_570, &gem_v___for_items_570};
                 gem_arena_reset_region(&_mk544, _rr, 3, NULL, 0);
             }
-    GemVal _t21412 = gem_v___for_i_570;
-            if (!gem_truthy(gem_lt(_t21412, gem_for_len_1(gem_v___for_items_570)))) break;
+    GemVal _t21438 = gem_v___for_i_570;
+            if (!gem_truthy(gem_lt(_t21438, gem_for_len_1(gem_v___for_items_570)))) break;
 #line 35 "lsp/completion.gem"
             gem_leaf_line = 35;
-    GemVal _t21413 = gem_v___for_items_570;
-            GemVal gem_v_entry = gem_table_get(_t21413, gem_v___for_i_570);
+    GemVal _t21439 = gem_v___for_items_570;
+            GemVal gem_v_entry = gem_table_get(_t21439, gem_v___for_i_570);
 #line 35 "lsp/completion.gem"
             gem_leaf_line = 35;
             gem_v___for_i_570 = gem_add(gem_v___for_i_570, gem_int(1));
 #line 36 "lsp/completion.gem"
             gem_leaf_line = 36;
-    GemVal _t21415 = gem_v___sh20_keys;
-    GemVal _t21414 = gem_v_entry;
-    static GemICacheSlot _ic_3280 = {0};
-    GemVal _t21416[] = {_t21415, gem_table_get_cached(_t21414, "key", &_ic_3280)};
-            (void)(gem_push_fn(NULL, _t21416, 2));
+    GemVal _t21441 = gem_v___sh20_keys;
+    GemVal _t21440 = gem_v_entry;
+    static GemICacheSlot _ic_3286 = {0};
+    GemVal _t21442[] = {_t21441, gem_table_get_cached(_t21440, "key", &_ic_3286)};
+            (void)(gem_push_fn(NULL, _t21442, 2));
         }
 
     }
 #line 39 "lsp/completion.gem"
     gem_leaf_line = 39;
-    GemVal _t21417 = gem_v___sh20_keys;
+    GemVal _t21443 = gem_v___sh20_keys;
     gem_leaf_site = NULL;
-    return _t21417;
+    return _t21443;
 }
 
 static GemVal gem_fn___mod_completion_walk_arms_for_fields(void *_env, GemVal *args, int argc) {
@@ -92355,20 +92452,20 @@ static GemVal gem_fn___mod_completion_walk_arms_for_fields(void *_env, GemVal *a
                 GemVal *_rr[] = {&gem_v_acc, &gem_v_target_name, &gem_v___for_i_572, &gem_v___for_items_572};
                 gem_arena_reset_region(&_mk545, _rr, 4, NULL, 0);
             }
-    GemVal _t21418 = gem_v___for_i_572;
-            if (!gem_truthy(gem_lt(_t21418, gem_for_len_1(gem_v___for_items_572)))) break;
+    GemVal _t21444 = gem_v___for_i_572;
+            if (!gem_truthy(gem_lt(_t21444, gem_for_len_1(gem_v___for_items_572)))) break;
 #line 43 "lsp/completion.gem"
             gem_set_line(43);
-    GemVal _t21419 = gem_v___for_items_572;
-            GemVal gem_v_w = gem_table_get(_t21419, gem_v___for_i_572);
+    GemVal _t21445 = gem_v___for_items_572;
+            GemVal gem_v_w = gem_table_get(_t21445, gem_v___for_i_572);
 #line 43 "lsp/completion.gem"
             gem_set_line(43);
             gem_v___for_i_572 = gem_add(gem_v___for_i_572, gem_int(1));
 #line 44 "lsp/completion.gem"
             gem_set_line(44);
-    GemVal _t21420 = gem_v_w;
-    static GemICacheSlot _ic_3281 = {0};
-            GemVal gem_v___for_items_571 = gem_for_items_1(gem_table_get_cached(_t21420, "body", &_ic_3281));
+    GemVal _t21446 = gem_v_w;
+    static GemICacheSlot _ic_3287 = {0};
+            GemVal gem_v___for_items_571 = gem_for_items_1(gem_table_get_cached(_t21446, "body", &_ic_3287));
 #line 44 "lsp/completion.gem"
             gem_set_line(44);
             GemVal gem_v___for_i_571 = gem_int(0);
@@ -92382,21 +92479,21 @@ static GemVal gem_fn___mod_completion_walk_arms_for_fields(void *_env, GemVal *a
                     GemVal *_rr[] = {&gem_v_acc, &gem_v_target_name, &gem_v___for_i_572, &gem_v___for_items_572, &gem_v___for_i_571, &gem_v___for_items_571};
                     gem_arena_reset_region(&_mk546, _rr, 6, NULL, 0);
                 }
-    GemVal _t21421 = gem_v___for_i_571;
-                if (!gem_truthy(gem_lt(_t21421, gem_for_len_1(gem_v___for_items_571)))) break;
+    GemVal _t21447 = gem_v___for_i_571;
+                if (!gem_truthy(gem_lt(_t21447, gem_for_len_1(gem_v___for_items_571)))) break;
 #line 44 "lsp/completion.gem"
                 gem_set_line(44);
-    GemVal _t21422 = gem_v___for_items_571;
-                GemVal gem_v_s = gem_table_get(_t21422, gem_v___for_i_571);
+    GemVal _t21448 = gem_v___for_items_571;
+                GemVal gem_v_s = gem_table_get(_t21448, gem_v___for_i_571);
 #line 44 "lsp/completion.gem"
                 gem_set_line(44);
                 gem_v___for_i_571 = gem_add(gem_v___for_i_571, gem_int(1));
 #line 45 "lsp/completion.gem"
                 gem_set_line(45);
-    GemVal _t21424 = gem_v_s;
-    GemVal _t21423 = gem_v_target_name;
-    GemVal _t21425[] = {_t21424, _t21423, gem_v_acc};
-                (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21425, 3));
+    GemVal _t21450 = gem_v_s;
+    GemVal _t21449 = gem_v_target_name;
+    GemVal _t21451[] = {_t21450, _t21449, gem_v_acc};
+                (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21451, 3));
             }
 
         }
@@ -92436,9 +92533,9 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
         }
 #line 53 "lsp/completion.gem"
         gem_set_line(53);
-    GemVal _t21426 = gem_v_node;
-    static GemICacheSlot _ic_3282 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t21426, "tag", &_ic_3282), GEM_NIL))) {
+    GemVal _t21452 = gem_v_node;
+    static GemICacheSlot _ic_3288 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t21452, "tag", &_ic_3288), GEM_NIL))) {
 #line 53 "lsp/completion.gem"
             gem_set_line(53);
             if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
@@ -92448,35 +92545,35 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
 #line 54 "lsp/completion.gem"
         gem_set_line(54);
         GemVal gem_v___match_573 = gem_v_node;
-    GemVal _t21427 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21429;
-    if (!gem_truthy(_t21427)) {
-        _t21429 = _t21427;
+    GemVal _t21453 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21455;
+    if (!gem_truthy(_t21453)) {
+        _t21455 = _t21453;
     } else {
-    GemVal _t21428[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21429 = gem_has_key_fn(NULL, _t21428, 2);
+    GemVal _t21454[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21455 = gem_has_key_fn(NULL, _t21454, 2);
     }
-    GemVal _t21430;
-    if (!gem_truthy(_t21429)) {
-        _t21430 = _t21429;
+    GemVal _t21456;
+    if (!gem_truthy(_t21455)) {
+        _t21456 = _t21455;
     } else {
-        _t21430 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("let", 3));
+        _t21456 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("let", 3));
     }
-    GemVal _t21432;
-    if (!gem_truthy(_t21430)) {
-        _t21432 = _t21430;
+    GemVal _t21458;
+    if (!gem_truthy(_t21456)) {
+        _t21458 = _t21456;
     } else {
-    GemVal _t21431[] = {gem_v___match_573, GEM_STR_LIT("name", 4)};
-        _t21432 = gem_has_key_fn(NULL, _t21431, 2);
+    GemVal _t21457[] = {gem_v___match_573, GEM_STR_LIT("name", 4)};
+        _t21458 = gem_has_key_fn(NULL, _t21457, 2);
     }
-    GemVal _t21434;
-    if (!gem_truthy(_t21432)) {
-        _t21434 = _t21432;
+    GemVal _t21460;
+    if (!gem_truthy(_t21458)) {
+        _t21460 = _t21458;
     } else {
-    GemVal _t21433[] = {gem_v___match_573, GEM_STR_LIT("value", 5)};
-        _t21434 = gem_has_key_fn(NULL, _t21433, 2);
+    GemVal _t21459[] = {gem_v___match_573, GEM_STR_LIT("value", 5)};
+        _t21460 = gem_has_key_fn(NULL, _t21459, 2);
     }
-        if (gem_truthy(_t21434)) {
+        if (gem_truthy(_t21460)) {
 #line 55 "lsp/completion.gem"
             gem_set_line(55);
             GemVal gem_v_name = gem_table_get(gem_v___match_573, GEM_STR_LIT("name", 4));
@@ -92485,12 +92582,12 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
             GemVal gem_v_value = gem_table_get(gem_v___match_573, GEM_STR_LIT("value", 5));
 #line 56 "lsp/completion.gem"
             gem_set_line(56);
-    GemVal _t21435 = gem_v_name;
-            if (gem_truthy(gem_eq(_t21435, gem_v_target_name))) {
+    GemVal _t21461 = gem_v_name;
+            if (gem_truthy(gem_eq(_t21461, gem_v_target_name))) {
 #line 57 "lsp/completion.gem"
                 gem_set_line(57);
-    GemVal _t21436[] = {gem_v_value};
-                GemVal gem_v___for_items_574 = gem_for_items_1(gem_fn___mod_completion_collect_table_literal_keys(NULL, _t21436, 1));
+    GemVal _t21462[] = {gem_v_value};
+                GemVal gem_v___for_items_574 = gem_for_items_1(gem_fn___mod_completion_collect_table_literal_keys(NULL, _t21462, 1));
 #line 57 "lsp/completion.gem"
                 gem_set_line(57);
                 GemVal gem_v___for_i_574 = gem_int(0);
@@ -92504,72 +92601,72 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                         GemVal *_rr[] = {&gem_v_value, &gem_v_target_name, &gem_v_acc, &gem_v___for_i_574, &gem_v___for_items_574};
                         gem_arena_reset_region(&_mk547, _rr, 5, NULL, 0);
                     }
-    GemVal _t21437 = gem_v___for_i_574;
-                    if (!gem_truthy(gem_lt(_t21437, gem_for_len_1(gem_v___for_items_574)))) break;
+    GemVal _t21463 = gem_v___for_i_574;
+                    if (!gem_truthy(gem_lt(_t21463, gem_for_len_1(gem_v___for_items_574)))) break;
 #line 57 "lsp/completion.gem"
                     gem_set_line(57);
-    GemVal _t21438 = gem_v___for_items_574;
-                    GemVal gem_v_k = gem_table_get(_t21438, gem_v___for_i_574);
+    GemVal _t21464 = gem_v___for_items_574;
+                    GemVal gem_v_k = gem_table_get(_t21464, gem_v___for_i_574);
 #line 57 "lsp/completion.gem"
                     gem_set_line(57);
                     gem_v___for_i_574 = gem_add(gem_v___for_i_574, gem_int(1));
 #line 58 "lsp/completion.gem"
                     gem_set_line(58);
-    GemVal _t21439 = gem_v_acc;
-                    gem_table_set(_t21439, gem_v_k, gem_bool(1));
+    GemVal _t21465 = gem_v_acc;
+                    gem_table_set(_t21465, gem_v_k, gem_bool(1));
                 }
 
             }
 #line 61 "lsp/completion.gem"
             gem_set_line(61);
-            GemVal _t21440 = gem_v_value;
-            GemVal _t21441 = gem_v_target_name;
-            GemVal _t21442 = gem_v_acc;
+            GemVal _t21466 = gem_v_value;
+            GemVal _t21467 = gem_v_target_name;
+            GemVal _t21468 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t21440, &_t21441, &_t21442};
+                GemVal *_rr[] = {&_t21466, &_t21467, &_t21468};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t21440;
-            gem_v_target_name = _t21441;
-            gem_v_acc = _t21442;
+            gem_v_node = _t21466;
+            gem_v_target_name = _t21467;
+            gem_v_acc = _t21468;
             continue;
         } else {
-    GemVal _t21443 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21445;
-    if (!gem_truthy(_t21443)) {
-        _t21445 = _t21443;
+    GemVal _t21469 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21471;
+    if (!gem_truthy(_t21469)) {
+        _t21471 = _t21469;
     } else {
-    GemVal _t21444[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21445 = gem_has_key_fn(NULL, _t21444, 2);
+    GemVal _t21470[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21471 = gem_has_key_fn(NULL, _t21470, 2);
     }
-    GemVal _t21446;
-    if (!gem_truthy(_t21445)) {
-        _t21446 = _t21445;
+    GemVal _t21472;
+    if (!gem_truthy(_t21471)) {
+        _t21472 = _t21471;
     } else {
-        _t21446 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("dot_assign", 10));
+        _t21472 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("dot_assign", 10));
     }
-    GemVal _t21448;
-    if (!gem_truthy(_t21446)) {
-        _t21448 = _t21446;
+    GemVal _t21474;
+    if (!gem_truthy(_t21472)) {
+        _t21474 = _t21472;
     } else {
-    GemVal _t21447[] = {gem_v___match_573, GEM_STR_LIT("object", 6)};
-        _t21448 = gem_has_key_fn(NULL, _t21447, 2);
+    GemVal _t21473[] = {gem_v___match_573, GEM_STR_LIT("object", 6)};
+        _t21474 = gem_has_key_fn(NULL, _t21473, 2);
     }
-    GemVal _t21450;
-    if (!gem_truthy(_t21448)) {
-        _t21450 = _t21448;
+    GemVal _t21476;
+    if (!gem_truthy(_t21474)) {
+        _t21476 = _t21474;
     } else {
-    GemVal _t21449[] = {gem_v___match_573, GEM_STR_LIT("field", 5)};
-        _t21450 = gem_has_key_fn(NULL, _t21449, 2);
+    GemVal _t21475[] = {gem_v___match_573, GEM_STR_LIT("field", 5)};
+        _t21476 = gem_has_key_fn(NULL, _t21475, 2);
     }
-    GemVal _t21452;
-    if (!gem_truthy(_t21450)) {
-        _t21452 = _t21450;
+    GemVal _t21478;
+    if (!gem_truthy(_t21476)) {
+        _t21478 = _t21476;
     } else {
-    GemVal _t21451[] = {gem_v___match_573, GEM_STR_LIT("value", 5)};
-        _t21452 = gem_has_key_fn(NULL, _t21451, 2);
+    GemVal _t21477[] = {gem_v___match_573, GEM_STR_LIT("value", 5)};
+        _t21478 = gem_has_key_fn(NULL, _t21477, 2);
     }
-        if (gem_truthy(_t21452)) {
+        if (gem_truthy(_t21478)) {
 #line 62 "lsp/completion.gem"
             gem_set_line(62);
             GemVal gem_v_object = gem_table_get(gem_v___match_573, GEM_STR_LIT("object", 6));
@@ -92581,72 +92678,72 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
             GemVal gem_v_value = gem_table_get(gem_v___match_573, GEM_STR_LIT("value", 5));
 #line 63 "lsp/completion.gem"
             gem_set_line(63);
-    GemVal _t21453 = gem_neq(gem_v_object, GEM_NIL);
-    GemVal _t21455;
-    if (!gem_truthy(_t21453)) {
-        _t21455 = _t21453;
+    GemVal _t21479 = gem_neq(gem_v_object, GEM_NIL);
+    GemVal _t21481;
+    if (!gem_truthy(_t21479)) {
+        _t21481 = _t21479;
     } else {
-    GemVal _t21454 = gem_v_object;
-    static GemICacheSlot _ic_3283 = {0};
-        _t21455 = gem_eq(gem_table_get_cached(_t21454, "tag", &_ic_3283), GEM_STR_LIT("var", 3));
+    GemVal _t21480 = gem_v_object;
+    static GemICacheSlot _ic_3289 = {0};
+        _t21481 = gem_eq(gem_table_get_cached(_t21480, "tag", &_ic_3289), GEM_STR_LIT("var", 3));
     }
-    GemVal _t21458;
-    if (!gem_truthy(_t21455)) {
-        _t21458 = _t21455;
+    GemVal _t21484;
+    if (!gem_truthy(_t21481)) {
+        _t21484 = _t21481;
     } else {
-    GemVal _t21456 = gem_v_object;
-    static GemICacheSlot _ic_3284 = {0};
-    GemVal _t21457 = gem_table_get_cached(_t21456, "name", &_ic_3284);
-        _t21458 = gem_eq(_t21457, gem_v_target_name);
+    GemVal _t21482 = gem_v_object;
+    static GemICacheSlot _ic_3290 = {0};
+    GemVal _t21483 = gem_table_get_cached(_t21482, "name", &_ic_3290);
+        _t21484 = gem_eq(_t21483, gem_v_target_name);
     }
-            if (gem_truthy(_t21458)) {
+            if (gem_truthy(_t21484)) {
 #line 64 "lsp/completion.gem"
                 gem_set_line(64);
-    GemVal _t21459 = gem_v_acc;
-                gem_table_set(_t21459, gem_v_field, gem_bool(1));
+    GemVal _t21485 = gem_v_acc;
+                gem_table_set(_t21485, gem_v_field, gem_bool(1));
             }
 #line 66 "lsp/completion.gem"
             gem_set_line(66);
-    GemVal _t21461 = gem_v_object;
-    GemVal _t21460 = gem_v_target_name;
-    GemVal _t21462[] = {_t21461, _t21460, gem_v_acc};
-            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21462, 3));
+    GemVal _t21487 = gem_v_object;
+    GemVal _t21486 = gem_v_target_name;
+    GemVal _t21488[] = {_t21487, _t21486, gem_v_acc};
+            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21488, 3));
 #line 67 "lsp/completion.gem"
             gem_set_line(67);
-            GemVal _t21463 = gem_v_value;
-            GemVal _t21464 = gem_v_target_name;
-            GemVal _t21465 = gem_v_acc;
+            GemVal _t21489 = gem_v_value;
+            GemVal _t21490 = gem_v_target_name;
+            GemVal _t21491 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t21463, &_t21464, &_t21465};
+                GemVal *_rr[] = {&_t21489, &_t21490, &_t21491};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t21463;
-            gem_v_target_name = _t21464;
-            gem_v_acc = _t21465;
+            gem_v_node = _t21489;
+            gem_v_target_name = _t21490;
+            gem_v_acc = _t21491;
             continue;
         } else {
-    GemVal _t21466 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21468;
-    if (!gem_truthy(_t21466)) {
-        _t21468 = _t21466;
+    GemVal _t21492 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21494;
+    if (!gem_truthy(_t21492)) {
+        _t21494 = _t21492;
     } else {
-    GemVal _t21467[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21468 = gem_has_key_fn(NULL, _t21467, 2);
+    GemVal _t21493[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21494 = gem_has_key_fn(NULL, _t21493, 2);
     }
-    GemVal _t21469;
-    if (!gem_truthy(_t21468)) {
-        _t21469 = _t21468;
+    GemVal _t21495;
+    if (!gem_truthy(_t21494)) {
+        _t21495 = _t21494;
     } else {
-        _t21469 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("fn_def", 6));
+        _t21495 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("fn_def", 6));
     }
-    GemVal _t21471;
-    if (!gem_truthy(_t21469)) {
-        _t21471 = _t21469;
+    GemVal _t21497;
+    if (!gem_truthy(_t21495)) {
+        _t21497 = _t21495;
     } else {
-    GemVal _t21470[] = {gem_v___match_573, GEM_STR_LIT("body", 4)};
-        _t21471 = gem_has_key_fn(NULL, _t21470, 2);
+    GemVal _t21496[] = {gem_v___match_573, GEM_STR_LIT("body", 4)};
+        _t21497 = gem_has_key_fn(NULL, _t21496, 2);
     }
-        if (gem_truthy(_t21471)) {
+        if (gem_truthy(_t21497)) {
 #line 68 "lsp/completion.gem"
             gem_set_line(68);
             GemVal gem_v_body = gem_table_get(gem_v___match_573, GEM_STR_LIT("body", 4));
@@ -92667,49 +92764,49 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                         GemVal *_rr[] = {&gem_v___for_i_575, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_575};
                         gem_arena_reset_region(&_mk548, _rr, 4, NULL, 0);
                     }
-    GemVal _t21472 = gem_v___for_i_575;
-                    if (!gem_truthy(gem_lt(_t21472, gem_for_len_1(gem_v___for_items_575)))) break;
+    GemVal _t21498 = gem_v___for_i_575;
+                    if (!gem_truthy(gem_lt(_t21498, gem_for_len_1(gem_v___for_items_575)))) break;
 #line 69 "lsp/completion.gem"
                     gem_set_line(69);
-    GemVal _t21473 = gem_v___for_items_575;
-                    GemVal gem_v_s = gem_table_get(_t21473, gem_v___for_i_575);
+    GemVal _t21499 = gem_v___for_items_575;
+                    GemVal gem_v_s = gem_table_get(_t21499, gem_v___for_i_575);
 #line 69 "lsp/completion.gem"
                     gem_set_line(69);
                     gem_v___for_i_575 = gem_add(gem_v___for_i_575, gem_int(1));
 #line 70 "lsp/completion.gem"
                     gem_set_line(70);
-    GemVal _t21475 = gem_v_s;
-    GemVal _t21474 = gem_v_target_name;
-    GemVal _t21476[] = {_t21475, _t21474, gem_v_acc};
-                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21476, 3));
+    GemVal _t21501 = gem_v_s;
+    GemVal _t21500 = gem_v_target_name;
+    GemVal _t21502[] = {_t21501, _t21500, gem_v_acc};
+                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21502, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t21477 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21479;
-    if (!gem_truthy(_t21477)) {
-        _t21479 = _t21477;
+    GemVal _t21503 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21505;
+    if (!gem_truthy(_t21503)) {
+        _t21505 = _t21503;
     } else {
-    GemVal _t21478[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21479 = gem_has_key_fn(NULL, _t21478, 2);
+    GemVal _t21504[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21505 = gem_has_key_fn(NULL, _t21504, 2);
     }
-    GemVal _t21480;
-    if (!gem_truthy(_t21479)) {
-        _t21480 = _t21479;
+    GemVal _t21506;
+    if (!gem_truthy(_t21505)) {
+        _t21506 = _t21505;
     } else {
-        _t21480 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("anon_fn", 7));
+        _t21506 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("anon_fn", 7));
     }
-    GemVal _t21482;
-    if (!gem_truthy(_t21480)) {
-        _t21482 = _t21480;
+    GemVal _t21508;
+    if (!gem_truthy(_t21506)) {
+        _t21508 = _t21506;
     } else {
-    GemVal _t21481[] = {gem_v___match_573, GEM_STR_LIT("body", 4)};
-        _t21482 = gem_has_key_fn(NULL, _t21481, 2);
+    GemVal _t21507[] = {gem_v___match_573, GEM_STR_LIT("body", 4)};
+        _t21508 = gem_has_key_fn(NULL, _t21507, 2);
     }
-        if (gem_truthy(_t21482)) {
+        if (gem_truthy(_t21508)) {
 #line 72 "lsp/completion.gem"
             gem_set_line(72);
             GemVal gem_v_body = gem_table_get(gem_v___match_573, GEM_STR_LIT("body", 4));
@@ -92730,63 +92827,63 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                         GemVal *_rr[] = {&gem_v___for_i_576, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_576};
                         gem_arena_reset_region(&_mk549, _rr, 4, NULL, 0);
                     }
-    GemVal _t21483 = gem_v___for_i_576;
-                    if (!gem_truthy(gem_lt(_t21483, gem_for_len_1(gem_v___for_items_576)))) break;
+    GemVal _t21509 = gem_v___for_i_576;
+                    if (!gem_truthy(gem_lt(_t21509, gem_for_len_1(gem_v___for_items_576)))) break;
 #line 73 "lsp/completion.gem"
                     gem_set_line(73);
-    GemVal _t21484 = gem_v___for_items_576;
-                    GemVal gem_v_s = gem_table_get(_t21484, gem_v___for_i_576);
+    GemVal _t21510 = gem_v___for_items_576;
+                    GemVal gem_v_s = gem_table_get(_t21510, gem_v___for_i_576);
 #line 73 "lsp/completion.gem"
                     gem_set_line(73);
                     gem_v___for_i_576 = gem_add(gem_v___for_i_576, gem_int(1));
 #line 74 "lsp/completion.gem"
                     gem_set_line(74);
-    GemVal _t21486 = gem_v_s;
-    GemVal _t21485 = gem_v_target_name;
-    GemVal _t21487[] = {_t21486, _t21485, gem_v_acc};
-                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21487, 3));
+    GemVal _t21512 = gem_v_s;
+    GemVal _t21511 = gem_v_target_name;
+    GemVal _t21513[] = {_t21512, _t21511, gem_v_acc};
+                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21513, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t21488 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21490;
-    if (!gem_truthy(_t21488)) {
-        _t21490 = _t21488;
+    GemVal _t21514 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21516;
+    if (!gem_truthy(_t21514)) {
+        _t21516 = _t21514;
     } else {
-    GemVal _t21489[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21490 = gem_has_key_fn(NULL, _t21489, 2);
+    GemVal _t21515[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21516 = gem_has_key_fn(NULL, _t21515, 2);
     }
-    GemVal _t21491;
-    if (!gem_truthy(_t21490)) {
-        _t21491 = _t21490;
+    GemVal _t21517;
+    if (!gem_truthy(_t21516)) {
+        _t21517 = _t21516;
     } else {
-        _t21491 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("if", 2));
+        _t21517 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("if", 2));
     }
-    GemVal _t21493;
-    if (!gem_truthy(_t21491)) {
-        _t21493 = _t21491;
+    GemVal _t21519;
+    if (!gem_truthy(_t21517)) {
+        _t21519 = _t21517;
     } else {
-    GemVal _t21492[] = {gem_v___match_573, GEM_STR_LIT("cond", 4)};
-        _t21493 = gem_has_key_fn(NULL, _t21492, 2);
+    GemVal _t21518[] = {gem_v___match_573, GEM_STR_LIT("cond", 4)};
+        _t21519 = gem_has_key_fn(NULL, _t21518, 2);
     }
-        if (gem_truthy(_t21493)) {
+        if (gem_truthy(_t21519)) {
 #line 76 "lsp/completion.gem"
             gem_set_line(76);
             GemVal gem_v_cond = gem_table_get(gem_v___match_573, GEM_STR_LIT("cond", 4));
 #line 77 "lsp/completion.gem"
             gem_set_line(77);
-    GemVal _t21495 = gem_v_cond;
-    GemVal _t21494 = gem_v_target_name;
-    GemVal _t21496[] = {_t21495, _t21494, gem_v_acc};
-            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21496, 3));
+    GemVal _t21521 = gem_v_cond;
+    GemVal _t21520 = gem_v_target_name;
+    GemVal _t21522[] = {_t21521, _t21520, gem_v_acc};
+            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21522, 3));
 #line 78 "lsp/completion.gem"
             gem_set_line(78);
-    GemVal _t21497 = gem_v_node;
-    static GemICacheSlot _ic_3285 = {0};
-            GemVal gem_v___for_items_577 = gem_for_items_1(gem_table_get_cached(_t21497, "then", &_ic_3285));
+    GemVal _t21523 = gem_v_node;
+    static GemICacheSlot _ic_3291 = {0};
+            GemVal gem_v___for_items_577 = gem_for_items_1(gem_table_get_cached(_t21523, "then", &_ic_3291));
 #line 78 "lsp/completion.gem"
             gem_set_line(78);
             GemVal gem_v___for_i_577 = gem_int(0);
@@ -92800,34 +92897,34 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                     GemVal *_rr[] = {&gem_v_acc, &gem_v_target_name, &gem_v_node, &gem_v___for_i_577, &gem_v___for_items_577};
                     gem_arena_reset_region(&_mk550, _rr, 5, NULL, 0);
                 }
-    GemVal _t21498 = gem_v___for_i_577;
-                if (!gem_truthy(gem_lt(_t21498, gem_for_len_1(gem_v___for_items_577)))) break;
+    GemVal _t21524 = gem_v___for_i_577;
+                if (!gem_truthy(gem_lt(_t21524, gem_for_len_1(gem_v___for_items_577)))) break;
 #line 78 "lsp/completion.gem"
                 gem_set_line(78);
-    GemVal _t21499 = gem_v___for_items_577;
-                GemVal gem_v_s = gem_table_get(_t21499, gem_v___for_i_577);
+    GemVal _t21525 = gem_v___for_items_577;
+                GemVal gem_v_s = gem_table_get(_t21525, gem_v___for_i_577);
 #line 78 "lsp/completion.gem"
                 gem_set_line(78);
                 gem_v___for_i_577 = gem_add(gem_v___for_i_577, gem_int(1));
 #line 79 "lsp/completion.gem"
                 gem_set_line(79);
-    GemVal _t21501 = gem_v_s;
-    GemVal _t21500 = gem_v_target_name;
-    GemVal _t21502[] = {_t21501, _t21500, gem_v_acc};
-                (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21502, 3));
+    GemVal _t21527 = gem_v_s;
+    GemVal _t21526 = gem_v_target_name;
+    GemVal _t21528[] = {_t21527, _t21526, gem_v_acc};
+                (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21528, 3));
             }
 
 #line 81 "lsp/completion.gem"
             gem_set_line(81);
-    GemVal _t21503 = gem_v_node;
-    static GemICacheSlot _ic_3286 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t21503, "else", &_ic_3286), GEM_NIL))) {
+    GemVal _t21529 = gem_v_node;
+    static GemICacheSlot _ic_3292 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t21529, "else", &_ic_3292), GEM_NIL))) {
                 {
 #line 82 "lsp/completion.gem"
                     gem_set_line(82);
-    GemVal _t21504 = gem_v_node;
-    static GemICacheSlot _ic_3287 = {0};
-                    GemVal gem_v___for_items_578 = gem_for_items_1(gem_table_get_cached(_t21504, "else", &_ic_3287));
+    GemVal _t21530 = gem_v_node;
+    static GemICacheSlot _ic_3293 = {0};
+                    GemVal gem_v___for_items_578 = gem_for_items_1(gem_table_get_cached(_t21530, "else", &_ic_3293));
 #line 82 "lsp/completion.gem"
                     gem_set_line(82);
                     GemVal gem_v___for_i_578 = gem_int(0);
@@ -92841,21 +92938,21 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                             GemVal *_rr[] = {&gem_v___for_i_578, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_578};
                             gem_arena_reset_region(&_mk551, _rr, 4, NULL, 0);
                         }
-    GemVal _t21505 = gem_v___for_i_578;
-                        if (!gem_truthy(gem_lt(_t21505, gem_for_len_1(gem_v___for_items_578)))) break;
+    GemVal _t21531 = gem_v___for_i_578;
+                        if (!gem_truthy(gem_lt(_t21531, gem_for_len_1(gem_v___for_items_578)))) break;
 #line 82 "lsp/completion.gem"
                         gem_set_line(82);
-    GemVal _t21506 = gem_v___for_items_578;
-                        GemVal gem_v_s = gem_table_get(_t21506, gem_v___for_i_578);
+    GemVal _t21532 = gem_v___for_items_578;
+                        GemVal gem_v_s = gem_table_get(_t21532, gem_v___for_i_578);
 #line 82 "lsp/completion.gem"
                         gem_set_line(82);
                         gem_v___for_i_578 = gem_add(gem_v___for_i_578, gem_int(1));
 #line 83 "lsp/completion.gem"
                         gem_set_line(83);
-    GemVal _t21508 = gem_v_s;
-    GemVal _t21507 = gem_v_target_name;
-    GemVal _t21509[] = {_t21508, _t21507, gem_v_acc};
-                        (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21509, 3));
+    GemVal _t21534 = gem_v_s;
+    GemVal _t21533 = gem_v_target_name;
+    GemVal _t21535[] = {_t21534, _t21533, gem_v_acc};
+                        (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21535, 3));
                     }
                     if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                     gem_pop_frame();
@@ -92867,35 +92964,35 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                 return GEM_NIL;
             }
         } else {
-    GemVal _t21510 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21512;
-    if (!gem_truthy(_t21510)) {
-        _t21512 = _t21510;
+    GemVal _t21536 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21538;
+    if (!gem_truthy(_t21536)) {
+        _t21538 = _t21536;
     } else {
-    GemVal _t21511[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21512 = gem_has_key_fn(NULL, _t21511, 2);
+    GemVal _t21537[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21538 = gem_has_key_fn(NULL, _t21537, 2);
     }
-    GemVal _t21513;
-    if (!gem_truthy(_t21512)) {
-        _t21513 = _t21512;
+    GemVal _t21539;
+    if (!gem_truthy(_t21538)) {
+        _t21539 = _t21538;
     } else {
-        _t21513 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("while", 5));
+        _t21539 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("while", 5));
     }
-    GemVal _t21515;
-    if (!gem_truthy(_t21513)) {
-        _t21515 = _t21513;
+    GemVal _t21541;
+    if (!gem_truthy(_t21539)) {
+        _t21541 = _t21539;
     } else {
-    GemVal _t21514[] = {gem_v___match_573, GEM_STR_LIT("cond", 4)};
-        _t21515 = gem_has_key_fn(NULL, _t21514, 2);
+    GemVal _t21540[] = {gem_v___match_573, GEM_STR_LIT("cond", 4)};
+        _t21541 = gem_has_key_fn(NULL, _t21540, 2);
     }
-    GemVal _t21517;
-    if (!gem_truthy(_t21515)) {
-        _t21517 = _t21515;
+    GemVal _t21543;
+    if (!gem_truthy(_t21541)) {
+        _t21543 = _t21541;
     } else {
-    GemVal _t21516[] = {gem_v___match_573, GEM_STR_LIT("body", 4)};
-        _t21517 = gem_has_key_fn(NULL, _t21516, 2);
+    GemVal _t21542[] = {gem_v___match_573, GEM_STR_LIT("body", 4)};
+        _t21543 = gem_has_key_fn(NULL, _t21542, 2);
     }
-        if (gem_truthy(_t21517)) {
+        if (gem_truthy(_t21543)) {
 #line 86 "lsp/completion.gem"
             gem_set_line(86);
             GemVal gem_v_cond = gem_table_get(gem_v___match_573, GEM_STR_LIT("cond", 4));
@@ -92904,10 +93001,10 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
             GemVal gem_v_body = gem_table_get(gem_v___match_573, GEM_STR_LIT("body", 4));
 #line 87 "lsp/completion.gem"
             gem_set_line(87);
-    GemVal _t21519 = gem_v_cond;
-    GemVal _t21518 = gem_v_target_name;
-    GemVal _t21520[] = {_t21519, _t21518, gem_v_acc};
-            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21520, 3));
+    GemVal _t21545 = gem_v_cond;
+    GemVal _t21544 = gem_v_target_name;
+    GemVal _t21546[] = {_t21545, _t21544, gem_v_acc};
+            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21546, 3));
             {
 #line 88 "lsp/completion.gem"
                 gem_set_line(88);
@@ -92925,56 +93022,56 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                         GemVal *_rr[] = {&gem_v___for_i_579, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_579};
                         gem_arena_reset_region(&_mk552, _rr, 4, NULL, 0);
                     }
-    GemVal _t21521 = gem_v___for_i_579;
-                    if (!gem_truthy(gem_lt(_t21521, gem_for_len_1(gem_v___for_items_579)))) break;
+    GemVal _t21547 = gem_v___for_i_579;
+                    if (!gem_truthy(gem_lt(_t21547, gem_for_len_1(gem_v___for_items_579)))) break;
 #line 88 "lsp/completion.gem"
                     gem_set_line(88);
-    GemVal _t21522 = gem_v___for_items_579;
-                    GemVal gem_v_s = gem_table_get(_t21522, gem_v___for_i_579);
+    GemVal _t21548 = gem_v___for_items_579;
+                    GemVal gem_v_s = gem_table_get(_t21548, gem_v___for_i_579);
 #line 88 "lsp/completion.gem"
                     gem_set_line(88);
                     gem_v___for_i_579 = gem_add(gem_v___for_i_579, gem_int(1));
 #line 89 "lsp/completion.gem"
                     gem_set_line(89);
-    GemVal _t21524 = gem_v_s;
-    GemVal _t21523 = gem_v_target_name;
-    GemVal _t21525[] = {_t21524, _t21523, gem_v_acc};
-                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21525, 3));
+    GemVal _t21550 = gem_v_s;
+    GemVal _t21549 = gem_v_target_name;
+    GemVal _t21551[] = {_t21550, _t21549, gem_v_acc};
+                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21551, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t21526 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21528;
-    if (!gem_truthy(_t21526)) {
-        _t21528 = _t21526;
+    GemVal _t21552 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21554;
+    if (!gem_truthy(_t21552)) {
+        _t21554 = _t21552;
     } else {
-    GemVal _t21527[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21528 = gem_has_key_fn(NULL, _t21527, 2);
+    GemVal _t21553[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21554 = gem_has_key_fn(NULL, _t21553, 2);
     }
-    GemVal _t21529;
-    if (!gem_truthy(_t21528)) {
-        _t21529 = _t21528;
+    GemVal _t21555;
+    if (!gem_truthy(_t21554)) {
+        _t21555 = _t21554;
     } else {
-        _t21529 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("match", 5));
+        _t21555 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("match", 5));
     }
-    GemVal _t21531;
-    if (!gem_truthy(_t21529)) {
-        _t21531 = _t21529;
+    GemVal _t21557;
+    if (!gem_truthy(_t21555)) {
+        _t21557 = _t21555;
     } else {
-    GemVal _t21530[] = {gem_v___match_573, GEM_STR_LIT("target", 6)};
-        _t21531 = gem_has_key_fn(NULL, _t21530, 2);
+    GemVal _t21556[] = {gem_v___match_573, GEM_STR_LIT("target", 6)};
+        _t21557 = gem_has_key_fn(NULL, _t21556, 2);
     }
-    GemVal _t21533;
-    if (!gem_truthy(_t21531)) {
-        _t21533 = _t21531;
+    GemVal _t21559;
+    if (!gem_truthy(_t21557)) {
+        _t21559 = _t21557;
     } else {
-    GemVal _t21532[] = {gem_v___match_573, GEM_STR_LIT("whens", 5)};
-        _t21533 = gem_has_key_fn(NULL, _t21532, 2);
+    GemVal _t21558[] = {gem_v___match_573, GEM_STR_LIT("whens", 5)};
+        _t21559 = gem_has_key_fn(NULL, _t21558, 2);
     }
-        if (gem_truthy(_t21533)) {
+        if (gem_truthy(_t21559)) {
 #line 91 "lsp/completion.gem"
             gem_set_line(91);
             GemVal gem_v_target = gem_table_get(gem_v___match_573, GEM_STR_LIT("target", 6));
@@ -92983,27 +93080,27 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
             GemVal gem_v_whens = gem_table_get(gem_v___match_573, GEM_STR_LIT("whens", 5));
 #line 92 "lsp/completion.gem"
             gem_set_line(92);
-    GemVal _t21535 = gem_v_target;
-    GemVal _t21534 = gem_v_target_name;
-    GemVal _t21536[] = {_t21535, _t21534, gem_v_acc};
-            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21536, 3));
+    GemVal _t21561 = gem_v_target;
+    GemVal _t21560 = gem_v_target_name;
+    GemVal _t21562[] = {_t21561, _t21560, gem_v_acc};
+            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21562, 3));
 #line 93 "lsp/completion.gem"
             gem_set_line(93);
-    GemVal _t21538 = gem_v_whens;
-    GemVal _t21537 = gem_v_target_name;
-    GemVal _t21539[] = {_t21538, _t21537, gem_v_acc};
-            (void)(gem_fn___mod_completion_walk_arms_for_fields(NULL, _t21539, 3));
+    GemVal _t21564 = gem_v_whens;
+    GemVal _t21563 = gem_v_target_name;
+    GemVal _t21565[] = {_t21564, _t21563, gem_v_acc};
+            (void)(gem_fn___mod_completion_walk_arms_for_fields(NULL, _t21565, 3));
 #line 94 "lsp/completion.gem"
             gem_set_line(94);
-    GemVal _t21540 = gem_v_node;
-    static GemICacheSlot _ic_3288 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t21540, "else", &_ic_3288), GEM_NIL))) {
+    GemVal _t21566 = gem_v_node;
+    static GemICacheSlot _ic_3294 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t21566, "else", &_ic_3294), GEM_NIL))) {
                 {
 #line 95 "lsp/completion.gem"
                     gem_set_line(95);
-    GemVal _t21541 = gem_v_node;
-    static GemICacheSlot _ic_3289 = {0};
-                    GemVal gem_v___for_items_580 = gem_for_items_1(gem_table_get_cached(_t21541, "else", &_ic_3289));
+    GemVal _t21567 = gem_v_node;
+    static GemICacheSlot _ic_3295 = {0};
+                    GemVal gem_v___for_items_580 = gem_for_items_1(gem_table_get_cached(_t21567, "else", &_ic_3295));
 #line 95 "lsp/completion.gem"
                     gem_set_line(95);
                     GemVal gem_v___for_i_580 = gem_int(0);
@@ -93017,21 +93114,21 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                             GemVal *_rr[] = {&gem_v___for_i_580, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_580};
                             gem_arena_reset_region(&_mk553, _rr, 4, NULL, 0);
                         }
-    GemVal _t21542 = gem_v___for_i_580;
-                        if (!gem_truthy(gem_lt(_t21542, gem_for_len_1(gem_v___for_items_580)))) break;
+    GemVal _t21568 = gem_v___for_i_580;
+                        if (!gem_truthy(gem_lt(_t21568, gem_for_len_1(gem_v___for_items_580)))) break;
 #line 95 "lsp/completion.gem"
                         gem_set_line(95);
-    GemVal _t21543 = gem_v___for_items_580;
-                        GemVal gem_v_s = gem_table_get(_t21543, gem_v___for_i_580);
+    GemVal _t21569 = gem_v___for_items_580;
+                        GemVal gem_v_s = gem_table_get(_t21569, gem_v___for_i_580);
 #line 95 "lsp/completion.gem"
                         gem_set_line(95);
                         gem_v___for_i_580 = gem_add(gem_v___for_i_580, gem_int(1));
 #line 96 "lsp/completion.gem"
                         gem_set_line(96);
-    GemVal _t21545 = gem_v_s;
-    GemVal _t21544 = gem_v_target_name;
-    GemVal _t21546[] = {_t21545, _t21544, gem_v_acc};
-                        (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21546, 3));
+    GemVal _t21571 = gem_v_s;
+    GemVal _t21570 = gem_v_target_name;
+    GemVal _t21572[] = {_t21571, _t21570, gem_v_acc};
+                        (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21572, 3));
                     }
                     if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                     gem_pop_frame();
@@ -93043,48 +93140,48 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                 return GEM_NIL;
             }
         } else {
-    GemVal _t21547 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21549;
-    if (!gem_truthy(_t21547)) {
-        _t21549 = _t21547;
+    GemVal _t21573 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21575;
+    if (!gem_truthy(_t21573)) {
+        _t21575 = _t21573;
     } else {
-    GemVal _t21548[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21549 = gem_has_key_fn(NULL, _t21548, 2);
+    GemVal _t21574[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21575 = gem_has_key_fn(NULL, _t21574, 2);
     }
-    GemVal _t21550;
-    if (!gem_truthy(_t21549)) {
-        _t21550 = _t21549;
+    GemVal _t21576;
+    if (!gem_truthy(_t21575)) {
+        _t21576 = _t21575;
     } else {
-        _t21550 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("receive_match", 13));
+        _t21576 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("receive_match", 13));
     }
-    GemVal _t21552;
-    if (!gem_truthy(_t21550)) {
-        _t21552 = _t21550;
+    GemVal _t21578;
+    if (!gem_truthy(_t21576)) {
+        _t21578 = _t21576;
     } else {
-    GemVal _t21551[] = {gem_v___match_573, GEM_STR_LIT("arms", 4)};
-        _t21552 = gem_has_key_fn(NULL, _t21551, 2);
+    GemVal _t21577[] = {gem_v___match_573, GEM_STR_LIT("arms", 4)};
+        _t21578 = gem_has_key_fn(NULL, _t21577, 2);
     }
-        if (gem_truthy(_t21552)) {
+        if (gem_truthy(_t21578)) {
 #line 99 "lsp/completion.gem"
             gem_set_line(99);
             GemVal gem_v_arms = gem_table_get(gem_v___match_573, GEM_STR_LIT("arms", 4));
 #line 100 "lsp/completion.gem"
             gem_set_line(100);
-    GemVal _t21554 = gem_v_arms;
-    GemVal _t21553 = gem_v_target_name;
-    GemVal _t21555[] = {_t21554, _t21553, gem_v_acc};
-            (void)(gem_fn___mod_completion_walk_arms_for_fields(NULL, _t21555, 3));
+    GemVal _t21580 = gem_v_arms;
+    GemVal _t21579 = gem_v_target_name;
+    GemVal _t21581[] = {_t21580, _t21579, gem_v_acc};
+            (void)(gem_fn___mod_completion_walk_arms_for_fields(NULL, _t21581, 3));
 #line 101 "lsp/completion.gem"
             gem_set_line(101);
-    GemVal _t21556 = gem_v_node;
-    static GemICacheSlot _ic_3290 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t21556, "after_body", &_ic_3290), GEM_NIL))) {
+    GemVal _t21582 = gem_v_node;
+    static GemICacheSlot _ic_3296 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t21582, "after_body", &_ic_3296), GEM_NIL))) {
                 {
 #line 102 "lsp/completion.gem"
                     gem_set_line(102);
-    GemVal _t21557 = gem_v_node;
-    static GemICacheSlot _ic_3291 = {0};
-                    GemVal gem_v___for_items_581 = gem_for_items_1(gem_table_get_cached(_t21557, "after_body", &_ic_3291));
+    GemVal _t21583 = gem_v_node;
+    static GemICacheSlot _ic_3297 = {0};
+                    GemVal gem_v___for_items_581 = gem_for_items_1(gem_table_get_cached(_t21583, "after_body", &_ic_3297));
 #line 102 "lsp/completion.gem"
                     gem_set_line(102);
                     GemVal gem_v___for_i_581 = gem_int(0);
@@ -93098,21 +93195,21 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                             GemVal *_rr[] = {&gem_v___for_i_581, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_581};
                             gem_arena_reset_region(&_mk554, _rr, 4, NULL, 0);
                         }
-    GemVal _t21558 = gem_v___for_i_581;
-                        if (!gem_truthy(gem_lt(_t21558, gem_for_len_1(gem_v___for_items_581)))) break;
+    GemVal _t21584 = gem_v___for_i_581;
+                        if (!gem_truthy(gem_lt(_t21584, gem_for_len_1(gem_v___for_items_581)))) break;
 #line 102 "lsp/completion.gem"
                         gem_set_line(102);
-    GemVal _t21559 = gem_v___for_items_581;
-                        GemVal gem_v_s = gem_table_get(_t21559, gem_v___for_i_581);
+    GemVal _t21585 = gem_v___for_items_581;
+                        GemVal gem_v_s = gem_table_get(_t21585, gem_v___for_i_581);
 #line 102 "lsp/completion.gem"
                         gem_set_line(102);
                         gem_v___for_i_581 = gem_add(gem_v___for_i_581, gem_int(1));
 #line 103 "lsp/completion.gem"
                         gem_set_line(103);
-    GemVal _t21561 = gem_v_s;
-    GemVal _t21560 = gem_v_target_name;
-    GemVal _t21562[] = {_t21561, _t21560, gem_v_acc};
-                        (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21562, 3));
+    GemVal _t21587 = gem_v_s;
+    GemVal _t21586 = gem_v_target_name;
+    GemVal _t21588[] = {_t21587, _t21586, gem_v_acc};
+                        (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21588, 3));
                     }
                     if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                     gem_pop_frame();
@@ -93124,74 +93221,74 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                 return GEM_NIL;
             }
         } else {
-    GemVal _t21563 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21565;
-    if (!gem_truthy(_t21563)) {
-        _t21565 = _t21563;
+    GemVal _t21589 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21591;
+    if (!gem_truthy(_t21589)) {
+        _t21591 = _t21589;
     } else {
-    GemVal _t21564[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21565 = gem_has_key_fn(NULL, _t21564, 2);
+    GemVal _t21590[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21591 = gem_has_key_fn(NULL, _t21590, 2);
     }
-    GemVal _t21566;
-    if (!gem_truthy(_t21565)) {
-        _t21566 = _t21565;
+    GemVal _t21592;
+    if (!gem_truthy(_t21591)) {
+        _t21592 = _t21591;
     } else {
-        _t21566 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("return", 6));
+        _t21592 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("return", 6));
     }
-    GemVal _t21568;
-    if (!gem_truthy(_t21566)) {
-        _t21568 = _t21566;
+    GemVal _t21594;
+    if (!gem_truthy(_t21592)) {
+        _t21594 = _t21592;
     } else {
-    GemVal _t21567[] = {gem_v___match_573, GEM_STR_LIT("value", 5)};
-        _t21568 = gem_has_key_fn(NULL, _t21567, 2);
+    GemVal _t21593[] = {gem_v___match_573, GEM_STR_LIT("value", 5)};
+        _t21594 = gem_has_key_fn(NULL, _t21593, 2);
     }
-        if (gem_truthy(_t21568)) {
+        if (gem_truthy(_t21594)) {
 #line 106 "lsp/completion.gem"
             gem_set_line(106);
             GemVal gem_v_value = gem_table_get(gem_v___match_573, GEM_STR_LIT("value", 5));
 #line 107 "lsp/completion.gem"
             gem_set_line(107);
-            GemVal _t21569 = gem_v_value;
-            GemVal _t21570 = gem_v_target_name;
-            GemVal _t21571 = gem_v_acc;
+            GemVal _t21595 = gem_v_value;
+            GemVal _t21596 = gem_v_target_name;
+            GemVal _t21597 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t21569, &_t21570, &_t21571};
+                GemVal *_rr[] = {&_t21595, &_t21596, &_t21597};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t21569;
-            gem_v_target_name = _t21570;
-            gem_v_acc = _t21571;
+            gem_v_node = _t21595;
+            gem_v_target_name = _t21596;
+            gem_v_acc = _t21597;
             continue;
         } else {
-    GemVal _t21572 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21574;
-    if (!gem_truthy(_t21572)) {
-        _t21574 = _t21572;
+    GemVal _t21598 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21600;
+    if (!gem_truthy(_t21598)) {
+        _t21600 = _t21598;
     } else {
-    GemVal _t21573[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21574 = gem_has_key_fn(NULL, _t21573, 2);
+    GemVal _t21599[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21600 = gem_has_key_fn(NULL, _t21599, 2);
     }
-    GemVal _t21575;
-    if (!gem_truthy(_t21574)) {
-        _t21575 = _t21574;
+    GemVal _t21601;
+    if (!gem_truthy(_t21600)) {
+        _t21601 = _t21600;
     } else {
-        _t21575 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("call", 4));
+        _t21601 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("call", 4));
     }
-    GemVal _t21577;
-    if (!gem_truthy(_t21575)) {
-        _t21577 = _t21575;
+    GemVal _t21603;
+    if (!gem_truthy(_t21601)) {
+        _t21603 = _t21601;
     } else {
-    GemVal _t21576[] = {gem_v___match_573, GEM_STR_LIT("func", 4)};
-        _t21577 = gem_has_key_fn(NULL, _t21576, 2);
+    GemVal _t21602[] = {gem_v___match_573, GEM_STR_LIT("func", 4)};
+        _t21603 = gem_has_key_fn(NULL, _t21602, 2);
     }
-    GemVal _t21579;
-    if (!gem_truthy(_t21577)) {
-        _t21579 = _t21577;
+    GemVal _t21605;
+    if (!gem_truthy(_t21603)) {
+        _t21605 = _t21603;
     } else {
-    GemVal _t21578[] = {gem_v___match_573, GEM_STR_LIT("args", 4)};
-        _t21579 = gem_has_key_fn(NULL, _t21578, 2);
+    GemVal _t21604[] = {gem_v___match_573, GEM_STR_LIT("args", 4)};
+        _t21605 = gem_has_key_fn(NULL, _t21604, 2);
     }
-        if (gem_truthy(_t21579)) {
+        if (gem_truthy(_t21605)) {
 #line 108 "lsp/completion.gem"
             gem_set_line(108);
             GemVal gem_v_func = gem_table_get(gem_v___match_573, GEM_STR_LIT("func", 4));
@@ -93200,10 +93297,10 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
             GemVal gem_v_args = gem_table_get(gem_v___match_573, GEM_STR_LIT("args", 4));
 #line 109 "lsp/completion.gem"
             gem_set_line(109);
-    GemVal _t21581 = gem_v_func;
-    GemVal _t21580 = gem_v_target_name;
-    GemVal _t21582[] = {_t21581, _t21580, gem_v_acc};
-            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21582, 3));
+    GemVal _t21607 = gem_v_func;
+    GemVal _t21606 = gem_v_target_name;
+    GemVal _t21608[] = {_t21607, _t21606, gem_v_acc};
+            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21608, 3));
             {
 #line 110 "lsp/completion.gem"
                 gem_set_line(110);
@@ -93221,56 +93318,56 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                         GemVal *_rr[] = {&gem_v___for_i_582, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_582};
                         gem_arena_reset_region(&_mk555, _rr, 4, NULL, 0);
                     }
-    GemVal _t21583 = gem_v___for_i_582;
-                    if (!gem_truthy(gem_lt(_t21583, gem_for_len_1(gem_v___for_items_582)))) break;
+    GemVal _t21609 = gem_v___for_i_582;
+                    if (!gem_truthy(gem_lt(_t21609, gem_for_len_1(gem_v___for_items_582)))) break;
 #line 110 "lsp/completion.gem"
                     gem_set_line(110);
-    GemVal _t21584 = gem_v___for_items_582;
-                    GemVal gem_v_a = gem_table_get(_t21584, gem_v___for_i_582);
+    GemVal _t21610 = gem_v___for_items_582;
+                    GemVal gem_v_a = gem_table_get(_t21610, gem_v___for_i_582);
 #line 110 "lsp/completion.gem"
                     gem_set_line(110);
                     gem_v___for_i_582 = gem_add(gem_v___for_i_582, gem_int(1));
 #line 111 "lsp/completion.gem"
                     gem_set_line(111);
-    GemVal _t21586 = gem_v_a;
-    GemVal _t21585 = gem_v_target_name;
-    GemVal _t21587[] = {_t21586, _t21585, gem_v_acc};
-                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21587, 3));
+    GemVal _t21612 = gem_v_a;
+    GemVal _t21611 = gem_v_target_name;
+    GemVal _t21613[] = {_t21612, _t21611, gem_v_acc};
+                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21613, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t21588 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21590;
-    if (!gem_truthy(_t21588)) {
-        _t21590 = _t21588;
+    GemVal _t21614 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21616;
+    if (!gem_truthy(_t21614)) {
+        _t21616 = _t21614;
     } else {
-    GemVal _t21589[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21590 = gem_has_key_fn(NULL, _t21589, 2);
+    GemVal _t21615[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21616 = gem_has_key_fn(NULL, _t21615, 2);
     }
-    GemVal _t21591;
-    if (!gem_truthy(_t21590)) {
-        _t21591 = _t21590;
+    GemVal _t21617;
+    if (!gem_truthy(_t21616)) {
+        _t21617 = _t21616;
     } else {
-        _t21591 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("binop", 5));
+        _t21617 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("binop", 5));
     }
-    GemVal _t21593;
-    if (!gem_truthy(_t21591)) {
-        _t21593 = _t21591;
+    GemVal _t21619;
+    if (!gem_truthy(_t21617)) {
+        _t21619 = _t21617;
     } else {
-    GemVal _t21592[] = {gem_v___match_573, GEM_STR_LIT("left", 4)};
-        _t21593 = gem_has_key_fn(NULL, _t21592, 2);
+    GemVal _t21618[] = {gem_v___match_573, GEM_STR_LIT("left", 4)};
+        _t21619 = gem_has_key_fn(NULL, _t21618, 2);
     }
-    GemVal _t21595;
-    if (!gem_truthy(_t21593)) {
-        _t21595 = _t21593;
+    GemVal _t21621;
+    if (!gem_truthy(_t21619)) {
+        _t21621 = _t21619;
     } else {
-    GemVal _t21594[] = {gem_v___match_573, GEM_STR_LIT("right", 5)};
-        _t21595 = gem_has_key_fn(NULL, _t21594, 2);
+    GemVal _t21620[] = {gem_v___match_573, GEM_STR_LIT("right", 5)};
+        _t21621 = gem_has_key_fn(NULL, _t21620, 2);
     }
-        if (gem_truthy(_t21595)) {
+        if (gem_truthy(_t21621)) {
 #line 113 "lsp/completion.gem"
             gem_set_line(113);
             GemVal gem_v_left = gem_table_get(gem_v___match_573, GEM_STR_LIT("left", 4));
@@ -93279,131 +93376,131 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
             GemVal gem_v_right = gem_table_get(gem_v___match_573, GEM_STR_LIT("right", 5));
 #line 114 "lsp/completion.gem"
             gem_set_line(114);
-    GemVal _t21597 = gem_v_left;
-    GemVal _t21596 = gem_v_target_name;
-    GemVal _t21598[] = {_t21597, _t21596, gem_v_acc};
-            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21598, 3));
+    GemVal _t21623 = gem_v_left;
+    GemVal _t21622 = gem_v_target_name;
+    GemVal _t21624[] = {_t21623, _t21622, gem_v_acc};
+            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21624, 3));
 #line 115 "lsp/completion.gem"
             gem_set_line(115);
-            GemVal _t21599 = gem_v_right;
-            GemVal _t21600 = gem_v_target_name;
-            GemVal _t21601 = gem_v_acc;
+            GemVal _t21625 = gem_v_right;
+            GemVal _t21626 = gem_v_target_name;
+            GemVal _t21627 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t21599, &_t21600, &_t21601};
+                GemVal *_rr[] = {&_t21625, &_t21626, &_t21627};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t21599;
-            gem_v_target_name = _t21600;
-            gem_v_acc = _t21601;
+            gem_v_node = _t21625;
+            gem_v_target_name = _t21626;
+            gem_v_acc = _t21627;
             continue;
         } else {
-    GemVal _t21602 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21604;
-    if (!gem_truthy(_t21602)) {
-        _t21604 = _t21602;
+    GemVal _t21628 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21630;
+    if (!gem_truthy(_t21628)) {
+        _t21630 = _t21628;
     } else {
-    GemVal _t21603[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21604 = gem_has_key_fn(NULL, _t21603, 2);
+    GemVal _t21629[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21630 = gem_has_key_fn(NULL, _t21629, 2);
     }
-    GemVal _t21605;
-    if (!gem_truthy(_t21604)) {
-        _t21605 = _t21604;
+    GemVal _t21631;
+    if (!gem_truthy(_t21630)) {
+        _t21631 = _t21630;
     } else {
-        _t21605 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("unop", 4));
+        _t21631 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("unop", 4));
     }
-    GemVal _t21607;
-    if (!gem_truthy(_t21605)) {
-        _t21607 = _t21605;
+    GemVal _t21633;
+    if (!gem_truthy(_t21631)) {
+        _t21633 = _t21631;
     } else {
-    GemVal _t21606[] = {gem_v___match_573, GEM_STR_LIT("expr", 4)};
-        _t21607 = gem_has_key_fn(NULL, _t21606, 2);
+    GemVal _t21632[] = {gem_v___match_573, GEM_STR_LIT("expr", 4)};
+        _t21633 = gem_has_key_fn(NULL, _t21632, 2);
     }
-        if (gem_truthy(_t21607)) {
+        if (gem_truthy(_t21633)) {
 #line 116 "lsp/completion.gem"
             gem_set_line(116);
             GemVal gem_v_expr = gem_table_get(gem_v___match_573, GEM_STR_LIT("expr", 4));
 #line 117 "lsp/completion.gem"
             gem_set_line(117);
-            GemVal _t21608 = gem_v_expr;
-            GemVal _t21609 = gem_v_target_name;
-            GemVal _t21610 = gem_v_acc;
+            GemVal _t21634 = gem_v_expr;
+            GemVal _t21635 = gem_v_target_name;
+            GemVal _t21636 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t21608, &_t21609, &_t21610};
+                GemVal *_rr[] = {&_t21634, &_t21635, &_t21636};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t21608;
-            gem_v_target_name = _t21609;
-            gem_v_acc = _t21610;
+            gem_v_node = _t21634;
+            gem_v_target_name = _t21635;
+            gem_v_acc = _t21636;
             continue;
         } else {
-    GemVal _t21611 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21613;
-    if (!gem_truthy(_t21611)) {
-        _t21613 = _t21611;
+    GemVal _t21637 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21639;
+    if (!gem_truthy(_t21637)) {
+        _t21639 = _t21637;
     } else {
-    GemVal _t21612[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21613 = gem_has_key_fn(NULL, _t21612, 2);
+    GemVal _t21638[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21639 = gem_has_key_fn(NULL, _t21638, 2);
     }
-    GemVal _t21614;
-    if (!gem_truthy(_t21613)) {
-        _t21614 = _t21613;
+    GemVal _t21640;
+    if (!gem_truthy(_t21639)) {
+        _t21640 = _t21639;
     } else {
-        _t21614 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("dot", 3));
+        _t21640 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("dot", 3));
     }
-    GemVal _t21616;
-    if (!gem_truthy(_t21614)) {
-        _t21616 = _t21614;
+    GemVal _t21642;
+    if (!gem_truthy(_t21640)) {
+        _t21642 = _t21640;
     } else {
-    GemVal _t21615[] = {gem_v___match_573, GEM_STR_LIT("object", 6)};
-        _t21616 = gem_has_key_fn(NULL, _t21615, 2);
+    GemVal _t21641[] = {gem_v___match_573, GEM_STR_LIT("object", 6)};
+        _t21642 = gem_has_key_fn(NULL, _t21641, 2);
     }
-        if (gem_truthy(_t21616)) {
+        if (gem_truthy(_t21642)) {
 #line 118 "lsp/completion.gem"
             gem_set_line(118);
             GemVal gem_v_object = gem_table_get(gem_v___match_573, GEM_STR_LIT("object", 6));
 #line 119 "lsp/completion.gem"
             gem_set_line(119);
-            GemVal _t21617 = gem_v_object;
-            GemVal _t21618 = gem_v_target_name;
-            GemVal _t21619 = gem_v_acc;
+            GemVal _t21643 = gem_v_object;
+            GemVal _t21644 = gem_v_target_name;
+            GemVal _t21645 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t21617, &_t21618, &_t21619};
+                GemVal *_rr[] = {&_t21643, &_t21644, &_t21645};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t21617;
-            gem_v_target_name = _t21618;
-            gem_v_acc = _t21619;
+            gem_v_node = _t21643;
+            gem_v_target_name = _t21644;
+            gem_v_acc = _t21645;
             continue;
         } else {
-    GemVal _t21620 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21622;
-    if (!gem_truthy(_t21620)) {
-        _t21622 = _t21620;
+    GemVal _t21646 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21648;
+    if (!gem_truthy(_t21646)) {
+        _t21648 = _t21646;
     } else {
-    GemVal _t21621[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21622 = gem_has_key_fn(NULL, _t21621, 2);
+    GemVal _t21647[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21648 = gem_has_key_fn(NULL, _t21647, 2);
     }
-    GemVal _t21623;
-    if (!gem_truthy(_t21622)) {
-        _t21623 = _t21622;
+    GemVal _t21649;
+    if (!gem_truthy(_t21648)) {
+        _t21649 = _t21648;
     } else {
-        _t21623 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("index", 5));
+        _t21649 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("index", 5));
     }
-    GemVal _t21625;
-    if (!gem_truthy(_t21623)) {
-        _t21625 = _t21623;
+    GemVal _t21651;
+    if (!gem_truthy(_t21649)) {
+        _t21651 = _t21649;
     } else {
-    GemVal _t21624[] = {gem_v___match_573, GEM_STR_LIT("object", 6)};
-        _t21625 = gem_has_key_fn(NULL, _t21624, 2);
+    GemVal _t21650[] = {gem_v___match_573, GEM_STR_LIT("object", 6)};
+        _t21651 = gem_has_key_fn(NULL, _t21650, 2);
     }
-    GemVal _t21627;
-    if (!gem_truthy(_t21625)) {
-        _t21627 = _t21625;
+    GemVal _t21653;
+    if (!gem_truthy(_t21651)) {
+        _t21653 = _t21651;
     } else {
-    GemVal _t21626[] = {gem_v___match_573, GEM_STR_LIT("key", 3)};
-        _t21627 = gem_has_key_fn(NULL, _t21626, 2);
+    GemVal _t21652[] = {gem_v___match_573, GEM_STR_LIT("key", 3)};
+        _t21653 = gem_has_key_fn(NULL, _t21652, 2);
     }
-        if (gem_truthy(_t21627)) {
+        if (gem_truthy(_t21653)) {
 #line 120 "lsp/completion.gem"
             gem_set_line(120);
             GemVal gem_v_object = gem_table_get(gem_v___match_573, GEM_STR_LIT("object", 6));
@@ -93412,46 +93509,46 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
             GemVal gem_v_key = gem_table_get(gem_v___match_573, GEM_STR_LIT("key", 3));
 #line 121 "lsp/completion.gem"
             gem_set_line(121);
-    GemVal _t21629 = gem_v_object;
-    GemVal _t21628 = gem_v_target_name;
-    GemVal _t21630[] = {_t21629, _t21628, gem_v_acc};
-            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21630, 3));
+    GemVal _t21655 = gem_v_object;
+    GemVal _t21654 = gem_v_target_name;
+    GemVal _t21656[] = {_t21655, _t21654, gem_v_acc};
+            (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21656, 3));
 #line 122 "lsp/completion.gem"
             gem_set_line(122);
-            GemVal _t21631 = gem_v_key;
-            GemVal _t21632 = gem_v_target_name;
-            GemVal _t21633 = gem_v_acc;
+            GemVal _t21657 = gem_v_key;
+            GemVal _t21658 = gem_v_target_name;
+            GemVal _t21659 = gem_v_acc;
             if (gem_arena_reset_due(&_tco_mk)) {
-                GemVal *_rr[] = {&_t21631, &_t21632, &_t21633};
+                GemVal *_rr[] = {&_t21657, &_t21658, &_t21659};
                 gem_arena_reset_region(&_tco_mk, _rr, 3, NULL, 0);
             }
-            gem_v_node = _t21631;
-            gem_v_target_name = _t21632;
-            gem_v_acc = _t21633;
+            gem_v_node = _t21657;
+            gem_v_target_name = _t21658;
+            gem_v_acc = _t21659;
             continue;
         } else {
-    GemVal _t21634 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21636;
-    if (!gem_truthy(_t21634)) {
-        _t21636 = _t21634;
+    GemVal _t21660 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21662;
+    if (!gem_truthy(_t21660)) {
+        _t21662 = _t21660;
     } else {
-    GemVal _t21635[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21636 = gem_has_key_fn(NULL, _t21635, 2);
+    GemVal _t21661[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21662 = gem_has_key_fn(NULL, _t21661, 2);
     }
-    GemVal _t21637;
-    if (!gem_truthy(_t21636)) {
-        _t21637 = _t21636;
+    GemVal _t21663;
+    if (!gem_truthy(_t21662)) {
+        _t21663 = _t21662;
     } else {
-        _t21637 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("table", 5));
+        _t21663 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("table", 5));
     }
-    GemVal _t21639;
-    if (!gem_truthy(_t21637)) {
-        _t21639 = _t21637;
+    GemVal _t21665;
+    if (!gem_truthy(_t21663)) {
+        _t21665 = _t21663;
     } else {
-    GemVal _t21638[] = {gem_v___match_573, GEM_STR_LIT("entries", 7)};
-        _t21639 = gem_has_key_fn(NULL, _t21638, 2);
+    GemVal _t21664[] = {gem_v___match_573, GEM_STR_LIT("entries", 7)};
+        _t21665 = gem_has_key_fn(NULL, _t21664, 2);
     }
-        if (gem_truthy(_t21639)) {
+        if (gem_truthy(_t21665)) {
 #line 123 "lsp/completion.gem"
             gem_set_line(123);
             GemVal gem_v_entries = gem_table_get(gem_v___match_573, GEM_STR_LIT("entries", 7));
@@ -93472,51 +93569,51 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                         GemVal *_rr[] = {&gem_v___for_i_583, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_583};
                         gem_arena_reset_region(&_mk556, _rr, 4, NULL, 0);
                     }
-    GemVal _t21640 = gem_v___for_i_583;
-                    if (!gem_truthy(gem_lt(_t21640, gem_for_len_1(gem_v___for_items_583)))) break;
+    GemVal _t21666 = gem_v___for_i_583;
+                    if (!gem_truthy(gem_lt(_t21666, gem_for_len_1(gem_v___for_items_583)))) break;
 #line 124 "lsp/completion.gem"
                     gem_set_line(124);
-    GemVal _t21641 = gem_v___for_items_583;
-                    GemVal gem_v_e = gem_table_get(_t21641, gem_v___for_i_583);
+    GemVal _t21667 = gem_v___for_items_583;
+                    GemVal gem_v_e = gem_table_get(_t21667, gem_v___for_i_583);
 #line 124 "lsp/completion.gem"
                     gem_set_line(124);
                     gem_v___for_i_583 = gem_add(gem_v___for_i_583, gem_int(1));
 #line 125 "lsp/completion.gem"
                     gem_set_line(125);
-    GemVal _t21642 = gem_v_e;
-    static GemICacheSlot _ic_3292 = {0};
-    GemVal _t21644 = gem_table_get_cached(_t21642, "value", &_ic_3292);
-    GemVal _t21643 = gem_v_target_name;
-    GemVal _t21645[] = {_t21644, _t21643, gem_v_acc};
-                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21645, 3));
+    GemVal _t21668 = gem_v_e;
+    static GemICacheSlot _ic_3298 = {0};
+    GemVal _t21670 = gem_table_get_cached(_t21668, "value", &_ic_3298);
+    GemVal _t21669 = gem_v_target_name;
+    GemVal _t21671[] = {_t21670, _t21669, gem_v_acc};
+                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21671, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t21646 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21648;
-    if (!gem_truthy(_t21646)) {
-        _t21648 = _t21646;
+    GemVal _t21672 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21674;
+    if (!gem_truthy(_t21672)) {
+        _t21674 = _t21672;
     } else {
-    GemVal _t21647[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21648 = gem_has_key_fn(NULL, _t21647, 2);
+    GemVal _t21673[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21674 = gem_has_key_fn(NULL, _t21673, 2);
     }
-    GemVal _t21649;
-    if (!gem_truthy(_t21648)) {
-        _t21649 = _t21648;
+    GemVal _t21675;
+    if (!gem_truthy(_t21674)) {
+        _t21675 = _t21674;
     } else {
-        _t21649 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("array", 5));
+        _t21675 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("array", 5));
     }
-    GemVal _t21651;
-    if (!gem_truthy(_t21649)) {
-        _t21651 = _t21649;
+    GemVal _t21677;
+    if (!gem_truthy(_t21675)) {
+        _t21677 = _t21675;
     } else {
-    GemVal _t21650[] = {gem_v___match_573, GEM_STR_LIT("elements", 8)};
-        _t21651 = gem_has_key_fn(NULL, _t21650, 2);
+    GemVal _t21676[] = {gem_v___match_573, GEM_STR_LIT("elements", 8)};
+        _t21677 = gem_has_key_fn(NULL, _t21676, 2);
     }
-        if (gem_truthy(_t21651)) {
+        if (gem_truthy(_t21677)) {
 #line 127 "lsp/completion.gem"
             gem_set_line(127);
             GemVal gem_v_elements = gem_table_get(gem_v___match_573, GEM_STR_LIT("elements", 8));
@@ -93537,49 +93634,49 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                         GemVal *_rr[] = {&gem_v___for_i_584, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_584};
                         gem_arena_reset_region(&_mk557, _rr, 4, NULL, 0);
                     }
-    GemVal _t21652 = gem_v___for_i_584;
-                    if (!gem_truthy(gem_lt(_t21652, gem_for_len_1(gem_v___for_items_584)))) break;
+    GemVal _t21678 = gem_v___for_i_584;
+                    if (!gem_truthy(gem_lt(_t21678, gem_for_len_1(gem_v___for_items_584)))) break;
 #line 128 "lsp/completion.gem"
                     gem_set_line(128);
-    GemVal _t21653 = gem_v___for_items_584;
-                    GemVal gem_v_e = gem_table_get(_t21653, gem_v___for_i_584);
+    GemVal _t21679 = gem_v___for_items_584;
+                    GemVal gem_v_e = gem_table_get(_t21679, gem_v___for_i_584);
 #line 128 "lsp/completion.gem"
                     gem_set_line(128);
                     gem_v___for_i_584 = gem_add(gem_v___for_i_584, gem_int(1));
 #line 129 "lsp/completion.gem"
                     gem_set_line(129);
-    GemVal _t21655 = gem_v_e;
-    GemVal _t21654 = gem_v_target_name;
-    GemVal _t21656[] = {_t21655, _t21654, gem_v_acc};
-                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21656, 3));
+    GemVal _t21681 = gem_v_e;
+    GemVal _t21680 = gem_v_target_name;
+    GemVal _t21682[] = {_t21681, _t21680, gem_v_acc};
+                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21682, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
                 return GEM_NIL;
             }
         } else {
-    GemVal _t21657 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
-    GemVal _t21659;
-    if (!gem_truthy(_t21657)) {
-        _t21659 = _t21657;
+    GemVal _t21683 = gem_eq(gem_type_1(gem_v___match_573), GEM_STR_LIT("table", 5));
+    GemVal _t21685;
+    if (!gem_truthy(_t21683)) {
+        _t21685 = _t21683;
     } else {
-    GemVal _t21658[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
-        _t21659 = gem_has_key_fn(NULL, _t21658, 2);
+    GemVal _t21684[] = {gem_v___match_573, GEM_STR_LIT("tag", 3)};
+        _t21685 = gem_has_key_fn(NULL, _t21684, 2);
     }
-    GemVal _t21660;
-    if (!gem_truthy(_t21659)) {
-        _t21660 = _t21659;
+    GemVal _t21686;
+    if (!gem_truthy(_t21685)) {
+        _t21686 = _t21685;
     } else {
-        _t21660 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("interp", 6));
+        _t21686 = gem_eq(gem_table_get(gem_v___match_573, GEM_STR_LIT("tag", 3)), GEM_STR_LIT("interp", 6));
     }
-    GemVal _t21662;
-    if (!gem_truthy(_t21660)) {
-        _t21662 = _t21660;
+    GemVal _t21688;
+    if (!gem_truthy(_t21686)) {
+        _t21688 = _t21686;
     } else {
-    GemVal _t21661[] = {gem_v___match_573, GEM_STR_LIT("parts", 5)};
-        _t21662 = gem_has_key_fn(NULL, _t21661, 2);
+    GemVal _t21687[] = {gem_v___match_573, GEM_STR_LIT("parts", 5)};
+        _t21688 = gem_has_key_fn(NULL, _t21687, 2);
     }
-        if (gem_truthy(_t21662)) {
+        if (gem_truthy(_t21688)) {
 #line 131 "lsp/completion.gem"
             gem_set_line(131);
             GemVal gem_v_parts = gem_table_get(gem_v___match_573, GEM_STR_LIT("parts", 5));
@@ -93600,21 +93697,21 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
                         GemVal *_rr[] = {&gem_v___for_i_585, &gem_v_target_name, &gem_v_acc, &gem_v___for_items_585};
                         gem_arena_reset_region(&_mk558, _rr, 4, NULL, 0);
                     }
-    GemVal _t21663 = gem_v___for_i_585;
-                    if (!gem_truthy(gem_lt(_t21663, gem_for_len_1(gem_v___for_items_585)))) break;
+    GemVal _t21689 = gem_v___for_i_585;
+                    if (!gem_truthy(gem_lt(_t21689, gem_for_len_1(gem_v___for_items_585)))) break;
 #line 132 "lsp/completion.gem"
                     gem_set_line(132);
-    GemVal _t21664 = gem_v___for_items_585;
-                    GemVal gem_v_p = gem_table_get(_t21664, gem_v___for_i_585);
+    GemVal _t21690 = gem_v___for_items_585;
+                    GemVal gem_v_p = gem_table_get(_t21690, gem_v___for_i_585);
 #line 132 "lsp/completion.gem"
                     gem_set_line(132);
                     gem_v___for_i_585 = gem_add(gem_v___for_i_585, gem_int(1));
 #line 133 "lsp/completion.gem"
                     gem_set_line(133);
-    GemVal _t21666 = gem_v_p;
-    GemVal _t21665 = gem_v_target_name;
-    GemVal _t21667[] = {_t21666, _t21665, gem_v_acc};
-                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21667, 3));
+    GemVal _t21692 = gem_v_p;
+    GemVal _t21691 = gem_v_target_name;
+    GemVal _t21693[] = {_t21692, _t21691, gem_v_acc};
+                    (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21693, 3));
                 }
                 if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, NULL, 1);
                 gem_pop_frame();
@@ -93623,10 +93720,10 @@ static GemVal gem_fn___mod_completion_walk_for_fields(void *_env, GemVal *args, 
         } else {
 #line 136 "lsp/completion.gem"
             gem_set_line(136);
-            GemVal _t21668 = GEM_NIL;
-            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t21668, 1);
+            GemVal _t21694 = GEM_NIL;
+            if (gem_ret_reset_due(&_tco_mk.base)) gem_arena_reset_return(&_tco_mk.base, &_t21694, 1);
             gem_pop_frame();
-            return _t21668;
+            return _t21694;
         }
         }
         }
@@ -93654,31 +93751,31 @@ static GemVal gem_fn___mod_completion_collect_local_fields(void *_env, GemVal *a
     GemVal gem_v_recv = (argc > 1) ? args[1] : GEM_NIL;
 #line 141 "lsp/completion.gem"
     gem_set_line(141);
-    GemVal _t21669 = gem_table_new_braces();
-    GemVal gem_v_acc = _t21669;
+    GemVal _t21695 = gem_table_new_braces();
+    GemVal gem_v_acc = _t21695;
 #line 142 "lsp/completion.gem"
     gem_set_line(142);
-    GemVal _t21670 = gem_eq(gem_v_ast, GEM_NIL);
-    GemVal _t21672;
-    if (gem_truthy(_t21670)) {
-        _t21672 = _t21670;
+    GemVal _t21696 = gem_eq(gem_v_ast, GEM_NIL);
+    GemVal _t21698;
+    if (gem_truthy(_t21696)) {
+        _t21698 = _t21696;
     } else {
-    GemVal _t21671 = gem_v_ast;
-    static GemICacheSlot _ic_3293 = {0};
-        _t21672 = gem_neq(gem_table_get_cached(_t21671, "tag", &_ic_3293), GEM_STR_LIT("program", 7));
+    GemVal _t21697 = gem_v_ast;
+    static GemICacheSlot _ic_3299 = {0};
+        _t21698 = gem_neq(gem_table_get_cached(_t21697, "tag", &_ic_3299), GEM_STR_LIT("program", 7));
     }
-    if (gem_truthy(_t21672)) {
+    if (gem_truthy(_t21698)) {
 #line 142 "lsp/completion.gem"
         gem_set_line(142);
-        GemVal _t21673 = gem_v_acc;
+        GemVal _t21699 = gem_v_acc;
         gem_pop_frame();
-        return _t21673;
+        return _t21699;
     }
 #line 143 "lsp/completion.gem"
     gem_set_line(143);
-    GemVal _t21674 = gem_v_ast;
-    static GemICacheSlot _ic_3294 = {0};
-    GemVal gem_v___for_items_586 = gem_for_items_1(gem_table_get_cached(_t21674, "stmts", &_ic_3294));
+    GemVal _t21700 = gem_v_ast;
+    static GemICacheSlot _ic_3300 = {0};
+    GemVal gem_v___for_items_586 = gem_for_items_1(gem_table_get_cached(_t21700, "stmts", &_ic_3300));
 #line 143 "lsp/completion.gem"
     gem_set_line(143);
     GemVal gem_v___for_i_586 = gem_int(0);
@@ -93692,28 +93789,28 @@ static GemVal gem_fn___mod_completion_collect_local_fields(void *_env, GemVal *a
             GemVal *_rr[] = {&gem_v_acc, &gem_v___for_i_586, &gem_v_recv, &gem_v___for_items_586};
             gem_arena_reset_region(&_mk559, _rr, 4, NULL, 0);
         }
-    GemVal _t21675 = gem_v___for_i_586;
-        if (!gem_truthy(gem_lt(_t21675, gem_for_len_1(gem_v___for_items_586)))) break;
+    GemVal _t21701 = gem_v___for_i_586;
+        if (!gem_truthy(gem_lt(_t21701, gem_for_len_1(gem_v___for_items_586)))) break;
 #line 143 "lsp/completion.gem"
         gem_set_line(143);
-    GemVal _t21676 = gem_v___for_items_586;
-        GemVal gem_v_s = gem_table_get(_t21676, gem_v___for_i_586);
+    GemVal _t21702 = gem_v___for_items_586;
+        GemVal gem_v_s = gem_table_get(_t21702, gem_v___for_i_586);
 #line 143 "lsp/completion.gem"
         gem_set_line(143);
         gem_v___for_i_586 = gem_add(gem_v___for_i_586, gem_int(1));
 #line 144 "lsp/completion.gem"
         gem_set_line(144);
-    GemVal _t21678 = gem_v_s;
-    GemVal _t21677 = gem_v_recv;
-    GemVal _t21679[] = {_t21678, _t21677, gem_v_acc};
-        (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21679, 3));
+    GemVal _t21704 = gem_v_s;
+    GemVal _t21703 = gem_v_recv;
+    GemVal _t21705[] = {_t21704, _t21703, gem_v_acc};
+        (void)(gem_fn___mod_completion_walk_for_fields(NULL, _t21705, 3));
     }
 
 #line 146 "lsp/completion.gem"
     gem_set_line(146);
-    GemVal _t21680 = gem_v_acc;
+    GemVal _t21706 = gem_v_acc;
     gem_pop_frame();
-    return _t21680;
+    return _t21706;
 }
 
 static GemVal gem_fn___mod_completion_find_first_by_name(void *_env, GemVal *args, int argc) {
@@ -93739,34 +93836,34 @@ static GemVal gem_fn___mod_completion_find_first_by_name(void *_env, GemVal *arg
             GemVal *_rr[] = {&gem_v___for_i_587, &gem_v_name, &gem_v___for_items_587};
             gem_arena_reset_region(&_mk560, _rr, 3, NULL, 0);
         }
-    GemVal _t21681 = gem_v___for_i_587;
-        if (!gem_truthy(gem_lt(_t21681, gem_for_len_1(gem_v___for_items_587)))) break;
+    GemVal _t21707 = gem_v___for_i_587;
+        if (!gem_truthy(gem_lt(_t21707, gem_for_len_1(gem_v___for_items_587)))) break;
 #line 150 "lsp/completion.gem"
         gem_leaf_line = 150;
-    GemVal _t21682 = gem_v___for_items_587;
-        GemVal gem_v_entry = gem_table_get(_t21682, gem_v___for_i_587);
+    GemVal _t21708 = gem_v___for_items_587;
+        GemVal gem_v_entry = gem_table_get(_t21708, gem_v___for_i_587);
 #line 150 "lsp/completion.gem"
         gem_leaf_line = 150;
         gem_v___for_i_587 = gem_add(gem_v___for_i_587, gem_int(1));
 #line 151 "lsp/completion.gem"
         gem_leaf_line = 151;
-    GemVal _t21683 = gem_v_entry;
-    static GemICacheSlot _ic_3295 = {0};
-    GemVal _t21684 = gem_table_get_cached(_t21683, "name", &_ic_3295);
-        if (gem_truthy(gem_eq(_t21684, gem_v_name))) {
+    GemVal _t21709 = gem_v_entry;
+    static GemICacheSlot _ic_3301 = {0};
+    GemVal _t21710 = gem_table_get_cached(_t21709, "name", &_ic_3301);
+        if (gem_truthy(gem_eq(_t21710, gem_v_name))) {
 #line 152 "lsp/completion.gem"
             gem_leaf_line = 152;
-            GemVal _t21685 = gem_v_entry;
+            GemVal _t21711 = gem_v_entry;
             gem_leaf_site = NULL;
-            return _t21685;
+            return _t21711;
         }
     }
 
 #line 155 "lsp/completion.gem"
     gem_leaf_line = 155;
-    GemVal _t21686 = GEM_NIL;
+    GemVal _t21712 = GEM_NIL;
     gem_leaf_site = NULL;
-    return _t21686;
+    return _t21712;
 }
 
 static GemVal gem_fn___mod_completion_file_uri(void *_env, GemVal *args, int argc) {
@@ -93776,9 +93873,9 @@ static GemVal gem_fn___mod_completion_file_uri(void *_env, GemVal *args, int arg
     GemVal gem_v_path = (argc > 0) ? args[0] : GEM_NIL;
 #line 159 "lsp/completion.gem"
     gem_leaf_line = 159;
-    GemVal _t21687 = gem_add(GEM_STR_LIT("file://", 7), gem_v_path);
+    GemVal _t21713 = gem_add(GEM_STR_LIT("file://", 7), gem_v_path);
     gem_leaf_site = NULL;
-    return _t21687;
+    return _t21713;
 }
 
 static GemVal gem_fn___mod_completion_module_data_for_path(void *_env, GemVal *args, int argc) {
@@ -93787,58 +93884,58 @@ static GemVal gem_fn___mod_completion_module_data_for_path(void *_env, GemVal *a
     GemVal gem_v_path = (argc > 0) ? args[0] : GEM_NIL;
 #line 163 "lsp/completion.gem"
     gem_set_line(163);
-    GemVal _t21688 = gem_g___mod_completion_doc;
-    static GemICacheSlot _ic_3296 = {0};
-    GemVal _t21691 = gem_table_get_cached(_t21688, "get_cache", &_ic_3296);
-    GemVal _t21689[] = {gem_v_path};
-    GemVal _t21690[] = {gem_fn___mod_completion_file_uri(NULL, _t21689, 1)};
-    gem_check_callable_field(_t21691, "get_cache", "lsp/completion.gem", 163);
-    GemVal gem_v_cache = _t21691.fn(_t21691.env, _t21690, 1);
+    GemVal _t21714 = gem_g___mod_completion_doc;
+    static GemICacheSlot _ic_3302 = {0};
+    GemVal _t21717 = gem_table_get_cached(_t21714, "get_cache", &_ic_3302);
+    GemVal _t21715[] = {gem_v_path};
+    GemVal _t21716[] = {gem_fn___mod_completion_file_uri(NULL, _t21715, 1)};
+    gem_check_callable_field(_t21717, "get_cache", "lsp/completion.gem", 163);
+    GemVal gem_v_cache = _t21717.fn(_t21717.env, _t21716, 1);
 #line 164 "lsp/completion.gem"
     gem_set_line(164);
     if (gem_truthy(gem_neq(gem_v_cache, GEM_NIL))) {
 #line 165 "lsp/completion.gem"
         gem_set_line(165);
-    GemVal _t21692 = gem_table_new_braces();
-    GemVal _t21693 = gem_v_cache;
-    static GemICacheSlot _ic_3297 = {0};
-    gem_table_set(_t21692, GEM_STR_LIT("ast", 3), gem_table_get_cached(_t21693, "ast", &_ic_3297));
-    GemVal _t21694 = gem_v_cache;
-    static GemICacheSlot _ic_3298 = {0};
-    gem_table_set(_t21692, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t21694, "symbols", &_ic_3298));
-        GemVal _t21695 = _t21692;
+    GemVal _t21718 = gem_table_new_braces();
+    GemVal _t21719 = gem_v_cache;
+    static GemICacheSlot _ic_3303 = {0};
+    gem_table_set(_t21718, GEM_STR_LIT("ast", 3), gem_table_get_cached(_t21719, "ast", &_ic_3303));
+    GemVal _t21720 = gem_v_cache;
+    static GemICacheSlot _ic_3304 = {0};
+    gem_table_set(_t21718, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t21720, "symbols", &_ic_3304));
+        GemVal _t21721 = _t21718;
         gem_pop_frame();
-        return _t21695;
+        return _t21721;
     }
 #line 167 "lsp/completion.gem"
     gem_set_line(167);
-    GemVal _t21696 = gem_g___mod_completion_workspace;
-    static GemICacheSlot _ic_3299 = {0};
-    GemVal _t21698 = gem_table_get_cached(_t21696, "lookup", &_ic_3299);
-    GemVal _t21697[] = {gem_v_path};
-    gem_check_callable_field(_t21698, "lookup", "lsp/completion.gem", 167);
-    GemVal gem_v_entry = _t21698.fn(_t21698.env, _t21697, 1);
+    GemVal _t21722 = gem_g___mod_completion_workspace;
+    static GemICacheSlot _ic_3305 = {0};
+    GemVal _t21724 = gem_table_get_cached(_t21722, "lookup", &_ic_3305);
+    GemVal _t21723[] = {gem_v_path};
+    gem_check_callable_field(_t21724, "lookup", "lsp/completion.gem", 167);
+    GemVal gem_v_entry = _t21724.fn(_t21724.env, _t21723, 1);
 #line 168 "lsp/completion.gem"
     gem_set_line(168);
     if (gem_truthy(gem_eq(gem_v_entry, GEM_NIL))) {
 #line 169 "lsp/completion.gem"
         gem_set_line(169);
-        GemVal _t21699 = GEM_NIL;
+        GemVal _t21725 = GEM_NIL;
         gem_pop_frame();
-        return _t21699;
+        return _t21725;
     }
 #line 171 "lsp/completion.gem"
     gem_set_line(171);
-    GemVal _t21700 = gem_table_new_braces();
-    GemVal _t21701 = gem_v_entry;
-    static GemICacheSlot _ic_3300 = {0};
-    gem_table_set(_t21700, GEM_STR_LIT("ast", 3), gem_table_get_cached(_t21701, "ast", &_ic_3300));
-    GemVal _t21702 = gem_v_entry;
-    static GemICacheSlot _ic_3301 = {0};
-    gem_table_set(_t21700, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t21702, "symbols", &_ic_3301));
-    GemVal _t21703 = _t21700;
+    GemVal _t21726 = gem_table_new_braces();
+    GemVal _t21727 = gem_v_entry;
+    static GemICacheSlot _ic_3306 = {0};
+    gem_table_set(_t21726, GEM_STR_LIT("ast", 3), gem_table_get_cached(_t21727, "ast", &_ic_3306));
+    GemVal _t21728 = gem_v_entry;
+    static GemICacheSlot _ic_3307 = {0};
+    gem_table_set(_t21726, GEM_STR_LIT("symbols", 7), gem_table_get_cached(_t21728, "symbols", &_ic_3307));
+    GemVal _t21729 = _t21726;
     gem_pop_frame();
-    return _t21703;
+    return _t21729;
 }
 
 static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVal *args, int argc) {
@@ -93847,53 +93944,53 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
     GemVal gem_v_imp = (argc > 0) ? args[0] : GEM_NIL;
 #line 175 "lsp/completion.gem"
     gem_set_line(175);
-    GemVal _t21704 = gem_v_imp;
-    static GemICacheSlot _ic_3302 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t21704, "resolved_path", &_ic_3302), GEM_NIL))) {
+    GemVal _t21730 = gem_v_imp;
+    static GemICacheSlot _ic_3308 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t21730, "resolved_path", &_ic_3308), GEM_NIL))) {
 #line 176 "lsp/completion.gem"
         gem_set_line(176);
-    GemVal _t21705 = gem_table_new();
-        GemVal _t21706 = _t21705;
+    GemVal _t21731 = gem_table_new();
+        GemVal _t21732 = _t21731;
         gem_pop_frame();
-        return _t21706;
+        return _t21732;
     }
 #line 178 "lsp/completion.gem"
     gem_set_line(178);
-    GemVal _t21707 = gem_v_imp;
-    static GemICacheSlot _ic_3303 = {0};
-    GemVal _t21708[] = {gem_table_get_cached(_t21707, "resolved_path", &_ic_3303)};
-    GemVal gem_v_mod = gem_fn___mod_completion_module_data_for_path(NULL, _t21708, 1);
+    GemVal _t21733 = gem_v_imp;
+    static GemICacheSlot _ic_3309 = {0};
+    GemVal _t21734[] = {gem_table_get_cached(_t21733, "resolved_path", &_ic_3309)};
+    GemVal gem_v_mod = gem_fn___mod_completion_module_data_for_path(NULL, _t21734, 1);
 #line 179 "lsp/completion.gem"
     gem_set_line(179);
     if (gem_truthy(gem_eq(gem_v_mod, GEM_NIL))) {
 #line 180 "lsp/completion.gem"
         gem_set_line(180);
-    GemVal _t21709 = gem_table_new();
-        GemVal _t21710 = _t21709;
+    GemVal _t21735 = gem_table_new();
+        GemVal _t21736 = _t21735;
         gem_pop_frame();
-        return _t21710;
+        return _t21736;
     }
 #line 182 "lsp/completion.gem"
     gem_set_line(182);
-    GemVal _t21711 = gem_v_mod;
-    static GemICacheSlot _ic_3304 = {0};
-    GemVal _t21712[] = {gem_table_get_cached(_t21711, "ast", &_ic_3304)};
-    GemVal gem_v_exports = gem_fn___mod_completion_find_export_names(NULL, _t21712, 1);
+    GemVal _t21737 = gem_v_mod;
+    static GemICacheSlot _ic_3310 = {0};
+    GemVal _t21738[] = {gem_table_get_cached(_t21737, "ast", &_ic_3310)};
+    GemVal gem_v_exports = gem_fn___mod_completion_find_export_names(NULL, _t21738, 1);
 #line 183 "lsp/completion.gem"
     gem_set_line(183);
-    GemVal _t21713 = gem_table_new();
-    GemVal gem_v_items = _t21713;
+    GemVal _t21739 = gem_table_new();
+    GemVal gem_v_items = _t21739;
 #line 185 "lsp/completion.gem"
     gem_set_line(185);
-    GemVal _t21714 = gem_table_new_braces();
-    GemVal gem_v_fn_set = _t21714;
+    GemVal _t21740 = gem_table_new_braces();
+    GemVal gem_v_fn_set = _t21740;
 #line 186 "lsp/completion.gem"
     gem_set_line(186);
-    GemVal _t21715 = gem_v_mod;
-    static GemICacheSlot _ic_3305 = {0};
-    GemVal _t21716 = gem_table_get_cached(_t21715, "symbols", &_ic_3305);
-    static GemICacheSlot _ic_3306 = {0};
-    GemVal gem_v___for_items_588 = gem_for_items_1(gem_table_get_cached(_t21716, "functions", &_ic_3306));
+    GemVal _t21741 = gem_v_mod;
+    static GemICacheSlot _ic_3311 = {0};
+    GemVal _t21742 = gem_table_get_cached(_t21741, "symbols", &_ic_3311);
+    static GemICacheSlot _ic_3312 = {0};
+    GemVal gem_v___for_items_588 = gem_for_items_1(gem_table_get_cached(_t21742, "functions", &_ic_3312));
 #line 186 "lsp/completion.gem"
     gem_set_line(186);
     GemVal gem_v___for_i_588 = gem_int(0);
@@ -93907,35 +94004,35 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
             GemVal *_rr[] = {&gem_v_items, &gem_v_imp, &gem_v_fn_set, &gem_v_exports, &gem_v___for_i_588, &gem_v___for_items_588};
             gem_arena_reset_region(&_mk561, _rr, 6, NULL, 0);
         }
-    GemVal _t21717 = gem_v___for_i_588;
-        if (!gem_truthy(gem_lt(_t21717, gem_for_len_1(gem_v___for_items_588)))) break;
+    GemVal _t21743 = gem_v___for_i_588;
+        if (!gem_truthy(gem_lt(_t21743, gem_for_len_1(gem_v___for_items_588)))) break;
 #line 186 "lsp/completion.gem"
         gem_set_line(186);
-    GemVal _t21718 = gem_v___for_items_588;
-        GemVal gem_v_f = gem_table_get(_t21718, gem_v___for_i_588);
+    GemVal _t21744 = gem_v___for_items_588;
+        GemVal gem_v_f = gem_table_get(_t21744, gem_v___for_i_588);
 #line 186 "lsp/completion.gem"
         gem_set_line(186);
         gem_v___for_i_588 = gem_add(gem_v___for_i_588, gem_int(1));
 #line 187 "lsp/completion.gem"
         gem_set_line(187);
-    GemVal _t21719 = gem_v_f;
-    static GemICacheSlot _ic_3307 = {0};
-    GemVal _t21720 = gem_neq(gem_table_get_cached(_t21719, "scope", &_ic_3307), GEM_NIL);
-    GemVal _t21722;
-    if (!gem_truthy(_t21720)) {
-        _t21722 = _t21720;
+    GemVal _t21745 = gem_v_f;
+    static GemICacheSlot _ic_3313 = {0};
+    GemVal _t21746 = gem_neq(gem_table_get_cached(_t21745, "scope", &_ic_3313), GEM_NIL);
+    GemVal _t21748;
+    if (!gem_truthy(_t21746)) {
+        _t21748 = _t21746;
     } else {
-    GemVal _t21721 = gem_v_f;
-    static GemICacheSlot _ic_3308 = {0};
-        _t21722 = gem_eq(gem_len_1(gem_table_get_cached(_t21721, "scope", &_ic_3308)), gem_int(1));
+    GemVal _t21747 = gem_v_f;
+    static GemICacheSlot _ic_3314 = {0};
+        _t21748 = gem_eq(gem_len_1(gem_table_get_cached(_t21747, "scope", &_ic_3314)), gem_int(1));
     }
-        if (gem_truthy(_t21722)) {
+        if (gem_truthy(_t21748)) {
 #line 188 "lsp/completion.gem"
             gem_set_line(188);
-    GemVal _t21724 = gem_v_fn_set;
-    GemVal _t21723 = gem_v_f;
-    static GemICacheSlot _ic_3309 = {0};
-            gem_table_set(_t21724, gem_table_get_cached(_t21723, "name", &_ic_3309), gem_bool(1));
+    GemVal _t21750 = gem_v_fn_set;
+    GemVal _t21749 = gem_v_f;
+    static GemICacheSlot _ic_3315 = {0};
+            gem_table_set(_t21750, gem_table_get_cached(_t21749, "name", &_ic_3315), gem_bool(1));
         }
     }
 
@@ -93955,12 +94052,12 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
             GemVal *_rr[] = {&gem_v_items, &gem_v___for_i_590, &gem_v_imp, &gem_v_fn_set, &gem_v___for_items_590};
             gem_arena_reset_region(&_mk562, _rr, 5, NULL, 0);
         }
-    GemVal _t21725 = gem_v___for_i_590;
-        if (!gem_truthy(gem_lt(_t21725, gem_for_len_1(gem_v___for_items_590)))) break;
+    GemVal _t21751 = gem_v___for_i_590;
+        if (!gem_truthy(gem_lt(_t21751, gem_for_len_1(gem_v___for_items_590)))) break;
 #line 191 "lsp/completion.gem"
         gem_set_line(191);
-    GemVal _t21726 = gem_v___for_items_590;
-        GemVal gem_v_name = gem_table_get(_t21726, gem_v___for_i_590);
+    GemVal _t21752 = gem_v___for_items_590;
+        GemVal gem_v_name = gem_table_get(_t21752, gem_v___for_i_590);
 #line 191 "lsp/completion.gem"
         gem_set_line(191);
         gem_v___for_i_590 = gem_add(gem_v___for_i_590, gem_int(1));
@@ -93969,45 +94066,45 @@ static GemVal gem_fn___mod_completion_fields_for_module_import(void *_env, GemVa
         GemVal gem_v___val_589 = GEM_NIL;
 #line 192 "lsp/completion.gem"
         gem_set_line(192);
-    GemVal _t21727 = gem_v_fn_set;
-    GemVal _t21728[] = {_t21727, gem_v_name};
-        if (gem_truthy(gem_has_key_fn(NULL, _t21728, 2))) {
+    GemVal _t21753 = gem_v_fn_set;
+    GemVal _t21754[] = {_t21753, gem_v_name};
+        if (gem_truthy(gem_has_key_fn(NULL, _t21754, 2))) {
 #line 192 "lsp/completion.gem"
             gem_set_line(192);
-    GemVal _t21729 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3310 = {0};
-            gem_v___val_589 = gem_table_get_cached(_t21729, "CIK_FUNCTION", &_ic_3310);
+    GemVal _t21755 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3316 = {0};
+            gem_v___val_589 = gem_table_get_cached(_t21755, "CIK_FUNCTION", &_ic_3316);
         } else {
 #line 192 "lsp/completion.gem"
             gem_set_line(192);
-    GemVal _t21730 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3311 = {0};
-            gem_v___val_589 = gem_table_get_cached(_t21730, "CIK_FIELD", &_ic_3311);
+    GemVal _t21756 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3317 = {0};
+            gem_v___val_589 = gem_table_get_cached(_t21756, "CIK_FIELD", &_ic_3317);
         }
 #line 192 "lsp/completion.gem"
         gem_set_line(192);
         GemVal gem_v_kind = gem_v___val_589;
 #line 193 "lsp/completion.gem"
         gem_set_line(193);
-    GemVal _t21737 = gem_v_items;
-    GemVal _t21731 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3312 = {0};
-    GemVal _t21736 = gem_table_get_cached(_t21731, "make_completion_item", &_ic_3312);
-    GemVal _t21734 = gem_v_name;
-    GemVal _t21733 = gem_v_kind;
-    GemVal _t21732 = gem_v_imp;
-    static GemICacheSlot _ic_3313 = {0};
-    GemVal _t21735[] = {_t21734, _t21733, gem_add(GEM_STR_LIT("from ", 5), gem_table_get_cached(_t21732, "path", &_ic_3313))};
-    gem_check_callable_field(_t21736, "make_completion_item", "lsp/completion.gem", 193);
-    GemVal _t21738[] = {_t21737, _t21736.fn(_t21736.env, _t21735, 3)};
-        (void)(gem_push_fn(NULL, _t21738, 2));
+    GemVal _t21763 = gem_v_items;
+    GemVal _t21757 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3318 = {0};
+    GemVal _t21762 = gem_table_get_cached(_t21757, "make_completion_item", &_ic_3318);
+    GemVal _t21760 = gem_v_name;
+    GemVal _t21759 = gem_v_kind;
+    GemVal _t21758 = gem_v_imp;
+    static GemICacheSlot _ic_3319 = {0};
+    GemVal _t21761[] = {_t21760, _t21759, gem_add(GEM_STR_LIT("from ", 5), gem_table_get_cached(_t21758, "path", &_ic_3319))};
+    gem_check_callable_field(_t21762, "make_completion_item", "lsp/completion.gem", 193);
+    GemVal _t21764[] = {_t21763, _t21762.fn(_t21762.env, _t21761, 3)};
+        (void)(gem_push_fn(NULL, _t21764, 2));
     }
 
 #line 195 "lsp/completion.gem"
     gem_set_line(195);
-    GemVal _t21739 = gem_v_items;
+    GemVal _t21765 = gem_v_items;
     gem_pop_frame();
-    return _t21739;
+    return _t21765;
 }
 
 static GemVal gem_fn___mod_completion_fields_for_local_var(void *_env, GemVal *args, int argc) {
@@ -94017,13 +94114,13 @@ static GemVal gem_fn___mod_completion_fields_for_local_var(void *_env, GemVal *a
     GemVal gem_v_recv = (argc > 1) ? args[1] : GEM_NIL;
 #line 199 "lsp/completion.gem"
     gem_set_line(199);
-    GemVal _t21740 = gem_v_ast;
-    GemVal _t21741[] = {_t21740, gem_v_recv};
-    GemVal gem_v_fields = gem_fn___mod_completion_collect_local_fields(NULL, _t21741, 2);
+    GemVal _t21766 = gem_v_ast;
+    GemVal _t21767[] = {_t21766, gem_v_recv};
+    GemVal gem_v_fields = gem_fn___mod_completion_collect_local_fields(NULL, _t21767, 2);
 #line 200 "lsp/completion.gem"
     gem_set_line(200);
-    GemVal _t21742 = gem_table_new();
-    GemVal gem_v_items = _t21742;
+    GemVal _t21768 = gem_table_new();
+    GemVal gem_v_items = _t21768;
 #line 201 "lsp/completion.gem"
     gem_set_line(201);
     GemVal gem_v___for_tbl_591 = gem_v_fields;
@@ -94043,39 +94140,39 @@ static GemVal gem_fn___mod_completion_fields_for_local_var(void *_env, GemVal *a
             GemVal *_rr[] = {&gem_v_items, &gem_v___for_tbl_591, &gem_v___for_i_591, &gem_v___for_len_591};
             gem_arena_reset_region(&_mk563, _rr, 4, NULL, 0);
         }
-    GemVal _t21743 = gem_v___for_i_591;
-        if (!gem_truthy(gem_lt(_t21743, gem_v___for_len_591))) break;
+    GemVal _t21769 = gem_v___for_i_591;
+        if (!gem_truthy(gem_lt(_t21769, gem_v___for_len_591))) break;
 #line 201 "lsp/completion.gem"
         gem_set_line(201);
-    GemVal _t21744 = gem_v___for_tbl_591;
-        GemVal gem_v_k = gem_table_key_at_2(_t21744, gem_v___for_i_591);
+    GemVal _t21770 = gem_v___for_tbl_591;
+        GemVal gem_v_k = gem_table_key_at_2(_t21770, gem_v___for_i_591);
 #line 201 "lsp/completion.gem"
         gem_set_line(201);
-    GemVal _t21745 = gem_v___for_tbl_591;
-        GemVal gem_v__ = gem_table_val_at_2(_t21745, gem_v___for_i_591);
+    GemVal _t21771 = gem_v___for_tbl_591;
+        GemVal gem_v__ = gem_table_val_at_2(_t21771, gem_v___for_i_591);
 #line 201 "lsp/completion.gem"
         gem_set_line(201);
         gem_v___for_i_591 = gem_add(gem_v___for_i_591, gem_int(1));
 #line 202 "lsp/completion.gem"
         gem_set_line(202);
-    GemVal _t21751 = gem_v_items;
-    GemVal _t21746 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3314 = {0};
-    GemVal _t21750 = gem_table_get_cached(_t21746, "make_completion_item", &_ic_3314);
-    GemVal _t21748 = gem_v_k;
-    GemVal _t21747 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3315 = {0};
-    GemVal _t21749[] = {_t21748, gem_table_get_cached(_t21747, "CIK_FIELD", &_ic_3315), GEM_NIL};
-    gem_check_callable_field(_t21750, "make_completion_item", "lsp/completion.gem", 202);
-    GemVal _t21752[] = {_t21751, _t21750.fn(_t21750.env, _t21749, 3)};
-        (void)(gem_push_fn(NULL, _t21752, 2));
+    GemVal _t21777 = gem_v_items;
+    GemVal _t21772 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3320 = {0};
+    GemVal _t21776 = gem_table_get_cached(_t21772, "make_completion_item", &_ic_3320);
+    GemVal _t21774 = gem_v_k;
+    GemVal _t21773 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3321 = {0};
+    GemVal _t21775[] = {_t21774, gem_table_get_cached(_t21773, "CIK_FIELD", &_ic_3321), GEM_NIL};
+    gem_check_callable_field(_t21776, "make_completion_item", "lsp/completion.gem", 202);
+    GemVal _t21778[] = {_t21777, _t21776.fn(_t21776.env, _t21775, 3)};
+        (void)(gem_push_fn(NULL, _t21778, 2));
     }
 
 #line 204 "lsp/completion.gem"
     gem_set_line(204);
-    GemVal _t21753 = gem_v_items;
+    GemVal _t21779 = gem_v_items;
     gem_pop_frame();
-    return _t21753;
+    return _t21779;
 }
 
 static GemVal gem_fn___mod_completion_complete_fields(void *_env, GemVal *args, int argc) {
@@ -94085,41 +94182,41 @@ static GemVal gem_fn___mod_completion_complete_fields(void *_env, GemVal *args, 
     GemVal gem_v_recv = (argc > 1) ? args[1] : GEM_NIL;
 #line 208 "lsp/completion.gem"
     gem_set_line(208);
-    GemVal _t21754 = gem_v_cache;
-    static GemICacheSlot _ic_3316 = {0};
-    GemVal _t21755 = gem_table_get_cached(_t21754, "symbols", &_ic_3316);
-    static GemICacheSlot _ic_3317 = {0};
-    GemVal _t21756 = gem_table_get_cached(_t21755, "imports", &_ic_3317);
-    GemVal _t21757[] = {_t21756, gem_v_recv};
-    GemVal gem_v_imp = gem_fn___mod_completion_find_first_by_name(NULL, _t21757, 2);
+    GemVal _t21780 = gem_v_cache;
+    static GemICacheSlot _ic_3322 = {0};
+    GemVal _t21781 = gem_table_get_cached(_t21780, "symbols", &_ic_3322);
+    static GemICacheSlot _ic_3323 = {0};
+    GemVal _t21782 = gem_table_get_cached(_t21781, "imports", &_ic_3323);
+    GemVal _t21783[] = {_t21782, gem_v_recv};
+    GemVal gem_v_imp = gem_fn___mod_completion_find_first_by_name(NULL, _t21783, 2);
 #line 209 "lsp/completion.gem"
     gem_set_line(209);
-    GemVal _t21758 = gem_neq(gem_v_imp, GEM_NIL);
-    GemVal _t21760;
-    if (!gem_truthy(_t21758)) {
-        _t21760 = _t21758;
+    GemVal _t21784 = gem_neq(gem_v_imp, GEM_NIL);
+    GemVal _t21786;
+    if (!gem_truthy(_t21784)) {
+        _t21786 = _t21784;
     } else {
-    GemVal _t21759 = gem_v_imp;
-    static GemICacheSlot _ic_3318 = {0};
-        _t21760 = gem_eq(gem_table_get_cached(_t21759, "kind", &_ic_3318), GEM_STR_LIT("module", 6));
+    GemVal _t21785 = gem_v_imp;
+    static GemICacheSlot _ic_3324 = {0};
+        _t21786 = gem_eq(gem_table_get_cached(_t21785, "kind", &_ic_3324), GEM_STR_LIT("module", 6));
     }
-    if (gem_truthy(_t21760)) {
+    if (gem_truthy(_t21786)) {
 #line 210 "lsp/completion.gem"
         gem_set_line(210);
-    GemVal _t21761[] = {gem_v_imp};
-        GemVal _t21762 = gem_fn___mod_completion_fields_for_module_import(NULL, _t21761, 1);
+    GemVal _t21787[] = {gem_v_imp};
+        GemVal _t21788 = gem_fn___mod_completion_fields_for_module_import(NULL, _t21787, 1);
         gem_pop_frame();
-        return _t21762;
+        return _t21788;
     }
 #line 212 "lsp/completion.gem"
     gem_set_line(212);
-    GemVal _t21763 = gem_v_cache;
-    static GemICacheSlot _ic_3319 = {0};
-    GemVal _t21764 = gem_table_get_cached(_t21763, "ast", &_ic_3319);
-    GemVal _t21765[] = {_t21764, gem_v_recv};
-    GemVal _t21766 = gem_fn___mod_completion_fields_for_local_var(NULL, _t21765, 2);
+    GemVal _t21789 = gem_v_cache;
+    static GemICacheSlot _ic_3325 = {0};
+    GemVal _t21790 = gem_table_get_cached(_t21789, "ast", &_ic_3325);
+    GemVal _t21791[] = {_t21790, gem_v_recv};
+    GemVal _t21792 = gem_fn___mod_completion_fields_for_local_var(NULL, _t21791, 2);
     gem_pop_frame();
-    return _t21766;
+    return _t21792;
 }
 
 static GemVal gem_fn___mod_completion_starts_with(void *_env, GemVal *args, int argc) {
@@ -94136,38 +94233,38 @@ static GemVal gem_fn___mod_completion_starts_with(void *_env, GemVal *args, int 
     if (gem_truthy(gem_eq(gem_v_plen, gem_int(0)))) {
 #line 217 "lsp/completion.gem"
         gem_leaf_line = 217;
-        GemVal _t21767 = gem_bool(1);
+        GemVal _t21793 = gem_bool(1);
         gem_leaf_site = NULL;
-        return _t21767;
+        return _t21793;
     }
 #line 218 "lsp/completion.gem"
     gem_leaf_line = 218;
-    GemVal _t21768 = gem_len_1(gem_v_s);
-    if (gem_truthy(gem_lt(_t21768, gem_v_plen))) {
+    GemVal _t21794 = gem_len_1(gem_v_s);
+    if (gem_truthy(gem_lt(_t21794, gem_v_plen))) {
 #line 218 "lsp/completion.gem"
         gem_leaf_line = 218;
-        GemVal _t21769 = gem_bool(0);
+        GemVal _t21795 = gem_bool(0);
         gem_leaf_site = NULL;
-        return _t21769;
+        return _t21795;
     }
 #line 219 "lsp/completion.gem"
     gem_leaf_line = 219;
-    GemVal _t21770 = gem_v_s;
-    GemVal _t21771[] = {_t21770, gem_int(0), gem_v_plen};
-    GemVal _t21772 = gem_substr_fn(NULL, _t21771, 3);
-    GemVal _t21773 = gem_eq(_t21772, gem_v_prefix);
+    GemVal _t21796 = gem_v_s;
+    GemVal _t21797[] = {_t21796, gem_int(0), gem_v_plen};
+    GemVal _t21798 = gem_substr_fn(NULL, _t21797, 3);
+    GemVal _t21799 = gem_eq(_t21798, gem_v_prefix);
     gem_leaf_site = NULL;
-    return _t21773;
+    return _t21799;
 }
 
-struct _closure___anon_260 {
+struct _closure___anon_261 {
     intptr_t _num_captures;
     GemVal *gem_v_items;
     GemVal *gem_v_prefix;
     GemVal *gem_v_seen;
 };
-static GemVal __anon_260(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_260 *_cls = (struct _closure___anon_260 *)_env;
+static GemVal __anon_261(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_261 *_cls = (struct _closure___anon_261 *)_env;
     GemVal *gem_v_items = _cls->gem_v_items;
     GemVal *gem_v_prefix = _cls->gem_v_prefix;
     GemVal *gem_v_seen = _cls->gem_v_seen;
@@ -94177,47 +94274,47 @@ static GemVal __anon_260(void *_env, GemVal *args, int argc) {
     GemVal gem_v_detail = (argc > 2) ? args[2] : GEM_NIL;
 #line 227 "lsp/completion.gem"
     gem_set_line(227);
-    GemVal _t21776 = (*gem_v_seen);
-    GemVal _t21777[] = {_t21776, gem_v_name};
-    if (gem_truthy(gem_has_key_fn(NULL, _t21777, 2))) {
+    GemVal _t21802 = (*gem_v_seen);
+    GemVal _t21803[] = {_t21802, gem_v_name};
+    if (gem_truthy(gem_has_key_fn(NULL, _t21803, 2))) {
 #line 227 "lsp/completion.gem"
         gem_set_line(227);
-        GemVal _t21778 = GEM_NIL;
+        GemVal _t21804 = GEM_NIL;
         gem_pop_frame();
-        return _t21778;
+        return _t21804;
     }
 #line 228 "lsp/completion.gem"
     gem_set_line(228);
-    GemVal _t21779 = gem_v_name;
-    GemVal _t21780[] = {_t21779, (*gem_v_prefix)};
-    if (gem_truthy(gem_not(gem_fn___mod_completion_starts_with(NULL, _t21780, 2)))) {
+    GemVal _t21805 = gem_v_name;
+    GemVal _t21806[] = {_t21805, (*gem_v_prefix)};
+    if (gem_truthy(gem_not(gem_fn___mod_completion_starts_with(NULL, _t21806, 2)))) {
 #line 228 "lsp/completion.gem"
         gem_set_line(228);
-        GemVal _t21781 = GEM_NIL;
+        GemVal _t21807 = GEM_NIL;
         gem_pop_frame();
-        return _t21781;
+        return _t21807;
     }
 #line 229 "lsp/completion.gem"
     gem_set_line(229);
-    GemVal _t21782 = (*gem_v_seen);
-    gem_table_set(_t21782, gem_v_name, gem_bool(1));
+    GemVal _t21808 = (*gem_v_seen);
+    gem_table_set(_t21808, gem_v_name, gem_bool(1));
 #line 230 "lsp/completion.gem"
     gem_set_line(230);
-    GemVal _t21788 = (*gem_v_items);
-    GemVal _t21783 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3320 = {0};
-    GemVal _t21787 = gem_table_get_cached(_t21783, "make_completion_item", &_ic_3320);
-    GemVal _t21785 = gem_v_name;
-    GemVal _t21784 = gem_v_kind;
-    GemVal _t21786[] = {_t21785, _t21784, gem_v_detail};
-    gem_check_callable_field(_t21787, "make_completion_item", "lsp/completion.gem", 230);
-    GemVal _t21789[] = {_t21788, _t21787.fn(_t21787.env, _t21786, 3)};
-    (void)(gem_push_fn(NULL, _t21789, 2));
+    GemVal _t21814 = (*gem_v_items);
+    GemVal _t21809 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3326 = {0};
+    GemVal _t21813 = gem_table_get_cached(_t21809, "make_completion_item", &_ic_3326);
+    GemVal _t21811 = gem_v_name;
+    GemVal _t21810 = gem_v_kind;
+    GemVal _t21812[] = {_t21811, _t21810, gem_v_detail};
+    gem_check_callable_field(_t21813, "make_completion_item", "lsp/completion.gem", 230);
+    GemVal _t21815[] = {_t21814, _t21813.fn(_t21813.env, _t21812, 3)};
+    (void)(gem_push_fn(NULL, _t21815, 2));
 #line 231 "lsp/completion.gem"
     gem_set_line(231);
-    GemVal _t21790 = GEM_NIL;
+    GemVal _t21816 = GEM_NIL;
     gem_pop_frame();
-    return _t21790;
+    return _t21816;
 }
 
 static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *args, int argc) {
@@ -94229,31 +94326,31 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
     gem_arena_point(&_ret_pt);
 #line 224 "lsp/completion.gem"
     gem_set_line(224);
-    GemVal _t21774 = gem_table_new_braces();
-    GemVal gem_v_seen = _t21774;
+    GemVal _t21800 = gem_table_new_braces();
+    GemVal gem_v_seen = _t21800;
 #line 225 "lsp/completion.gem"
     gem_set_line(225);
-    GemVal _t21775 = gem_table_new();
-    GemVal gem_v_items = _t21775;
+    GemVal _t21801 = gem_table_new();
+    GemVal gem_v_items = _t21801;
 #line 226 "lsp/completion.gem"
     gem_set_line(226);
-    struct _closure___anon_260 *_t21791 = gem_alloc(sizeof(struct _closure___anon_260));
-    _t21791->_num_captures = 3;
-    GemVal *_t21792 = gem_alloc(sizeof(GemVal));
-    *_t21792 = gem_v_items;
-    _t21791->gem_v_items = _t21792;
-    GemVal *_t21793 = gem_alloc(sizeof(GemVal));
-    *_t21793 = gem_v_prefix;
-    _t21791->gem_v_prefix = _t21793;
-    GemVal *_t21794 = gem_alloc(sizeof(GemVal));
-    *_t21794 = gem_v_seen;
-    _t21791->gem_v_seen = _t21794;
-    GemVal gem_v_push_unique = gem_make_fn(__anon_260, _t21791);
+    struct _closure___anon_261 *_t21817 = gem_alloc(sizeof(struct _closure___anon_261));
+    _t21817->_num_captures = 3;
+    GemVal *_t21818 = gem_alloc(sizeof(GemVal));
+    *_t21818 = gem_v_items;
+    _t21817->gem_v_items = _t21818;
+    GemVal *_t21819 = gem_alloc(sizeof(GemVal));
+    *_t21819 = gem_v_prefix;
+    _t21817->gem_v_prefix = _t21819;
+    GemVal *_t21820 = gem_alloc(sizeof(GemVal));
+    *_t21820 = gem_v_seen;
+    _t21817->gem_v_seen = _t21820;
+    GemVal gem_v_push_unique = gem_make_fn(__anon_261, _t21817);
 #line 233 "lsp/completion.gem"
     gem_set_line(233);
-    GemVal _t21795 = gem_v_symbols;
-    static GemICacheSlot _ic_3321 = {0};
-    GemVal gem_v___for_items_592 = gem_for_items_1(gem_table_get_cached(_t21795, "functions", &_ic_3321));
+    GemVal _t21821 = gem_v_symbols;
+    static GemICacheSlot _ic_3327 = {0};
+    GemVal gem_v___for_items_592 = gem_for_items_1(gem_table_get_cached(_t21821, "functions", &_ic_3327));
 #line 233 "lsp/completion.gem"
     gem_set_line(233);
     GemVal gem_v___for_i_592 = gem_int(0);
@@ -94267,33 +94364,33 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
             GemVal *_rr[] = {&gem_v_items, &gem_v_push_unique, &gem_v_symbols, &gem_v___for_i_592, &gem_v___for_items_592};
             gem_arena_reset_region(&_mk564, _rr, 5, NULL, 0);
         }
-    GemVal _t21796 = gem_v___for_i_592;
-        if (!gem_truthy(gem_lt(_t21796, gem_for_len_1(gem_v___for_items_592)))) break;
+    GemVal _t21822 = gem_v___for_i_592;
+        if (!gem_truthy(gem_lt(_t21822, gem_for_len_1(gem_v___for_items_592)))) break;
 #line 233 "lsp/completion.gem"
         gem_set_line(233);
-    GemVal _t21797 = gem_v___for_items_592;
-        GemVal gem_v_f = gem_table_get(_t21797, gem_v___for_i_592);
+    GemVal _t21823 = gem_v___for_items_592;
+        GemVal gem_v_f = gem_table_get(_t21823, gem_v___for_i_592);
 #line 233 "lsp/completion.gem"
         gem_set_line(233);
         gem_v___for_i_592 = gem_add(gem_v___for_i_592, gem_int(1));
 #line 234 "lsp/completion.gem"
         gem_set_line(234);
-    GemVal _t21802 = gem_v_push_unique;
-    GemVal _t21798 = gem_v_f;
-    static GemICacheSlot _ic_3322 = {0};
-    GemVal _t21800 = gem_table_get_cached(_t21798, "name", &_ic_3322);
-    GemVal _t21799 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3323 = {0};
-    GemVal _t21801[] = {_t21800, gem_table_get_cached(_t21799, "CIK_FUNCTION", &_ic_3323), GEM_NIL};
-    gem_check_callable(_t21802, "lsp/completion.gem", 234);
-        (void)(_t21802.fn(_t21802.env, _t21801, 3));
+    GemVal _t21828 = gem_v_push_unique;
+    GemVal _t21824 = gem_v_f;
+    static GemICacheSlot _ic_3328 = {0};
+    GemVal _t21826 = gem_table_get_cached(_t21824, "name", &_ic_3328);
+    GemVal _t21825 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3329 = {0};
+    GemVal _t21827[] = {_t21826, gem_table_get_cached(_t21825, "CIK_FUNCTION", &_ic_3329), GEM_NIL};
+    gem_check_callable(_t21828, "lsp/completion.gem", 234);
+        (void)(_t21828.fn(_t21828.env, _t21827, 3));
     }
 
 #line 236 "lsp/completion.gem"
     gem_set_line(236);
-    GemVal _t21803 = gem_v_symbols;
-    static GemICacheSlot _ic_3324 = {0};
-    GemVal gem_v___for_items_596 = gem_for_items_1(gem_table_get_cached(_t21803, "vars", &_ic_3324));
+    GemVal _t21829 = gem_v_symbols;
+    static GemICacheSlot _ic_3330 = {0};
+    GemVal gem_v___for_items_596 = gem_for_items_1(gem_table_get_cached(_t21829, "vars", &_ic_3330));
 #line 236 "lsp/completion.gem"
     gem_set_line(236);
     GemVal gem_v___for_i_596 = gem_int(0);
@@ -94307,33 +94404,33 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
             GemVal *_rr[] = {&gem_v_items, &gem_v_push_unique, &gem_v_symbols, &gem_v___for_i_596, &gem_v___for_items_596};
             gem_arena_reset_region(&_mk565, _rr, 5, NULL, 0);
         }
-    GemVal _t21804 = gem_v___for_i_596;
-        if (!gem_truthy(gem_lt(_t21804, gem_for_len_1(gem_v___for_items_596)))) break;
+    GemVal _t21830 = gem_v___for_i_596;
+        if (!gem_truthy(gem_lt(_t21830, gem_for_len_1(gem_v___for_items_596)))) break;
 #line 236 "lsp/completion.gem"
         gem_set_line(236);
-    GemVal _t21805 = gem_v___for_items_596;
-        GemVal gem_v_v = gem_table_get(_t21805, gem_v___for_i_596);
+    GemVal _t21831 = gem_v___for_items_596;
+        GemVal gem_v_v = gem_table_get(_t21831, gem_v___for_i_596);
 #line 236 "lsp/completion.gem"
         gem_set_line(236);
         gem_v___for_i_596 = gem_add(gem_v___for_i_596, gem_int(1));
 #line 237 "lsp/completion.gem"
         gem_set_line(237);
-    GemVal _t21806 = gem_v_v;
-    static GemICacheSlot _ic_3325 = {0};
-        GemVal gem_v___val_593 = gem_table_get_cached(_t21806, "name", &_ic_3325);
+    GemVal _t21832 = gem_v_v;
+    static GemICacheSlot _ic_3331 = {0};
+        GemVal gem_v___val_593 = gem_table_get_cached(_t21832, "name", &_ic_3331);
 #line 237 "lsp/completion.gem"
         gem_set_line(237);
-    GemVal _t21807 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3326 = {0};
-        GemVal gem_v___val_594 = gem_table_get_cached(_t21807, "CIK_VARIABLE", &_ic_3326);
+    GemVal _t21833 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3332 = {0};
+        GemVal gem_v___val_594 = gem_table_get_cached(_t21833, "CIK_VARIABLE", &_ic_3332);
 #line 237 "lsp/completion.gem"
         gem_set_line(237);
         GemVal gem_v___val_595 = GEM_NIL;
 #line 237 "lsp/completion.gem"
         gem_set_line(237);
-    GemVal _t21808 = gem_v_v;
-    static GemICacheSlot _ic_3327 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t21808, "kind", &_ic_3327), GEM_STR_LIT("param", 5)))) {
+    GemVal _t21834 = gem_v_v;
+    static GemICacheSlot _ic_3333 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t21834, "kind", &_ic_3333), GEM_STR_LIT("param", 5)))) {
 #line 237 "lsp/completion.gem"
             gem_set_line(237);
             gem_v___val_595 = GEM_STR_LIT("parameter", 9);
@@ -94344,19 +94441,19 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
         }
 #line 237 "lsp/completion.gem"
         gem_set_line(237);
-    GemVal _t21812 = gem_v_push_unique;
-    GemVal _t21810 = gem_v___val_593;
-    GemVal _t21809 = gem_v___val_594;
-    GemVal _t21811[] = {_t21810, _t21809, gem_v___val_595};
-    gem_check_callable(_t21812, "lsp/completion.gem", 237);
-        (void)(_t21812.fn(_t21812.env, _t21811, 3));
+    GemVal _t21838 = gem_v_push_unique;
+    GemVal _t21836 = gem_v___val_593;
+    GemVal _t21835 = gem_v___val_594;
+    GemVal _t21837[] = {_t21836, _t21835, gem_v___val_595};
+    gem_check_callable(_t21838, "lsp/completion.gem", 237);
+        (void)(_t21838.fn(_t21838.env, _t21837, 3));
     }
 
 #line 239 "lsp/completion.gem"
     gem_set_line(239);
-    GemVal _t21813 = gem_v_symbols;
-    static GemICacheSlot _ic_3328 = {0};
-    GemVal gem_v___for_items_597 = gem_for_items_1(gem_table_get_cached(_t21813, "imports", &_ic_3328));
+    GemVal _t21839 = gem_v_symbols;
+    static GemICacheSlot _ic_3334 = {0};
+    GemVal gem_v___for_items_597 = gem_for_items_1(gem_table_get_cached(_t21839, "imports", &_ic_3334));
 #line 239 "lsp/completion.gem"
     gem_set_line(239);
     GemVal gem_v___for_i_597 = gem_int(0);
@@ -94370,49 +94467,49 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
             GemVal *_rr[] = {&gem_v_items, &gem_v_push_unique, &gem_v___for_i_597, &gem_v___for_items_597};
             gem_arena_reset_region(&_mk566, _rr, 4, NULL, 0);
         }
-    GemVal _t21814 = gem_v___for_i_597;
-        if (!gem_truthy(gem_lt(_t21814, gem_for_len_1(gem_v___for_items_597)))) break;
+    GemVal _t21840 = gem_v___for_i_597;
+        if (!gem_truthy(gem_lt(_t21840, gem_for_len_1(gem_v___for_items_597)))) break;
 #line 239 "lsp/completion.gem"
         gem_set_line(239);
-    GemVal _t21815 = gem_v___for_items_597;
-        GemVal gem_v_imp = gem_table_get(_t21815, gem_v___for_i_597);
+    GemVal _t21841 = gem_v___for_items_597;
+        GemVal gem_v_imp = gem_table_get(_t21841, gem_v___for_i_597);
 #line 239 "lsp/completion.gem"
         gem_set_line(239);
         gem_v___for_i_597 = gem_add(gem_v___for_i_597, gem_int(1));
 #line 240 "lsp/completion.gem"
         gem_set_line(240);
-    GemVal _t21816 = gem_v_imp;
-    static GemICacheSlot _ic_3329 = {0};
-        if (gem_truthy(gem_eq(gem_table_get_cached(_t21816, "kind", &_ic_3329), GEM_STR_LIT("module", 6)))) {
+    GemVal _t21842 = gem_v_imp;
+    static GemICacheSlot _ic_3335 = {0};
+        if (gem_truthy(gem_eq(gem_table_get_cached(_t21842, "kind", &_ic_3335), GEM_STR_LIT("module", 6)))) {
 #line 241 "lsp/completion.gem"
             gem_set_line(241);
-    GemVal _t21823 = gem_v_push_unique;
-    GemVal _t21817 = gem_v_imp;
-    static GemICacheSlot _ic_3330 = {0};
-    GemVal _t21821 = gem_table_get_cached(_t21817, "name", &_ic_3330);
-    GemVal _t21818 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3331 = {0};
-    GemVal _t21820 = gem_table_get_cached(_t21818, "CIK_MODULE", &_ic_3331);
-    GemVal _t21819 = gem_v_imp;
-    static GemICacheSlot _ic_3332 = {0};
-    GemVal _t21822[] = {_t21821, _t21820, gem_table_get_cached(_t21819, "path", &_ic_3332)};
-    gem_check_callable(_t21823, "lsp/completion.gem", 241);
-            (void)(_t21823.fn(_t21823.env, _t21822, 3));
+    GemVal _t21849 = gem_v_push_unique;
+    GemVal _t21843 = gem_v_imp;
+    static GemICacheSlot _ic_3336 = {0};
+    GemVal _t21847 = gem_table_get_cached(_t21843, "name", &_ic_3336);
+    GemVal _t21844 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3337 = {0};
+    GemVal _t21846 = gem_table_get_cached(_t21844, "CIK_MODULE", &_ic_3337);
+    GemVal _t21845 = gem_v_imp;
+    static GemICacheSlot _ic_3338 = {0};
+    GemVal _t21848[] = {_t21847, _t21846, gem_table_get_cached(_t21845, "path", &_ic_3338)};
+    gem_check_callable(_t21849, "lsp/completion.gem", 241);
+            (void)(_t21849.fn(_t21849.env, _t21848, 3));
         } else {
 #line 243 "lsp/completion.gem"
             gem_set_line(243);
-    GemVal _t21830 = gem_v_push_unique;
-    GemVal _t21824 = gem_v_imp;
-    static GemICacheSlot _ic_3333 = {0};
-    GemVal _t21828 = gem_table_get_cached(_t21824, "name", &_ic_3333);
-    GemVal _t21825 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3334 = {0};
-    GemVal _t21827 = gem_table_get_cached(_t21825, "CIK_FUNCTION", &_ic_3334);
-    GemVal _t21826 = gem_v_imp;
-    static GemICacheSlot _ic_3335 = {0};
-    GemVal _t21829[] = {_t21828, _t21827, gem_add(GEM_STR_LIT("from ", 5), gem_table_get_cached(_t21826, "path", &_ic_3335))};
-    gem_check_callable(_t21830, "lsp/completion.gem", 243);
-            (void)(_t21830.fn(_t21830.env, _t21829, 3));
+    GemVal _t21856 = gem_v_push_unique;
+    GemVal _t21850 = gem_v_imp;
+    static GemICacheSlot _ic_3339 = {0};
+    GemVal _t21854 = gem_table_get_cached(_t21850, "name", &_ic_3339);
+    GemVal _t21851 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3340 = {0};
+    GemVal _t21853 = gem_table_get_cached(_t21851, "CIK_FUNCTION", &_ic_3340);
+    GemVal _t21852 = gem_v_imp;
+    static GemICacheSlot _ic_3341 = {0};
+    GemVal _t21855[] = {_t21854, _t21853, gem_add(GEM_STR_LIT("from ", 5), gem_table_get_cached(_t21852, "path", &_ic_3341))};
+    gem_check_callable(_t21856, "lsp/completion.gem", 243);
+            (void)(_t21856.fn(_t21856.env, _t21855, 3));
         }
     }
 
@@ -94432,32 +94529,32 @@ static GemVal gem_fn___mod_completion_complete_identifiers(void *_env, GemVal *a
             GemVal *_rr[] = {&gem_v_items, &gem_v_push_unique, &gem_v___for_i_598, &gem_v___for_items_598};
             gem_arena_reset_region(&_mk567, _rr, 4, NULL, 0);
         }
-    GemVal _t21831 = gem_v___for_i_598;
-        if (!gem_truthy(gem_lt(_t21831, gem_for_len_1(gem_v___for_items_598)))) break;
+    GemVal _t21857 = gem_v___for_i_598;
+        if (!gem_truthy(gem_lt(_t21857, gem_for_len_1(gem_v___for_items_598)))) break;
 #line 246 "lsp/completion.gem"
         gem_set_line(246);
-    GemVal _t21832 = gem_v___for_items_598;
-        GemVal gem_v_name = gem_table_get(_t21832, gem_v___for_i_598);
+    GemVal _t21858 = gem_v___for_items_598;
+        GemVal gem_v_name = gem_table_get(_t21858, gem_v___for_i_598);
 #line 246 "lsp/completion.gem"
         gem_set_line(246);
         gem_v___for_i_598 = gem_add(gem_v___for_i_598, gem_int(1));
 #line 247 "lsp/completion.gem"
         gem_set_line(247);
-    GemVal _t21836 = gem_v_push_unique;
-    GemVal _t21834 = gem_v_name;
-    GemVal _t21833 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3336 = {0};
-    GemVal _t21835[] = {_t21834, gem_table_get_cached(_t21833, "CIK_FUNCTION", &_ic_3336), GEM_STR_LIT("builtin", 7)};
-    gem_check_callable(_t21836, "lsp/completion.gem", 247);
-        (void)(_t21836.fn(_t21836.env, _t21835, 3));
+    GemVal _t21862 = gem_v_push_unique;
+    GemVal _t21860 = gem_v_name;
+    GemVal _t21859 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3342 = {0};
+    GemVal _t21861[] = {_t21860, gem_table_get_cached(_t21859, "CIK_FUNCTION", &_ic_3342), GEM_STR_LIT("builtin", 7)};
+    gem_check_callable(_t21862, "lsp/completion.gem", 247);
+        (void)(_t21862.fn(_t21862.env, _t21861, 3));
     }
 
 #line 249 "lsp/completion.gem"
     gem_set_line(249);
-    GemVal _t21837 = gem_v_items;
-    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t21837, 1);
+    GemVal _t21863 = gem_v_items;
+    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t21863, 1);
     gem_pop_frame();
-    return _t21837;
+    return _t21863;
 }
 
 static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc) {
@@ -94468,45 +94565,45 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
     gem_arena_point(&_ret_pt);
 #line 253 "lsp/completion.gem"
     gem_set_line(253);
-    GemVal _t21838 = gem_v_params;
-    static GemICacheSlot _ic_3337 = {0};
-    GemVal _t21839 = gem_table_get_cached(_t21838, "textDocument", &_ic_3337);
-    static GemICacheSlot _ic_3338 = {0};
-    GemVal gem_v_uri = gem_table_get_cached(_t21839, "uri", &_ic_3338);
+    GemVal _t21864 = gem_v_params;
+    static GemICacheSlot _ic_3343 = {0};
+    GemVal _t21865 = gem_table_get_cached(_t21864, "textDocument", &_ic_3343);
+    static GemICacheSlot _ic_3344 = {0};
+    GemVal gem_v_uri = gem_table_get_cached(_t21865, "uri", &_ic_3344);
 #line 254 "lsp/completion.gem"
     gem_set_line(254);
-    GemVal _t21840 = gem_v_params;
-    static GemICacheSlot _ic_3339 = {0};
-    GemVal gem_v_pos = gem_table_get_cached(_t21840, "position", &_ic_3339);
+    GemVal _t21866 = gem_v_params;
+    static GemICacheSlot _ic_3345 = {0};
+    GemVal gem_v_pos = gem_table_get_cached(_t21866, "position", &_ic_3345);
 #line 255 "lsp/completion.gem"
     gem_set_line(255);
-    GemVal _t21841 = gem_g___mod_completion_doc;
-    static GemICacheSlot _ic_3340 = {0};
-    GemVal _t21843 = gem_table_get_cached(_t21841, "get_cache", &_ic_3340);
-    GemVal _t21842[] = {gem_v_uri};
-    gem_check_callable_field(_t21843, "get_cache", "lsp/completion.gem", 255);
-    GemVal gem_v_cache = _t21843.fn(_t21843.env, _t21842, 1);
+    GemVal _t21867 = gem_g___mod_completion_doc;
+    static GemICacheSlot _ic_3346 = {0};
+    GemVal _t21869 = gem_table_get_cached(_t21867, "get_cache", &_ic_3346);
+    GemVal _t21868[] = {gem_v_uri};
+    gem_check_callable_field(_t21869, "get_cache", "lsp/completion.gem", 255);
+    GemVal gem_v_cache = _t21869.fn(_t21869.env, _t21868, 1);
 #line 256 "lsp/completion.gem"
     gem_set_line(256);
     if (gem_truthy(gem_eq(gem_v_cache, GEM_NIL))) {
 #line 257 "lsp/completion.gem"
         gem_set_line(257);
-    GemVal _t21844 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3341 = {0};
-    GemVal _t21847 = gem_table_get_cached(_t21844, "make_completion_list", &_ic_3341);
-    GemVal _t21845 = gem_table_new();
-    GemVal _t21846[] = {_t21845};
-    gem_check_callable_field(_t21847, "make_completion_list", "lsp/completion.gem", 257);
-        GemVal _t21848 = _t21847.fn(_t21847.env, _t21846, 1);
-        if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t21848, 1);
+    GemVal _t21870 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3347 = {0};
+    GemVal _t21873 = gem_table_get_cached(_t21870, "make_completion_list", &_ic_3347);
+    GemVal _t21871 = gem_table_new();
+    GemVal _t21872[] = {_t21871};
+    gem_check_callable_field(_t21873, "make_completion_list", "lsp/completion.gem", 257);
+        GemVal _t21874 = _t21873.fn(_t21873.env, _t21872, 1);
+        if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t21874, 1);
         gem_pop_frame();
-        return _t21848;
+        return _t21874;
     }
 #line 259 "lsp/completion.gem"
     gem_set_line(259);
-    GemVal _t21849 = gem_v_cache;
-    static GemICacheSlot _ic_3342 = {0};
-    GemVal gem_v_blen = gem_len_1(gem_table_get_cached(_t21849, "text", &_ic_3342));
+    GemVal _t21875 = gem_v_cache;
+    static GemICacheSlot _ic_3348 = {0};
+    GemVal gem_v_blen = gem_len_1(gem_table_get_cached(_t21875, "text", &_ic_3348));
 #line 260 "lsp/completion.gem"
     gem_set_line(260);
     GemVal gem_v_line = gem_int(0);
@@ -94526,24 +94623,24 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
             GemVal *_rr[] = {&gem_v_cache, &gem_v_blen, &gem_v_i, &gem_v_pos, &gem_v_line, &gem_v_line_start};
             gem_arena_reset_region(&_mk568, _rr, 6, NULL, 0);
         }
-    GemVal _t21850 = gem_v_i;
-    GemVal _t21851 = gem_lt(_t21850, gem_v_blen);
-    GemVal _t21854;
-    if (!gem_truthy(_t21851)) {
-        _t21854 = _t21851;
+    GemVal _t21876 = gem_v_i;
+    GemVal _t21877 = gem_lt(_t21876, gem_v_blen);
+    GemVal _t21880;
+    if (!gem_truthy(_t21877)) {
+        _t21880 = _t21877;
     } else {
-    GemVal _t21853 = gem_v_line;
-    GemVal _t21852 = gem_v_pos;
-    static GemICacheSlot _ic_3343 = {0};
-        _t21854 = gem_lt(_t21853, gem_table_get_cached(_t21852, "line", &_ic_3343));
+    GemVal _t21879 = gem_v_line;
+    GemVal _t21878 = gem_v_pos;
+    static GemICacheSlot _ic_3349 = {0};
+        _t21880 = gem_lt(_t21879, gem_table_get_cached(_t21878, "line", &_ic_3349));
     }
-        if (!gem_truthy(_t21854)) break;
+        if (!gem_truthy(_t21880)) break;
 #line 264 "lsp/completion.gem"
         gem_set_line(264);
-    GemVal _t21855 = gem_v_cache;
-    static GemICacheSlot _ic_3344 = {0};
-    GemVal _t21856 = gem_table_get_cached(_t21855, "text", &_ic_3344);
-        if (gem_truthy(gem_eq(gem_ord_2(_t21856, gem_v_i), gem_int(10)))) {
+    GemVal _t21881 = gem_v_cache;
+    static GemICacheSlot _ic_3350 = {0};
+    GemVal _t21882 = gem_table_get_cached(_t21881, "text", &_ic_3350);
+        if (gem_truthy(gem_eq(gem_ord_2(_t21882, gem_v_i), gem_int(10)))) {
 #line 265 "lsp/completion.gem"
             gem_set_line(265);
             gem_v_line = gem_add(gem_v_line, gem_int(1));
@@ -94568,90 +94665,90 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
             GemVal *_rr[] = {&gem_v_cache, &gem_v_blen, &gem_v_line_start, &gem_v_pos, &gem_v_line_end};
             gem_arena_reset_region(&_mk569, _rr, 5, NULL, 0);
         }
-    GemVal _t21857 = gem_v_line_end;
-    GemVal _t21858 = gem_lt(_t21857, gem_v_blen);
-    GemVal _t21861;
-    if (!gem_truthy(_t21858)) {
-        _t21861 = _t21858;
+    GemVal _t21883 = gem_v_line_end;
+    GemVal _t21884 = gem_lt(_t21883, gem_v_blen);
+    GemVal _t21887;
+    if (!gem_truthy(_t21884)) {
+        _t21887 = _t21884;
     } else {
-    GemVal _t21859 = gem_v_cache;
-    static GemICacheSlot _ic_3345 = {0};
-    GemVal _t21860 = gem_table_get_cached(_t21859, "text", &_ic_3345);
-        _t21861 = gem_neq(gem_ord_2(_t21860, gem_v_line_end), gem_int(10));
+    GemVal _t21885 = gem_v_cache;
+    static GemICacheSlot _ic_3351 = {0};
+    GemVal _t21886 = gem_table_get_cached(_t21885, "text", &_ic_3351);
+        _t21887 = gem_neq(gem_ord_2(_t21886, gem_v_line_end), gem_int(10));
     }
-        if (!gem_truthy(_t21861)) break;
+        if (!gem_truthy(_t21887)) break;
 #line 272 "lsp/completion.gem"
         gem_set_line(272);
         gem_v_line_end = gem_add(gem_v_line_end, gem_int(1));
     }
 #line 274 "lsp/completion.gem"
     gem_set_line(274);
-    GemVal _t21862 = gem_v_cache;
-    static GemICacheSlot _ic_3346 = {0};
-    GemVal _t21865 = gem_table_get_cached(_t21862, "text", &_ic_3346);
-    GemVal _t21864 = gem_v_line_start;
-    GemVal _t21863 = gem_v_line_end;
-    GemVal _t21866[] = {_t21865, _t21864, gem_sub(_t21863, gem_v_line_start)};
-    GemVal gem_v_line_text = gem_substr_fn(NULL, _t21866, 3);
+    GemVal _t21888 = gem_v_cache;
+    static GemICacheSlot _ic_3352 = {0};
+    GemVal _t21891 = gem_table_get_cached(_t21888, "text", &_ic_3352);
+    GemVal _t21890 = gem_v_line_start;
+    GemVal _t21889 = gem_v_line_end;
+    GemVal _t21892[] = {_t21891, _t21890, gem_sub(_t21889, gem_v_line_start)};
+    GemVal gem_v_line_text = gem_substr_fn(NULL, _t21892, 3);
 #line 275 "lsp/completion.gem"
     gem_set_line(275);
-    GemVal _t21867 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3347 = {0};
-    GemVal _t21871 = gem_table_get_cached(_t21867, "utf16_col_to_byte_col", &_ic_3347);
-    GemVal _t21869 = gem_v_line_text;
-    GemVal _t21868 = gem_v_pos;
-    static GemICacheSlot _ic_3348 = {0};
-    GemVal _t21870[] = {_t21869, gem_table_get_cached(_t21868, "character", &_ic_3348)};
-    gem_check_callable_field(_t21871, "utf16_col_to_byte_col", "lsp/completion.gem", 275);
-    GemVal gem_v_byte_col = _t21871.fn(_t21871.env, _t21870, 2);
+    GemVal _t21893 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3353 = {0};
+    GemVal _t21897 = gem_table_get_cached(_t21893, "utf16_col_to_byte_col", &_ic_3353);
+    GemVal _t21895 = gem_v_line_text;
+    GemVal _t21894 = gem_v_pos;
+    static GemICacheSlot _ic_3354 = {0};
+    GemVal _t21896[] = {_t21895, gem_table_get_cached(_t21894, "character", &_ic_3354)};
+    gem_check_callable_field(_t21897, "utf16_col_to_byte_col", "lsp/completion.gem", 275);
+    GemVal gem_v_byte_col = _t21897.fn(_t21897.env, _t21896, 2);
 #line 276 "lsp/completion.gem"
     gem_set_line(276);
-    GemVal _t21872 = gem_v_line_start;
-    GemVal gem_v_cursor_offset = gem_add(_t21872, gem_v_byte_col);
+    GemVal _t21898 = gem_v_line_start;
+    GemVal gem_v_cursor_offset = gem_add(_t21898, gem_v_byte_col);
 #line 277 "lsp/completion.gem"
     gem_set_line(277);
-    GemVal _t21873 = gem_v_cursor_offset;
-    if (gem_truthy(gem_gt(_t21873, gem_v_blen))) {
+    GemVal _t21899 = gem_v_cursor_offset;
+    if (gem_truthy(gem_gt(_t21899, gem_v_blen))) {
 #line 277 "lsp/completion.gem"
         gem_set_line(277);
         gem_v_cursor_offset = gem_v_blen;
     }
 #line 278 "lsp/completion.gem"
     gem_set_line(278);
-    GemVal _t21874 = gem_g___mod_completion_position;
-    static GemICacheSlot _ic_3349 = {0};
-    GemVal _t21878 = gem_table_get_cached(_t21874, "prefix_at", &_ic_3349);
-    GemVal _t21875 = gem_v_cache;
-    static GemICacheSlot _ic_3350 = {0};
-    GemVal _t21876 = gem_table_get_cached(_t21875, "text", &_ic_3350);
-    GemVal _t21877[] = {_t21876, gem_v_cursor_offset};
-    gem_check_callable_field(_t21878, "prefix_at", "lsp/completion.gem", 278);
-    GemVal gem_v_ctx = _t21878.fn(_t21878.env, _t21877, 2);
+    GemVal _t21900 = gem_g___mod_completion_position;
+    static GemICacheSlot _ic_3355 = {0};
+    GemVal _t21904 = gem_table_get_cached(_t21900, "prefix_at", &_ic_3355);
+    GemVal _t21901 = gem_v_cache;
+    static GemICacheSlot _ic_3356 = {0};
+    GemVal _t21902 = gem_table_get_cached(_t21901, "text", &_ic_3356);
+    GemVal _t21903[] = {_t21902, gem_v_cursor_offset};
+    gem_check_callable_field(_t21904, "prefix_at", "lsp/completion.gem", 278);
+    GemVal gem_v_ctx = _t21904.fn(_t21904.env, _t21903, 2);
 #line 279 "lsp/completion.gem"
     gem_set_line(279);
-    GemVal _t21879 = gem_table_new();
-    GemVal gem_v_items = _t21879;
+    GemVal _t21905 = gem_table_new();
+    GemVal gem_v_items = _t21905;
 #line 280 "lsp/completion.gem"
     gem_set_line(280);
-    GemVal _t21880 = gem_v_ctx;
-    static GemICacheSlot _ic_3351 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t21880, "kind", &_ic_3351), GEM_STR_LIT("field", 5)))) {
+    GemVal _t21906 = gem_v_ctx;
+    static GemICacheSlot _ic_3357 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t21906, "kind", &_ic_3357), GEM_STR_LIT("field", 5)))) {
 #line 281 "lsp/completion.gem"
         gem_set_line(281);
-    GemVal _t21882 = gem_v_cache;
-    GemVal _t21881 = gem_v_ctx;
-    static GemICacheSlot _ic_3352 = {0};
-    GemVal _t21883[] = {_t21882, gem_table_get_cached(_t21881, "recv", &_ic_3352)};
-        gem_v_items = gem_fn___mod_completion_complete_fields(NULL, _t21883, 2);
+    GemVal _t21908 = gem_v_cache;
+    GemVal _t21907 = gem_v_ctx;
+    static GemICacheSlot _ic_3358 = {0};
+    GemVal _t21909[] = {_t21908, gem_table_get_cached(_t21907, "recv", &_ic_3358)};
+        gem_v_items = gem_fn___mod_completion_complete_fields(NULL, _t21909, 2);
 #line 283 "lsp/completion.gem"
         gem_set_line(283);
-    GemVal _t21884 = gem_v_ctx;
-    static GemICacheSlot _ic_3353 = {0};
-        if (gem_truthy(gem_gt(gem_len_1(gem_table_get_cached(_t21884, "prefix", &_ic_3353)), gem_int(0)))) {
+    GemVal _t21910 = gem_v_ctx;
+    static GemICacheSlot _ic_3359 = {0};
+        if (gem_truthy(gem_gt(gem_len_1(gem_table_get_cached(_t21910, "prefix", &_ic_3359)), gem_int(0)))) {
 #line 284 "lsp/completion.gem"
             gem_set_line(284);
-    GemVal _t21885 = gem_table_new();
-            GemVal gem_v_filtered = _t21885;
+    GemVal _t21911 = gem_table_new();
+            GemVal gem_v_filtered = _t21911;
 #line 285 "lsp/completion.gem"
             gem_set_line(285);
             GemVal gem_v___for_items_599 = gem_for_items_1(gem_v_items);
@@ -94668,29 +94765,29 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
                     GemVal *_rr[] = {&gem_v_filtered, &gem_v___for_i_599, &gem_v_ctx, &gem_v___for_items_599};
                     gem_arena_reset_region(&_mk570, _rr, 4, NULL, 0);
                 }
-    GemVal _t21886 = gem_v___for_i_599;
-                if (!gem_truthy(gem_lt(_t21886, gem_for_len_1(gem_v___for_items_599)))) break;
+    GemVal _t21912 = gem_v___for_i_599;
+                if (!gem_truthy(gem_lt(_t21912, gem_for_len_1(gem_v___for_items_599)))) break;
 #line 285 "lsp/completion.gem"
                 gem_set_line(285);
-    GemVal _t21887 = gem_v___for_items_599;
-                GemVal gem_v_it = gem_table_get(_t21887, gem_v___for_i_599);
+    GemVal _t21913 = gem_v___for_items_599;
+                GemVal gem_v_it = gem_table_get(_t21913, gem_v___for_i_599);
 #line 285 "lsp/completion.gem"
                 gem_set_line(285);
                 gem_v___for_i_599 = gem_add(gem_v___for_i_599, gem_int(1));
 #line 286 "lsp/completion.gem"
                 gem_set_line(286);
-    GemVal _t21888 = gem_v_it;
-    static GemICacheSlot _ic_3354 = {0};
-    GemVal _t21890 = gem_table_get_cached(_t21888, "label", &_ic_3354);
-    GemVal _t21889 = gem_v_ctx;
-    static GemICacheSlot _ic_3355 = {0};
-    GemVal _t21891[] = {_t21890, gem_table_get_cached(_t21889, "prefix", &_ic_3355)};
-                if (gem_truthy(gem_fn___mod_completion_starts_with(NULL, _t21891, 2))) {
+    GemVal _t21914 = gem_v_it;
+    static GemICacheSlot _ic_3360 = {0};
+    GemVal _t21916 = gem_table_get_cached(_t21914, "label", &_ic_3360);
+    GemVal _t21915 = gem_v_ctx;
+    static GemICacheSlot _ic_3361 = {0};
+    GemVal _t21917[] = {_t21916, gem_table_get_cached(_t21915, "prefix", &_ic_3361)};
+                if (gem_truthy(gem_fn___mod_completion_starts_with(NULL, _t21917, 2))) {
 #line 287 "lsp/completion.gem"
                     gem_set_line(287);
-    GemVal _t21892 = gem_v_filtered;
-    GemVal _t21893[] = {_t21892, gem_v_it};
-                    (void)(gem_push_fn(NULL, _t21893, 2));
+    GemVal _t21918 = gem_v_filtered;
+    GemVal _t21919[] = {_t21918, gem_v_it};
+                    (void)(gem_push_fn(NULL, _t21919, 2));
                 }
             }
 
@@ -94701,25 +94798,25 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
     } else {
 #line 293 "lsp/completion.gem"
         gem_set_line(293);
-    GemVal _t21894 = gem_v_cache;
-    static GemICacheSlot _ic_3356 = {0};
-    GemVal _t21896 = gem_table_get_cached(_t21894, "symbols", &_ic_3356);
-    GemVal _t21895 = gem_v_ctx;
-    static GemICacheSlot _ic_3357 = {0};
-    GemVal _t21897[] = {_t21896, gem_table_get_cached(_t21895, "prefix", &_ic_3357)};
-        gem_v_items = gem_fn___mod_completion_complete_identifiers(NULL, _t21897, 2);
+    GemVal _t21920 = gem_v_cache;
+    static GemICacheSlot _ic_3362 = {0};
+    GemVal _t21922 = gem_table_get_cached(_t21920, "symbols", &_ic_3362);
+    GemVal _t21921 = gem_v_ctx;
+    static GemICacheSlot _ic_3363 = {0};
+    GemVal _t21923[] = {_t21922, gem_table_get_cached(_t21921, "prefix", &_ic_3363)};
+        gem_v_items = gem_fn___mod_completion_complete_identifiers(NULL, _t21923, 2);
     }
 #line 295 "lsp/completion.gem"
     gem_set_line(295);
-    GemVal _t21898 = gem_len_1(gem_v_items);
-    GemVal gem_v_incomplete = gem_gt(_t21898, gem_g___mod_completion_MAX_ITEMS);
+    GemVal _t21924 = gem_len_1(gem_v_items);
+    GemVal gem_v_incomplete = gem_gt(_t21924, gem_g___mod_completion_MAX_ITEMS);
 #line 296 "lsp/completion.gem"
     gem_set_line(296);
     if (gem_truthy(gem_v_incomplete)) {
 #line 297 "lsp/completion.gem"
         gem_set_line(297);
-    GemVal _t21899 = gem_table_new();
-        GemVal gem_v_trimmed = _t21899;
+    GemVal _t21925 = gem_table_new();
+        GemVal gem_v_trimmed = _t21925;
 #line 298 "lsp/completion.gem"
         gem_set_line(298);
         GemVal gem_v_n = gem_int(0);
@@ -94739,26 +94836,26 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
                 GemVal *_rr[] = {&gem_v_incomplete, &gem_v_trimmed, &gem_v___for_i_600, &gem_v___for_items_600, &gem_v_n};
                 gem_arena_reset_region(&_mk571, _rr, 5, NULL, 0);
             }
-    GemVal _t21900 = gem_v___for_i_600;
-            if (!gem_truthy(gem_lt(_t21900, gem_for_len_1(gem_v___for_items_600)))) break;
+    GemVal _t21926 = gem_v___for_i_600;
+            if (!gem_truthy(gem_lt(_t21926, gem_for_len_1(gem_v___for_items_600)))) break;
 #line 299 "lsp/completion.gem"
             gem_set_line(299);
-    GemVal _t21901 = gem_v___for_items_600;
-            GemVal gem_v_it = gem_table_get(_t21901, gem_v___for_i_600);
+    GemVal _t21927 = gem_v___for_items_600;
+            GemVal gem_v_it = gem_table_get(_t21927, gem_v___for_i_600);
 #line 299 "lsp/completion.gem"
             gem_set_line(299);
             gem_v___for_i_600 = gem_add(gem_v___for_i_600, gem_int(1));
 #line 300 "lsp/completion.gem"
             gem_set_line(300);
-    GemVal _t21902 = gem_v_n;
-            if (gem_truthy(gem_ge(_t21902, gem_g___mod_completion_MAX_ITEMS))) {
+    GemVal _t21928 = gem_v_n;
+            if (gem_truthy(gem_ge(_t21928, gem_g___mod_completion_MAX_ITEMS))) {
                 break;
             }
 #line 301 "lsp/completion.gem"
             gem_set_line(301);
-    GemVal _t21903 = gem_v_trimmed;
-    GemVal _t21904[] = {_t21903, gem_v_it};
-            (void)(gem_push_fn(NULL, _t21904, 2));
+    GemVal _t21929 = gem_v_trimmed;
+    GemVal _t21930[] = {_t21929, gem_v_it};
+            (void)(gem_push_fn(NULL, _t21930, 2));
 #line 302 "lsp/completion.gem"
             gem_set_line(302);
             gem_v_n = gem_add(gem_v_n, gem_int(1));
@@ -94770,16 +94867,16 @@ static GemVal gem_fn___mod_completion_handle(void *_env, GemVal *args, int argc)
     }
 #line 306 "lsp/completion.gem"
     gem_set_line(306);
-    GemVal _t21905 = gem_g___mod_completion_rpc;
-    static GemICacheSlot _ic_3358 = {0};
-    GemVal _t21908 = gem_table_get_cached(_t21905, "make_completion_list", &_ic_3358);
-    GemVal _t21906 = gem_v_items;
-    GemVal _t21907[] = {_t21906, gem_v_incomplete};
-    gem_check_callable_field(_t21908, "make_completion_list", "lsp/completion.gem", 306);
-    GemVal _t21909 = _t21908.fn(_t21908.env, _t21907, 2);
-    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t21909, 1);
+    GemVal _t21931 = gem_g___mod_completion_rpc;
+    static GemICacheSlot _ic_3364 = {0};
+    GemVal _t21934 = gem_table_get_cached(_t21931, "make_completion_list", &_ic_3364);
+    GemVal _t21932 = gem_v_items;
+    GemVal _t21933[] = {_t21932, gem_v_incomplete};
+    gem_check_callable_field(_t21934, "make_completion_list", "lsp/completion.gem", 306);
+    GemVal _t21935 = _t21934.fn(_t21934.env, _t21933, 2);
+    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t21935, 1);
     gem_pop_frame();
-    return _t21909;
+    return _t21935;
 }
 
 static GemVal gem_fn___mod_diagnostics_path_to_uri(void *_env, GemVal *args, int argc) {
@@ -94789,9 +94886,9 @@ static GemVal gem_fn___mod_diagnostics_path_to_uri(void *_env, GemVal *args, int
     GemVal gem_v_path = (argc > 0) ? args[0] : GEM_NIL;
 #line 11 "lsp/diagnostics.gem"
     gem_leaf_line = 11;
-    GemVal _t21910 = gem_add(GEM_STR_LIT("file://", 7), gem_v_path);
+    GemVal _t21936 = gem_add(GEM_STR_LIT("file://", 7), gem_v_path);
     gem_leaf_site = NULL;
-    return _t21910;
+    return _t21936;
 }
 
 static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int argc) {
@@ -94800,9 +94897,9 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
     GemVal gem_v_e = (argc > 0) ? args[0] : GEM_NIL;
 #line 16 "lsp/diagnostics.gem"
     gem_set_line(16);
-    GemVal _t21911 = gem_v_e;
-    static GemICacheSlot _ic_3359 = {0};
-    GemVal gem_v_line = gem_table_get_cached(_t21911, "line", &_ic_3359);
+    GemVal _t21937 = gem_v_e;
+    static GemICacheSlot _ic_3365 = {0};
+    GemVal gem_v_line = gem_table_get_cached(_t21937, "line", &_ic_3365);
 #line 17 "lsp/diagnostics.gem"
     gem_set_line(17);
     if (gem_truthy(gem_eq(gem_v_line, GEM_NIL))) {
@@ -94812,38 +94909,38 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
     }
 #line 20 "lsp/diagnostics.gem"
     gem_set_line(20);
-    GemVal _t21912 = gem_v_e;
-    static GemICacheSlot _ic_3360 = {0};
-    GemVal gem_v_col = gem_table_get_cached(_t21912, "col", &_ic_3360);
+    GemVal _t21938 = gem_v_e;
+    static GemICacheSlot _ic_3366 = {0};
+    GemVal gem_v_col = gem_table_get_cached(_t21938, "col", &_ic_3366);
 #line 21 "lsp/diagnostics.gem"
     gem_set_line(21);
-    GemVal _t21913 = gem_eq(gem_v_col, GEM_NIL);
-    GemVal _t21914;
-    if (gem_truthy(_t21913)) {
-        _t21914 = _t21913;
+    GemVal _t21939 = gem_eq(gem_v_col, GEM_NIL);
+    GemVal _t21940;
+    if (gem_truthy(_t21939)) {
+        _t21940 = _t21939;
     } else {
-        _t21914 = gem_lt(gem_v_col, gem_int(1));
+        _t21940 = gem_lt(gem_v_col, gem_int(1));
     }
-    if (gem_truthy(_t21914)) {
+    if (gem_truthy(_t21940)) {
 #line 22 "lsp/diagnostics.gem"
         gem_set_line(22);
         gem_v_col = gem_int(1);
     }
 #line 24 "lsp/diagnostics.gem"
     gem_set_line(24);
-    GemVal _t21915 = gem_v_e;
-    static GemICacheSlot _ic_3361 = {0};
-    GemVal gem_v_span = gem_table_get_cached(_t21915, "span", &_ic_3361);
+    GemVal _t21941 = gem_v_e;
+    static GemICacheSlot _ic_3367 = {0};
+    GemVal gem_v_span = gem_table_get_cached(_t21941, "span", &_ic_3367);
 #line 25 "lsp/diagnostics.gem"
     gem_set_line(25);
-    GemVal _t21916 = gem_eq(gem_v_span, GEM_NIL);
-    GemVal _t21917;
-    if (gem_truthy(_t21916)) {
-        _t21917 = _t21916;
+    GemVal _t21942 = gem_eq(gem_v_span, GEM_NIL);
+    GemVal _t21943;
+    if (gem_truthy(_t21942)) {
+        _t21943 = _t21942;
     } else {
-        _t21917 = gem_lt(gem_v_span, gem_int(1));
+        _t21943 = gem_lt(gem_v_span, gem_int(1));
     }
-    if (gem_truthy(_t21917)) {
+    if (gem_truthy(_t21943)) {
 #line 26 "lsp/diagnostics.gem"
         gem_set_line(26);
         gem_v_span = gem_int(1);
@@ -94853,18 +94950,18 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
     GemVal gem_v___val_601 = GEM_NIL;
 #line 29 "lsp/diagnostics.gem"
     gem_set_line(29);
-    GemVal _t21918 = gem_v_e;
-    static GemICacheSlot _ic_3362 = {0};
-    if (gem_truthy(gem_neq(gem_table_get_cached(_t21918, "source", &_ic_3362), GEM_NIL))) {
+    GemVal _t21944 = gem_v_e;
+    static GemICacheSlot _ic_3368 = {0};
+    if (gem_truthy(gem_neq(gem_table_get_cached(_t21944, "source", &_ic_3368), GEM_NIL))) {
 #line 29 "lsp/diagnostics.gem"
         gem_set_line(29);
-    GemVal _t21922 = gem_g___mod_diagnostics_get_source_line;
-    GemVal _t21919 = gem_v_e;
-    static GemICacheSlot _ic_3363 = {0};
-    GemVal _t21920 = gem_table_get_cached(_t21919, "source", &_ic_3363);
-    GemVal _t21921[] = {_t21920, gem_v_line};
-    gem_check_callable(_t21922, "lsp/diagnostics.gem", 29);
-        gem_v___val_601 = _t21922.fn(_t21922.env, _t21921, 2);
+    GemVal _t21948 = gem_g___mod_diagnostics_get_source_line;
+    GemVal _t21945 = gem_v_e;
+    static GemICacheSlot _ic_3369 = {0};
+    GemVal _t21946 = gem_table_get_cached(_t21945, "source", &_ic_3369);
+    GemVal _t21947[] = {_t21946, gem_v_line};
+    gem_check_callable(_t21948, "lsp/diagnostics.gem", 29);
+        gem_v___val_601 = _t21948.fn(_t21948.env, _t21947, 2);
     } else {
 #line 29 "lsp/diagnostics.gem"
         gem_set_line(29);
@@ -94878,76 +94975,76 @@ static GemVal gem_fn___mod_diagnostics_entry_range(void *_env, GemVal *args, int
     GemVal gem_v_start_byte = gem_sub(gem_v_col, gem_int(1));
 #line 32 "lsp/diagnostics.gem"
     gem_set_line(32);
-    GemVal _t21923 = gem_v_start_byte;
-    GemVal gem_v_end_byte = gem_add(_t21923, gem_v_span);
+    GemVal _t21949 = gem_v_start_byte;
+    GemVal gem_v_end_byte = gem_add(_t21949, gem_v_span);
 #line 33 "lsp/diagnostics.gem"
     gem_set_line(33);
     GemVal gem_v_line_bytes = gem_len_1(gem_v_line_text);
 #line 34 "lsp/diagnostics.gem"
     gem_set_line(34);
-    GemVal _t21924 = gem_v_end_byte;
-    if (gem_truthy(gem_gt(_t21924, gem_v_line_bytes))) {
+    GemVal _t21950 = gem_v_end_byte;
+    if (gem_truthy(gem_gt(_t21950, gem_v_line_bytes))) {
 #line 35 "lsp/diagnostics.gem"
         gem_set_line(35);
         gem_v_end_byte = gem_v_line_bytes;
     }
 #line 37 "lsp/diagnostics.gem"
     gem_set_line(37);
-    GemVal _t21925 = gem_v_end_byte;
-    if (gem_truthy(gem_lt(_t21925, gem_v_start_byte))) {
+    GemVal _t21951 = gem_v_end_byte;
+    if (gem_truthy(gem_lt(_t21951, gem_v_start_byte))) {
 #line 38 "lsp/diagnostics.gem"
         gem_set_line(38);
         gem_v_end_byte = gem_v_start_byte;
     }
 #line 40 "lsp/diagnostics.gem"
     gem_set_line(40);
-    GemVal _t21926 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3364 = {0};
-    GemVal _t21929 = gem_table_get_cached(_t21926, "byte_col_to_utf16_col", &_ic_3364);
-    GemVal _t21927 = gem_v_line_text;
-    GemVal _t21928[] = {_t21927, gem_v_start_byte};
-    gem_check_callable_field(_t21929, "byte_col_to_utf16_col", "lsp/diagnostics.gem", 40);
-    GemVal gem_v_start_u16 = _t21929.fn(_t21929.env, _t21928, 2);
+    GemVal _t21952 = gem_g___mod_diagnostics_rpc;
+    static GemICacheSlot _ic_3370 = {0};
+    GemVal _t21955 = gem_table_get_cached(_t21952, "byte_col_to_utf16_col", &_ic_3370);
+    GemVal _t21953 = gem_v_line_text;
+    GemVal _t21954[] = {_t21953, gem_v_start_byte};
+    gem_check_callable_field(_t21955, "byte_col_to_utf16_col", "lsp/diagnostics.gem", 40);
+    GemVal gem_v_start_u16 = _t21955.fn(_t21955.env, _t21954, 2);
 #line 41 "lsp/diagnostics.gem"
     gem_set_line(41);
-    GemVal _t21930 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3365 = {0};
-    GemVal _t21933 = gem_table_get_cached(_t21930, "byte_col_to_utf16_col", &_ic_3365);
-    GemVal _t21931 = gem_v_line_text;
-    GemVal _t21932[] = {_t21931, gem_v_end_byte};
-    gem_check_callable_field(_t21933, "byte_col_to_utf16_col", "lsp/diagnostics.gem", 41);
-    GemVal gem_v_end_u16 = _t21933.fn(_t21933.env, _t21932, 2);
+    GemVal _t21956 = gem_g___mod_diagnostics_rpc;
+    static GemICacheSlot _ic_3371 = {0};
+    GemVal _t21959 = gem_table_get_cached(_t21956, "byte_col_to_utf16_col", &_ic_3371);
+    GemVal _t21957 = gem_v_line_text;
+    GemVal _t21958[] = {_t21957, gem_v_end_byte};
+    gem_check_callable_field(_t21959, "byte_col_to_utf16_col", "lsp/diagnostics.gem", 41);
+    GemVal gem_v_end_u16 = _t21959.fn(_t21959.env, _t21958, 2);
 #line 42 "lsp/diagnostics.gem"
     gem_set_line(42);
-    GemVal _t21934 = gem_v_end_u16;
-    if (gem_truthy(gem_le(_t21934, gem_v_start_u16))) {
+    GemVal _t21960 = gem_v_end_u16;
+    if (gem_truthy(gem_le(_t21960, gem_v_start_u16))) {
 #line 43 "lsp/diagnostics.gem"
         gem_set_line(43);
         gem_v_end_u16 = gem_add(gem_v_start_u16, gem_int(1));
     }
 #line 46 "lsp/diagnostics.gem"
     gem_set_line(46);
-    GemVal _t21935 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3366 = {0};
-    GemVal _t21946 = gem_table_get_cached(_t21935, "make_range", &_ic_3366);
-    GemVal _t21936 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3367 = {0};
-    GemVal _t21939 = gem_table_get_cached(_t21936, "make_position", &_ic_3367);
-    GemVal _t21937 = gem_sub(gem_v_line, gem_int(1));
-    GemVal _t21938[] = {_t21937, gem_v_start_u16};
-    gem_check_callable_field(_t21939, "make_position", "lsp/diagnostics.gem", 46);
-    GemVal _t21944 = _t21939.fn(_t21939.env, _t21938, 2);
-    GemVal _t21940 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3368 = {0};
-    GemVal _t21943 = gem_table_get_cached(_t21940, "make_position", &_ic_3368);
-    GemVal _t21941 = gem_sub(gem_v_line, gem_int(1));
-    GemVal _t21942[] = {_t21941, gem_v_end_u16};
-    gem_check_callable_field(_t21943, "make_position", "lsp/diagnostics.gem", 47);
-    GemVal _t21945[] = {_t21944, _t21943.fn(_t21943.env, _t21942, 2)};
-    gem_check_callable_field(_t21946, "make_range", "lsp/diagnostics.gem", 46);
-    GemVal _t21947 = _t21946.fn(_t21946.env, _t21945, 2);
+    GemVal _t21961 = gem_g___mod_diagnostics_rpc;
+    static GemICacheSlot _ic_3372 = {0};
+    GemVal _t21972 = gem_table_get_cached(_t21961, "make_range", &_ic_3372);
+    GemVal _t21962 = gem_g___mod_diagnostics_rpc;
+    static GemICacheSlot _ic_3373 = {0};
+    GemVal _t21965 = gem_table_get_cached(_t21962, "make_position", &_ic_3373);
+    GemVal _t21963 = gem_sub(gem_v_line, gem_int(1));
+    GemVal _t21964[] = {_t21963, gem_v_start_u16};
+    gem_check_callable_field(_t21965, "make_position", "lsp/diagnostics.gem", 46);
+    GemVal _t21970 = _t21965.fn(_t21965.env, _t21964, 2);
+    GemVal _t21966 = gem_g___mod_diagnostics_rpc;
+    static GemICacheSlot _ic_3374 = {0};
+    GemVal _t21969 = gem_table_get_cached(_t21966, "make_position", &_ic_3374);
+    GemVal _t21967 = gem_sub(gem_v_line, gem_int(1));
+    GemVal _t21968[] = {_t21967, gem_v_end_u16};
+    gem_check_callable_field(_t21969, "make_position", "lsp/diagnostics.gem", 47);
+    GemVal _t21971[] = {_t21970, _t21969.fn(_t21969.env, _t21968, 2)};
+    gem_check_callable_field(_t21972, "make_range", "lsp/diagnostics.gem", 46);
+    GemVal _t21973 = _t21972.fn(_t21972.env, _t21971, 2);
     gem_pop_frame();
-    return _t21947;
+    return _t21973;
 }
 
 static GemVal gem_fn___mod_diagnostics_entry_message(void *_env, GemVal *args, int argc) {
@@ -94957,36 +95054,36 @@ static GemVal gem_fn___mod_diagnostics_entry_message(void *_env, GemVal *args, i
     GemVal gem_v_e = (argc > 0) ? args[0] : GEM_NIL;
 #line 51 "lsp/diagnostics.gem"
     gem_leaf_line = 51;
-    GemVal _t21948 = gem_v_e;
-    static GemICacheSlot _ic_3369 = {0};
-    GemVal _t21949 = gem_neq(gem_table_get_cached(_t21948, "hint", &_ic_3369), GEM_NIL);
-    GemVal _t21951;
-    if (!gem_truthy(_t21949)) {
-        _t21951 = _t21949;
+    GemVal _t21974 = gem_v_e;
+    static GemICacheSlot _ic_3375 = {0};
+    GemVal _t21975 = gem_neq(gem_table_get_cached(_t21974, "hint", &_ic_3375), GEM_NIL);
+    GemVal _t21977;
+    if (!gem_truthy(_t21975)) {
+        _t21977 = _t21975;
     } else {
-    GemVal _t21950 = gem_v_e;
-    static GemICacheSlot _ic_3370 = {0};
-        _t21951 = gem_neq(gem_table_get_cached(_t21950, "hint", &_ic_3370), GEM_STR_LIT("", 0));
+    GemVal _t21976 = gem_v_e;
+    static GemICacheSlot _ic_3376 = {0};
+        _t21977 = gem_neq(gem_table_get_cached(_t21976, "hint", &_ic_3376), GEM_STR_LIT("", 0));
     }
-    if (gem_truthy(_t21951)) {
+    if (gem_truthy(_t21977)) {
 #line 52 "lsp/diagnostics.gem"
         gem_leaf_line = 52;
-    GemVal _t21952 = gem_v_e;
-    static GemICacheSlot _ic_3371 = {0};
-    GemVal _t21954 = gem_add(gem_table_get_cached(_t21952, "msg", &_ic_3371), GEM_STR_LIT("\nhint: ", 7));
-    GemVal _t21953 = gem_v_e;
-    static GemICacheSlot _ic_3372 = {0};
-        GemVal _t21955 = gem_add(_t21954, gem_table_get_cached(_t21953, "hint", &_ic_3372));
+    GemVal _t21978 = gem_v_e;
+    static GemICacheSlot _ic_3377 = {0};
+    GemVal _t21980 = gem_add(gem_table_get_cached(_t21978, "msg", &_ic_3377), GEM_STR_LIT("\nhint: ", 7));
+    GemVal _t21979 = gem_v_e;
+    static GemICacheSlot _ic_3378 = {0};
+        GemVal _t21981 = gem_add(_t21980, gem_table_get_cached(_t21979, "hint", &_ic_3378));
         gem_leaf_site = NULL;
-        return _t21955;
+        return _t21981;
     }
 #line 54 "lsp/diagnostics.gem"
     gem_leaf_line = 54;
-    GemVal _t21956 = gem_v_e;
-    static GemICacheSlot _ic_3373 = {0};
-    GemVal _t21957 = gem_table_get_cached(_t21956, "msg", &_ic_3373);
+    GemVal _t21982 = gem_v_e;
+    static GemICacheSlot _ic_3379 = {0};
+    GemVal _t21983 = gem_table_get_cached(_t21982, "msg", &_ic_3379);
     gem_leaf_site = NULL;
-    return _t21957;
+    return _t21983;
 }
 
 static GemVal gem_fn___mod_diagnostics_entry_to_diagnostic(void *_env, GemVal *args, int argc) {
@@ -94996,28 +95093,28 @@ static GemVal gem_fn___mod_diagnostics_entry_to_diagnostic(void *_env, GemVal *a
     GemVal gem_v_severity = (argc > 1) ? args[1] : GEM_NIL;
 #line 58 "lsp/diagnostics.gem"
     gem_set_line(58);
-    GemVal _t21958 = gem_g___mod_diagnostics_rpc;
-    static GemICacheSlot _ic_3374 = {0};
-    GemVal _t21965 = gem_table_get_cached(_t21958, "make_diagnostic", &_ic_3374);
-    GemVal _t21959[] = {gem_v_e};
-    GemVal _t21963 = gem_fn___mod_diagnostics_entry_range(NULL, _t21959, 1);
-    GemVal _t21962 = gem_v_severity;
-    GemVal _t21960[] = {gem_v_e};
-    GemVal _t21961 = gem_fn___mod_diagnostics_entry_message(NULL, _t21960, 1);
-    GemVal _t21964[] = {_t21963, _t21962, _t21961, gem_g___mod_diagnostics_DIAGNOSTIC_SOURCE};
-    gem_check_callable_field(_t21965, "make_diagnostic", "lsp/diagnostics.gem", 58);
-    GemVal _t21966 = _t21965.fn(_t21965.env, _t21964, 4);
+    GemVal _t21984 = gem_g___mod_diagnostics_rpc;
+    static GemICacheSlot _ic_3380 = {0};
+    GemVal _t21991 = gem_table_get_cached(_t21984, "make_diagnostic", &_ic_3380);
+    GemVal _t21985[] = {gem_v_e};
+    GemVal _t21989 = gem_fn___mod_diagnostics_entry_range(NULL, _t21985, 1);
+    GemVal _t21988 = gem_v_severity;
+    GemVal _t21986[] = {gem_v_e};
+    GemVal _t21987 = gem_fn___mod_diagnostics_entry_message(NULL, _t21986, 1);
+    GemVal _t21990[] = {_t21989, _t21988, _t21987, gem_g___mod_diagnostics_DIAGNOSTIC_SOURCE};
+    gem_check_callable_field(_t21991, "make_diagnostic", "lsp/diagnostics.gem", 58);
+    GemVal _t21992 = _t21991.fn(_t21991.env, _t21990, 4);
     gem_pop_frame();
-    return _t21966;
+    return _t21992;
 }
 
-struct _closure___anon_261 {
+struct _closure___anon_262 {
     intptr_t _num_captures;
     GemVal *gem_v_by_file;
     GemVal *gem_v_order;
 };
-static GemVal __anon_261(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_261 *_cls = (struct _closure___anon_261 *)_env;
+static GemVal __anon_262(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_262 *_cls = (struct _closure___anon_262 *)_env;
     GemVal *gem_v_by_file = _cls->gem_v_by_file;
     GemVal *gem_v_order = _cls->gem_v_order;
     gem_push_frame("anonymous fn", "lsp/diagnostics.gem", 69);
@@ -95025,20 +95122,20 @@ static GemVal __anon_261(void *_env, GemVal *args, int argc) {
     GemVal gem_v_severity = (argc > 1) ? args[1] : GEM_NIL;
 #line 70 "lsp/diagnostics.gem"
     gem_set_line(70);
-    GemVal _t21976 = gem_v_e;
-    static GemICacheSlot _ic_3376 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t21976, "line", &_ic_3376), GEM_NIL))) {
+    GemVal _t22002 = gem_v_e;
+    static GemICacheSlot _ic_3382 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t22002, "line", &_ic_3382), GEM_NIL))) {
 #line 72 "lsp/diagnostics.gem"
         gem_set_line(72);
-        GemVal _t21977 = GEM_NIL;
+        GemVal _t22003 = GEM_NIL;
         gem_pop_frame();
-        return _t21977;
+        return _t22003;
     }
 #line 74 "lsp/diagnostics.gem"
     gem_set_line(74);
-    GemVal _t21978 = gem_v_e;
-    static GemICacheSlot _ic_3377 = {0};
-    GemVal gem_v_path = gem_table_get_cached(_t21978, "file", &_ic_3377);
+    GemVal _t22004 = gem_v_e;
+    static GemICacheSlot _ic_3383 = {0};
+    GemVal gem_v_path = gem_table_get_cached(_t22004, "file", &_ic_3383);
 #line 75 "lsp/diagnostics.gem"
     gem_set_line(75);
     if (gem_truthy(gem_eq(gem_v_path, GEM_NIL))) {
@@ -95048,31 +95145,31 @@ static GemVal __anon_261(void *_env, GemVal *args, int argc) {
     }
 #line 78 "lsp/diagnostics.gem"
     gem_set_line(78);
-    GemVal _t21979 = (*gem_v_by_file);
-    GemVal _t21980[] = {_t21979, gem_v_path};
-    if (gem_truthy(gem_not(gem_has_key_fn(NULL, _t21980, 2)))) {
+    GemVal _t22005 = (*gem_v_by_file);
+    GemVal _t22006[] = {_t22005, gem_v_path};
+    if (gem_truthy(gem_not(gem_has_key_fn(NULL, _t22006, 2)))) {
 #line 79 "lsp/diagnostics.gem"
         gem_set_line(79);
-    GemVal _t21983 = (*gem_v_by_file);
-    GemVal _t21982 = gem_v_path;
-    GemVal _t21981 = gem_table_new();
-        gem_table_set(_t21983, _t21982, _t21981);
+    GemVal _t22009 = (*gem_v_by_file);
+    GemVal _t22008 = gem_v_path;
+    GemVal _t22007 = gem_table_new();
+        gem_table_set(_t22009, _t22008, _t22007);
 #line 80 "lsp/diagnostics.gem"
         gem_set_line(80);
-    GemVal _t21984 = (*gem_v_order);
-    GemVal _t21985[] = {_t21984, gem_v_path};
-        (void)(gem_push_fn(NULL, _t21985, 2));
+    GemVal _t22010 = (*gem_v_order);
+    GemVal _t22011[] = {_t22010, gem_v_path};
+        (void)(gem_push_fn(NULL, _t22011, 2));
     }
 #line 82 "lsp/diagnostics.gem"
     gem_set_line(82);
-    GemVal _t21986 = (*gem_v_by_file);
-    GemVal _t21989 = gem_table_get(_t21986, gem_v_path);
-    GemVal _t21987 = gem_v_e;
-    GemVal _t21988[] = {_t21987, gem_v_severity};
-    GemVal _t21990[] = {_t21989, gem_fn___mod_diagnostics_entry_to_diagnostic(NULL, _t21988, 2)};
-    GemVal _t21991 = gem_push_fn(NULL, _t21990, 2);
+    GemVal _t22012 = (*gem_v_by_file);
+    GemVal _t22015 = gem_table_get(_t22012, gem_v_path);
+    GemVal _t22013 = gem_v_e;
+    GemVal _t22014[] = {_t22013, gem_v_severity};
+    GemVal _t22016[] = {_t22015, gem_fn___mod_diagnostics_entry_to_diagnostic(NULL, _t22014, 2)};
+    GemVal _t22017 = gem_push_fn(NULL, _t22016, 2);
     gem_pop_frame();
-    return _t21991;
+    return _t22017;
 }
 
 static GemVal gem_fn___mod_diagnostics_build_publishes(void *_env, GemVal *args, int argc) {
@@ -95084,57 +95181,57 @@ static GemVal gem_fn___mod_diagnostics_build_publishes(void *_env, GemVal *args,
     gem_arena_point(&_ret_pt);
 #line 63 "lsp/diagnostics.gem"
     gem_set_line(63);
-    GemVal _t21967 = gem_eq(gem_v_cache, GEM_NIL);
-    GemVal _t21969;
-    if (gem_truthy(_t21967)) {
-        _t21969 = _t21967;
+    GemVal _t21993 = gem_eq(gem_v_cache, GEM_NIL);
+    GemVal _t21995;
+    if (gem_truthy(_t21993)) {
+        _t21995 = _t21993;
     } else {
-    GemVal _t21968 = gem_v_cache;
-    static GemICacheSlot _ic_3375 = {0};
-        _t21969 = gem_eq(gem_table_get_cached(_t21968, "sink", &_ic_3375), GEM_NIL);
+    GemVal _t21994 = gem_v_cache;
+    static GemICacheSlot _ic_3381 = {0};
+        _t21995 = gem_eq(gem_table_get_cached(_t21994, "sink", &_ic_3381), GEM_NIL);
     }
-    if (gem_truthy(_t21969)) {
+    if (gem_truthy(_t21995)) {
 #line 64 "lsp/diagnostics.gem"
         gem_set_line(64);
-    GemVal _t21970 = gem_table_new();
-    GemVal _t21971 = gem_table_new_braces();
-    gem_table_set(_t21971, GEM_STR_LIT("uri", 3), gem_v_entry_uri);
-    GemVal _t21972 = gem_table_new();
-    gem_table_set(_t21971, GEM_STR_LIT("diagnostics", 11), _t21972);
-    gem_table_set(_t21970, gem_int(0), _t21971);
-        GemVal _t21973 = _t21970;
-        if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t21973, 1);
+    GemVal _t21996 = gem_table_new();
+    GemVal _t21997 = gem_table_new_braces();
+    gem_table_set(_t21997, GEM_STR_LIT("uri", 3), gem_v_entry_uri);
+    GemVal _t21998 = gem_table_new();
+    gem_table_set(_t21997, GEM_STR_LIT("diagnostics", 11), _t21998);
+    gem_table_set(_t21996, gem_int(0), _t21997);
+        GemVal _t21999 = _t21996;
+        if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t21999, 1);
         gem_pop_frame();
-        return _t21973;
+        return _t21999;
     }
 #line 67 "lsp/diagnostics.gem"
     gem_set_line(67);
-    GemVal _t21974 = gem_table_new_braces();
-    GemVal gem_v_by_file = _t21974;
+    GemVal _t22000 = gem_table_new_braces();
+    GemVal gem_v_by_file = _t22000;
 #line 68 "lsp/diagnostics.gem"
     gem_set_line(68);
-    GemVal _t21975 = gem_table_new();
-    GemVal gem_v_order = _t21975;
+    GemVal _t22001 = gem_table_new();
+    GemVal gem_v_order = _t22001;
 #line 69 "lsp/diagnostics.gem"
     gem_set_line(69);
-    struct _closure___anon_261 *_t21992 = gem_alloc(sizeof(struct _closure___anon_261));
-    _t21992->_num_captures = 2;
-    GemVal *_t21993 = gem_alloc(sizeof(GemVal));
-    *_t21993 = gem_v_by_file;
-    _t21992->gem_v_by_file = _t21993;
-    GemVal *_t21994 = gem_alloc(sizeof(GemVal));
-    *_t21994 = gem_v_order;
-    _t21992->gem_v_order = _t21994;
-    GemVal gem_v_add = gem_make_fn(__anon_261, _t21992);
+    struct _closure___anon_262 *_t22018 = gem_alloc(sizeof(struct _closure___anon_262));
+    _t22018->_num_captures = 2;
+    GemVal *_t22019 = gem_alloc(sizeof(GemVal));
+    *_t22019 = gem_v_by_file;
+    _t22018->gem_v_by_file = _t22019;
+    GemVal *_t22020 = gem_alloc(sizeof(GemVal));
+    *_t22020 = gem_v_order;
+    _t22018->gem_v_order = _t22020;
+    GemVal gem_v_add = gem_make_fn(__anon_262, _t22018);
 #line 84 "lsp/diagnostics.gem"
     gem_set_line(84);
-    GemVal _t21995 = gem_v_cache;
-    static GemICacheSlot _ic_3378 = {0};
-    GemVal _t21996 = gem_table_get_cached(_t21995, "sink", &_ic_3378);
-    static GemICacheSlot _ic_3379 = {0};
-    GemVal _t21997 = gem_table_get_cached(_t21996, "drain", &_ic_3379);
-    gem_check_callable_field(_t21997, "drain", "lsp/diagnostics.gem", 84);
-    GemVal gem_v___for_items_602 = gem_for_items_1(_t21997.fn(_t21997.env, NULL, 0));
+    GemVal _t22021 = gem_v_cache;
+    static GemICacheSlot _ic_3384 = {0};
+    GemVal _t22022 = gem_table_get_cached(_t22021, "sink", &_ic_3384);
+    static GemICacheSlot _ic_3385 = {0};
+    GemVal _t22023 = gem_table_get_cached(_t22022, "drain", &_ic_3385);
+    gem_check_callable_field(_t22023, "drain", "lsp/diagnostics.gem", 84);
+    GemVal gem_v___for_items_602 = gem_for_items_1(_t22023.fn(_t22023.env, NULL, 0));
 #line 84 "lsp/diagnostics.gem"
     gem_set_line(84);
     GemVal gem_v___for_i_602 = gem_int(0);
@@ -95148,32 +95245,32 @@ static GemVal gem_fn___mod_diagnostics_build_publishes(void *_env, GemVal *args,
             GemVal *_rr[] = {&gem_v_entry_uri, &gem_v_order, &gem_v_by_file, &gem_v_add, &gem_v_cache, &gem_v___for_i_602, &gem_v___for_items_602};
             gem_arena_reset_region(&_mk572, _rr, 7, NULL, 0);
         }
-    GemVal _t21998 = gem_v___for_i_602;
-        if (!gem_truthy(gem_lt(_t21998, gem_for_len_1(gem_v___for_items_602)))) break;
+    GemVal _t22024 = gem_v___for_i_602;
+        if (!gem_truthy(gem_lt(_t22024, gem_for_len_1(gem_v___for_items_602)))) break;
 #line 84 "lsp/diagnostics.gem"
         gem_set_line(84);
-    GemVal _t21999 = gem_v___for_items_602;
-        GemVal gem_v_e = gem_table_get(_t21999, gem_v___for_i_602);
+    GemVal _t22025 = gem_v___for_items_602;
+        GemVal gem_v_e = gem_table_get(_t22025, gem_v___for_i_602);
 #line 84 "lsp/diagnostics.gem"
         gem_set_line(84);
         gem_v___for_i_602 = gem_add(gem_v___for_i_602, gem_int(1));
 #line 85 "lsp/diagnostics.gem"
         gem_set_line(85);
-    GemVal _t22001 = gem_v_add;
-    GemVal _t22000[] = {gem_v_e, gem_int(1)};
-    gem_check_callable(_t22001, "lsp/diagnostics.gem", 85);
-        (void)(_t22001.fn(_t22001.env, _t22000, 2));
+    GemVal _t22027 = gem_v_add;
+    GemVal _t22026[] = {gem_v_e, gem_int(1)};
+    gem_check_callable(_t22027, "lsp/diagnostics.gem", 85);
+        (void)(_t22027.fn(_t22027.env, _t22026, 2));
     }
 
 #line 87 "lsp/diagnostics.gem"
     gem_set_line(87);
-    GemVal _t22002 = gem_v_cache;
-    static GemICacheSlot _ic_3380 = {0};
-    GemVal _t22003 = gem_table_get_cached(_t22002, "sink", &_ic_3380);
-    static GemICacheSlot _ic_3381 = {0};
-    GemVal _t22004 = gem_table_get_cached(_t22003, "warnings", &_ic_3381);
-    gem_check_callable_field(_t22004, "warnings", "lsp/diagnostics.gem", 87);
-    GemVal gem_v___for_items_603 = gem_for_items_1(_t22004.fn(_t22004.env, NULL, 0));
+    GemVal _t22028 = gem_v_cache;
+    static GemICacheSlot _ic_3386 = {0};
+    GemVal _t22029 = gem_table_get_cached(_t22028, "sink", &_ic_3386);
+    static GemICacheSlot _ic_3387 = {0};
+    GemVal _t22030 = gem_table_get_cached(_t22029, "warnings", &_ic_3387);
+    gem_check_callable_field(_t22030, "warnings", "lsp/diagnostics.gem", 87);
+    GemVal gem_v___for_items_603 = gem_for_items_1(_t22030.fn(_t22030.env, NULL, 0));
 #line 87 "lsp/diagnostics.gem"
     gem_set_line(87);
     GemVal gem_v___for_i_603 = gem_int(0);
@@ -95187,27 +95284,27 @@ static GemVal gem_fn___mod_diagnostics_build_publishes(void *_env, GemVal *args,
             GemVal *_rr[] = {&gem_v_entry_uri, &gem_v_order, &gem_v_by_file, &gem_v_add, &gem_v___for_i_603, &gem_v___for_items_603};
             gem_arena_reset_region(&_mk573, _rr, 6, NULL, 0);
         }
-    GemVal _t22005 = gem_v___for_i_603;
-        if (!gem_truthy(gem_lt(_t22005, gem_for_len_1(gem_v___for_items_603)))) break;
+    GemVal _t22031 = gem_v___for_i_603;
+        if (!gem_truthy(gem_lt(_t22031, gem_for_len_1(gem_v___for_items_603)))) break;
 #line 87 "lsp/diagnostics.gem"
         gem_set_line(87);
-    GemVal _t22006 = gem_v___for_items_603;
-        GemVal gem_v_e = gem_table_get(_t22006, gem_v___for_i_603);
+    GemVal _t22032 = gem_v___for_items_603;
+        GemVal gem_v_e = gem_table_get(_t22032, gem_v___for_i_603);
 #line 87 "lsp/diagnostics.gem"
         gem_set_line(87);
         gem_v___for_i_603 = gem_add(gem_v___for_i_603, gem_int(1));
 #line 88 "lsp/diagnostics.gem"
         gem_set_line(88);
-    GemVal _t22008 = gem_v_add;
-    GemVal _t22007[] = {gem_v_e, gem_int(2)};
-    gem_check_callable(_t22008, "lsp/diagnostics.gem", 88);
-        (void)(_t22008.fn(_t22008.env, _t22007, 2));
+    GemVal _t22034 = gem_v_add;
+    GemVal _t22033[] = {gem_v_e, gem_int(2)};
+    gem_check_callable(_t22034, "lsp/diagnostics.gem", 88);
+        (void)(_t22034.fn(_t22034.env, _t22033, 2));
     }
 
 #line 91 "lsp/diagnostics.gem"
     gem_set_line(91);
-    GemVal _t22009 = gem_table_new();
-    GemVal gem_v_publishes = _t22009;
+    GemVal _t22035 = gem_table_new();
+    GemVal gem_v_publishes = _t22035;
 #line 92 "lsp/diagnostics.gem"
     gem_set_line(92);
     GemVal gem_v_saw_entry = gem_bool(0);
@@ -95227,36 +95324,36 @@ static GemVal gem_fn___mod_diagnostics_build_publishes(void *_env, GemVal *args,
             GemVal *_rr[] = {&gem_v_publishes, &gem_v_entry_uri, &gem_v_saw_entry, &gem_v___for_i_604, &gem_v_by_file, &gem_v___for_items_604};
             gem_arena_reset_region(&_mk574, _rr, 6, NULL, 0);
         }
-    GemVal _t22010 = gem_v___for_i_604;
-        if (!gem_truthy(gem_lt(_t22010, gem_for_len_1(gem_v___for_items_604)))) break;
+    GemVal _t22036 = gem_v___for_i_604;
+        if (!gem_truthy(gem_lt(_t22036, gem_for_len_1(gem_v___for_items_604)))) break;
 #line 93 "lsp/diagnostics.gem"
         gem_set_line(93);
-    GemVal _t22011 = gem_v___for_items_604;
-        GemVal gem_v_path = gem_table_get(_t22011, gem_v___for_i_604);
+    GemVal _t22037 = gem_v___for_items_604;
+        GemVal gem_v_path = gem_table_get(_t22037, gem_v___for_i_604);
 #line 93 "lsp/diagnostics.gem"
         gem_set_line(93);
         gem_v___for_i_604 = gem_add(gem_v___for_i_604, gem_int(1));
 #line 94 "lsp/diagnostics.gem"
         gem_set_line(94);
-    GemVal _t22012[] = {gem_v_path};
-        GemVal gem_v_uri = gem_fn___mod_diagnostics_path_to_uri(NULL, _t22012, 1);
+    GemVal _t22038[] = {gem_v_path};
+        GemVal gem_v_uri = gem_fn___mod_diagnostics_path_to_uri(NULL, _t22038, 1);
 #line 95 "lsp/diagnostics.gem"
         gem_set_line(95);
-    GemVal _t22013 = gem_v_uri;
-        if (gem_truthy(gem_eq(_t22013, gem_v_entry_uri))) {
+    GemVal _t22039 = gem_v_uri;
+        if (gem_truthy(gem_eq(_t22039, gem_v_entry_uri))) {
 #line 96 "lsp/diagnostics.gem"
             gem_set_line(96);
             gem_v_saw_entry = gem_bool(1);
         }
 #line 98 "lsp/diagnostics.gem"
         gem_set_line(98);
-    GemVal _t22016 = gem_v_publishes;
-    GemVal _t22014 = gem_table_new_braces();
-    gem_table_set(_t22014, GEM_STR_LIT("uri", 3), gem_v_uri);
-    GemVal _t22015 = gem_v_by_file;
-    gem_table_set(_t22014, GEM_STR_LIT("diagnostics", 11), gem_table_get(_t22015, gem_v_path));
-    GemVal _t22017[] = {_t22016, _t22014};
-        (void)(gem_push_fn(NULL, _t22017, 2));
+    GemVal _t22042 = gem_v_publishes;
+    GemVal _t22040 = gem_table_new_braces();
+    gem_table_set(_t22040, GEM_STR_LIT("uri", 3), gem_v_uri);
+    GemVal _t22041 = gem_v_by_file;
+    gem_table_set(_t22040, GEM_STR_LIT("diagnostics", 11), gem_table_get(_t22041, gem_v_path));
+    GemVal _t22043[] = {_t22042, _t22040};
+        (void)(gem_push_fn(NULL, _t22043, 2));
     }
 
 #line 100 "lsp/diagnostics.gem"
@@ -95264,20 +95361,20 @@ static GemVal gem_fn___mod_diagnostics_build_publishes(void *_env, GemVal *args,
     if (gem_truthy(gem_not(gem_v_saw_entry))) {
 #line 101 "lsp/diagnostics.gem"
         gem_set_line(101);
-    GemVal _t22020 = gem_v_publishes;
-    GemVal _t22018 = gem_table_new_braces();
-    gem_table_set(_t22018, GEM_STR_LIT("uri", 3), gem_v_entry_uri);
-    GemVal _t22019 = gem_table_new();
-    gem_table_set(_t22018, GEM_STR_LIT("diagnostics", 11), _t22019);
-    GemVal _t22021[] = {_t22020, _t22018};
-        (void)(gem_push_fn(NULL, _t22021, 2));
+    GemVal _t22046 = gem_v_publishes;
+    GemVal _t22044 = gem_table_new_braces();
+    gem_table_set(_t22044, GEM_STR_LIT("uri", 3), gem_v_entry_uri);
+    GemVal _t22045 = gem_table_new();
+    gem_table_set(_t22044, GEM_STR_LIT("diagnostics", 11), _t22045);
+    GemVal _t22047[] = {_t22046, _t22044};
+        (void)(gem_push_fn(NULL, _t22047, 2));
     }
 #line 103 "lsp/diagnostics.gem"
     gem_set_line(103);
-    GemVal _t22022 = gem_v_publishes;
-    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t22022, 1);
+    GemVal _t22048 = gem_v_publishes;
+    if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t22048, 1);
     gem_pop_frame();
-    return _t22022;
+    return _t22048;
 }
 
 static GemVal gem_fn___mod_handlers_debug_enabled(void *_env, GemVal *args, int argc) {
@@ -95285,26 +95382,26 @@ static GemVal gem_fn___mod_handlers_debug_enabled(void *_env, GemVal *args, int 
     gem_push_frame("handlers.debug_enabled", "lsp/handlers.gem", 11);
 #line 12 "lsp/handlers.gem"
     gem_set_line(12);
-    GemVal _t22023[] = {GEM_STR_LIT("GEM_LSP_DEBUG", 13)};
-    GemVal gem_v_v = gem_getenv_fn(NULL, _t22023, 1);
+    GemVal _t22049[] = {GEM_STR_LIT("GEM_LSP_DEBUG", 13)};
+    GemVal gem_v_v = gem_getenv_fn(NULL, _t22049, 1);
 #line 13 "lsp/handlers.gem"
     gem_set_line(13);
-    GemVal _t22024 = gem_neq(gem_v_v, GEM_NIL);
-    GemVal _t22025;
-    if (!gem_truthy(_t22024)) {
-        _t22025 = _t22024;
+    GemVal _t22050 = gem_neq(gem_v_v, GEM_NIL);
+    GemVal _t22051;
+    if (!gem_truthy(_t22050)) {
+        _t22051 = _t22050;
     } else {
-        _t22025 = gem_neq(gem_v_v, GEM_STR_LIT("", 0));
+        _t22051 = gem_neq(gem_v_v, GEM_STR_LIT("", 0));
     }
-    GemVal _t22026;
-    if (!gem_truthy(_t22025)) {
-        _t22026 = _t22025;
+    GemVal _t22052;
+    if (!gem_truthy(_t22051)) {
+        _t22052 = _t22051;
     } else {
-        _t22026 = gem_neq(gem_v_v, GEM_STR_LIT("0", 1));
+        _t22052 = gem_neq(gem_v_v, GEM_STR_LIT("0", 1));
     }
-    GemVal _t22027 = _t22026;
+    GemVal _t22053 = _t22052;
     gem_pop_frame();
-    return _t22027;
+    return _t22053;
 }
 
 static GemVal gem_fn___mod_handlers_publish_for(void *_env, GemVal *args, int argc) {
@@ -95315,21 +95412,21 @@ static GemVal gem_fn___mod_handlers_publish_for(void *_env, GemVal *args, int ar
     gem_arena_point(&_ret_pt);
 #line 18 "lsp/handlers.gem"
     gem_set_line(18);
-    GemVal _t22028 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3382 = {0};
-    GemVal _t22030 = gem_table_get_cached(_t22028, "get_cache", &_ic_3382);
-    GemVal _t22029[] = {gem_v_entry_uri};
-    gem_check_callable_field(_t22030, "get_cache", "lsp/handlers.gem", 18);
-    GemVal gem_v_cache = _t22030.fn(_t22030.env, _t22029, 1);
+    GemVal _t22054 = gem_g___mod_handlers_doc;
+    static GemICacheSlot _ic_3388 = {0};
+    GemVal _t22056 = gem_table_get_cached(_t22054, "get_cache", &_ic_3388);
+    GemVal _t22055[] = {gem_v_entry_uri};
+    gem_check_callable_field(_t22056, "get_cache", "lsp/handlers.gem", 18);
+    GemVal gem_v_cache = _t22056.fn(_t22056.env, _t22055, 1);
 #line 19 "lsp/handlers.gem"
     gem_set_line(19);
-    GemVal _t22031 = gem_g___mod_handlers_diagnostics;
-    static GemICacheSlot _ic_3383 = {0};
-    GemVal _t22034 = gem_table_get_cached(_t22031, "build_publishes", &_ic_3383);
-    GemVal _t22032 = gem_v_entry_uri;
-    GemVal _t22033[] = {_t22032, gem_v_cache};
-    gem_check_callable_field(_t22034, "build_publishes", "lsp/handlers.gem", 19);
-    GemVal gem_v_publishes = _t22034.fn(_t22034.env, _t22033, 2);
+    GemVal _t22057 = gem_g___mod_handlers_diagnostics;
+    static GemICacheSlot _ic_3389 = {0};
+    GemVal _t22060 = gem_table_get_cached(_t22057, "build_publishes", &_ic_3389);
+    GemVal _t22058 = gem_v_entry_uri;
+    GemVal _t22059[] = {_t22058, gem_v_cache};
+    gem_check_callable_field(_t22060, "build_publishes", "lsp/handlers.gem", 19);
+    GemVal gem_v_publishes = _t22060.fn(_t22060.env, _t22059, 2);
     {
 #line 20 "lsp/handlers.gem"
         gem_set_line(20);
@@ -95347,28 +95444,28 @@ static GemVal gem_fn___mod_handlers_publish_for(void *_env, GemVal *args, int ar
                 GemVal *_rr[] = {&gem_v___for_i_605, &gem_v___for_items_605};
                 gem_arena_reset_region(&_mk575, _rr, 2, NULL, 0);
             }
-    GemVal _t22035 = gem_v___for_i_605;
-            if (!gem_truthy(gem_lt(_t22035, gem_for_len_1(gem_v___for_items_605)))) break;
+    GemVal _t22061 = gem_v___for_i_605;
+            if (!gem_truthy(gem_lt(_t22061, gem_for_len_1(gem_v___for_items_605)))) break;
 #line 20 "lsp/handlers.gem"
             gem_set_line(20);
-    GemVal _t22036 = gem_v___for_items_605;
-            GemVal gem_v_p = gem_table_get(_t22036, gem_v___for_i_605);
+    GemVal _t22062 = gem_v___for_items_605;
+            GemVal gem_v_p = gem_table_get(_t22062, gem_v___for_i_605);
 #line 20 "lsp/handlers.gem"
             gem_set_line(20);
             gem_v___for_i_605 = gem_add(gem_v___for_i_605, gem_int(1));
 #line 21 "lsp/handlers.gem"
             gem_set_line(21);
-    GemVal _t22037 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3384 = {0};
-    GemVal _t22042 = gem_table_get_cached(_t22037, "publish_diagnostics", &_ic_3384);
-    GemVal _t22038 = gem_v_p;
-    static GemICacheSlot _ic_3385 = {0};
-    GemVal _t22040 = gem_table_get_cached(_t22038, "uri", &_ic_3385);
-    GemVal _t22039 = gem_v_p;
-    static GemICacheSlot _ic_3386 = {0};
-    GemVal _t22041[] = {_t22040, gem_table_get_cached(_t22039, "diagnostics", &_ic_3386)};
-    gem_check_callable_field(_t22042, "publish_diagnostics", "lsp/handlers.gem", 21);
-            (void)(_t22042.fn(_t22042.env, _t22041, 2));
+    GemVal _t22063 = gem_g___mod_handlers_doc;
+    static GemICacheSlot _ic_3390 = {0};
+    GemVal _t22068 = gem_table_get_cached(_t22063, "publish_diagnostics", &_ic_3390);
+    GemVal _t22064 = gem_v_p;
+    static GemICacheSlot _ic_3391 = {0};
+    GemVal _t22066 = gem_table_get_cached(_t22064, "uri", &_ic_3391);
+    GemVal _t22065 = gem_v_p;
+    static GemICacheSlot _ic_3392 = {0};
+    GemVal _t22067[] = {_t22066, gem_table_get_cached(_t22065, "diagnostics", &_ic_3392)};
+    gem_check_callable_field(_t22068, "publish_diagnostics", "lsp/handlers.gem", 21);
+            (void)(_t22068.fn(_t22068.env, _t22067, 2));
         }
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
         gem_pop_frame();
@@ -95382,32 +95479,32 @@ static GemVal gem_fn___mod_handlers_server_capabilities(void *_env, GemVal *args
     gem_leaf_site = &_leaf_site;
 #line 26 "lsp/handlers.gem"
     gem_leaf_line = 26;
-    GemVal _t22043 = gem_table_new_braces();
-    GemVal _t22044 = gem_table_new_braces();
-    gem_table_set(_t22044, GEM_STR_LIT("textDocumentSync", 16), gem_int(1));
-    gem_table_set(_t22044, GEM_STR_LIT("definitionProvider", 18), gem_bool(1));
-    GemVal _t22045 = gem_table_new_braces();
-    GemVal _t22046 = gem_table_new();
-    gem_table_set(_t22046, gem_int(0), GEM_STR_LIT(".", 1));
-    gem_table_set(_t22045, GEM_STR_LIT("triggerCharacters", 17), _t22046);
-    gem_table_set(_t22044, GEM_STR_LIT("completionProvider", 18), _t22045);
-    gem_table_set(_t22043, GEM_STR_LIT("capabilities", 12), _t22044);
-    GemVal _t22047 = gem_table_new_braces();
-    gem_table_set(_t22047, GEM_STR_LIT("name", 4), GEM_STR_LIT("gem-lsp", 7));
-    gem_table_set(_t22047, GEM_STR_LIT("version", 7), GEM_STR_LIT("0.1.0", 5));
-    gem_table_set(_t22043, GEM_STR_LIT("serverInfo", 10), _t22047);
-    GemVal _t22048 = _t22043;
+    GemVal _t22069 = gem_table_new_braces();
+    GemVal _t22070 = gem_table_new_braces();
+    gem_table_set(_t22070, GEM_STR_LIT("textDocumentSync", 16), gem_int(1));
+    gem_table_set(_t22070, GEM_STR_LIT("definitionProvider", 18), gem_bool(1));
+    GemVal _t22071 = gem_table_new_braces();
+    GemVal _t22072 = gem_table_new();
+    gem_table_set(_t22072, gem_int(0), GEM_STR_LIT(".", 1));
+    gem_table_set(_t22071, GEM_STR_LIT("triggerCharacters", 17), _t22072);
+    gem_table_set(_t22070, GEM_STR_LIT("completionProvider", 18), _t22071);
+    gem_table_set(_t22069, GEM_STR_LIT("capabilities", 12), _t22070);
+    GemVal _t22073 = gem_table_new_braces();
+    gem_table_set(_t22073, GEM_STR_LIT("name", 4), GEM_STR_LIT("gem-lsp", 7));
+    gem_table_set(_t22073, GEM_STR_LIT("version", 7), GEM_STR_LIT("0.1.0", 5));
+    gem_table_set(_t22069, GEM_STR_LIT("serverInfo", 10), _t22073);
+    GemVal _t22074 = _t22069;
     gem_leaf_site = NULL;
-    return _t22048;
+    return _t22074;
 }
 
-struct _closure___anon_262 {
+struct _closure___anon_263 {
     intptr_t _num_captures;
     GemVal *gem_v_initialized;
     GemVal *gem_v_shutdown_requested;
 };
-static GemVal __anon_262(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_262 *_cls = (struct _closure___anon_262 *)_env;
+static GemVal __anon_263(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_263 *_cls = (struct _closure___anon_263 *)_env;
     GemVal *gem_v_initialized = _cls->gem_v_initialized;
     GemVal *gem_v_shutdown_requested = _cls->gem_v_shutdown_requested;
     gem_push_frame("anonymous fn", "lsp/handlers.gem", 40);
@@ -95416,19 +95513,19 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
     gem_arena_point(&_ret_pt);
 #line 41 "lsp/handlers.gem"
     gem_set_line(41);
-    GemVal _t22049 = gem_v_msg;
-    static GemICacheSlot _ic_3387 = {0};
-    GemVal gem_v_method = gem_table_get_cached(_t22049, "method", &_ic_3387);
+    GemVal _t22075 = gem_v_msg;
+    static GemICacheSlot _ic_3393 = {0};
+    GemVal gem_v_method = gem_table_get_cached(_t22075, "method", &_ic_3393);
 #line 42 "lsp/handlers.gem"
     gem_set_line(42);
-    GemVal _t22050 = gem_v_msg;
-    static GemICacheSlot _ic_3388 = {0};
-    GemVal gem_v_id = gem_table_get_cached(_t22050, "id", &_ic_3388);
+    GemVal _t22076 = gem_v_msg;
+    static GemICacheSlot _ic_3394 = {0};
+    GemVal gem_v_id = gem_table_get_cached(_t22076, "id", &_ic_3394);
 #line 43 "lsp/handlers.gem"
     gem_set_line(43);
-    GemVal _t22051 = gem_v_msg;
-    static GemICacheSlot _ic_3389 = {0};
-    GemVal gem_v_params = gem_table_get_cached(_t22051, "params", &_ic_3389);
+    GemVal _t22077 = gem_v_msg;
+    static GemICacheSlot _ic_3395 = {0};
+    GemVal gem_v_params = gem_table_get_cached(_t22077, "params", &_ic_3395);
 #line 45 "lsp/handlers.gem"
     gem_set_line(45);
     if (gem_truthy(gem_eq(gem_v_method, GEM_STR_LIT("exit", 4)))) {
@@ -95437,13 +95534,13 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
         if (gem_truthy((*gem_v_shutdown_requested))) {
 #line 47 "lsp/handlers.gem"
             gem_set_line(47);
-    GemVal _t22052[] = {gem_int(0)};
-            (void)(gem_exit_process_fn(NULL, _t22052, 1));
+    GemVal _t22078[] = {gem_int(0)};
+            (void)(gem_exit_process_fn(NULL, _t22078, 1));
         } else {
 #line 49 "lsp/handlers.gem"
             gem_set_line(49);
-    GemVal _t22053[] = {gem_int(1)};
-            (void)(gem_exit_process_fn(NULL, _t22053, 1));
+    GemVal _t22079[] = {gem_int(1)};
+            (void)(gem_exit_process_fn(NULL, _t22079, 1));
         }
     }
 #line 53 "lsp/handlers.gem"
@@ -95454,20 +95551,20 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
         if (gem_truthy(gem_neq(gem_v_id, GEM_NIL))) {
 #line 55 "lsp/handlers.gem"
             gem_set_line(55);
-    GemVal _t22054 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3390 = {0};
-    GemVal _t22061 = gem_table_get_cached(_t22054, "write_message", &_ic_3390);
-    GemVal _t22055 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3391 = {0};
-    GemVal _t22059 = gem_table_get_cached(_t22055, "make_error_response", &_ic_3391);
-    GemVal _t22057 = gem_v_id;
-    GemVal _t22056 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3392 = {0};
-    GemVal _t22058[] = {_t22057, gem_table_get_cached(_t22056, "ERR_INVALID_REQUEST", &_ic_3392), GEM_STR_LIT("Server is shutting down", 23)};
-    gem_check_callable_field(_t22059, "make_error_response", "lsp/handlers.gem", 55);
-    GemVal _t22060[] = {_t22059.fn(_t22059.env, _t22058, 3)};
-    gem_check_callable_field(_t22061, "write_message", "lsp/handlers.gem", 55);
-            (void)(_t22061.fn(_t22061.env, _t22060, 1));
+    GemVal _t22080 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3396 = {0};
+    GemVal _t22087 = gem_table_get_cached(_t22080, "write_message", &_ic_3396);
+    GemVal _t22081 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3397 = {0};
+    GemVal _t22085 = gem_table_get_cached(_t22081, "make_error_response", &_ic_3397);
+    GemVal _t22083 = gem_v_id;
+    GemVal _t22082 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3398 = {0};
+    GemVal _t22084[] = {_t22083, gem_table_get_cached(_t22082, "ERR_INVALID_REQUEST", &_ic_3398), GEM_STR_LIT("Server is shutting down", 23)};
+    gem_check_callable_field(_t22085, "make_error_response", "lsp/handlers.gem", 55);
+    GemVal _t22086[] = {_t22085.fn(_t22085.env, _t22084, 3)};
+    gem_check_callable_field(_t22087, "write_message", "lsp/handlers.gem", 55);
+            (void)(_t22087.fn(_t22087.env, _t22086, 1));
         }
 #line 57 "lsp/handlers.gem"
         gem_set_line(57);
@@ -95480,18 +95577,18 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_eq(gem_v_method, GEM_STR_LIT("initialize", 10)))) {
 #line 61 "lsp/handlers.gem"
         gem_set_line(61);
-    GemVal _t22062 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3393 = {0};
-    GemVal _t22068 = gem_table_get_cached(_t22062, "write_message", &_ic_3393);
-    GemVal _t22063 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3394 = {0};
-    GemVal _t22066 = gem_table_get_cached(_t22063, "make_response", &_ic_3394);
-    GemVal _t22064 = gem_v_id;
-    GemVal _t22065[] = {_t22064, gem_fn___mod_handlers_server_capabilities(NULL, NULL, 0)};
-    gem_check_callable_field(_t22066, "make_response", "lsp/handlers.gem", 61);
-    GemVal _t22067[] = {_t22066.fn(_t22066.env, _t22065, 2)};
-    gem_check_callable_field(_t22068, "write_message", "lsp/handlers.gem", 61);
-        (void)(_t22068.fn(_t22068.env, _t22067, 1));
+    GemVal _t22088 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3399 = {0};
+    GemVal _t22094 = gem_table_get_cached(_t22088, "write_message", &_ic_3399);
+    GemVal _t22089 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3400 = {0};
+    GemVal _t22092 = gem_table_get_cached(_t22089, "make_response", &_ic_3400);
+    GemVal _t22090 = gem_v_id;
+    GemVal _t22091[] = {_t22090, gem_fn___mod_handlers_server_capabilities(NULL, NULL, 0)};
+    gem_check_callable_field(_t22092, "make_response", "lsp/handlers.gem", 61);
+    GemVal _t22093[] = {_t22092.fn(_t22092.env, _t22091, 2)};
+    gem_check_callable_field(_t22094, "write_message", "lsp/handlers.gem", 61);
+        (void)(_t22094.fn(_t22094.env, _t22093, 1));
 #line 62 "lsp/handlers.gem"
         gem_set_line(62);
         (*gem_v_initialized) = gem_bool(1);
@@ -95518,20 +95615,20 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
         if (gem_truthy(gem_neq(gem_v_id, GEM_NIL))) {
 #line 72 "lsp/handlers.gem"
             gem_set_line(72);
-    GemVal _t22069 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3395 = {0};
-    GemVal _t22076 = gem_table_get_cached(_t22069, "write_message", &_ic_3395);
-    GemVal _t22070 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3396 = {0};
-    GemVal _t22074 = gem_table_get_cached(_t22070, "make_error_response", &_ic_3396);
-    GemVal _t22072 = gem_v_id;
-    GemVal _t22071 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3397 = {0};
-    GemVal _t22073[] = {_t22072, gem_table_get_cached(_t22071, "ERR_SERVER_NOT_INITIALIZED", &_ic_3397), GEM_STR_LIT("Server not initialized", 22)};
-    gem_check_callable_field(_t22074, "make_error_response", "lsp/handlers.gem", 72);
-    GemVal _t22075[] = {_t22074.fn(_t22074.env, _t22073, 3)};
-    gem_check_callable_field(_t22076, "write_message", "lsp/handlers.gem", 72);
-            (void)(_t22076.fn(_t22076.env, _t22075, 1));
+    GemVal _t22095 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3401 = {0};
+    GemVal _t22102 = gem_table_get_cached(_t22095, "write_message", &_ic_3401);
+    GemVal _t22096 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3402 = {0};
+    GemVal _t22100 = gem_table_get_cached(_t22096, "make_error_response", &_ic_3402);
+    GemVal _t22098 = gem_v_id;
+    GemVal _t22097 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3403 = {0};
+    GemVal _t22099[] = {_t22098, gem_table_get_cached(_t22097, "ERR_SERVER_NOT_INITIALIZED", &_ic_3403), GEM_STR_LIT("Server not initialized", 22)};
+    gem_check_callable_field(_t22100, "make_error_response", "lsp/handlers.gem", 72);
+    GemVal _t22101[] = {_t22100.fn(_t22100.env, _t22099, 3)};
+    gem_check_callable_field(_t22102, "write_message", "lsp/handlers.gem", 72);
+            (void)(_t22102.fn(_t22102.env, _t22101, 1));
         }
 #line 74 "lsp/handlers.gem"
         gem_set_line(74);
@@ -95547,17 +95644,17 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
         (*gem_v_shutdown_requested) = gem_bool(1);
 #line 79 "lsp/handlers.gem"
         gem_set_line(79);
-    GemVal _t22077 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3398 = {0};
-    GemVal _t22082 = gem_table_get_cached(_t22077, "write_message", &_ic_3398);
-    GemVal _t22078 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3399 = {0};
-    GemVal _t22080 = gem_table_get_cached(_t22078, "make_response", &_ic_3399);
-    GemVal _t22079[] = {gem_v_id, GEM_NIL};
-    gem_check_callable_field(_t22080, "make_response", "lsp/handlers.gem", 79);
-    GemVal _t22081[] = {_t22080.fn(_t22080.env, _t22079, 2)};
-    gem_check_callable_field(_t22082, "write_message", "lsp/handlers.gem", 79);
-        (void)(_t22082.fn(_t22082.env, _t22081, 1));
+    GemVal _t22103 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3404 = {0};
+    GemVal _t22108 = gem_table_get_cached(_t22103, "write_message", &_ic_3404);
+    GemVal _t22104 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3405 = {0};
+    GemVal _t22106 = gem_table_get_cached(_t22104, "make_response", &_ic_3405);
+    GemVal _t22105[] = {gem_v_id, GEM_NIL};
+    gem_check_callable_field(_t22106, "make_response", "lsp/handlers.gem", 79);
+    GemVal _t22107[] = {_t22106.fn(_t22106.env, _t22105, 2)};
+    gem_check_callable_field(_t22108, "write_message", "lsp/handlers.gem", 79);
+        (void)(_t22108.fn(_t22108.env, _t22107, 1));
 #line 80 "lsp/handlers.gem"
         gem_set_line(80);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
@@ -95569,22 +95666,22 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_eq(gem_v_method, GEM_STR_LIT("textDocument/didOpen", 20)))) {
 #line 84 "lsp/handlers.gem"
         gem_set_line(84);
-    GemVal _t22083 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3400 = {0};
-    GemVal _t22086 = gem_table_get_cached(_t22083, "open", &_ic_3400);
-    GemVal _t22084 = gem_v_params;
-    static GemICacheSlot _ic_3401 = {0};
-    GemVal _t22085[] = {gem_table_get_cached(_t22084, "textDocument", &_ic_3401)};
-    gem_check_callable_field(_t22086, "open", "lsp/handlers.gem", 84);
-        (void)(_t22086.fn(_t22086.env, _t22085, 1));
+    GemVal _t22109 = gem_g___mod_handlers_doc;
+    static GemICacheSlot _ic_3406 = {0};
+    GemVal _t22112 = gem_table_get_cached(_t22109, "open", &_ic_3406);
+    GemVal _t22110 = gem_v_params;
+    static GemICacheSlot _ic_3407 = {0};
+    GemVal _t22111[] = {gem_table_get_cached(_t22110, "textDocument", &_ic_3407)};
+    gem_check_callable_field(_t22112, "open", "lsp/handlers.gem", 84);
+        (void)(_t22112.fn(_t22112.env, _t22111, 1));
 #line 85 "lsp/handlers.gem"
         gem_set_line(85);
-    GemVal _t22087 = gem_v_params;
-    static GemICacheSlot _ic_3402 = {0};
-    GemVal _t22088 = gem_table_get_cached(_t22087, "textDocument", &_ic_3402);
-    static GemICacheSlot _ic_3403 = {0};
-    GemVal _t22089[] = {gem_table_get_cached(_t22088, "uri", &_ic_3403)};
-        (void)(gem_fn___mod_handlers_publish_for(NULL, _t22089, 1));
+    GemVal _t22113 = gem_v_params;
+    static GemICacheSlot _ic_3408 = {0};
+    GemVal _t22114 = gem_table_get_cached(_t22113, "textDocument", &_ic_3408);
+    static GemICacheSlot _ic_3409 = {0};
+    GemVal _t22115[] = {gem_table_get_cached(_t22114, "uri", &_ic_3409)};
+        (void)(gem_fn___mod_handlers_publish_for(NULL, _t22115, 1));
 #line 86 "lsp/handlers.gem"
         gem_set_line(86);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
@@ -95596,25 +95693,25 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_eq(gem_v_method, GEM_STR_LIT("textDocument/didChange", 22)))) {
 #line 90 "lsp/handlers.gem"
         gem_set_line(90);
-    GemVal _t22090 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3404 = {0};
-    GemVal _t22095 = gem_table_get_cached(_t22090, "change", &_ic_3404);
-    GemVal _t22091 = gem_v_params;
-    static GemICacheSlot _ic_3405 = {0};
-    GemVal _t22093 = gem_table_get_cached(_t22091, "textDocument", &_ic_3405);
-    GemVal _t22092 = gem_v_params;
-    static GemICacheSlot _ic_3406 = {0};
-    GemVal _t22094[] = {_t22093, gem_table_get_cached(_t22092, "contentChanges", &_ic_3406)};
-    gem_check_callable_field(_t22095, "change", "lsp/handlers.gem", 90);
-        (void)(_t22095.fn(_t22095.env, _t22094, 2));
+    GemVal _t22116 = gem_g___mod_handlers_doc;
+    static GemICacheSlot _ic_3410 = {0};
+    GemVal _t22121 = gem_table_get_cached(_t22116, "change", &_ic_3410);
+    GemVal _t22117 = gem_v_params;
+    static GemICacheSlot _ic_3411 = {0};
+    GemVal _t22119 = gem_table_get_cached(_t22117, "textDocument", &_ic_3411);
+    GemVal _t22118 = gem_v_params;
+    static GemICacheSlot _ic_3412 = {0};
+    GemVal _t22120[] = {_t22119, gem_table_get_cached(_t22118, "contentChanges", &_ic_3412)};
+    gem_check_callable_field(_t22121, "change", "lsp/handlers.gem", 90);
+        (void)(_t22121.fn(_t22121.env, _t22120, 2));
 #line 91 "lsp/handlers.gem"
         gem_set_line(91);
-    GemVal _t22096 = gem_v_params;
-    static GemICacheSlot _ic_3407 = {0};
-    GemVal _t22097 = gem_table_get_cached(_t22096, "textDocument", &_ic_3407);
-    static GemICacheSlot _ic_3408 = {0};
-    GemVal _t22098[] = {gem_table_get_cached(_t22097, "uri", &_ic_3408)};
-        (void)(gem_fn___mod_handlers_publish_for(NULL, _t22098, 1));
+    GemVal _t22122 = gem_v_params;
+    static GemICacheSlot _ic_3413 = {0};
+    GemVal _t22123 = gem_table_get_cached(_t22122, "textDocument", &_ic_3413);
+    static GemICacheSlot _ic_3414 = {0};
+    GemVal _t22124[] = {gem_table_get_cached(_t22123, "uri", &_ic_3414)};
+        (void)(gem_fn___mod_handlers_publish_for(NULL, _t22124, 1));
 #line 92 "lsp/handlers.gem"
         gem_set_line(92);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
@@ -95626,14 +95723,14 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_eq(gem_v_method, GEM_STR_LIT("textDocument/didClose", 21)))) {
 #line 96 "lsp/handlers.gem"
         gem_set_line(96);
-    GemVal _t22099 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3409 = {0};
-    GemVal _t22102 = gem_table_get_cached(_t22099, "close", &_ic_3409);
-    GemVal _t22100 = gem_v_params;
-    static GemICacheSlot _ic_3410 = {0};
-    GemVal _t22101[] = {gem_table_get_cached(_t22100, "textDocument", &_ic_3410)};
-    gem_check_callable_field(_t22102, "close", "lsp/handlers.gem", 96);
-        (void)(_t22102.fn(_t22102.env, _t22101, 1));
+    GemVal _t22125 = gem_g___mod_handlers_doc;
+    static GemICacheSlot _ic_3415 = {0};
+    GemVal _t22128 = gem_table_get_cached(_t22125, "close", &_ic_3415);
+    GemVal _t22126 = gem_v_params;
+    static GemICacheSlot _ic_3416 = {0};
+    GemVal _t22127[] = {gem_table_get_cached(_t22126, "textDocument", &_ic_3416)};
+    gem_check_callable_field(_t22128, "close", "lsp/handlers.gem", 96);
+        (void)(_t22128.fn(_t22128.env, _t22127, 1));
 #line 97 "lsp/handlers.gem"
         gem_set_line(97);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
@@ -95642,61 +95739,61 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
     }
 #line 100 "lsp/handlers.gem"
     gem_set_line(100);
-    GemVal _t22103 = gem_eq(gem_v_method, GEM_STR_LIT("gem/debug/symbols", 17));
-    GemVal _t22104;
-    if (!gem_truthy(_t22103)) {
-        _t22104 = _t22103;
+    GemVal _t22129 = gem_eq(gem_v_method, GEM_STR_LIT("gem/debug/symbols", 17));
+    GemVal _t22130;
+    if (!gem_truthy(_t22129)) {
+        _t22130 = _t22129;
     } else {
-        _t22104 = gem_fn___mod_handlers_debug_enabled(NULL, NULL, 0);
+        _t22130 = gem_fn___mod_handlers_debug_enabled(NULL, NULL, 0);
     }
-    if (gem_truthy(_t22104)) {
+    if (gem_truthy(_t22130)) {
 #line 101 "lsp/handlers.gem"
         gem_set_line(101);
-    GemVal _t22105 = gem_g___mod_handlers_doc;
-    static GemICacheSlot _ic_3411 = {0};
-    GemVal _t22108 = gem_table_get_cached(_t22105, "get_symbols", &_ic_3411);
-    GemVal _t22106 = gem_v_params;
-    static GemICacheSlot _ic_3412 = {0};
-    GemVal _t22107[] = {gem_table_get_cached(_t22106, "uri", &_ic_3412)};
-    gem_check_callable_field(_t22108, "get_symbols", "lsp/handlers.gem", 101);
-        GemVal gem_v_syms = _t22108.fn(_t22108.env, _t22107, 1);
+    GemVal _t22131 = gem_g___mod_handlers_doc;
+    static GemICacheSlot _ic_3417 = {0};
+    GemVal _t22134 = gem_table_get_cached(_t22131, "get_symbols", &_ic_3417);
+    GemVal _t22132 = gem_v_params;
+    static GemICacheSlot _ic_3418 = {0};
+    GemVal _t22133[] = {gem_table_get_cached(_t22132, "uri", &_ic_3418)};
+    gem_check_callable_field(_t22134, "get_symbols", "lsp/handlers.gem", 101);
+        GemVal gem_v_syms = _t22134.fn(_t22134.env, _t22133, 1);
 #line 102 "lsp/handlers.gem"
         gem_set_line(102);
         if (gem_truthy(gem_eq(gem_v_syms, GEM_NIL))) {
 #line 103 "lsp/handlers.gem"
             gem_set_line(103);
-    GemVal _t22109 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3413 = {0};
-    GemVal _t22118 = gem_table_get_cached(_t22109, "write_message", &_ic_3413);
-    GemVal _t22110 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3414 = {0};
-    GemVal _t22116 = gem_table_get_cached(_t22110, "make_error_response", &_ic_3414);
-    GemVal _t22114 = gem_v_id;
-    GemVal _t22111 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3415 = {0};
-    GemVal _t22113 = gem_table_get_cached(_t22111, "ERR_INVALID_PARAMS", &_ic_3415);
-    GemVal _t22112 = gem_v_params;
-    static GemICacheSlot _ic_3416 = {0};
-    GemVal _t22115[] = {_t22114, _t22113, gem_add(GEM_STR_LIT("doc not open: ", 14), gem_table_get_cached(_t22112, "uri", &_ic_3416))};
-    gem_check_callable_field(_t22116, "make_error_response", "lsp/handlers.gem", 103);
-    GemVal _t22117[] = {_t22116.fn(_t22116.env, _t22115, 3)};
-    gem_check_callable_field(_t22118, "write_message", "lsp/handlers.gem", 103);
-            (void)(_t22118.fn(_t22118.env, _t22117, 1));
+    GemVal _t22135 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3419 = {0};
+    GemVal _t22144 = gem_table_get_cached(_t22135, "write_message", &_ic_3419);
+    GemVal _t22136 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3420 = {0};
+    GemVal _t22142 = gem_table_get_cached(_t22136, "make_error_response", &_ic_3420);
+    GemVal _t22140 = gem_v_id;
+    GemVal _t22137 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3421 = {0};
+    GemVal _t22139 = gem_table_get_cached(_t22137, "ERR_INVALID_PARAMS", &_ic_3421);
+    GemVal _t22138 = gem_v_params;
+    static GemICacheSlot _ic_3422 = {0};
+    GemVal _t22141[] = {_t22140, _t22139, gem_add(GEM_STR_LIT("doc not open: ", 14), gem_table_get_cached(_t22138, "uri", &_ic_3422))};
+    gem_check_callable_field(_t22142, "make_error_response", "lsp/handlers.gem", 103);
+    GemVal _t22143[] = {_t22142.fn(_t22142.env, _t22141, 3)};
+    gem_check_callable_field(_t22144, "write_message", "lsp/handlers.gem", 103);
+            (void)(_t22144.fn(_t22144.env, _t22143, 1));
         } else {
 #line 105 "lsp/handlers.gem"
             gem_set_line(105);
-    GemVal _t22119 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3417 = {0};
-    GemVal _t22125 = gem_table_get_cached(_t22119, "write_message", &_ic_3417);
-    GemVal _t22120 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3418 = {0};
-    GemVal _t22123 = gem_table_get_cached(_t22120, "make_response", &_ic_3418);
-    GemVal _t22121 = gem_v_id;
-    GemVal _t22122[] = {_t22121, gem_v_syms};
-    gem_check_callable_field(_t22123, "make_response", "lsp/handlers.gem", 105);
-    GemVal _t22124[] = {_t22123.fn(_t22123.env, _t22122, 2)};
-    gem_check_callable_field(_t22125, "write_message", "lsp/handlers.gem", 105);
-            (void)(_t22125.fn(_t22125.env, _t22124, 1));
+    GemVal _t22145 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3423 = {0};
+    GemVal _t22151 = gem_table_get_cached(_t22145, "write_message", &_ic_3423);
+    GemVal _t22146 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3424 = {0};
+    GemVal _t22149 = gem_table_get_cached(_t22146, "make_response", &_ic_3424);
+    GemVal _t22147 = gem_v_id;
+    GemVal _t22148[] = {_t22147, gem_v_syms};
+    gem_check_callable_field(_t22149, "make_response", "lsp/handlers.gem", 105);
+    GemVal _t22150[] = {_t22149.fn(_t22149.env, _t22148, 2)};
+    gem_check_callable_field(_t22151, "write_message", "lsp/handlers.gem", 105);
+            (void)(_t22151.fn(_t22151.env, _t22150, 1));
         }
 #line 107 "lsp/handlers.gem"
         gem_set_line(107);
@@ -95709,23 +95806,23 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_eq(gem_v_method, GEM_STR_LIT("textDocument/definition", 23)))) {
 #line 111 "lsp/handlers.gem"
         gem_set_line(111);
-    GemVal _t22126 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3419 = {0};
-    GemVal _t22135 = gem_table_get_cached(_t22126, "write_message", &_ic_3419);
-    GemVal _t22127 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3420 = {0};
-    GemVal _t22133 = gem_table_get_cached(_t22127, "make_response", &_ic_3420);
-    GemVal _t22131 = gem_v_id;
-    GemVal _t22128 = gem_g___mod_handlers_definition;
-    static GemICacheSlot _ic_3421 = {0};
-    GemVal _t22130 = gem_table_get_cached(_t22128, "handle", &_ic_3421);
-    GemVal _t22129[] = {gem_v_params};
-    gem_check_callable_field(_t22130, "handle", "lsp/handlers.gem", 111);
-    GemVal _t22132[] = {_t22131, _t22130.fn(_t22130.env, _t22129, 1)};
-    gem_check_callable_field(_t22133, "make_response", "lsp/handlers.gem", 111);
-    GemVal _t22134[] = {_t22133.fn(_t22133.env, _t22132, 2)};
-    gem_check_callable_field(_t22135, "write_message", "lsp/handlers.gem", 111);
-        (void)(_t22135.fn(_t22135.env, _t22134, 1));
+    GemVal _t22152 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3425 = {0};
+    GemVal _t22161 = gem_table_get_cached(_t22152, "write_message", &_ic_3425);
+    GemVal _t22153 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3426 = {0};
+    GemVal _t22159 = gem_table_get_cached(_t22153, "make_response", &_ic_3426);
+    GemVal _t22157 = gem_v_id;
+    GemVal _t22154 = gem_g___mod_handlers_definition;
+    static GemICacheSlot _ic_3427 = {0};
+    GemVal _t22156 = gem_table_get_cached(_t22154, "handle", &_ic_3427);
+    GemVal _t22155[] = {gem_v_params};
+    gem_check_callable_field(_t22156, "handle", "lsp/handlers.gem", 111);
+    GemVal _t22158[] = {_t22157, _t22156.fn(_t22156.env, _t22155, 1)};
+    gem_check_callable_field(_t22159, "make_response", "lsp/handlers.gem", 111);
+    GemVal _t22160[] = {_t22159.fn(_t22159.env, _t22158, 2)};
+    gem_check_callable_field(_t22161, "write_message", "lsp/handlers.gem", 111);
+        (void)(_t22161.fn(_t22161.env, _t22160, 1));
 #line 112 "lsp/handlers.gem"
         gem_set_line(112);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
@@ -95737,23 +95834,23 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_eq(gem_v_method, GEM_STR_LIT("textDocument/completion", 23)))) {
 #line 116 "lsp/handlers.gem"
         gem_set_line(116);
-    GemVal _t22136 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3422 = {0};
-    GemVal _t22145 = gem_table_get_cached(_t22136, "write_message", &_ic_3422);
-    GemVal _t22137 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3423 = {0};
-    GemVal _t22143 = gem_table_get_cached(_t22137, "make_response", &_ic_3423);
-    GemVal _t22141 = gem_v_id;
-    GemVal _t22138 = gem_g___mod_handlers_completion;
-    static GemICacheSlot _ic_3424 = {0};
-    GemVal _t22140 = gem_table_get_cached(_t22138, "handle", &_ic_3424);
-    GemVal _t22139[] = {gem_v_params};
-    gem_check_callable_field(_t22140, "handle", "lsp/handlers.gem", 116);
-    GemVal _t22142[] = {_t22141, _t22140.fn(_t22140.env, _t22139, 1)};
-    gem_check_callable_field(_t22143, "make_response", "lsp/handlers.gem", 116);
-    GemVal _t22144[] = {_t22143.fn(_t22143.env, _t22142, 2)};
-    gem_check_callable_field(_t22145, "write_message", "lsp/handlers.gem", 116);
-        (void)(_t22145.fn(_t22145.env, _t22144, 1));
+    GemVal _t22162 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3428 = {0};
+    GemVal _t22171 = gem_table_get_cached(_t22162, "write_message", &_ic_3428);
+    GemVal _t22163 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3429 = {0};
+    GemVal _t22169 = gem_table_get_cached(_t22163, "make_response", &_ic_3429);
+    GemVal _t22167 = gem_v_id;
+    GemVal _t22164 = gem_g___mod_handlers_completion;
+    static GemICacheSlot _ic_3430 = {0};
+    GemVal _t22166 = gem_table_get_cached(_t22164, "handle", &_ic_3430);
+    GemVal _t22165[] = {gem_v_params};
+    gem_check_callable_field(_t22166, "handle", "lsp/handlers.gem", 116);
+    GemVal _t22168[] = {_t22167, _t22166.fn(_t22166.env, _t22165, 1)};
+    gem_check_callable_field(_t22169, "make_response", "lsp/handlers.gem", 116);
+    GemVal _t22170[] = {_t22169.fn(_t22169.env, _t22168, 2)};
+    gem_check_callable_field(_t22171, "write_message", "lsp/handlers.gem", 116);
+        (void)(_t22171.fn(_t22171.env, _t22170, 1));
 #line 117 "lsp/handlers.gem"
         gem_set_line(117);
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
@@ -95765,24 +95862,24 @@ static GemVal __anon_262(void *_env, GemVal *args, int argc) {
     if (gem_truthy(gem_neq(gem_v_id, GEM_NIL))) {
 #line 122 "lsp/handlers.gem"
         gem_set_line(122);
-    GemVal _t22146 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3425 = {0};
-    GemVal _t22154 = gem_table_get_cached(_t22146, "write_message", &_ic_3425);
-    GemVal _t22147 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3426 = {0};
-    GemVal _t22152 = gem_table_get_cached(_t22147, "make_error_response", &_ic_3426);
-    GemVal _t22150 = gem_v_id;
-    GemVal _t22148 = gem_g___mod_handlers_rpc;
-    static GemICacheSlot _ic_3427 = {0};
-    GemVal _t22149 = gem_table_get_cached(_t22148, "ERR_METHOD_NOT_FOUND", &_ic_3427);
-    GemVal _t22151[] = {_t22150, _t22149, gem_add(GEM_STR_LIT("Method not found: ", 18), gem_v_method)};
-    gem_check_callable_field(_t22152, "make_error_response", "lsp/handlers.gem", 122);
-    GemVal _t22153[] = {_t22152.fn(_t22152.env, _t22151, 3)};
-    gem_check_callable_field(_t22154, "write_message", "lsp/handlers.gem", 122);
-        GemVal _t22155 = _t22154.fn(_t22154.env, _t22153, 1);
-        if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t22155, 1);
+    GemVal _t22172 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3431 = {0};
+    GemVal _t22180 = gem_table_get_cached(_t22172, "write_message", &_ic_3431);
+    GemVal _t22173 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3432 = {0};
+    GemVal _t22178 = gem_table_get_cached(_t22173, "make_error_response", &_ic_3432);
+    GemVal _t22176 = gem_v_id;
+    GemVal _t22174 = gem_g___mod_handlers_rpc;
+    static GemICacheSlot _ic_3433 = {0};
+    GemVal _t22175 = gem_table_get_cached(_t22174, "ERR_METHOD_NOT_FOUND", &_ic_3433);
+    GemVal _t22177[] = {_t22176, _t22175, gem_add(GEM_STR_LIT("Method not found: ", 18), gem_v_method)};
+    gem_check_callable_field(_t22178, "make_error_response", "lsp/handlers.gem", 122);
+    GemVal _t22179[] = {_t22178.fn(_t22178.env, _t22177, 3)};
+    gem_check_callable_field(_t22180, "write_message", "lsp/handlers.gem", 122);
+        GemVal _t22181 = _t22180.fn(_t22180.env, _t22179, 1);
+        if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, &_t22181, 1);
         gem_pop_frame();
-        return _t22155;
+        return _t22181;
     } else {
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
         gem_pop_frame();
@@ -95804,40 +95901,40 @@ static GemVal gem_fn___mod_handlers_make_dispatcher(void *_env, GemVal *args, in
     *gem_v_shutdown_requested = gem_bool(0);
 #line 40 "lsp/handlers.gem"
     gem_leaf_line = 40;
-    struct _closure___anon_262 *_t22156 = gem_alloc(sizeof(struct _closure___anon_262));
-    _t22156->_num_captures = 2;
-    _t22156->gem_v_initialized = gem_v_initialized;
-    _t22156->gem_v_shutdown_requested = gem_v_shutdown_requested;
-    GemVal gem_v_dispatch = gem_make_fn(__anon_262, _t22156);
+    struct _closure___anon_263 *_t22182 = gem_alloc(sizeof(struct _closure___anon_263));
+    _t22182->_num_captures = 2;
+    _t22182->gem_v_initialized = gem_v_initialized;
+    _t22182->gem_v_shutdown_requested = gem_v_shutdown_requested;
+    GemVal gem_v_dispatch = gem_make_fn(__anon_263, _t22182);
 #line 126 "lsp/handlers.gem"
     gem_leaf_line = 126;
-    GemVal _t22157 = gem_table_new_braces();
-    gem_table_set(_t22157, GEM_STR_LIT("dispatch", 8), gem_v_dispatch);
-    GemVal _t22158 = _t22157;
+    GemVal _t22183 = gem_table_new_braces();
+    gem_table_set(_t22183, GEM_STR_LIT("dispatch", 8), gem_v_dispatch);
+    GemVal _t22184 = _t22183;
     gem_leaf_site = NULL;
-    return _t22158;
+    return _t22184;
 }
 
-struct _closure___anon_263 {
+struct _closure___anon_264 {
     intptr_t _num_captures;
     GemVal *gem_v_d;
     GemVal *gem_v_msg;
 };
-static GemVal __anon_263(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_263 *_cls = (struct _closure___anon_263 *)_env;
+static GemVal __anon_264(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_264 *_cls = (struct _closure___anon_264 *)_env;
     GemVal *gem_v_d = _cls->gem_v_d;
     GemVal *gem_v_msg = _cls->gem_v_msg;
-    gem_push_frame("anonymous fn", "lsp/server.gem", 24);
-#line 24 "lsp/server.gem"
-    gem_set_line(24);
-    GemVal _t22180 = (*gem_v_d);
-    static GemICacheSlot _ic_3439 = {0};
-    GemVal _t22182 = gem_table_get_cached(_t22180, "dispatch", &_ic_3439);
-    GemVal _t22181[] = {(*gem_v_msg)};
-    gem_check_callable_field(_t22182, "dispatch", "lsp/server.gem", 24);
-    GemVal _t22183 = _t22182.fn(_t22182.env, _t22181, 1);
+    gem_push_frame("anonymous fn", "lsp/server.gem", 26);
+#line 26 "lsp/server.gem"
+    gem_set_line(26);
+    GemVal _t22208 = (*gem_v_d);
+    static GemICacheSlot _ic_3446 = {0};
+    GemVal _t22210 = gem_table_get_cached(_t22208, "dispatch", &_ic_3446);
+    GemVal _t22209[] = {(*gem_v_msg)};
+    gem_check_callable_field(_t22210, "dispatch", "lsp/server.gem", 26);
+    GemVal _t22211 = _t22210.fn(_t22210.env, _t22209, 1);
     gem_pop_frame();
-    return _t22183;
+    return _t22211;
 }
 
 static GemVal gem_fn___mod_server_run(void *_env, GemVal *args, int argc) {
@@ -95845,132 +95942,141 @@ static GemVal gem_fn___mod_server_run(void *_env, GemVal *args, int argc) {
     gem_push_frame("server.run", "lsp/server.gem", 8);
 #line 9 "lsp/server.gem"
     gem_set_line(9);
-    GemVal _t22159 = gem_g___mod_server_workspace;
-    static GemICacheSlot _ic_3428 = {0};
-    GemVal _t22160 = gem_table_get_cached(_t22159, "start", &_ic_3428);
-    gem_check_callable_field(_t22160, "start", "lsp/server.gem", 9);
-    (void)(_t22160.fn(_t22160.env, NULL, 0));
+    GemVal _t22185 = gem_g___mod_server_workspace;
+    static GemICacheSlot _ic_3434 = {0};
+    GemVal _t22186 = gem_table_get_cached(_t22185, "start", &_ic_3434);
+    gem_check_callable_field(_t22186, "start", "lsp/server.gem", 9);
+    (void)(_t22186.fn(_t22186.env, NULL, 0));
 #line 10 "lsp/server.gem"
     gem_set_line(10);
-    GemVal _t22161 = gem_g___mod_server_handlers;
-    static GemICacheSlot _ic_3429 = {0};
-    GemVal _t22162 = gem_table_get_cached(_t22161, "make_dispatcher", &_ic_3429);
-    gem_check_callable_field(_t22162, "make_dispatcher", "lsp/server.gem", 10);
-    GemVal gem_v_d = _t22162.fn(_t22162.env, NULL, 0);
+    GemVal _t22187 = gem_g___mod_server_handlers;
+    static GemICacheSlot _ic_3435 = {0};
+    GemVal _t22188 = gem_table_get_cached(_t22187, "make_dispatcher", &_ic_3435);
+    gem_check_callable_field(_t22188, "make_dispatcher", "lsp/server.gem", 10);
+    GemVal gem_v_d = _t22188.fn(_t22188.env, NULL, 0);
 #line 11 "lsp/server.gem"
     gem_set_line(11);
+    GemVal gem_v_lost = gem_bool(0);
+#line 12 "lsp/server.gem"
+    gem_set_line(12);
     GemArenaMark _mk576;
     gem_arena_mark(&_mk576);
     while (1) {
         gem_yield_check();
         if (gem_arena_reset_due(&_mk576)) {
-            GemVal *_rr[] = {&gem_v_d};
-            gem_arena_reset_region(&_mk576, _rr, 1, NULL, 0);
+            GemVal *_rr[] = {&gem_v_d, &gem_v_lost};
+            gem_arena_reset_region(&_mk576, _rr, 2, NULL, 0);
         }
         if (!gem_truthy(gem_bool(1))) break;
-#line 12 "lsp/server.gem"
-        gem_set_line(12);
-    GemVal _t22163 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3430 = {0};
-    GemVal _t22164 = gem_table_get_cached(_t22163, "read_message", &_ic_3430);
-    gem_check_callable_field(_t22164, "read_message", "lsp/server.gem", 12);
-        GemVal gem_v_r = _t22164.fn(_t22164.env, NULL, 0);
 #line 13 "lsp/server.gem"
         gem_set_line(13);
-        if (gem_truthy(gem_eq(gem_v_r, GEM_NIL))) {
-#line 14 "lsp/server.gem"
-            gem_set_line(14);
-    GemVal _t22165[] = {gem_int(0)};
-            (void)(gem_exit_process_fn(NULL, _t22165, 1));
-        }
-#line 16 "lsp/server.gem"
-        gem_set_line(16);
-    GemVal _t22166 = gem_v_r;
-    static GemICacheSlot _ic_3431 = {0};
-        if (gem_truthy(gem_not(gem_table_get_cached(_t22166, "ok", &_ic_3431)))) {
-#line 17 "lsp/server.gem"
-            gem_set_line(17);
-    GemVal _t22167 = gem_v_r;
-    static GemICacheSlot _ic_3432 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t22167, "code", &_ic_3432), GEM_NIL))) {
-#line 18 "lsp/server.gem"
-                gem_set_line(18);
-    GemVal _t22168 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3433 = {0};
-    GemVal _t22178 = gem_table_get_cached(_t22168, "write_message", &_ic_3433);
-    GemVal _t22169 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3434 = {0};
-    GemVal _t22176 = gem_table_get_cached(_t22169, "make_error_response", &_ic_3434);
-    GemVal _t22170 = gem_v_r;
-    static GemICacheSlot _ic_3435 = {0};
-    GemVal _t22174 = gem_table_get_cached(_t22170, "id", &_ic_3435);
-    GemVal _t22171 = gem_v_r;
+    GemVal _t22189 = gem_g___mod_server_rpc;
     static GemICacheSlot _ic_3436 = {0};
-    GemVal _t22173 = gem_table_get_cached(_t22171, "code", &_ic_3436);
-    GemVal _t22172 = gem_v_r;
+    GemVal _t22191 = gem_table_get_cached(_t22189, "read_message", &_ic_3436);
+    GemVal _t22190[] = {gem_v_lost};
+    gem_check_callable_field(_t22191, "read_message", "lsp/server.gem", 13);
+        GemVal gem_v_r = _t22191.fn(_t22191.env, _t22190, 1);
+#line 14 "lsp/server.gem"
+        gem_set_line(14);
+        if (gem_truthy(gem_eq(gem_v_r, GEM_NIL))) {
+#line 15 "lsp/server.gem"
+            gem_set_line(15);
+    GemVal _t22192[] = {gem_int(0)};
+            (void)(gem_exit_process_fn(NULL, _t22192, 1));
+        }
+#line 17 "lsp/server.gem"
+        gem_set_line(17);
+    GemVal _t22193 = gem_v_r;
     static GemICacheSlot _ic_3437 = {0};
-    GemVal _t22175[] = {_t22174, _t22173, gem_table_get_cached(_t22172, "message", &_ic_3437)};
-    gem_check_callable_field(_t22176, "make_error_response", "lsp/server.gem", 18);
-    GemVal _t22177[] = {_t22176.fn(_t22176.env, _t22175, 3)};
-    gem_check_callable_field(_t22178, "write_message", "lsp/server.gem", 18);
-                (void)(_t22178.fn(_t22178.env, _t22177, 1));
+        gem_v_lost = gem_table_get_cached(_t22193, "lost", &_ic_3437);
+#line 18 "lsp/server.gem"
+        gem_set_line(18);
+    GemVal _t22194 = gem_v_r;
+    static GemICacheSlot _ic_3438 = {0};
+        if (gem_truthy(gem_not(gem_table_get_cached(_t22194, "ok", &_ic_3438)))) {
+#line 19 "lsp/server.gem"
+            gem_set_line(19);
+    GemVal _t22195 = gem_v_r;
+    static GemICacheSlot _ic_3439 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t22195, "code", &_ic_3439), GEM_NIL))) {
+#line 20 "lsp/server.gem"
+                gem_set_line(20);
+    GemVal _t22196 = gem_g___mod_server_rpc;
+    static GemICacheSlot _ic_3440 = {0};
+    GemVal _t22206 = gem_table_get_cached(_t22196, "write_message", &_ic_3440);
+    GemVal _t22197 = gem_g___mod_server_rpc;
+    static GemICacheSlot _ic_3441 = {0};
+    GemVal _t22204 = gem_table_get_cached(_t22197, "make_error_response", &_ic_3441);
+    GemVal _t22198 = gem_v_r;
+    static GemICacheSlot _ic_3442 = {0};
+    GemVal _t22202 = gem_table_get_cached(_t22198, "id", &_ic_3442);
+    GemVal _t22199 = gem_v_r;
+    static GemICacheSlot _ic_3443 = {0};
+    GemVal _t22201 = gem_table_get_cached(_t22199, "code", &_ic_3443);
+    GemVal _t22200 = gem_v_r;
+    static GemICacheSlot _ic_3444 = {0};
+    GemVal _t22203[] = {_t22202, _t22201, gem_table_get_cached(_t22200, "message", &_ic_3444)};
+    gem_check_callable_field(_t22204, "make_error_response", "lsp/server.gem", 20);
+    GemVal _t22205[] = {_t22204.fn(_t22204.env, _t22203, 3)};
+    gem_check_callable_field(_t22206, "write_message", "lsp/server.gem", 20);
+                (void)(_t22206.fn(_t22206.env, _t22205, 1));
             }
             continue;
         }
-#line 23 "lsp/server.gem"
-        gem_set_line(23);
-    GemVal _t22179 = gem_v_r;
-    static GemICacheSlot _ic_3438 = {0};
-        GemVal gem_v_msg = gem_table_get_cached(_t22179, "msg", &_ic_3438);
-#line 24 "lsp/server.gem"
-        gem_set_line(24);
-    struct _closure___anon_263 _t22184;
-    _t22184._num_captures = 2;
-    _t22184.gem_v_d = &gem_v_d;
-    _t22184.gem_v_msg = &gem_v_msg;
-    GemVal _t22185[] = {gem_make_fn(__anon_263, &_t22184)};
-        GemVal gem_v_run = gem_pcall_fn(NULL, _t22185, 1);
 #line 25 "lsp/server.gem"
         gem_set_line(25);
-    GemVal _t22186 = gem_v_run;
-    static GemICacheSlot _ic_3440 = {0};
-        if (gem_truthy(gem_not(gem_table_get_cached(_t22186, "ok", &_ic_3440)))) {
-#line 26 "lsp/server.gem"
-            gem_set_line(26);
-    GemVal _t22187 = gem_v_msg;
-    static GemICacheSlot _ic_3441 = {0};
-    GemVal _t22189 = gem_table_get_cached(_t22187, "method", &_ic_3441);
-    GemVal _t22188 = gem_v_run;
-    static GemICacheSlot _ic_3442 = {0};
-    GemVal _t22190[] = {GEM_STR_LIT("gem lsp: ", 9), _t22189, GEM_STR_LIT(": ", 2), gem_table_get_cached(_t22188, "error", &_ic_3442)};
-    GemVal _t22191[] = {gem_interp(4, _t22190)};
-            (void)(gem_eprint_fn(NULL, _t22191, 1));
-#line 27 "lsp/server.gem"
-            gem_set_line(27);
-    GemVal _t22192 = gem_v_msg;
-    static GemICacheSlot _ic_3443 = {0};
-            if (gem_truthy(gem_neq(gem_table_get_cached(_t22192, "id", &_ic_3443), GEM_NIL))) {
-#line 28 "lsp/server.gem"
-                gem_set_line(28);
-    GemVal _t22193 = gem_g___mod_server_rpc;
-    static GemICacheSlot _ic_3444 = {0};
-    GemVal _t22203 = gem_table_get_cached(_t22193, "write_message", &_ic_3444);
-    GemVal _t22194 = gem_g___mod_server_rpc;
+    GemVal _t22207 = gem_v_r;
     static GemICacheSlot _ic_3445 = {0};
-    GemVal _t22201 = gem_table_get_cached(_t22194, "make_error_response", &_ic_3445);
-    GemVal _t22195 = gem_v_msg;
-    static GemICacheSlot _ic_3446 = {0};
-    GemVal _t22199 = gem_table_get_cached(_t22195, "id", &_ic_3446);
-    GemVal _t22196 = gem_g___mod_server_rpc;
+        GemVal gem_v_msg = gem_table_get_cached(_t22207, "msg", &_ic_3445);
+#line 26 "lsp/server.gem"
+        gem_set_line(26);
+    struct _closure___anon_264 _t22212;
+    _t22212._num_captures = 2;
+    _t22212.gem_v_d = &gem_v_d;
+    _t22212.gem_v_msg = &gem_v_msg;
+    GemVal _t22213[] = {gem_make_fn(__anon_264, &_t22212)};
+        GemVal gem_v_run = gem_pcall_fn(NULL, _t22213, 1);
+#line 27 "lsp/server.gem"
+        gem_set_line(27);
+    GemVal _t22214 = gem_v_run;
     static GemICacheSlot _ic_3447 = {0};
-    GemVal _t22198 = gem_table_get_cached(_t22196, "ERR_INTERNAL", &_ic_3447);
-    GemVal _t22197 = gem_v_run;
+        if (gem_truthy(gem_not(gem_table_get_cached(_t22214, "ok", &_ic_3447)))) {
+#line 28 "lsp/server.gem"
+            gem_set_line(28);
+    GemVal _t22215 = gem_v_msg;
     static GemICacheSlot _ic_3448 = {0};
-    GemVal _t22200[] = {_t22199, _t22198, gem_table_get_cached(_t22197, "error", &_ic_3448)};
-    gem_check_callable_field(_t22201, "make_error_response", "lsp/server.gem", 28);
-    GemVal _t22202[] = {_t22201.fn(_t22201.env, _t22200, 3)};
-    gem_check_callable_field(_t22203, "write_message", "lsp/server.gem", 28);
-                (void)(_t22203.fn(_t22203.env, _t22202, 1));
+    GemVal _t22217 = gem_table_get_cached(_t22215, "method", &_ic_3448);
+    GemVal _t22216 = gem_v_run;
+    static GemICacheSlot _ic_3449 = {0};
+    GemVal _t22218[] = {GEM_STR_LIT("gem lsp: ", 9), _t22217, GEM_STR_LIT(": ", 2), gem_table_get_cached(_t22216, "error", &_ic_3449)};
+    GemVal _t22219[] = {gem_interp(4, _t22218)};
+            (void)(gem_eprint_fn(NULL, _t22219, 1));
+#line 29 "lsp/server.gem"
+            gem_set_line(29);
+    GemVal _t22220 = gem_v_msg;
+    static GemICacheSlot _ic_3450 = {0};
+            if (gem_truthy(gem_neq(gem_table_get_cached(_t22220, "id", &_ic_3450), GEM_NIL))) {
+#line 30 "lsp/server.gem"
+                gem_set_line(30);
+    GemVal _t22221 = gem_g___mod_server_rpc;
+    static GemICacheSlot _ic_3451 = {0};
+    GemVal _t22231 = gem_table_get_cached(_t22221, "write_message", &_ic_3451);
+    GemVal _t22222 = gem_g___mod_server_rpc;
+    static GemICacheSlot _ic_3452 = {0};
+    GemVal _t22229 = gem_table_get_cached(_t22222, "make_error_response", &_ic_3452);
+    GemVal _t22223 = gem_v_msg;
+    static GemICacheSlot _ic_3453 = {0};
+    GemVal _t22227 = gem_table_get_cached(_t22223, "id", &_ic_3453);
+    GemVal _t22224 = gem_g___mod_server_rpc;
+    static GemICacheSlot _ic_3454 = {0};
+    GemVal _t22226 = gem_table_get_cached(_t22224, "ERR_INTERNAL", &_ic_3454);
+    GemVal _t22225 = gem_v_run;
+    static GemICacheSlot _ic_3455 = {0};
+    GemVal _t22228[] = {_t22227, _t22226, gem_table_get_cached(_t22225, "error", &_ic_3455)};
+    gem_check_callable_field(_t22229, "make_error_response", "lsp/server.gem", 30);
+    GemVal _t22230[] = {_t22229.fn(_t22229.env, _t22228, 3)};
+    gem_check_callable_field(_t22231, "write_message", "lsp/server.gem", 30);
+                (void)(_t22231.fn(_t22231.env, _t22230, 1));
             }
         }
     }
@@ -95983,13 +96089,13 @@ static GemVal gem_fn___mod_main_run_lsp(void *_env, GemVal *args, int argc) {
     gem_push_frame("main.run_lsp", "lsp/main.gem", 5);
 #line 6 "lsp/main.gem"
     gem_set_line(6);
-    GemVal _t22204 = gem_g___mod_main_server;
-    static GemICacheSlot _ic_3449 = {0};
-    GemVal _t22205 = gem_table_get_cached(_t22204, "run", &_ic_3449);
-    gem_check_callable_field(_t22205, "run", "lsp/main.gem", 6);
-    GemVal _t22206 = _t22205.fn(_t22205.env, NULL, 0);
+    GemVal _t22232 = gem_g___mod_main_server;
+    static GemICacheSlot _ic_3456 = {0};
+    GemVal _t22233 = gem_table_get_cached(_t22232, "run", &_ic_3456);
+    gem_check_callable_field(_t22233, "run", "lsp/main.gem", 6);
+    GemVal _t22234 = _t22233.fn(_t22233.env, NULL, 0);
     gem_pop_frame();
-    return _t22206;
+    return _t22234;
 }
 
 static GemVal gem_fn_shell_quote(void *_env, GemVal *args, int argc) {
@@ -95999,13 +96105,13 @@ static GemVal gem_fn_shell_quote(void *_env, GemVal *args, int argc) {
     GemVal gem_v_s = (argc > 0) ? args[0] : GEM_NIL;
 #line 21 "compiler/main.gem"
     gem_leaf_line = 21;
-    GemVal _t22207[] = {gem_v_s, GEM_STR_LIT("'", 1), GEM_STR_LIT("'\\''", 4)};
-    GemVal _t22208 = gem_add(gem_add(GEM_STR_LIT("'", 1), gem_str_replace_fn(NULL, _t22207, 3)), GEM_STR_LIT("'", 1));
+    GemVal _t22235[] = {gem_v_s, GEM_STR_LIT("'", 1), GEM_STR_LIT("'\\''", 4)};
+    GemVal _t22236 = gem_add(gem_add(GEM_STR_LIT("'", 1), gem_str_replace_fn(NULL, _t22235, 3)), GEM_STR_LIT("'", 1));
     gem_leaf_site = NULL;
-    return _t22208;
+    return _t22236;
 }
 
-struct _closure___anon_264 {
+struct _closure___anon_265 {
     intptr_t _num_captures;
     GemVal *gem_v_c_flags;
     GemVal *gem_v_cc;
@@ -96016,8 +96122,8 @@ struct _closure___anon_264 {
     GemVal *gem_v_runtime_lib;
     GemVal *gem_v_tmp_c;
 };
-static GemVal __anon_264(void *_env, GemVal *args, int argc) {
-    struct _closure___anon_264 *_cls = (struct _closure___anon_264 *)_env;
+static GemVal __anon_265(void *_env, GemVal *args, int argc) {
+    struct _closure___anon_265 *_cls = (struct _closure___anon_265 *)_env;
     GemVal *gem_v_c_flags = _cls->gem_v_c_flags;
     GemVal *gem_v_cc = _cls->gem_v_cc;
     GemVal *gem_v_have_runtime_lib = _cls->gem_v_have_runtime_lib;
@@ -96031,17 +96137,17 @@ static GemVal __anon_264(void *_env, GemVal *args, int argc) {
     GemVal gem_v_run_dir = (argc > 1) ? args[1] : GEM_NIL;
 #line 193 "compiler/main.gem"
     gem_set_line(193);
-    GemVal _t22472 = (*gem_v_tmp_c);
-    GemVal _t22473[] = {_t22472, gem_g_c_code};
-    (void)(gem_write_file_fn(NULL, _t22473, 2));
+    GemVal _t22500 = (*gem_v_tmp_c);
+    GemVal _t22501[] = {_t22500, gem_g_c_code};
+    (void)(gem_write_file_fn(NULL, _t22501, 2));
 #line 194 "compiler/main.gem"
     gem_set_line(194);
-    GemVal _t22474[] = {gem_v_out};
-    GemVal gem_v_q_out = gem_fn_shell_quote(NULL, _t22474, 1);
+    GemVal _t22502[] = {gem_v_out};
+    GemVal gem_v_q_out = gem_fn_shell_quote(NULL, _t22502, 1);
 #line 195 "compiler/main.gem"
     gem_set_line(195);
-    GemVal _t22475[] = {(*gem_v_tmp_c)};
-    GemVal gem_v_q_c = gem_fn_shell_quote(NULL, _t22475, 1);
+    GemVal _t22503[] = {(*gem_v_tmp_c)};
+    GemVal gem_v_q_c = gem_fn_shell_quote(NULL, _t22503, 1);
 #line 196 "compiler/main.gem"
     gem_set_line(196);
     GemVal gem_v___val_608 = GEM_NIL;
@@ -96050,35 +96156,35 @@ static GemVal __anon_264(void *_env, GemVal *args, int argc) {
     if (gem_truthy((*gem_v_have_runtime_lib))) {
 #line 197 "compiler/main.gem"
         gem_set_line(197);
-    GemVal _t22476 = gem_add((*gem_v_cc), GEM_STR_LIT(" -o ", 4));
-    GemVal _t22477 = gem_add(gem_add(_t22476, gem_v_q_out), GEM_STR_LIT(" ", 1));
-    GemVal _t22478 = gem_add(_t22477, gem_v_q_c);
-    GemVal _t22479 = gem_add(gem_add(_t22478, (*gem_v_inc_flags)), GEM_STR_LIT(" -I ", 4));
-    GemVal _t22480 = gem_add(_t22479, (*gem_v_q_rt));
-    GemVal _t22482 = gem_add(gem_add(_t22480, (*gem_v_c_flags)), GEM_STR_LIT(" ", 1));
-    GemVal _t22481[] = {(*gem_v_runtime_lib)};
-    GemVal _t22483 = gem_add(_t22482, gem_fn_shell_quote(NULL, _t22481, 1));
-        gem_v___val_608 = gem_add(gem_add(_t22483, (*gem_v_lib_flags)), GEM_STR_LIT(" -lm", 4));
+    GemVal _t22504 = gem_add((*gem_v_cc), GEM_STR_LIT(" -o ", 4));
+    GemVal _t22505 = gem_add(gem_add(_t22504, gem_v_q_out), GEM_STR_LIT(" ", 1));
+    GemVal _t22506 = gem_add(_t22505, gem_v_q_c);
+    GemVal _t22507 = gem_add(gem_add(_t22506, (*gem_v_inc_flags)), GEM_STR_LIT(" -I ", 4));
+    GemVal _t22508 = gem_add(_t22507, (*gem_v_q_rt));
+    GemVal _t22510 = gem_add(gem_add(_t22508, (*gem_v_c_flags)), GEM_STR_LIT(" ", 1));
+    GemVal _t22509[] = {(*gem_v_runtime_lib)};
+    GemVal _t22511 = gem_add(_t22510, gem_fn_shell_quote(NULL, _t22509, 1));
+        gem_v___val_608 = gem_add(gem_add(_t22511, (*gem_v_lib_flags)), GEM_STR_LIT(" -lm", 4));
     } else {
 #line 199 "compiler/main.gem"
         gem_set_line(199);
-    GemVal _t22484 = gem_add((*gem_v_cc), GEM_STR_LIT(" -o ", 4));
-    GemVal _t22485 = gem_add(gem_add(_t22484, gem_v_q_out), GEM_STR_LIT(" ", 1));
-    GemVal _t22486 = gem_add(gem_add(_t22485, gem_v_q_c), GEM_STR_LIT(" ", 1));
-    GemVal _t22487 = gem_add(gem_add(_t22486, (*gem_v_q_rt)), GEM_STR_LIT("/gem_*.c ", 9));
-    GemVal _t22488 = gem_add(gem_add(_t22487, (*gem_v_q_rt)), GEM_STR_LIT("/sqlite3.c", 10));
-    GemVal _t22489 = gem_add(gem_add(_t22488, (*gem_v_inc_flags)), GEM_STR_LIT(" -I ", 4));
-    GemVal _t22490 = gem_add(_t22489, (*gem_v_q_rt));
-    GemVal _t22491 = gem_add(_t22490, (*gem_v_c_flags));
-        gem_v___val_608 = gem_add(gem_add(_t22491, (*gem_v_lib_flags)), GEM_STR_LIT(" -lm", 4));
+    GemVal _t22512 = gem_add((*gem_v_cc), GEM_STR_LIT(" -o ", 4));
+    GemVal _t22513 = gem_add(gem_add(_t22512, gem_v_q_out), GEM_STR_LIT(" ", 1));
+    GemVal _t22514 = gem_add(gem_add(_t22513, gem_v_q_c), GEM_STR_LIT(" ", 1));
+    GemVal _t22515 = gem_add(gem_add(_t22514, (*gem_v_q_rt)), GEM_STR_LIT("/gem_*.c ", 9));
+    GemVal _t22516 = gem_add(gem_add(_t22515, (*gem_v_q_rt)), GEM_STR_LIT("/sqlite3.c", 10));
+    GemVal _t22517 = gem_add(gem_add(_t22516, (*gem_v_inc_flags)), GEM_STR_LIT(" -I ", 4));
+    GemVal _t22518 = gem_add(_t22517, (*gem_v_q_rt));
+    GemVal _t22519 = gem_add(_t22518, (*gem_v_c_flags));
+        gem_v___val_608 = gem_add(gem_add(_t22519, (*gem_v_lib_flags)), GEM_STR_LIT(" -lm", 4));
     }
 #line 196 "compiler/main.gem"
     gem_set_line(196);
     GemVal gem_v_cc_cmd = gem_v___val_608;
 #line 201 "compiler/main.gem"
     gem_set_line(201);
-    GemVal _t22492[] = {gem_v_cc_cmd};
-    GemVal gem_v_cc_ret = gem_exec_fn(NULL, _t22492, 1);
+    GemVal _t22520[] = {gem_v_cc_cmd};
+    GemVal gem_v_cc_ret = gem_exec_fn(NULL, _t22520, 1);
 #line 202 "compiler/main.gem"
     gem_set_line(202);
     if (gem_truthy(gem_neq(gem_v_cc_ret, gem_int(0)))) {
@@ -96087,41 +96193,41 @@ static GemVal __anon_264(void *_env, GemVal *args, int argc) {
         if (gem_truthy(gem_neq(gem_v_run_dir, GEM_NIL))) {
 #line 204 "compiler/main.gem"
             gem_set_line(204);
-    GemVal _t22493[] = {gem_v_out};
-            if (gem_truthy(gem_file_exists_fn(NULL, _t22493, 1))) {
+    GemVal _t22521[] = {gem_v_out};
+            if (gem_truthy(gem_file_exists_fn(NULL, _t22521, 1))) {
 #line 205 "compiler/main.gem"
                 gem_set_line(205);
-    GemVal _t22494[] = {gem_v_out};
-                (void)(gem_remove_file_fn(NULL, _t22494, 1));
+    GemVal _t22522[] = {gem_v_out};
+                (void)(gem_remove_file_fn(NULL, _t22522, 1));
             }
 #line 207 "compiler/main.gem"
             gem_set_line(207);
-    GemVal _t22495[] = {gem_v_run_dir};
-            (void)(gem_fn_gem_rmdir(NULL, _t22495, 1));
+    GemVal _t22523[] = {gem_v_run_dir};
+            (void)(gem_fn_gem_rmdir(NULL, _t22523, 1));
         }
 #line 210 "compiler/main.gem"
         gem_set_line(210);
-    GemVal _t22496[] = {gem_v_cc_ret};
-    GemVal _t22497 = gem_add(gem_add(GEM_STR_LIT("gem: compilation failed (cc exited with ", 40), gem_to_string_fn(NULL, _t22496, 1)), GEM_STR_LIT("); the C is in ", 15));
-    GemVal _t22498[] = {gem_add(gem_add(_t22497, (*gem_v_tmp_c)), GEM_STR_LIT("\n", 1))};
-        (void)(gem_eprint_fn(NULL, _t22498, 1));
+    GemVal _t22524[] = {gem_v_cc_ret};
+    GemVal _t22525 = gem_add(gem_add(GEM_STR_LIT("gem: compilation failed (cc exited with ", 40), gem_to_string_fn(NULL, _t22524, 1)), GEM_STR_LIT("); the C is in ", 15));
+    GemVal _t22526[] = {gem_add(gem_add(_t22525, (*gem_v_tmp_c)), GEM_STR_LIT("\n", 1))};
+        (void)(gem_eprint_fn(NULL, _t22526, 1));
 #line 211 "compiler/main.gem"
         gem_set_line(211);
-    GemVal _t22499[] = {gem_v_cc_ret};
-        (void)(gem_exit_process_fn(NULL, _t22499, 1));
+    GemVal _t22527[] = {gem_v_cc_ret};
+        (void)(gem_exit_process_fn(NULL, _t22527, 1));
     }
 #line 213 "compiler/main.gem"
     gem_set_line(213);
-    GemVal _t22500[] = {(*gem_v_tmp_c)};
-    GemVal _t22501 = gem_remove_file_fn(NULL, _t22500, 1);
+    GemVal _t22528[] = {(*gem_v_tmp_c)};
+    GemVal _t22529 = gem_remove_file_fn(NULL, _t22528, 1);
     gem_pop_frame();
-    return _t22501;
+    return _t22529;
 }
 
-struct _closure___anon_265 {
+struct _closure___anon_266 {
     intptr_t _num_captures;
 };
-static GemVal __anon_265(void *_env, GemVal *args, int argc) {
+static GemVal __anon_266(void *_env, GemVal *args, int argc) {
     gem_push_frame("anonymous fn", "compiler/main.gem", 224);
     GemVal gem_v_add = (argc > 0) ? args[0] : GEM_NIL;
     GemArenaPoint _ret_pt;
@@ -96129,9 +96235,9 @@ static GemVal __anon_265(void *_env, GemVal *args, int argc) {
     {
 #line 225 "compiler/main.gem"
         gem_set_line(225);
-    GemVal _t22510 = gem_g_cli;
-    static GemICacheSlot _ic_3468 = {0};
-        GemVal gem_v___for_items_609 = gem_for_items_1(gem_table_get_cached(_t22510, "run_args", &_ic_3468));
+    GemVal _t22538 = gem_g_cli;
+    static GemICacheSlot _ic_3475 = {0};
+        GemVal gem_v___for_items_609 = gem_for_items_1(gem_table_get_cached(_t22538, "run_args", &_ic_3475));
 #line 225 "compiler/main.gem"
         gem_set_line(225);
         GemVal gem_v___for_i_609 = gem_int(0);
@@ -96145,23 +96251,23 @@ static GemVal __anon_265(void *_env, GemVal *args, int argc) {
                 GemVal *_rr[] = {&gem_v_add, &gem_v___for_i_609, &gem_v___for_items_609};
                 gem_arena_reset_region(&_mk581, _rr, 3, NULL, 0);
             }
-    GemVal _t22511 = gem_v___for_i_609;
-            if (!gem_truthy(gem_lt(_t22511, gem_for_len_1(gem_v___for_items_609)))) break;
+    GemVal _t22539 = gem_v___for_i_609;
+            if (!gem_truthy(gem_lt(_t22539, gem_for_len_1(gem_v___for_items_609)))) break;
 #line 225 "compiler/main.gem"
             gem_set_line(225);
-    GemVal _t22512 = gem_v___for_items_609;
-            GemVal gem_v_a = gem_table_get(_t22512, gem_v___for_i_609);
+    GemVal _t22540 = gem_v___for_items_609;
+            GemVal gem_v_a = gem_table_get(_t22540, gem_v___for_i_609);
 #line 225 "compiler/main.gem"
             gem_set_line(225);
             gem_v___for_i_609 = gem_add(gem_v___for_i_609, gem_int(1));
 #line 226 "compiler/main.gem"
             gem_set_line(226);
-    GemVal _t22516 = gem_v_add;
-    GemVal _t22514 = gem_v_a;
-    GemVal _t22513[] = {gem_int(0)};
-    GemVal _t22515[] = {_t22514, gem_chr_fn(NULL, _t22513, 1)};
-    gem_check_callable(_t22516, "compiler/main.gem", 226);
-            (void)(_t22516.fn(_t22516.env, _t22515, 2));
+    GemVal _t22544 = gem_v_add;
+    GemVal _t22542 = gem_v_a;
+    GemVal _t22541[] = {gem_int(0)};
+    GemVal _t22543[] = {_t22542, gem_chr_fn(NULL, _t22541, 1)};
+    gem_check_callable(_t22544, "compiler/main.gem", 226);
+            (void)(_t22544.fn(_t22544.env, _t22543, 2));
         }
         if (gem_ret_reset_due(&_ret_pt)) gem_arena_reset_return(&_ret_pt, NULL, 1);
         gem_pop_frame();
@@ -96174,20 +96280,20 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_push_frame("main", "compiler/main.gem", 0);
 #line 4 "compiler/main.gem"
     gem_set_line(4);
-    GemVal _t22209 = gem_table_new_braces();
-    gem_table_set(_t22209, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
-    gem_table_set(_t22209, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
-    gem_table_freeze(_t22209);
-    gem_global_set(gem_gi_string, _t22209);
+    GemVal _t22237 = gem_table_new_braces();
+    gem_table_set(_t22237, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
+    gem_table_set(_t22237, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
+    gem_table_freeze(_t22237);
+    gem_global_set(gem_gi_string, _t22237);
 #line 7 "compiler/main.gem"
     gem_set_line(7);
     gem_global_set(gem_gi___mod_checks_each_child, gem_make_fn(gem_fn___mod_cgutil_each_child, NULL));
@@ -96343,201 +96449,201 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_lexer_make_error_sink, gem_make_fn(gem_fn___mod_errors_make_error_sink, NULL));
 #line 3 "compiler/builtins.gem"
     gem_set_line(3);
-    GemVal _t22210 = gem_table_new_braces();
-    gem_table_set(_t22210, GEM_STR_LIT("print", 5), GEM_STR_LIT("gem_print", 9));
-    gem_table_set(_t22210, GEM_STR_LIT("error", 5), GEM_STR_LIT("gem_error_fn", 12));
-    gem_table_set(_t22210, GEM_STR_LIT("len", 3), GEM_STR_LIT("gem_len_fn", 10));
-    gem_table_set(_t22210, GEM_STR_LIT("type", 4), GEM_STR_LIT("gem_type_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("to_string", 9), GEM_STR_LIT("gem_to_string_fn", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("push", 4), GEM_STR_LIT("gem_push_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("pcall", 5), GEM_STR_LIT("gem_pcall_fn", 12));
-    gem_table_set(_t22210, GEM_STR_LIT("keys", 4), GEM_STR_LIT("gem_keys_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("str_replace", 11), GEM_STR_LIT("gem_str_replace_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("has_key", 7), GEM_STR_LIT("gem_has_key_fn", 14));
-    gem_table_set(_t22210, GEM_STR_LIT("substr", 6), GEM_STR_LIT("gem_substr_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("find", 4), GEM_STR_LIT("gem_find_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("chr", 3), GEM_STR_LIT("gem_chr_fn", 10));
-    gem_table_set(_t22210, GEM_STR_LIT("ord", 3), GEM_STR_LIT("gem_ord_fn", 10));
-    gem_table_set(_t22210, GEM_STR_LIT("to_int", 6), GEM_STR_LIT("gem_to_int_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("to_float", 8), GEM_STR_LIT("gem_to_float_fn", 15));
-    gem_table_set(_t22210, GEM_STR_LIT("buf_new", 7), GEM_STR_LIT("gem_buf_new_fn", 14));
-    gem_table_set(_t22210, GEM_STR_LIT("buf_push", 8), GEM_STR_LIT("gem_buf_push_fn", 15));
-    gem_table_set(_t22210, GEM_STR_LIT("build_string", 12), GEM_STR_LIT("gem_build_string_fn", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("spawn", 5), GEM_STR_LIT("gem_spawn_builtin", 17));
-    gem_table_set(_t22210, GEM_STR_LIT("send", 4), GEM_STR_LIT("gem_send_builtin", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("receive", 7), GEM_STR_LIT("gem_receive_builtin", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("self", 4), GEM_STR_LIT("gem_self_builtin", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("monitor", 7), GEM_STR_LIT("gem_monitor_builtin", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("demonitor", 9), GEM_STR_LIT("gem_demonitor_builtin", 21));
-    gem_table_set(_t22210, GEM_STR_LIT("spawn_monitor", 13), GEM_STR_LIT("gem_spawn_monitor_builtin", 25));
-    gem_table_set(_t22210, GEM_STR_LIT("register", 8), GEM_STR_LIT("gem_register_builtin", 20));
-    gem_table_set(_t22210, GEM_STR_LIT("whereis", 7), GEM_STR_LIT("gem_whereis_builtin", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("time_ms", 7), GEM_STR_LIT("gem_time_ms_builtin", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("kill", 4), GEM_STR_LIT("gem_exit_builtin", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("link", 4), GEM_STR_LIT("gem_link_builtin", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("unlink", 6), GEM_STR_LIT("gem_unlink_builtin", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("spawn_link", 10), GEM_STR_LIT("gem_spawn_link_builtin", 22));
-    gem_table_set(_t22210, GEM_STR_LIT("process_flag", 12), GEM_STR_LIT("gem_process_flag_builtin", 24));
-    gem_table_set(_t22210, GEM_STR_LIT("make_ref", 8), GEM_STR_LIT("gem_make_ref_builtin", 20));
-    gem_table_set(_t22210, GEM_STR_LIT("sleep", 5), GEM_STR_LIT("gem_sleep_builtin", 17));
-    gem_table_set(_t22210, GEM_STR_LIT("send_after", 10), GEM_STR_LIT("gem_send_after_builtin", 22));
-    gem_table_set(_t22210, GEM_STR_LIT("cancel_timer", 12), GEM_STR_LIT("gem_cancel_timer_builtin", 24));
-    gem_table_set(_t22210, GEM_STR_LIT("processes", 9), GEM_STR_LIT("gem_processes_builtin", 21));
-    gem_table_set(_t22210, GEM_STR_LIT("process_info", 12), GEM_STR_LIT("gem_process_info_builtin", 24));
-    gem_table_set(_t22210, GEM_STR_LIT("runtime_stats", 13), GEM_STR_LIT("gem_runtime_stats_builtin", 25));
-    gem_table_set(_t22210, GEM_STR_LIT("read_file", 9), GEM_STR_LIT("gem_read_file_fn", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("write_file", 10), GEM_STR_LIT("gem_write_file_fn", 17));
-    gem_table_set(_t22210, GEM_STR_LIT("delete", 6), GEM_STR_LIT("gem_delete_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("pop", 3), GEM_STR_LIT("gem_pop_fn", 10));
-    gem_table_set(_t22210, GEM_STR_LIT("values", 6), GEM_STR_LIT("gem_values_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("eprint", 6), GEM_STR_LIT("gem_eprint_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("exit", 4), GEM_STR_LIT("gem_exit_process_fn", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("argv", 4), GEM_STR_LIT("gem_argv_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("sort", 4), GEM_STR_LIT("gem_sort_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("floor", 5), GEM_STR_LIT("gem_floor_fn", 12));
-    gem_table_set(_t22210, GEM_STR_LIT("ceil", 4), GEM_STR_LIT("gem_ceil_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("round", 5), GEM_STR_LIT("gem_round_fn", 12));
-    gem_table_set(_t22210, GEM_STR_LIT("abs", 3), GEM_STR_LIT("gem_abs_fn", 10));
-    gem_table_set(_t22210, GEM_STR_LIT("pow", 3), GEM_STR_LIT("gem_pow_fn", 10));
-    gem_table_set(_t22210, GEM_STR_LIT("sqrt", 4), GEM_STR_LIT("gem_sqrt_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("random", 6), GEM_STR_LIT("gem_random_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("append_file", 11), GEM_STR_LIT("gem_append_file_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("getenv", 6), GEM_STR_LIT("gem_getenv_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("input", 5), GEM_STR_LIT("gem_input_fn", 12));
-    gem_table_set(_t22210, GEM_STR_LIT("read_stdin", 10), GEM_STR_LIT("gem_read_stdin_fn", 17));
-    gem_table_set(_t22210, GEM_STR_LIT("write_stdout", 12), GEM_STR_LIT("gem_write_stdout_fn", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("insert", 6), GEM_STR_LIT("gem_insert_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("remove_at", 9), GEM_STR_LIT("gem_remove_at_fn", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("band", 4), GEM_STR_LIT("gem_band_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("bor", 3), GEM_STR_LIT("gem_bor_fn", 10));
-    gem_table_set(_t22210, GEM_STR_LIT("bxor", 4), GEM_STR_LIT("gem_bxor_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("bnot", 4), GEM_STR_LIT("gem_bnot_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("bshl", 4), GEM_STR_LIT("gem_bshl_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("bshr", 4), GEM_STR_LIT("gem_bshr_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("file_exists", 11), GEM_STR_LIT("gem_file_exists_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("dirname", 7), GEM_STR_LIT("gem_dirname_fn", 14));
-    gem_table_set(_t22210, GEM_STR_LIT("path_join", 9), GEM_STR_LIT("gem_path_join_fn", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("normalize_path", 14), GEM_STR_LIT("gem_normalize_path_fn", 21));
-    gem_table_set(_t22210, GEM_STR_LIT("remove_file", 11), GEM_STR_LIT("gem_remove_file_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("mkdir", 5), GEM_STR_LIT("gem_mkdir_fn", 12));
-    gem_table_set(_t22210, GEM_STR_LIT("list_dir", 8), GEM_STR_LIT("gem_list_dir_fn", 15));
-    gem_table_set(_t22210, GEM_STR_LIT("is_dir", 6), GEM_STR_LIT("gem_is_dir_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("exec", 4), GEM_STR_LIT("gem_exec_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("exec_capture", 12), GEM_STR_LIT("gem_exec_capture_fn", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("rename", 6), GEM_STR_LIT("gem_rename_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("stat", 4), GEM_STR_LIT("gem_stat_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("setenv", 6), GEM_STR_LIT("gem_setenv_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_connect", 11), GEM_STR_LIT("gem_tcp_connect_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_listen", 10), GEM_STR_LIT("gem_tcp_listen_fn", 17));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_accept", 10), GEM_STR_LIT("gem_tcp_accept_fn", 17));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_read", 8), GEM_STR_LIT("gem_tcp_read_fn", 15));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_write", 9), GEM_STR_LIT("gem_tcp_write_fn", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_close", 9), GEM_STR_LIT("gem_tcp_close_fn", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_peer", 8), GEM_STR_LIT("gem_tcp_peer_fn", 15));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_local_port", 14), GEM_STR_LIT("gem_tcp_local_port_fn", 21));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_fd", 6), GEM_STR_LIT("gem_tcp_fd_fn", 13));
-    gem_table_set(_t22210, GEM_STR_LIT("tcp_from_fd", 11), GEM_STR_LIT("gem_tcp_from_fd_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("claim", 5), GEM_STR_LIT("gem_claim_fn", 12));
-    gem_table_set(_t22210, GEM_STR_LIT("tls_connect", 11), GEM_STR_LIT("gem_tls_connect_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("epoch_ms", 8), GEM_STR_LIT("gem_epoch_ms_fn", 15));
-    gem_table_set(_t22210, GEM_STR_LIT("format_time", 11), GEM_STR_LIT("gem_format_time_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("format_time_local", 17), GEM_STR_LIT("gem_format_time_local_fn", 24));
-    gem_table_set(_t22210, GEM_STR_LIT("sqlite_open", 11), GEM_STR_LIT("gem_sqlite_open_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("sqlite_close", 12), GEM_STR_LIT("gem_sqlite_close_fn", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("sqlite_exec", 11), GEM_STR_LIT("gem_sqlite_exec_fn", 18));
-    gem_table_set(_t22210, GEM_STR_LIT("sqlite_query", 12), GEM_STR_LIT("gem_sqlite_query_fn", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("sqlite_last_insert_id", 21), GEM_STR_LIT("gem_sqlite_last_insert_id_fn", 28));
-    gem_table_set(_t22210, GEM_STR_LIT("sqlite_changes", 14), GEM_STR_LIT("gem_sqlite_changes_fn", 21));
-    gem_table_set(_t22210, GEM_STR_LIT("__len", 5), GEM_STR_LIT("gem_len_fn", 10));
-    gem_table_set(_t22210, GEM_STR_LIT("__type", 6), GEM_STR_LIT("gem_type_fn", 11));
-    gem_table_set(_t22210, GEM_STR_LIT("__has_key", 9), GEM_STR_LIT("gem_has_key_fn", 14));
-    gem_table_set(_t22210, GEM_STR_LIT("__is_array_n", 12), GEM_STR_LIT("gem_is_array_n_fn", 17));
-    gem_table_set(_t22210, GEM_STR_LIT("__for_len", 9), GEM_STR_LIT("gem_for_len_fn", 14));
-    gem_table_set(_t22210, GEM_STR_LIT("__for_items", 11), GEM_STR_LIT("gem_for_items_fn", 16));
-    gem_table_set(_t22210, GEM_STR_LIT("__table_key_at", 14), GEM_STR_LIT("gem_table_key_at_fn", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("__table_val_at", 14), GEM_STR_LIT("gem_table_val_at_fn", 19));
-    gem_table_set(_t22210, GEM_STR_LIT("__match_fail", 12), GEM_STR_LIT("gem_match_fail_fn", 17));
-    gem_table_set(_t22210, GEM_STR_LIT("__check_opts", 12), GEM_STR_LIT("gem_check_opts_fn", 17));
-    gem_table_set(_t22210, GEM_STR_LIT("__opts_rest", 11), GEM_STR_LIT("gem_opts_rest_fn", 16));
-    gem_global_set(gem_gi___mod_builtins_BUILTIN_FNS, _t22210);
+    GemVal _t22238 = gem_table_new_braces();
+    gem_table_set(_t22238, GEM_STR_LIT("print", 5), GEM_STR_LIT("gem_print", 9));
+    gem_table_set(_t22238, GEM_STR_LIT("error", 5), GEM_STR_LIT("gem_error_fn", 12));
+    gem_table_set(_t22238, GEM_STR_LIT("len", 3), GEM_STR_LIT("gem_len_fn", 10));
+    gem_table_set(_t22238, GEM_STR_LIT("type", 4), GEM_STR_LIT("gem_type_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("to_string", 9), GEM_STR_LIT("gem_to_string_fn", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("push", 4), GEM_STR_LIT("gem_push_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("pcall", 5), GEM_STR_LIT("gem_pcall_fn", 12));
+    gem_table_set(_t22238, GEM_STR_LIT("keys", 4), GEM_STR_LIT("gem_keys_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("str_replace", 11), GEM_STR_LIT("gem_str_replace_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("has_key", 7), GEM_STR_LIT("gem_has_key_fn", 14));
+    gem_table_set(_t22238, GEM_STR_LIT("substr", 6), GEM_STR_LIT("gem_substr_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("find", 4), GEM_STR_LIT("gem_find_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("chr", 3), GEM_STR_LIT("gem_chr_fn", 10));
+    gem_table_set(_t22238, GEM_STR_LIT("ord", 3), GEM_STR_LIT("gem_ord_fn", 10));
+    gem_table_set(_t22238, GEM_STR_LIT("to_int", 6), GEM_STR_LIT("gem_to_int_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("to_float", 8), GEM_STR_LIT("gem_to_float_fn", 15));
+    gem_table_set(_t22238, GEM_STR_LIT("buf_new", 7), GEM_STR_LIT("gem_buf_new_fn", 14));
+    gem_table_set(_t22238, GEM_STR_LIT("buf_push", 8), GEM_STR_LIT("gem_buf_push_fn", 15));
+    gem_table_set(_t22238, GEM_STR_LIT("build_string", 12), GEM_STR_LIT("gem_build_string_fn", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("spawn", 5), GEM_STR_LIT("gem_spawn_builtin", 17));
+    gem_table_set(_t22238, GEM_STR_LIT("send", 4), GEM_STR_LIT("gem_send_builtin", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("receive", 7), GEM_STR_LIT("gem_receive_builtin", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("self", 4), GEM_STR_LIT("gem_self_builtin", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("monitor", 7), GEM_STR_LIT("gem_monitor_builtin", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("demonitor", 9), GEM_STR_LIT("gem_demonitor_builtin", 21));
+    gem_table_set(_t22238, GEM_STR_LIT("spawn_monitor", 13), GEM_STR_LIT("gem_spawn_monitor_builtin", 25));
+    gem_table_set(_t22238, GEM_STR_LIT("register", 8), GEM_STR_LIT("gem_register_builtin", 20));
+    gem_table_set(_t22238, GEM_STR_LIT("whereis", 7), GEM_STR_LIT("gem_whereis_builtin", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("time_ms", 7), GEM_STR_LIT("gem_time_ms_builtin", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("kill", 4), GEM_STR_LIT("gem_exit_builtin", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("link", 4), GEM_STR_LIT("gem_link_builtin", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("unlink", 6), GEM_STR_LIT("gem_unlink_builtin", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("spawn_link", 10), GEM_STR_LIT("gem_spawn_link_builtin", 22));
+    gem_table_set(_t22238, GEM_STR_LIT("process_flag", 12), GEM_STR_LIT("gem_process_flag_builtin", 24));
+    gem_table_set(_t22238, GEM_STR_LIT("make_ref", 8), GEM_STR_LIT("gem_make_ref_builtin", 20));
+    gem_table_set(_t22238, GEM_STR_LIT("sleep", 5), GEM_STR_LIT("gem_sleep_builtin", 17));
+    gem_table_set(_t22238, GEM_STR_LIT("send_after", 10), GEM_STR_LIT("gem_send_after_builtin", 22));
+    gem_table_set(_t22238, GEM_STR_LIT("cancel_timer", 12), GEM_STR_LIT("gem_cancel_timer_builtin", 24));
+    gem_table_set(_t22238, GEM_STR_LIT("processes", 9), GEM_STR_LIT("gem_processes_builtin", 21));
+    gem_table_set(_t22238, GEM_STR_LIT("process_info", 12), GEM_STR_LIT("gem_process_info_builtin", 24));
+    gem_table_set(_t22238, GEM_STR_LIT("runtime_stats", 13), GEM_STR_LIT("gem_runtime_stats_builtin", 25));
+    gem_table_set(_t22238, GEM_STR_LIT("read_file", 9), GEM_STR_LIT("gem_read_file_fn", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("write_file", 10), GEM_STR_LIT("gem_write_file_fn", 17));
+    gem_table_set(_t22238, GEM_STR_LIT("delete", 6), GEM_STR_LIT("gem_delete_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("pop", 3), GEM_STR_LIT("gem_pop_fn", 10));
+    gem_table_set(_t22238, GEM_STR_LIT("values", 6), GEM_STR_LIT("gem_values_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("eprint", 6), GEM_STR_LIT("gem_eprint_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("exit", 4), GEM_STR_LIT("gem_exit_process_fn", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("argv", 4), GEM_STR_LIT("gem_argv_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("sort", 4), GEM_STR_LIT("gem_sort_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("floor", 5), GEM_STR_LIT("gem_floor_fn", 12));
+    gem_table_set(_t22238, GEM_STR_LIT("ceil", 4), GEM_STR_LIT("gem_ceil_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("round", 5), GEM_STR_LIT("gem_round_fn", 12));
+    gem_table_set(_t22238, GEM_STR_LIT("abs", 3), GEM_STR_LIT("gem_abs_fn", 10));
+    gem_table_set(_t22238, GEM_STR_LIT("pow", 3), GEM_STR_LIT("gem_pow_fn", 10));
+    gem_table_set(_t22238, GEM_STR_LIT("sqrt", 4), GEM_STR_LIT("gem_sqrt_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("random", 6), GEM_STR_LIT("gem_random_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("append_file", 11), GEM_STR_LIT("gem_append_file_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("getenv", 6), GEM_STR_LIT("gem_getenv_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("input", 5), GEM_STR_LIT("gem_input_fn", 12));
+    gem_table_set(_t22238, GEM_STR_LIT("read_stdin", 10), GEM_STR_LIT("gem_read_stdin_fn", 17));
+    gem_table_set(_t22238, GEM_STR_LIT("write_stdout", 12), GEM_STR_LIT("gem_write_stdout_fn", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("insert", 6), GEM_STR_LIT("gem_insert_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("remove_at", 9), GEM_STR_LIT("gem_remove_at_fn", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("band", 4), GEM_STR_LIT("gem_band_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("bor", 3), GEM_STR_LIT("gem_bor_fn", 10));
+    gem_table_set(_t22238, GEM_STR_LIT("bxor", 4), GEM_STR_LIT("gem_bxor_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("bnot", 4), GEM_STR_LIT("gem_bnot_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("bshl", 4), GEM_STR_LIT("gem_bshl_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("bshr", 4), GEM_STR_LIT("gem_bshr_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("file_exists", 11), GEM_STR_LIT("gem_file_exists_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("dirname", 7), GEM_STR_LIT("gem_dirname_fn", 14));
+    gem_table_set(_t22238, GEM_STR_LIT("path_join", 9), GEM_STR_LIT("gem_path_join_fn", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("normalize_path", 14), GEM_STR_LIT("gem_normalize_path_fn", 21));
+    gem_table_set(_t22238, GEM_STR_LIT("remove_file", 11), GEM_STR_LIT("gem_remove_file_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("mkdir", 5), GEM_STR_LIT("gem_mkdir_fn", 12));
+    gem_table_set(_t22238, GEM_STR_LIT("list_dir", 8), GEM_STR_LIT("gem_list_dir_fn", 15));
+    gem_table_set(_t22238, GEM_STR_LIT("is_dir", 6), GEM_STR_LIT("gem_is_dir_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("exec", 4), GEM_STR_LIT("gem_exec_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("exec_capture", 12), GEM_STR_LIT("gem_exec_capture_fn", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("rename", 6), GEM_STR_LIT("gem_rename_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("stat", 4), GEM_STR_LIT("gem_stat_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("setenv", 6), GEM_STR_LIT("gem_setenv_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_connect", 11), GEM_STR_LIT("gem_tcp_connect_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_listen", 10), GEM_STR_LIT("gem_tcp_listen_fn", 17));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_accept", 10), GEM_STR_LIT("gem_tcp_accept_fn", 17));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_read", 8), GEM_STR_LIT("gem_tcp_read_fn", 15));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_write", 9), GEM_STR_LIT("gem_tcp_write_fn", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_close", 9), GEM_STR_LIT("gem_tcp_close_fn", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_peer", 8), GEM_STR_LIT("gem_tcp_peer_fn", 15));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_local_port", 14), GEM_STR_LIT("gem_tcp_local_port_fn", 21));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_fd", 6), GEM_STR_LIT("gem_tcp_fd_fn", 13));
+    gem_table_set(_t22238, GEM_STR_LIT("tcp_from_fd", 11), GEM_STR_LIT("gem_tcp_from_fd_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("claim", 5), GEM_STR_LIT("gem_claim_fn", 12));
+    gem_table_set(_t22238, GEM_STR_LIT("tls_connect", 11), GEM_STR_LIT("gem_tls_connect_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("epoch_ms", 8), GEM_STR_LIT("gem_epoch_ms_fn", 15));
+    gem_table_set(_t22238, GEM_STR_LIT("format_time", 11), GEM_STR_LIT("gem_format_time_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("format_time_local", 17), GEM_STR_LIT("gem_format_time_local_fn", 24));
+    gem_table_set(_t22238, GEM_STR_LIT("sqlite_open", 11), GEM_STR_LIT("gem_sqlite_open_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("sqlite_close", 12), GEM_STR_LIT("gem_sqlite_close_fn", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("sqlite_exec", 11), GEM_STR_LIT("gem_sqlite_exec_fn", 18));
+    gem_table_set(_t22238, GEM_STR_LIT("sqlite_query", 12), GEM_STR_LIT("gem_sqlite_query_fn", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("sqlite_last_insert_id", 21), GEM_STR_LIT("gem_sqlite_last_insert_id_fn", 28));
+    gem_table_set(_t22238, GEM_STR_LIT("sqlite_changes", 14), GEM_STR_LIT("gem_sqlite_changes_fn", 21));
+    gem_table_set(_t22238, GEM_STR_LIT("__len", 5), GEM_STR_LIT("gem_len_fn", 10));
+    gem_table_set(_t22238, GEM_STR_LIT("__type", 6), GEM_STR_LIT("gem_type_fn", 11));
+    gem_table_set(_t22238, GEM_STR_LIT("__has_key", 9), GEM_STR_LIT("gem_has_key_fn", 14));
+    gem_table_set(_t22238, GEM_STR_LIT("__is_array_n", 12), GEM_STR_LIT("gem_is_array_n_fn", 17));
+    gem_table_set(_t22238, GEM_STR_LIT("__for_len", 9), GEM_STR_LIT("gem_for_len_fn", 14));
+    gem_table_set(_t22238, GEM_STR_LIT("__for_items", 11), GEM_STR_LIT("gem_for_items_fn", 16));
+    gem_table_set(_t22238, GEM_STR_LIT("__table_key_at", 14), GEM_STR_LIT("gem_table_key_at_fn", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("__table_val_at", 14), GEM_STR_LIT("gem_table_val_at_fn", 19));
+    gem_table_set(_t22238, GEM_STR_LIT("__match_fail", 12), GEM_STR_LIT("gem_match_fail_fn", 17));
+    gem_table_set(_t22238, GEM_STR_LIT("__check_opts", 12), GEM_STR_LIT("gem_check_opts_fn", 17));
+    gem_table_set(_t22238, GEM_STR_LIT("__opts_rest", 11), GEM_STR_LIT("gem_opts_rest_fn", 16));
+    gem_global_set(gem_gi___mod_builtins_BUILTIN_FNS, _t22238);
 #line 122 "compiler/builtins.gem"
     gem_set_line(122);
-    GemVal _t22211 = gem_table_new_braces();
-    gem_table_set(_t22211, GEM_STR_LIT("print", 5), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("eprint", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("error", 5), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("len", 3), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("type", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("to_string", 9), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("push", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("keys", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("values", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("str_replace", 11), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("has_key", 7), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("substr", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("find", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("chr", 3), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("ord", 3), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("to_int", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("to_float", 8), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("buf_new", 7), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("buf_push", 8), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("delete", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("pop", 3), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("insert", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("remove_at", 9), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("floor", 5), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("ceil", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("round", 5), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("abs", 3), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("pow", 3), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("sqrt", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("random", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("band", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("bor", 3), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("bxor", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("bnot", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("bshl", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("bshr", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("self", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("make_ref", 8), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("time_ms", 7), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("epoch_ms", 8), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("tcp_peer", 8), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("tcp_local_port", 14), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("tcp_fd", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("tcp_from_fd", 11), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("claim", 5), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("runtime_stats", 13), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("rename", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("stat", 4), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("setenv", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__len", 5), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__type", 6), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__has_key", 9), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__is_array_n", 12), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__for_len", 9), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__for_items", 11), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__table_key_at", 14), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__table_val_at", 14), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__match_fail", 12), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__check_opts", 12), gem_bool(1));
-    gem_table_set(_t22211, GEM_STR_LIT("__opts_rest", 11), gem_bool(1));
-    gem_global_set(gem_gi___mod_builtins_LEAF_BUILTINS, _t22211);
+    GemVal _t22239 = gem_table_new_braces();
+    gem_table_set(_t22239, GEM_STR_LIT("print", 5), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("eprint", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("error", 5), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("len", 3), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("type", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("to_string", 9), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("push", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("keys", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("values", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("str_replace", 11), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("has_key", 7), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("substr", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("find", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("chr", 3), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("ord", 3), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("to_int", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("to_float", 8), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("buf_new", 7), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("buf_push", 8), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("delete", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("pop", 3), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("insert", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("remove_at", 9), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("floor", 5), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("ceil", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("round", 5), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("abs", 3), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("pow", 3), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("sqrt", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("random", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("band", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("bor", 3), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("bxor", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("bnot", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("bshl", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("bshr", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("self", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("make_ref", 8), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("time_ms", 7), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("epoch_ms", 8), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("tcp_peer", 8), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("tcp_local_port", 14), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("tcp_fd", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("tcp_from_fd", 11), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("claim", 5), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("runtime_stats", 13), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("rename", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("stat", 4), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("setenv", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__len", 5), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__type", 6), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__has_key", 9), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__is_array_n", 12), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__for_len", 9), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__for_items", 11), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__table_key_at", 14), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__table_val_at", 14), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__match_fail", 12), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__check_opts", 12), gem_bool(1));
+    gem_table_set(_t22239, GEM_STR_LIT("__opts_rest", 11), gem_bool(1));
+    gem_global_set(gem_gi___mod_builtins_LEAF_BUILTINS, _t22239);
 #line 139 "compiler/builtins.gem"
     gem_set_line(139);
-    GemVal _t22212 = gem_table_new_braces();
-    gem_table_set(_t22212, GEM_STR_LIT("len/1", 5), GEM_STR_LIT("gem_len_1", 9));
-    gem_table_set(_t22212, GEM_STR_LIT("__len/1", 7), GEM_STR_LIT("gem_len_1", 9));
-    gem_table_set(_t22212, GEM_STR_LIT("type/1", 6), GEM_STR_LIT("gem_type_1", 10));
-    gem_table_set(_t22212, GEM_STR_LIT("__type/1", 8), GEM_STR_LIT("gem_type_1", 10));
-    gem_table_set(_t22212, GEM_STR_LIT("ord/1", 5), GEM_STR_LIT("gem_ord_1", 9));
-    gem_table_set(_t22212, GEM_STR_LIT("ord/2", 5), GEM_STR_LIT("gem_ord_2", 9));
-    gem_table_set(_t22212, GEM_STR_LIT("__for_len/1", 11), GEM_STR_LIT("gem_for_len_1", 13));
-    gem_table_set(_t22212, GEM_STR_LIT("__for_items/1", 13), GEM_STR_LIT("gem_for_items_1", 15));
-    gem_table_set(_t22212, GEM_STR_LIT("__table_key_at/2", 16), GEM_STR_LIT("gem_table_key_at_2", 18));
-    gem_table_set(_t22212, GEM_STR_LIT("__table_val_at/2", 16), GEM_STR_LIT("gem_table_val_at_2", 18));
-    gem_global_set(gem_gi___mod_builtins_DIRECT_BUILTINS, _t22212);
+    GemVal _t22240 = gem_table_new_braces();
+    gem_table_set(_t22240, GEM_STR_LIT("len/1", 5), GEM_STR_LIT("gem_len_1", 9));
+    gem_table_set(_t22240, GEM_STR_LIT("__len/1", 7), GEM_STR_LIT("gem_len_1", 9));
+    gem_table_set(_t22240, GEM_STR_LIT("type/1", 6), GEM_STR_LIT("gem_type_1", 10));
+    gem_table_set(_t22240, GEM_STR_LIT("__type/1", 8), GEM_STR_LIT("gem_type_1", 10));
+    gem_table_set(_t22240, GEM_STR_LIT("ord/1", 5), GEM_STR_LIT("gem_ord_1", 9));
+    gem_table_set(_t22240, GEM_STR_LIT("ord/2", 5), GEM_STR_LIT("gem_ord_2", 9));
+    gem_table_set(_t22240, GEM_STR_LIT("__for_len/1", 11), GEM_STR_LIT("gem_for_len_1", 13));
+    gem_table_set(_t22240, GEM_STR_LIT("__for_items/1", 13), GEM_STR_LIT("gem_for_items_1", 15));
+    gem_table_set(_t22240, GEM_STR_LIT("__table_key_at/2", 16), GEM_STR_LIT("gem_table_key_at_2", 18));
+    gem_table_set(_t22240, GEM_STR_LIT("__table_val_at/2", 16), GEM_STR_LIT("gem_table_val_at_2", 18));
+    gem_global_set(gem_gi___mod_builtins_DIRECT_BUILTINS, _t22240);
 #line 164 "compiler/builtins.gem"
     gem_set_line(164);
     gem_global_set(gem_gi___mod_builtins_BUILTIN_NAMES, gem_fn___mod_builtins_user_builtin_names(NULL, NULL, 0));
@@ -96558,67 +96664,67 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_parser_make_error_sink, gem_make_fn(gem_fn___mod_errors_make_error_sink, NULL));
 #line 4 "compiler/habits.gem"
     gem_set_line(4);
-    GemVal _t22213 = gem_table_new_braces();
-    gem_table_set(_t22213, GEM_STR_LIT("def", 3), gem_bool(1));
-    gem_table_set(_t22213, GEM_STR_LIT("function", 8), gem_bool(1));
-    gem_table_set(_t22213, GEM_STR_LIT("func", 4), gem_bool(1));
-    gem_table_set(_t22213, GEM_STR_LIT("fun", 3), gem_bool(1));
-    gem_global_set(gem_gi___mod_habits_FN_WORDS, _t22213);
+    GemVal _t22241 = gem_table_new_braces();
+    gem_table_set(_t22241, GEM_STR_LIT("def", 3), gem_bool(1));
+    gem_table_set(_t22241, GEM_STR_LIT("function", 8), gem_bool(1));
+    gem_table_set(_t22241, GEM_STR_LIT("func", 4), gem_bool(1));
+    gem_table_set(_t22241, GEM_STR_LIT("fun", 3), gem_bool(1));
+    gem_global_set(gem_gi___mod_habits_FN_WORDS, _t22241);
 #line 5 "compiler/habits.gem"
     gem_set_line(5);
-    GemVal _t22214 = gem_table_new_braces();
-    gem_table_set(_t22214, GEM_STR_LIT("var", 3), gem_bool(1));
-    gem_table_set(_t22214, GEM_STR_LIT("const", 5), gem_bool(1));
-    gem_table_set(_t22214, GEM_STR_LIT("val", 3), gem_bool(1));
-    gem_table_set(_t22214, GEM_STR_LIT("auto", 4), gem_bool(1));
-    gem_global_set(gem_gi___mod_habits_VAR_WORDS, _t22214);
+    GemVal _t22242 = gem_table_new_braces();
+    gem_table_set(_t22242, GEM_STR_LIT("var", 3), gem_bool(1));
+    gem_table_set(_t22242, GEM_STR_LIT("const", 5), gem_bool(1));
+    gem_table_set(_t22242, GEM_STR_LIT("val", 3), gem_bool(1));
+    gem_table_set(_t22242, GEM_STR_LIT("auto", 4), gem_bool(1));
+    gem_global_set(gem_gi___mod_habits_VAR_WORDS, _t22242);
 #line 6 "compiler/habits.gem"
     gem_set_line(6);
-    GemVal _t22215 = gem_table_new_braces();
-    gem_table_set(_t22215, GEM_STR_LIT("elsif", 5), gem_bool(1));
-    gem_table_set(_t22215, GEM_STR_LIT("elseif", 6), gem_bool(1));
-    gem_global_set(gem_gi___mod_habits_ELIF_WORDS, _t22215);
+    GemVal _t22243 = gem_table_new_braces();
+    gem_table_set(_t22243, GEM_STR_LIT("elsif", 5), gem_bool(1));
+    gem_table_set(_t22243, GEM_STR_LIT("elseif", 6), gem_bool(1));
+    gem_global_set(gem_gi___mod_habits_ELIF_WORDS, _t22243);
 #line 7 "compiler/habits.gem"
     gem_set_line(7);
-    GemVal _t22216 = gem_table_new_braces();
-    gem_table_set(_t22216, GEM_STR_LIT("import", 6), gem_bool(1));
-    gem_table_set(_t22216, GEM_STR_LIT("require", 7), gem_bool(1));
-    gem_table_set(_t22216, GEM_STR_LIT("use", 3), gem_bool(1));
-    gem_table_set(_t22216, GEM_STR_LIT("include", 7), gem_bool(1));
-    gem_table_set(_t22216, GEM_STR_LIT("from", 4), gem_bool(1));
-    gem_global_set(gem_gi___mod_habits_LOAD_WORDS, _t22216);
+    GemVal _t22244 = gem_table_new_braces();
+    gem_table_set(_t22244, GEM_STR_LIT("import", 6), gem_bool(1));
+    gem_table_set(_t22244, GEM_STR_LIT("require", 7), gem_bool(1));
+    gem_table_set(_t22244, GEM_STR_LIT("use", 3), gem_bool(1));
+    gem_table_set(_t22244, GEM_STR_LIT("include", 7), gem_bool(1));
+    gem_table_set(_t22244, GEM_STR_LIT("from", 4), gem_bool(1));
+    gem_global_set(gem_gi___mod_habits_LOAD_WORDS, _t22244);
 #line 8 "compiler/habits.gem"
     gem_set_line(8);
-    GemVal _t22217 = gem_table_new_braces();
-    gem_table_set(_t22217, GEM_STR_LIT("raise", 5), gem_bool(1));
-    gem_table_set(_t22217, GEM_STR_LIT("throw", 5), gem_bool(1));
-    gem_global_set(gem_gi___mod_habits_RAISE_WORDS, _t22217);
+    GemVal _t22245 = gem_table_new_braces();
+    gem_table_set(_t22245, GEM_STR_LIT("raise", 5), gem_bool(1));
+    gem_table_set(_t22245, GEM_STR_LIT("throw", 5), gem_bool(1));
+    gem_global_set(gem_gi___mod_habits_RAISE_WORDS, _t22245);
 #line 9 "compiler/habits.gem"
     gem_set_line(9);
-    GemVal _t22218 = gem_table_new_braces();
-    gem_table_set(_t22218, GEM_STR_LIT("class", 5), gem_bool(1));
-    gem_table_set(_t22218, GEM_STR_LIT("struct", 6), gem_bool(1));
-    gem_table_set(_t22218, GEM_STR_LIT("interface", 9), gem_bool(1));
-    gem_table_set(_t22218, GEM_STR_LIT("enum", 4), gem_bool(1));
-    gem_global_set(gem_gi___mod_habits_TYPE_WORDS, _t22218);
+    GemVal _t22246 = gem_table_new_braces();
+    gem_table_set(_t22246, GEM_STR_LIT("class", 5), gem_bool(1));
+    gem_table_set(_t22246, GEM_STR_LIT("struct", 6), gem_bool(1));
+    gem_table_set(_t22246, GEM_STR_LIT("interface", 9), gem_bool(1));
+    gem_table_set(_t22246, GEM_STR_LIT("enum", 4), gem_bool(1));
+    gem_global_set(gem_gi___mod_habits_TYPE_WORDS, _t22246);
 #line 10 "compiler/habits.gem"
     gem_set_line(10);
-    GemVal _t22219 = gem_table_new_braces();
-    gem_table_set(_t22219, GEM_STR_LIT("puts", 4), gem_bool(1));
-    gem_table_set(_t22219, GEM_STR_LIT("echo", 4), gem_bool(1));
-    gem_table_set(_t22219, GEM_STR_LIT("println", 7), gem_bool(1));
-    gem_table_set(_t22219, GEM_STR_LIT("printf", 6), gem_bool(1));
-    gem_global_set(gem_gi___mod_habits_PRINT_WORDS, _t22219);
+    GemVal _t22247 = gem_table_new_braces();
+    gem_table_set(_t22247, GEM_STR_LIT("puts", 4), gem_bool(1));
+    gem_table_set(_t22247, GEM_STR_LIT("echo", 4), gem_bool(1));
+    gem_table_set(_t22247, GEM_STR_LIT("println", 7), gem_bool(1));
+    gem_table_set(_t22247, GEM_STR_LIT("printf", 6), gem_bool(1));
+    gem_global_set(gem_gi___mod_habits_PRINT_WORDS, _t22247);
 #line 11 "compiler/habits.gem"
     gem_set_line(11);
-    GemVal _t22220 = gem_table_new_braces();
-    gem_table_set(_t22220, GEM_STR_LIT("if", 2), gem_bool(1));
-    gem_table_set(_t22220, GEM_STR_LIT("elif", 4), gem_bool(1));
-    gem_table_set(_t22220, GEM_STR_LIT("else", 4), gem_bool(1));
-    gem_table_set(_t22220, GEM_STR_LIT("while", 5), gem_bool(1));
-    gem_table_set(_t22220, GEM_STR_LIT("for", 3), gem_bool(1));
-    gem_table_set(_t22220, GEM_STR_LIT("fn", 2), gem_bool(1));
-    gem_global_set(gem_gi___mod_habits_HEADERS, _t22220);
+    GemVal _t22248 = gem_table_new_braces();
+    gem_table_set(_t22248, GEM_STR_LIT("if", 2), gem_bool(1));
+    gem_table_set(_t22248, GEM_STR_LIT("elif", 4), gem_bool(1));
+    gem_table_set(_t22248, GEM_STR_LIT("else", 4), gem_bool(1));
+    gem_table_set(_t22248, GEM_STR_LIT("while", 5), gem_bool(1));
+    gem_table_set(_t22248, GEM_STR_LIT("for", 3), gem_bool(1));
+    gem_table_set(_t22248, GEM_STR_LIT("fn", 2), gem_bool(1));
+    gem_global_set(gem_gi___mod_habits_HEADERS, _t22248);
 #line 7 "compiler/main.gem"
     gem_set_line(7);
     gem_global_set(gem_gi___mod_parser_fix_habits, gem_make_fn(gem_fn___mod_habits_fix_habits, NULL));
@@ -96630,54 +96736,54 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_parser_MAX_DEPTH, gem_int(1000));
 #line 15 "compiler/parser.gem"
     gem_set_line(15);
-    GemVal _t22221 = gem_table_new_braces();
-    gem_global_set(gem_gi___mod_parser_C_RESERVED, _t22221);
+    GemVal _t22249 = gem_table_new_braces();
+    gem_global_set(gem_gi___mod_parser_C_RESERVED, _t22249);
 #line 16 "compiler/parser.gem"
     gem_set_line(16);
-    GemVal _t22222 = gem_table_new();
-    gem_table_set(_t22222, gem_int(0), GEM_STR_LIT("auto", 4));
-    gem_table_set(_t22222, gem_int(1), GEM_STR_LIT("case", 4));
-    gem_table_set(_t22222, gem_int(2), GEM_STR_LIT("char", 4));
-    gem_table_set(_t22222, gem_int(3), GEM_STR_LIT("const", 5));
-    gem_table_set(_t22222, gem_int(4), GEM_STR_LIT("default", 7));
-    gem_table_set(_t22222, gem_int(5), GEM_STR_LIT("double", 6));
-    gem_table_set(_t22222, gem_int(6), GEM_STR_LIT("enum", 4));
-    gem_table_set(_t22222, gem_int(7), GEM_STR_LIT("float", 5));
-    gem_table_set(_t22222, gem_int(8), GEM_STR_LIT("goto", 4));
-    gem_table_set(_t22222, gem_int(9), GEM_STR_LIT("inline", 6));
-    gem_table_set(_t22222, gem_int(10), GEM_STR_LIT("int", 3));
-    gem_table_set(_t22222, gem_int(11), GEM_STR_LIT("long", 4));
-    gem_table_set(_t22222, gem_int(12), GEM_STR_LIT("register", 8));
-    gem_table_set(_t22222, gem_int(13), GEM_STR_LIT("restrict", 8));
-    gem_table_set(_t22222, gem_int(14), GEM_STR_LIT("short", 5));
-    gem_table_set(_t22222, gem_int(15), GEM_STR_LIT("signed", 6));
-    gem_table_set(_t22222, gem_int(16), GEM_STR_LIT("sizeof", 6));
-    gem_table_set(_t22222, gem_int(17), GEM_STR_LIT("static", 6));
-    gem_table_set(_t22222, gem_int(18), GEM_STR_LIT("struct", 6));
-    gem_table_set(_t22222, gem_int(19), GEM_STR_LIT("switch", 6));
-    gem_table_set(_t22222, gem_int(20), GEM_STR_LIT("typedef", 7));
-    gem_table_set(_t22222, gem_int(21), GEM_STR_LIT("union", 5));
-    gem_table_set(_t22222, gem_int(22), GEM_STR_LIT("unsigned", 8));
-    gem_table_set(_t22222, gem_int(23), GEM_STR_LIT("void", 4));
-    gem_table_set(_t22222, gem_int(24), GEM_STR_LIT("volatile", 8));
-    gem_table_set(_t22222, gem_int(25), GEM_STR_LIT("asm", 3));
-    gem_table_set(_t22222, gem_int(26), GEM_STR_LIT("typeof", 6));
-    gem_table_set(_t22222, gem_int(27), GEM_STR_LIT("_Alignas", 8));
-    gem_table_set(_t22222, gem_int(28), GEM_STR_LIT("_Alignof", 8));
-    gem_table_set(_t22222, gem_int(29), GEM_STR_LIT("_Atomic", 7));
-    gem_table_set(_t22222, gem_int(30), GEM_STR_LIT("_Bool", 5));
-    gem_table_set(_t22222, gem_int(31), GEM_STR_LIT("_Complex", 8));
-    gem_table_set(_t22222, gem_int(32), GEM_STR_LIT("_Generic", 8));
-    gem_table_set(_t22222, gem_int(33), GEM_STR_LIT("_Imaginary", 10));
-    gem_table_set(_t22222, gem_int(34), GEM_STR_LIT("_Noreturn", 9));
-    gem_table_set(_t22222, gem_int(35), GEM_STR_LIT("_Static_assert", 14));
-    gem_table_set(_t22222, gem_int(36), GEM_STR_LIT("_Thread_local", 13));
-    gem_table_set(_t22222, gem_int(37), GEM_STR_LIT("bool", 4));
-    gem_table_set(_t22222, gem_int(38), GEM_STR_LIT("int64_t", 7));
-    gem_table_set(_t22222, gem_int(39), GEM_STR_LIT("uint8_t", 7));
-    gem_table_set(_t22222, gem_int(40), GEM_STR_LIT("GemVal", 6));
-    gem_table_set(_t22222, gem_int(41), GEM_STR_LIT("GemBytes", 8));
-    gem_global_set(gem_gi___for_items_108, gem_for_items_1(_t22222));
+    GemVal _t22250 = gem_table_new();
+    gem_table_set(_t22250, gem_int(0), GEM_STR_LIT("auto", 4));
+    gem_table_set(_t22250, gem_int(1), GEM_STR_LIT("case", 4));
+    gem_table_set(_t22250, gem_int(2), GEM_STR_LIT("char", 4));
+    gem_table_set(_t22250, gem_int(3), GEM_STR_LIT("const", 5));
+    gem_table_set(_t22250, gem_int(4), GEM_STR_LIT("default", 7));
+    gem_table_set(_t22250, gem_int(5), GEM_STR_LIT("double", 6));
+    gem_table_set(_t22250, gem_int(6), GEM_STR_LIT("enum", 4));
+    gem_table_set(_t22250, gem_int(7), GEM_STR_LIT("float", 5));
+    gem_table_set(_t22250, gem_int(8), GEM_STR_LIT("goto", 4));
+    gem_table_set(_t22250, gem_int(9), GEM_STR_LIT("inline", 6));
+    gem_table_set(_t22250, gem_int(10), GEM_STR_LIT("int", 3));
+    gem_table_set(_t22250, gem_int(11), GEM_STR_LIT("long", 4));
+    gem_table_set(_t22250, gem_int(12), GEM_STR_LIT("register", 8));
+    gem_table_set(_t22250, gem_int(13), GEM_STR_LIT("restrict", 8));
+    gem_table_set(_t22250, gem_int(14), GEM_STR_LIT("short", 5));
+    gem_table_set(_t22250, gem_int(15), GEM_STR_LIT("signed", 6));
+    gem_table_set(_t22250, gem_int(16), GEM_STR_LIT("sizeof", 6));
+    gem_table_set(_t22250, gem_int(17), GEM_STR_LIT("static", 6));
+    gem_table_set(_t22250, gem_int(18), GEM_STR_LIT("struct", 6));
+    gem_table_set(_t22250, gem_int(19), GEM_STR_LIT("switch", 6));
+    gem_table_set(_t22250, gem_int(20), GEM_STR_LIT("typedef", 7));
+    gem_table_set(_t22250, gem_int(21), GEM_STR_LIT("union", 5));
+    gem_table_set(_t22250, gem_int(22), GEM_STR_LIT("unsigned", 8));
+    gem_table_set(_t22250, gem_int(23), GEM_STR_LIT("void", 4));
+    gem_table_set(_t22250, gem_int(24), GEM_STR_LIT("volatile", 8));
+    gem_table_set(_t22250, gem_int(25), GEM_STR_LIT("asm", 3));
+    gem_table_set(_t22250, gem_int(26), GEM_STR_LIT("typeof", 6));
+    gem_table_set(_t22250, gem_int(27), GEM_STR_LIT("_Alignas", 8));
+    gem_table_set(_t22250, gem_int(28), GEM_STR_LIT("_Alignof", 8));
+    gem_table_set(_t22250, gem_int(29), GEM_STR_LIT("_Atomic", 7));
+    gem_table_set(_t22250, gem_int(30), GEM_STR_LIT("_Bool", 5));
+    gem_table_set(_t22250, gem_int(31), GEM_STR_LIT("_Complex", 8));
+    gem_table_set(_t22250, gem_int(32), GEM_STR_LIT("_Generic", 8));
+    gem_table_set(_t22250, gem_int(33), GEM_STR_LIT("_Imaginary", 10));
+    gem_table_set(_t22250, gem_int(34), GEM_STR_LIT("_Noreturn", 9));
+    gem_table_set(_t22250, gem_int(35), GEM_STR_LIT("_Static_assert", 14));
+    gem_table_set(_t22250, gem_int(36), GEM_STR_LIT("_Thread_local", 13));
+    gem_table_set(_t22250, gem_int(37), GEM_STR_LIT("bool", 4));
+    gem_table_set(_t22250, gem_int(38), GEM_STR_LIT("int64_t", 7));
+    gem_table_set(_t22250, gem_int(39), GEM_STR_LIT("uint8_t", 7));
+    gem_table_set(_t22250, gem_int(40), GEM_STR_LIT("GemVal", 6));
+    gem_table_set(_t22250, gem_int(41), GEM_STR_LIT("GemBytes", 8));
+    gem_global_set(gem_gi___for_items_108, gem_for_items_1(_t22250));
 #line 16 "compiler/parser.gem"
     gem_set_line(16);
     gem_global_set(gem_gi___for_i_108, gem_int(0));
@@ -96690,19 +96796,19 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         if (gem_arena_reset_due(&_mk577)) {
             gem_arena_reset_region(&_mk577, NULL, 0, NULL, 0);
         }
-    GemVal _t22223 = gem_g___for_i_108;
-        if (!gem_truthy(gem_lt(_t22223, gem_for_len_1(gem_g___for_items_108)))) break;
+    GemVal _t22251 = gem_g___for_i_108;
+        if (!gem_truthy(gem_lt(_t22251, gem_for_len_1(gem_g___for_items_108)))) break;
 #line 16 "compiler/parser.gem"
         gem_set_line(16);
-    GemVal _t22224 = gem_g___for_items_108;
-        GemVal gem_v_w = gem_table_get(_t22224, gem_g___for_i_108);
+    GemVal _t22252 = gem_g___for_items_108;
+        GemVal gem_v_w = gem_table_get(_t22252, gem_g___for_i_108);
 #line 16 "compiler/parser.gem"
         gem_set_line(16);
         gem_global_set(gem_gi___for_i_108, gem_add(gem_g___for_i_108, gem_int(1)));
 #line 17 "compiler/parser.gem"
         gem_set_line(17);
-    GemVal _t22225 = gem_g___mod_parser_C_RESERVED;
-        gem_table_set(_t22225, gem_v_w, gem_bool(1));
+    GemVal _t22253 = gem_g___mod_parser_C_RESERVED;
+        gem_table_set(_t22253, gem_v_w, gem_bool(1));
     }
 
 #line 5 "compiler/main.gem"
@@ -96842,14 +96948,14 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_captures_walk_scoped_fn, gem_make_fn(gem_fn___mod_cgutil_walk_scoped_fn, NULL));
 #line 81 "compiler/captures.gem"
     gem_set_line(81);
-    GemVal _t22226 = gem_table_new_braces();
-    gem_global_set(gem_gi___mod_captures_non_escape_callees, _t22226);
+    GemVal _t22254 = gem_table_new_braces();
+    gem_global_set(gem_gi___mod_captures_non_escape_callees, _t22254);
 #line 82 "compiler/captures.gem"
     gem_set_line(82);
-    GemVal _t22228 = gem_g___mod_captures_set_add;
-    GemVal _t22227[] = {gem_g___mod_captures_non_escape_callees, GEM_STR_LIT("pcall", 5)};
-    gem_check_callable(_t22228, "compiler/captures.gem", 82);
-    (void)(_t22228.fn(_t22228.env, _t22227, 2));
+    GemVal _t22256 = gem_g___mod_captures_set_add;
+    GemVal _t22255[] = {gem_g___mod_captures_non_escape_callees, GEM_STR_LIT("pcall", 5)};
+    gem_check_callable(_t22256, "compiler/captures.gem", 82);
+    (void)(_t22256.fn(_t22256.env, _t22255, 2));
 #line 8 "compiler/main.gem"
     gem_set_line(8);
     gem_global_set(gem_gi___mod_codegen_closure_free_vars, gem_make_fn(gem_fn___mod_captures_closure_free_vars, NULL));
@@ -96921,37 +97027,37 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_callgraph_each_child, gem_make_fn(gem_fn___mod_cgutil_each_child, NULL));
 #line 5 "compiler/callgraph.gem"
     gem_set_line(5);
-    GemVal _t22229 = gem_table_new_braces();
-    gem_global_set(gem_gi___mod_callgraph_spawn_callees, _t22229);
+    GemVal _t22257 = gem_table_new_braces();
+    gem_global_set(gem_gi___mod_callgraph_spawn_callees, _t22257);
 #line 6 "compiler/callgraph.gem"
     gem_set_line(6);
-    GemVal _t22231 = gem_g___mod_callgraph_set_add;
-    GemVal _t22230[] = {gem_g___mod_callgraph_spawn_callees, GEM_STR_LIT("spawn", 5)};
-    gem_check_callable(_t22231, "compiler/callgraph.gem", 6);
-    (void)(_t22231.fn(_t22231.env, _t22230, 2));
+    GemVal _t22259 = gem_g___mod_callgraph_set_add;
+    GemVal _t22258[] = {gem_g___mod_callgraph_spawn_callees, GEM_STR_LIT("spawn", 5)};
+    gem_check_callable(_t22259, "compiler/callgraph.gem", 6);
+    (void)(_t22259.fn(_t22259.env, _t22258, 2));
 #line 7 "compiler/callgraph.gem"
     gem_set_line(7);
-    GemVal _t22233 = gem_g___mod_callgraph_set_add;
-    GemVal _t22232[] = {gem_g___mod_callgraph_spawn_callees, GEM_STR_LIT("spawn_link", 10)};
-    gem_check_callable(_t22233, "compiler/callgraph.gem", 7);
-    (void)(_t22233.fn(_t22233.env, _t22232, 2));
+    GemVal _t22261 = gem_g___mod_callgraph_set_add;
+    GemVal _t22260[] = {gem_g___mod_callgraph_spawn_callees, GEM_STR_LIT("spawn_link", 10)};
+    gem_check_callable(_t22261, "compiler/callgraph.gem", 7);
+    (void)(_t22261.fn(_t22261.env, _t22260, 2));
 #line 8 "compiler/callgraph.gem"
     gem_set_line(8);
-    GemVal _t22235 = gem_g___mod_callgraph_set_add;
-    GemVal _t22234[] = {gem_g___mod_callgraph_spawn_callees, GEM_STR_LIT("spawn_monitor", 13)};
-    gem_check_callable(_t22235, "compiler/callgraph.gem", 8);
-    (void)(_t22235.fn(_t22235.env, _t22234, 2));
+    GemVal _t22263 = gem_g___mod_callgraph_set_add;
+    GemVal _t22262[] = {gem_g___mod_callgraph_spawn_callees, GEM_STR_LIT("spawn_monitor", 13)};
+    gem_check_callable(_t22263, "compiler/callgraph.gem", 8);
+    (void)(_t22263.fn(_t22263.env, _t22262, 2));
 #line 11 "compiler/callgraph.gem"
     gem_set_line(11);
-    GemVal _t22236 = gem_table_new_braces();
-    gem_global_set(gem_gi___mod_callgraph_callback_builtins, _t22236);
+    GemVal _t22264 = gem_table_new_braces();
+    gem_global_set(gem_gi___mod_callgraph_callback_builtins, _t22264);
 #line 12 "compiler/callgraph.gem"
     gem_set_line(12);
-    GemVal _t22237 = gem_table_new();
-    gem_table_set(_t22237, gem_int(0), GEM_STR_LIT("pcall", 5));
-    gem_table_set(_t22237, gem_int(1), GEM_STR_LIT("sort", 4));
-    gem_table_set(_t22237, gem_int(2), GEM_STR_LIT("build_string", 12));
-    gem_global_set(gem_gi___for_items_216, gem_for_items_1(_t22237));
+    GemVal _t22265 = gem_table_new();
+    gem_table_set(_t22265, gem_int(0), GEM_STR_LIT("pcall", 5));
+    gem_table_set(_t22265, gem_int(1), GEM_STR_LIT("sort", 4));
+    gem_table_set(_t22265, gem_int(2), GEM_STR_LIT("build_string", 12));
+    gem_global_set(gem_gi___for_items_216, gem_for_items_1(_t22265));
 #line 12 "compiler/callgraph.gem"
     gem_set_line(12);
     gem_global_set(gem_gi___for_i_216, gem_int(0));
@@ -96964,38 +97070,38 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         if (gem_arena_reset_due(&_mk578)) {
             gem_arena_reset_region(&_mk578, NULL, 0, NULL, 0);
         }
-    GemVal _t22238 = gem_g___for_i_216;
-        if (!gem_truthy(gem_lt(_t22238, gem_for_len_1(gem_g___for_items_216)))) break;
+    GemVal _t22266 = gem_g___for_i_216;
+        if (!gem_truthy(gem_lt(_t22266, gem_for_len_1(gem_g___for_items_216)))) break;
 #line 12 "compiler/callgraph.gem"
         gem_set_line(12);
-    GemVal _t22239 = gem_g___for_items_216;
-        GemVal gem_v_cb_name = gem_table_get(_t22239, gem_g___for_i_216);
+    GemVal _t22267 = gem_g___for_items_216;
+        GemVal gem_v_cb_name = gem_table_get(_t22267, gem_g___for_i_216);
 #line 12 "compiler/callgraph.gem"
         gem_set_line(12);
         gem_global_set(gem_gi___for_i_216, gem_add(gem_g___for_i_216, gem_int(1)));
 #line 13 "compiler/callgraph.gem"
         gem_set_line(13);
-    GemVal _t22242 = gem_g___mod_callgraph_set_add;
-    GemVal _t22240 = gem_g___mod_callgraph_callback_builtins;
-    GemVal _t22241[] = {_t22240, gem_v_cb_name};
-    gem_check_callable(_t22242, "compiler/callgraph.gem", 13);
-        (void)(_t22242.fn(_t22242.env, _t22241, 2));
+    GemVal _t22270 = gem_g___mod_callgraph_set_add;
+    GemVal _t22268 = gem_g___mod_callgraph_callback_builtins;
+    GemVal _t22269[] = {_t22268, gem_v_cb_name};
+    gem_check_callable(_t22270, "compiler/callgraph.gem", 13);
+        (void)(_t22270.fn(_t22270.env, _t22269, 2));
     }
 
 #line 16 "compiler/callgraph.gem"
     gem_set_line(16);
-    GemVal _t22243 = gem_table_new_braces();
-    gem_global_set(gem_gi___mod_callgraph_mutating_builtins, _t22243);
+    GemVal _t22271 = gem_table_new_braces();
+    gem_global_set(gem_gi___mod_callgraph_mutating_builtins, _t22271);
 #line 17 "compiler/callgraph.gem"
     gem_set_line(17);
-    GemVal _t22244 = gem_table_new();
-    gem_table_set(_t22244, gem_int(0), GEM_STR_LIT("push", 4));
-    gem_table_set(_t22244, gem_int(1), GEM_STR_LIT("pop", 3));
-    gem_table_set(_t22244, gem_int(2), GEM_STR_LIT("insert", 6));
-    gem_table_set(_t22244, gem_int(3), GEM_STR_LIT("delete", 6));
-    gem_table_set(_t22244, gem_int(4), GEM_STR_LIT("remove_at", 9));
-    gem_table_set(_t22244, gem_int(5), GEM_STR_LIT("sort", 4));
-    gem_global_set(gem_gi___for_items_217, gem_for_items_1(_t22244));
+    GemVal _t22272 = gem_table_new();
+    gem_table_set(_t22272, gem_int(0), GEM_STR_LIT("push", 4));
+    gem_table_set(_t22272, gem_int(1), GEM_STR_LIT("pop", 3));
+    gem_table_set(_t22272, gem_int(2), GEM_STR_LIT("insert", 6));
+    gem_table_set(_t22272, gem_int(3), GEM_STR_LIT("delete", 6));
+    gem_table_set(_t22272, gem_int(4), GEM_STR_LIT("remove_at", 9));
+    gem_table_set(_t22272, gem_int(5), GEM_STR_LIT("sort", 4));
+    gem_global_set(gem_gi___for_items_217, gem_for_items_1(_t22272));
 #line 17 "compiler/callgraph.gem"
     gem_set_line(17);
     gem_global_set(gem_gi___for_i_217, gem_int(0));
@@ -97008,22 +97114,22 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         if (gem_arena_reset_due(&_mk579)) {
             gem_arena_reset_region(&_mk579, NULL, 0, NULL, 0);
         }
-    GemVal _t22245 = gem_g___for_i_217;
-        if (!gem_truthy(gem_lt(_t22245, gem_for_len_1(gem_g___for_items_217)))) break;
+    GemVal _t22273 = gem_g___for_i_217;
+        if (!gem_truthy(gem_lt(_t22273, gem_for_len_1(gem_g___for_items_217)))) break;
 #line 17 "compiler/callgraph.gem"
         gem_set_line(17);
-    GemVal _t22246 = gem_g___for_items_217;
-        GemVal gem_v_mb_name = gem_table_get(_t22246, gem_g___for_i_217);
+    GemVal _t22274 = gem_g___for_items_217;
+        GemVal gem_v_mb_name = gem_table_get(_t22274, gem_g___for_i_217);
 #line 17 "compiler/callgraph.gem"
         gem_set_line(17);
         gem_global_set(gem_gi___for_i_217, gem_add(gem_g___for_i_217, gem_int(1)));
 #line 18 "compiler/callgraph.gem"
         gem_set_line(18);
-    GemVal _t22249 = gem_g___mod_callgraph_set_add;
-    GemVal _t22247 = gem_g___mod_callgraph_mutating_builtins;
-    GemVal _t22248[] = {_t22247, gem_v_mb_name};
-    gem_check_callable(_t22249, "compiler/callgraph.gem", 18);
-        (void)(_t22249.fn(_t22249.env, _t22248, 2));
+    GemVal _t22277 = gem_g___mod_callgraph_set_add;
+    GemVal _t22275 = gem_g___mod_callgraph_mutating_builtins;
+    GemVal _t22276[] = {_t22275, gem_v_mb_name};
+    gem_check_callable(_t22277, "compiler/callgraph.gem", 18);
+        (void)(_t22277.fn(_t22277.env, _t22276, 2));
     }
 
 #line 11 "compiler/main.gem"
@@ -97067,41 +97173,41 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_codegen_tag_process_tail_while_loops, gem_make_fn(gem_fn___mod_loops_tag_process_tail_while_loops, NULL));
 #line 16 "compiler/codegen.gem"
     gem_set_line(16);
-    GemVal _t22250 = gem_table_new_braces();
-    gem_table_set(_t22250, GEM_STR_LIT("null", 4), GEM_STR_LIT("Gem's empty value is `nil`", 26));
-    gem_table_set(_t22250, GEM_STR_LIT("None", 4), GEM_STR_LIT("Gem's empty value is `nil`", 26));
-    gem_table_set(_t22250, GEM_STR_LIT("undefined", 9), GEM_STR_LIT("Gem's empty value is `nil`", 26));
-    gem_table_set(_t22250, GEM_STR_LIT("NULL", 4), GEM_STR_LIT("Gem's empty value is `nil`", 26));
-    gem_table_set(_t22250, GEM_STR_LIT("nullptr", 7), GEM_STR_LIT("Gem's empty value is `nil`", 26));
-    gem_table_set(_t22250, GEM_STR_LIT("True", 4), GEM_STR_LIT("write `true`", 12));
-    gem_table_set(_t22250, GEM_STR_LIT("TRUE", 4), GEM_STR_LIT("write `true`", 12));
-    gem_table_set(_t22250, GEM_STR_LIT("False", 5), GEM_STR_LIT("write `false`", 13));
-    gem_table_set(_t22250, GEM_STR_LIT("FALSE", 5), GEM_STR_LIT("write `false`", 13));
-    gem_table_set(_t22250, GEM_STR_LIT("require", 7), GEM_STR_LIT("`load \"std/json\"` loads a module", 32));
-    gem_table_set(_t22250, GEM_STR_LIT("import", 6), GEM_STR_LIT("`load \"std/json\"` loads a module", 32));
-    gem_table_set(_t22250, GEM_STR_LIT("range", 5), GEM_STR_LIT("`for i = 0, 10` counts from 0 to 9", 34));
-    gem_table_set(_t22250, GEM_STR_LIT("pairs", 5), GEM_STR_LIT("`for k, v in t` goes through a table", 36));
-    gem_table_set(_t22250, GEM_STR_LIT("ipairs", 6), GEM_STR_LIT("`for x in xs` goes through an array", 35));
-    gem_table_set(_t22250, GEM_STR_LIT("enumerate", 9), GEM_STR_LIT("`for x in xs` goes through an array; `for i = 0, len(xs)` counts its indexes", 76));
-    gem_table_set(_t22250, GEM_STR_LIT("length", 6), GEM_STR_LIT("`len(x)` is the length", 22));
-    gem_table_set(_t22250, GEM_STR_LIT("size", 4), GEM_STR_LIT("`len(x)` is the length", 22));
-    gem_table_set(_t22250, GEM_STR_LIT("strlen", 6), GEM_STR_LIT("`len(s)` is the length", 22));
-    gem_table_set(_t22250, GEM_STR_LIT("puts", 4), GEM_STR_LIT("`print(...)` prints", 19));
-    gem_table_set(_t22250, GEM_STR_LIT("println", 7), GEM_STR_LIT("`print(...)` prints", 19));
-    gem_table_set(_t22250, GEM_STR_LIT("printf", 6), GEM_STR_LIT("`print(...)` prints", 19));
-    gem_table_set(_t22250, GEM_STR_LIT("console", 7), GEM_STR_LIT("`print(...)` prints", 19));
-    gem_table_set(_t22250, GEM_STR_LIT("str", 3), GEM_STR_LIT("`to_string(x)` converts", 23));
-    gem_table_set(_t22250, GEM_STR_LIT("String", 6), GEM_STR_LIT("`to_string(x)` converts", 23));
-    gem_table_set(_t22250, GEM_STR_LIT("int", 3), GEM_STR_LIT("`to_int(x)` converts", 20));
-    gem_table_set(_t22250, GEM_STR_LIT("parseInt", 8), GEM_STR_LIT("`to_int(x)` converts", 20));
-    gem_table_set(_t22250, GEM_STR_LIT("float", 5), GEM_STR_LIT("`to_float(x)` converts", 22));
-    gem_table_set(_t22250, GEM_STR_LIT("parseFloat", 10), GEM_STR_LIT("`to_float(x)` converts", 22));
-    gem_table_set(_t22250, GEM_STR_LIT("typeof", 6), GEM_STR_LIT("`type(x)` names its type", 24));
-    gem_table_set(_t22250, GEM_STR_LIT("append", 6), GEM_STR_LIT("`push(xs, x)` appends", 21));
-    gem_table_set(_t22250, GEM_STR_LIT("this", 4), GEM_STR_LIT("Gem has no `this`; a fn stored in a table takes the table as a parameter", 72));
-    gem_table_set(_t22250, GEM_STR_LIT("close", 5), GEM_STR_LIT("a socket closes with `tcp_close(s)`, a database with `sqlite_close(db)`", 71));
-    gem_table_set(_t22250, GEM_STR_LIT("open", 4), GEM_STR_LIT("`read_file(path)` and `write_file(path, s)` work on whole files; `tcp_connect` opens a socket", 93));
-    gem_global_set(gem_gi___mod_codegen_FOREIGN_NAMES, _t22250);
+    GemVal _t22278 = gem_table_new_braces();
+    gem_table_set(_t22278, GEM_STR_LIT("null", 4), GEM_STR_LIT("Gem's empty value is `nil`", 26));
+    gem_table_set(_t22278, GEM_STR_LIT("None", 4), GEM_STR_LIT("Gem's empty value is `nil`", 26));
+    gem_table_set(_t22278, GEM_STR_LIT("undefined", 9), GEM_STR_LIT("Gem's empty value is `nil`", 26));
+    gem_table_set(_t22278, GEM_STR_LIT("NULL", 4), GEM_STR_LIT("Gem's empty value is `nil`", 26));
+    gem_table_set(_t22278, GEM_STR_LIT("nullptr", 7), GEM_STR_LIT("Gem's empty value is `nil`", 26));
+    gem_table_set(_t22278, GEM_STR_LIT("True", 4), GEM_STR_LIT("write `true`", 12));
+    gem_table_set(_t22278, GEM_STR_LIT("TRUE", 4), GEM_STR_LIT("write `true`", 12));
+    gem_table_set(_t22278, GEM_STR_LIT("False", 5), GEM_STR_LIT("write `false`", 13));
+    gem_table_set(_t22278, GEM_STR_LIT("FALSE", 5), GEM_STR_LIT("write `false`", 13));
+    gem_table_set(_t22278, GEM_STR_LIT("require", 7), GEM_STR_LIT("`load \"std/json\"` loads a module", 32));
+    gem_table_set(_t22278, GEM_STR_LIT("import", 6), GEM_STR_LIT("`load \"std/json\"` loads a module", 32));
+    gem_table_set(_t22278, GEM_STR_LIT("range", 5), GEM_STR_LIT("`for i = 0, 10` counts from 0 to 9", 34));
+    gem_table_set(_t22278, GEM_STR_LIT("pairs", 5), GEM_STR_LIT("`for k, v in t` goes through a table", 36));
+    gem_table_set(_t22278, GEM_STR_LIT("ipairs", 6), GEM_STR_LIT("`for x in xs` goes through an array", 35));
+    gem_table_set(_t22278, GEM_STR_LIT("enumerate", 9), GEM_STR_LIT("`for x in xs` goes through an array; `for i = 0, len(xs)` counts its indexes", 76));
+    gem_table_set(_t22278, GEM_STR_LIT("length", 6), GEM_STR_LIT("`len(x)` is the length", 22));
+    gem_table_set(_t22278, GEM_STR_LIT("size", 4), GEM_STR_LIT("`len(x)` is the length", 22));
+    gem_table_set(_t22278, GEM_STR_LIT("strlen", 6), GEM_STR_LIT("`len(s)` is the length", 22));
+    gem_table_set(_t22278, GEM_STR_LIT("puts", 4), GEM_STR_LIT("`print(...)` prints", 19));
+    gem_table_set(_t22278, GEM_STR_LIT("println", 7), GEM_STR_LIT("`print(...)` prints", 19));
+    gem_table_set(_t22278, GEM_STR_LIT("printf", 6), GEM_STR_LIT("`print(...)` prints", 19));
+    gem_table_set(_t22278, GEM_STR_LIT("console", 7), GEM_STR_LIT("`print(...)` prints", 19));
+    gem_table_set(_t22278, GEM_STR_LIT("str", 3), GEM_STR_LIT("`to_string(x)` converts", 23));
+    gem_table_set(_t22278, GEM_STR_LIT("String", 6), GEM_STR_LIT("`to_string(x)` converts", 23));
+    gem_table_set(_t22278, GEM_STR_LIT("int", 3), GEM_STR_LIT("`to_int(x)` converts", 20));
+    gem_table_set(_t22278, GEM_STR_LIT("parseInt", 8), GEM_STR_LIT("`to_int(x)` converts", 20));
+    gem_table_set(_t22278, GEM_STR_LIT("float", 5), GEM_STR_LIT("`to_float(x)` converts", 22));
+    gem_table_set(_t22278, GEM_STR_LIT("parseFloat", 10), GEM_STR_LIT("`to_float(x)` converts", 22));
+    gem_table_set(_t22278, GEM_STR_LIT("typeof", 6), GEM_STR_LIT("`type(x)` names its type", 24));
+    gem_table_set(_t22278, GEM_STR_LIT("append", 6), GEM_STR_LIT("`push(xs, x)` appends", 21));
+    gem_table_set(_t22278, GEM_STR_LIT("this", 4), GEM_STR_LIT("Gem has no `this`; a fn stored in a table takes the table as a parameter", 72));
+    gem_table_set(_t22278, GEM_STR_LIT("close", 5), GEM_STR_LIT("a socket closes with `tcp_close(s)`, a database with `sqlite_close(db)`", 71));
+    gem_table_set(_t22278, GEM_STR_LIT("open", 4), GEM_STR_LIT("`read_file(path)` and `write_file(path, s)` work on whole files; `tcp_connect` opens a socket", 93));
+    gem_global_set(gem_gi___mod_codegen_FOREIGN_NAMES, _t22278);
 #line 6 "compiler/main.gem"
     gem_set_line(6);
     gem_global_set(gem_gi_make_codegen, gem_make_fn(gem_fn___mod_codegen_make_codegen, NULL));
@@ -97224,27 +97330,27 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_lower_make_error_stmt, gem_make_fn(gem_fn___mod_ast_make_error_stmt, NULL));
 #line 261 "compiler/lower.gem"
     gem_set_line(261);
-    GemVal _t22251 = gem_table_new_braces();
-    gem_table_set(_t22251, GEM_STR_LIT("let", 3), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("assign", 6), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("dot_assign", 10), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("index_assign", 12), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("fn_def", 6), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("if", 2), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("while", 5), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("for_in", 6), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("for_range", 9), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("match", 5), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("receive_match", 13), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("return", 6), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("break", 5), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("continue", 8), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("block", 5), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("export", 6), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("extern_fn", 9), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("extern_include", 14), gem_bool(1));
-    gem_table_set(_t22251, GEM_STR_LIT("error_stmt", 10), gem_bool(1));
-    gem_global_set(gem_gi___mod_lower_STATEMENT_TAGS, _t22251);
+    GemVal _t22279 = gem_table_new_braces();
+    gem_table_set(_t22279, GEM_STR_LIT("let", 3), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("assign", 6), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("dot_assign", 10), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("index_assign", 12), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("fn_def", 6), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("if", 2), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("while", 5), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("for_in", 6), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("for_range", 9), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("match", 5), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("receive_match", 13), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("return", 6), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("break", 5), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("continue", 8), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("block", 5), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("export", 6), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("extern_fn", 9), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("extern_include", 14), gem_bool(1));
+    gem_table_set(_t22279, GEM_STR_LIT("error_stmt", 10), gem_bool(1));
+    gem_global_set(gem_gi___mod_lower_STATEMENT_TAGS, _t22279);
 #line 7 "compiler/main.gem"
     gem_set_line(7);
     gem_global_set(gem_gi_lower, gem_make_fn(gem_fn___mod_lower_lower, NULL));
@@ -97277,20 +97383,20 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi_print_all_errors, gem_make_fn(gem_fn___mod_errors_print_all_errors, NULL));
 #line 3 "compiler/main.gem"
     gem_set_line(3);
-    GemVal _t22252 = gem_table_new_braces();
-    gem_table_set(_t22252, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
-    gem_table_set(_t22252, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
-    gem_table_freeze(_t22252);
-    gem_global_set(gem_gi___mod_loader_string, _t22252);
+    GemVal _t22280 = gem_table_new_braces();
+    gem_table_set(_t22280, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
+    gem_table_set(_t22280, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
+    gem_table_freeze(_t22280);
+    gem_global_set(gem_gi___mod_loader_string, _t22280);
 #line 10 "compiler/main.gem"
     gem_set_line(10);
     gem_global_set(gem_gi_find_project_root, gem_make_fn(gem_fn___mod_loader_find_project_root, NULL));
@@ -97311,20 +97417,20 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi_normalize_newlines, gem_make_fn(gem_fn___mod_lexer_normalize_newlines, NULL));
 #line 4 "compiler/main.gem"
     gem_set_line(4);
-    GemVal _t22253 = gem_table_new_braces();
-    gem_table_set(_t22253, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
-    gem_table_set(_t22253, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
-    gem_table_freeze(_t22253);
-    gem_global_set(gem_gi___mod_modules_string, _t22253);
+    GemVal _t22281 = gem_table_new_braces();
+    gem_table_set(_t22281, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
+    gem_table_set(_t22281, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
+    gem_table_freeze(_t22281);
+    gem_global_set(gem_gi___mod_modules_string, _t22281);
 #line 5 "compiler/main.gem"
     gem_set_line(5);
     gem_global_set(gem_gi___mod_modules_parse_source, gem_make_fn(gem_fn___mod_parser_parse_source, NULL));
@@ -97381,9 +97487,9 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_modules_print_file_warnings, gem_make_fn(gem_fn___mod_warnings_print_file_warnings, NULL));
 #line 14 "compiler/modules.gem"
     gem_set_line(14);
-    GemVal _t22254 = gem_g___mod_modules_build_keyword_set;
-    gem_check_callable(_t22254, "compiler/modules.gem", 14);
-    gem_global_set(gem_gi___mod_modules_KEYWORDS, _t22254.fn(_t22254.env, NULL, 0));
+    GemVal _t22282 = gem_g___mod_modules_build_keyword_set;
+    gem_check_callable(_t22282, "compiler/modules.gem", 14);
+    gem_global_set(gem_gi___mod_modules_KEYWORDS, _t22282.fn(_t22282.env, NULL, 0));
 #line 12 "compiler/main.gem"
     gem_set_line(12);
     gem_global_set(gem_gi_resolve_loads, gem_make_fn(gem_fn___mod_modules_resolve_loads, NULL));
@@ -97410,20 +97516,20 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi_print_file_warnings, gem_make_fn(gem_fn___mod_warnings_print_file_warnings, NULL));
 #line 9 "compiler/main.gem"
     gem_set_line(9);
-    GemVal _t22255 = gem_table_new_braces();
-    gem_table_set(_t22255, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
-    gem_table_set(_t22255, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
-    gem_table_freeze(_t22255);
-    gem_global_set(gem_gi___mod_cache_string, _t22255);
+    GemVal _t22283 = gem_table_new_braces();
+    gem_table_set(_t22283, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
+    gem_table_set(_t22283, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
+    gem_table_freeze(_t22283);
+    gem_global_set(gem_gi___mod_cache_string, _t22283);
 #line 20 "compiler/cache.gem"
     gem_set_line(20);
     gem_global_set(gem_gi___mod_cache_CACHE_MAX_ENTRIES, gem_int(256));
@@ -97441,20 +97547,20 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi_runtime_file_hashes, gem_make_fn(gem_fn___mod_cache_runtime_file_hashes, NULL));
 #line 3 "compiler/main.gem"
     gem_set_line(3);
-    GemVal _t22256 = gem_table_new_braces();
-    gem_table_set(_t22256, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
-    gem_table_set(_t22256, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
-    gem_table_freeze(_t22256);
-    gem_global_set(gem_gi___mod_cli_string, _t22256);
+    GemVal _t22284 = gem_table_new_braces();
+    gem_table_set(_t22284, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
+    gem_table_set(_t22284, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
+    gem_table_freeze(_t22284);
+    gem_global_set(gem_gi___mod_cli_string, _t22284);
 #line 4 "compiler/main.gem"
     gem_set_line(4);
     gem_global_set(gem_gi___mod_cli_find_project_root, gem_make_fn(gem_fn___mod_loader_find_project_root, NULL));
@@ -97475,20 +97581,20 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi_project_command_args, gem_make_fn(gem_fn___mod_cli_project_command_args, NULL));
 #line 3 "compiler/main.gem"
     gem_set_line(3);
-    GemVal _t22257 = gem_table_new_braces();
-    gem_table_set(_t22257, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
-    gem_table_set(_t22257, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
-    gem_table_freeze(_t22257);
-    gem_global_set(gem_gi___mod_rpc_string, _t22257);
+    GemVal _t22285 = gem_table_new_braces();
+    gem_table_set(_t22285, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
+    gem_table_set(_t22285, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
+    gem_table_freeze(_t22285);
+    gem_global_set(gem_gi___mod_rpc_string, _t22285);
 #line 6 "std/json.gem"
     gem_set_line(6);
     gem_global_set(gem_gi___mod_json_max_parse_depth, gem_int(1000));
@@ -97500,175 +97606,175 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_json_hex_digits, GEM_STR_LIT("0123456789abcdef", 16));
 #line 4 "compiler/main.gem"
     gem_set_line(4);
-    GemVal _t22258 = gem_table_new_braces();
-    gem_table_set(_t22258, GEM_STR_LIT("parse", 5), gem_make_fn(gem_fn___mod_json_parse, NULL));
-    gem_table_set(_t22258, GEM_STR_LIT("encode", 6), gem_make_fn(gem_fn___mod_json_encode, NULL));
-    gem_table_freeze(_t22258);
-    gem_global_set(gem_gi___mod_rpc_json, _t22258);
-#line 69 "lsp/rpc.gem"
-    gem_set_line(69);
+    GemVal _t22286 = gem_table_new_braces();
+    gem_table_set(_t22286, GEM_STR_LIT("parse", 5), gem_make_fn(gem_fn___mod_json_parse, NULL));
+    gem_table_set(_t22286, GEM_STR_LIT("encode", 6), gem_make_fn(gem_fn___mod_json_encode, NULL));
+    gem_table_freeze(_t22286);
+    gem_global_set(gem_gi___mod_rpc_json, _t22286);
+#line 86 "lsp/rpc.gem"
+    gem_set_line(86);
     gem_global_set(gem_gi___mod_rpc_ERR_PARSE, gem_int(-32700));
-#line 70 "lsp/rpc.gem"
-    gem_set_line(70);
+#line 87 "lsp/rpc.gem"
+    gem_set_line(87);
     gem_global_set(gem_gi___mod_rpc_ERR_INVALID_REQUEST, gem_int(-32600));
-#line 71 "lsp/rpc.gem"
-    gem_set_line(71);
+#line 88 "lsp/rpc.gem"
+    gem_set_line(88);
     gem_global_set(gem_gi___mod_rpc_ERR_METHOD_NOT_FOUND, gem_int(-32601));
-#line 72 "lsp/rpc.gem"
-    gem_set_line(72);
+#line 89 "lsp/rpc.gem"
+    gem_set_line(89);
     gem_global_set(gem_gi___mod_rpc_ERR_INVALID_PARAMS, gem_int(-32602));
-#line 73 "lsp/rpc.gem"
-    gem_set_line(73);
+#line 90 "lsp/rpc.gem"
+    gem_set_line(90);
     gem_global_set(gem_gi___mod_rpc_ERR_INTERNAL, gem_int(-32603));
-#line 74 "lsp/rpc.gem"
-    gem_set_line(74);
+#line 91 "lsp/rpc.gem"
+    gem_set_line(91);
     gem_global_set(gem_gi___mod_rpc_ERR_SERVER_NOT_INITIALIZED, gem_int(-32002));
-#line 94 "lsp/rpc.gem"
-    gem_set_line(94);
+#line 111 "lsp/rpc.gem"
+    gem_set_line(111);
     gem_global_set(gem_gi___mod_rpc_CIK_TEXT, gem_int(1));
-#line 95 "lsp/rpc.gem"
-    gem_set_line(95);
+#line 112 "lsp/rpc.gem"
+    gem_set_line(112);
     gem_global_set(gem_gi___mod_rpc_CIK_METHOD, gem_int(2));
-#line 96 "lsp/rpc.gem"
-    gem_set_line(96);
+#line 113 "lsp/rpc.gem"
+    gem_set_line(113);
     gem_global_set(gem_gi___mod_rpc_CIK_FUNCTION, gem_int(3));
-#line 97 "lsp/rpc.gem"
-    gem_set_line(97);
+#line 114 "lsp/rpc.gem"
+    gem_set_line(114);
     gem_global_set(gem_gi___mod_rpc_CIK_FIELD, gem_int(5));
-#line 98 "lsp/rpc.gem"
-    gem_set_line(98);
+#line 115 "lsp/rpc.gem"
+    gem_set_line(115);
     gem_global_set(gem_gi___mod_rpc_CIK_VARIABLE, gem_int(6));
-#line 99 "lsp/rpc.gem"
-    gem_set_line(99);
+#line 116 "lsp/rpc.gem"
+    gem_set_line(116);
     gem_global_set(gem_gi___mod_rpc_CIK_MODULE, gem_int(9));
-#line 100 "lsp/rpc.gem"
-    gem_set_line(100);
+#line 117 "lsp/rpc.gem"
+    gem_set_line(117);
     gem_global_set(gem_gi___mod_rpc_CIK_KEYWORD, gem_int(14));
 #line 4 "compiler/main.gem"
     gem_set_line(4);
-    GemVal _t22259 = gem_table_new_braces();
-    gem_table_set(_t22259, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
-    gem_table_set(_t22259, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
-    gem_table_set(_t22259, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
-    gem_table_set(_t22259, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
-    gem_table_set(_t22259, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
-    gem_table_set(_t22259, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
-    gem_table_set(_t22259, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
-    gem_table_set(_t22259, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
-    gem_table_set(_t22259, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
-    gem_table_set(_t22259, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
-    gem_table_set(_t22259, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
-    gem_table_set(_t22259, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
-    gem_table_set(_t22259, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
-    gem_table_set(_t22259, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
-    gem_table_freeze(_t22259);
-    gem_global_set(gem_gi___mod_server_rpc, _t22259);
+    GemVal _t22287 = gem_table_new_braces();
+    gem_table_set(_t22287, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
+    gem_table_set(_t22287, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
+    gem_table_set(_t22287, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
+    gem_table_set(_t22287, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
+    gem_table_set(_t22287, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
+    gem_table_set(_t22287, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
+    gem_table_set(_t22287, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
+    gem_table_set(_t22287, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
+    gem_table_set(_t22287, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
+    gem_table_set(_t22287, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
+    gem_table_set(_t22287, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
+    gem_table_set(_t22287, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
+    gem_table_set(_t22287, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
+    gem_table_set(_t22287, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
+    gem_table_freeze(_t22287);
+    gem_global_set(gem_gi___mod_server_rpc, _t22287);
 #line 4 "compiler/main.gem"
     gem_set_line(4);
-    GemVal _t22260 = gem_table_new_braces();
-    gem_table_set(_t22260, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
-    gem_table_set(_t22260, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
-    gem_table_set(_t22260, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
-    gem_table_set(_t22260, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
-    gem_table_set(_t22260, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
-    gem_table_set(_t22260, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
-    gem_table_set(_t22260, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
-    gem_table_set(_t22260, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
-    gem_table_set(_t22260, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
-    gem_table_set(_t22260, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
-    gem_table_set(_t22260, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
-    gem_table_set(_t22260, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
-    gem_table_set(_t22260, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
-    gem_table_set(_t22260, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
-    gem_table_freeze(_t22260);
-    gem_global_set(gem_gi___mod_handlers_rpc, _t22260);
+    GemVal _t22288 = gem_table_new_braces();
+    gem_table_set(_t22288, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
+    gem_table_set(_t22288, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
+    gem_table_set(_t22288, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
+    gem_table_set(_t22288, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
+    gem_table_set(_t22288, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
+    gem_table_set(_t22288, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
+    gem_table_set(_t22288, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
+    gem_table_set(_t22288, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
+    gem_table_set(_t22288, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
+    gem_table_set(_t22288, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
+    gem_table_set(_t22288, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
+    gem_table_set(_t22288, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
+    gem_table_set(_t22288, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
+    gem_table_set(_t22288, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
+    gem_table_freeze(_t22288);
+    gem_global_set(gem_gi___mod_handlers_rpc, _t22288);
 #line 4 "compiler/main.gem"
     gem_set_line(4);
-    GemVal _t22261 = gem_table_new_braces();
-    gem_table_set(_t22261, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
-    gem_table_set(_t22261, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
-    gem_table_freeze(_t22261);
-    gem_global_set(gem_gi___mod_doc_string, _t22261);
+    GemVal _t22289 = gem_table_new_braces();
+    gem_table_set(_t22289, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
+    gem_table_set(_t22289, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
+    gem_table_freeze(_t22289);
+    gem_global_set(gem_gi___mod_doc_string, _t22289);
 #line 5 "compiler/main.gem"
     gem_set_line(5);
-    GemVal _t22262 = gem_table_new_braces();
-    gem_table_set(_t22262, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
-    gem_table_set(_t22262, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
-    gem_table_set(_t22262, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
-    gem_table_set(_t22262, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
-    gem_table_set(_t22262, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
-    gem_table_set(_t22262, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
-    gem_table_set(_t22262, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
-    gem_table_set(_t22262, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
-    gem_table_set(_t22262, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
-    gem_table_set(_t22262, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
-    gem_table_set(_t22262, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
-    gem_table_set(_t22262, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
-    gem_table_set(_t22262, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
-    gem_table_set(_t22262, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
-    gem_table_freeze(_t22262);
-    gem_global_set(gem_gi___mod_doc_rpc, _t22262);
+    GemVal _t22290 = gem_table_new_braces();
+    gem_table_set(_t22290, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
+    gem_table_set(_t22290, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
+    gem_table_set(_t22290, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
+    gem_table_set(_t22290, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
+    gem_table_set(_t22290, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
+    gem_table_set(_t22290, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
+    gem_table_set(_t22290, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
+    gem_table_set(_t22290, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
+    gem_table_set(_t22290, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
+    gem_table_set(_t22290, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
+    gem_table_set(_t22290, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
+    gem_table_set(_t22290, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
+    gem_table_set(_t22290, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
+    gem_table_set(_t22290, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
+    gem_table_freeze(_t22290);
+    gem_global_set(gem_gi___mod_doc_rpc, _t22290);
 #line 6 "compiler/main.gem"
     gem_set_line(6);
-    GemVal _t22263 = gem_table_new_braces();
-    gem_table_set(_t22263, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
-    gem_table_set(_t22263, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
-    gem_table_freeze(_t22263);
-    gem_global_set(gem_gi___mod_symbols_string, _t22263);
+    GemVal _t22291 = gem_table_new_braces();
+    gem_table_set(_t22291, GEM_STR_LIT("split", 5), gem_make_fn(gem_fn___mod_string_split, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("index_of", 8), gem_make_fn(gem_fn___mod_string_index_of, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("join", 4), gem_make_fn(gem_fn___mod_string_join, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("trim", 4), gem_make_fn(gem_fn___mod_string_trim, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("starts_with", 11), gem_make_fn(gem_fn___mod_string_starts_with, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("ends_with", 9), gem_make_fn(gem_fn___mod_string_ends_with, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("upper", 5), gem_make_fn(gem_fn___mod_string_upper, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("lower", 5), gem_make_fn(gem_fn___mod_string_lower, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("contains", 8), gem_make_fn(gem_fn___mod_string_contains, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("repeat", 6), gem_make_fn(gem_fn___mod_string_repeat, NULL));
+    gem_table_set(_t22291, GEM_STR_LIT("closest", 7), gem_make_fn(gem_fn___mod_string_closest, NULL));
+    gem_table_freeze(_t22291);
+    gem_global_set(gem_gi___mod_symbols_string, _t22291);
 #line 7 "compiler/main.gem"
     gem_set_line(7);
     gem_global_set(gem_gi___mod_symbols_resolve_load_path, gem_make_fn(gem_fn___mod_loader_resolve_load_path, NULL));
@@ -97707,66 +97813,66 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_doc_make_show_path, gem_make_fn(gem_fn___mod_loader_make_show_path, NULL));
 #line 13 "lsp/doc.gem"
     gem_set_line(13);
-    GemVal _t22264 = gem_g___mod_doc_find_install_root;
-    gem_check_callable(_t22264, "lsp/doc.gem", 13);
-    gem_global_set(gem_gi___mod_doc__install_root_path, _t22264.fn(_t22264.env, NULL, 0));
+    GemVal _t22292 = gem_g___mod_doc_find_install_root;
+    gem_check_callable(_t22292, "lsp/doc.gem", 13);
+    gem_global_set(gem_gi___mod_doc__install_root_path, _t22292.fn(_t22292.env, NULL, 0));
 #line 5 "compiler/main.gem"
     gem_set_line(5);
-    GemVal _t22265 = gem_table_new_braces();
-    gem_table_set(_t22265, GEM_STR_LIT("open", 4), gem_make_fn(gem_fn___mod_doc_open, NULL));
-    gem_table_set(_t22265, GEM_STR_LIT("change", 6), gem_make_fn(gem_fn___mod_doc_change, NULL));
-    gem_table_set(_t22265, GEM_STR_LIT("close", 5), gem_make_fn(gem_fn___mod_doc_close, NULL));
-    gem_table_set(_t22265, GEM_STR_LIT("get_text", 8), gem_make_fn(gem_fn___mod_doc_get_text, NULL));
-    gem_table_set(_t22265, GEM_STR_LIT("get_symbols", 11), gem_make_fn(gem_fn___mod_doc_get_symbols, NULL));
-    gem_table_set(_t22265, GEM_STR_LIT("get_cache", 9), gem_make_fn(gem_fn___mod_doc_get_cache, NULL));
-    gem_table_set(_t22265, GEM_STR_LIT("publish_diagnostics", 19), gem_make_fn(gem_fn___mod_doc_publish_diagnostics, NULL));
-    gem_table_set(_t22265, GEM_STR_LIT("uri_to_path", 11), gem_make_fn(gem_fn___mod_doc_uri_to_path, NULL));
-    gem_table_freeze(_t22265);
-    gem_global_set(gem_gi___mod_handlers_doc, _t22265);
+    GemVal _t22293 = gem_table_new_braces();
+    gem_table_set(_t22293, GEM_STR_LIT("open", 4), gem_make_fn(gem_fn___mod_doc_open, NULL));
+    gem_table_set(_t22293, GEM_STR_LIT("change", 6), gem_make_fn(gem_fn___mod_doc_change, NULL));
+    gem_table_set(_t22293, GEM_STR_LIT("close", 5), gem_make_fn(gem_fn___mod_doc_close, NULL));
+    gem_table_set(_t22293, GEM_STR_LIT("get_text", 8), gem_make_fn(gem_fn___mod_doc_get_text, NULL));
+    gem_table_set(_t22293, GEM_STR_LIT("get_symbols", 11), gem_make_fn(gem_fn___mod_doc_get_symbols, NULL));
+    gem_table_set(_t22293, GEM_STR_LIT("get_cache", 9), gem_make_fn(gem_fn___mod_doc_get_cache, NULL));
+    gem_table_set(_t22293, GEM_STR_LIT("publish_diagnostics", 19), gem_make_fn(gem_fn___mod_doc_publish_diagnostics, NULL));
+    gem_table_set(_t22293, GEM_STR_LIT("uri_to_path", 11), gem_make_fn(gem_fn___mod_doc_uri_to_path, NULL));
+    gem_table_freeze(_t22293);
+    gem_global_set(gem_gi___mod_handlers_doc, _t22293);
 #line 3 "compiler/main.gem"
     gem_set_line(3);
-    GemVal _t22266 = gem_table_new_braces();
-    gem_table_set(_t22266, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
-    gem_table_set(_t22266, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
-    gem_table_set(_t22266, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
-    gem_table_set(_t22266, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
-    gem_table_set(_t22266, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
-    gem_table_set(_t22266, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
-    gem_table_set(_t22266, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
-    gem_table_set(_t22266, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
-    gem_table_set(_t22266, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
-    gem_table_set(_t22266, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
-    gem_table_set(_t22266, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
-    gem_table_set(_t22266, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
-    gem_table_set(_t22266, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
-    gem_table_set(_t22266, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
-    gem_table_freeze(_t22266);
-    gem_global_set(gem_gi___mod_definition_rpc, _t22266);
+    GemVal _t22294 = gem_table_new_braces();
+    gem_table_set(_t22294, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
+    gem_table_set(_t22294, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
+    gem_table_set(_t22294, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
+    gem_table_set(_t22294, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
+    gem_table_set(_t22294, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
+    gem_table_set(_t22294, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
+    gem_table_set(_t22294, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
+    gem_table_set(_t22294, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
+    gem_table_set(_t22294, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
+    gem_table_set(_t22294, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
+    gem_table_set(_t22294, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
+    gem_table_set(_t22294, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
+    gem_table_set(_t22294, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
+    gem_table_set(_t22294, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
+    gem_table_freeze(_t22294);
+    gem_global_set(gem_gi___mod_definition_rpc, _t22294);
 #line 4 "compiler/main.gem"
     gem_set_line(4);
-    GemVal _t22267 = gem_table_new_braces();
-    gem_table_set(_t22267, GEM_STR_LIT("open", 4), gem_make_fn(gem_fn___mod_doc_open, NULL));
-    gem_table_set(_t22267, GEM_STR_LIT("change", 6), gem_make_fn(gem_fn___mod_doc_change, NULL));
-    gem_table_set(_t22267, GEM_STR_LIT("close", 5), gem_make_fn(gem_fn___mod_doc_close, NULL));
-    gem_table_set(_t22267, GEM_STR_LIT("get_text", 8), gem_make_fn(gem_fn___mod_doc_get_text, NULL));
-    gem_table_set(_t22267, GEM_STR_LIT("get_symbols", 11), gem_make_fn(gem_fn___mod_doc_get_symbols, NULL));
-    gem_table_set(_t22267, GEM_STR_LIT("get_cache", 9), gem_make_fn(gem_fn___mod_doc_get_cache, NULL));
-    gem_table_set(_t22267, GEM_STR_LIT("publish_diagnostics", 19), gem_make_fn(gem_fn___mod_doc_publish_diagnostics, NULL));
-    gem_table_set(_t22267, GEM_STR_LIT("uri_to_path", 11), gem_make_fn(gem_fn___mod_doc_uri_to_path, NULL));
-    gem_table_freeze(_t22267);
-    gem_global_set(gem_gi___mod_definition_doc, _t22267);
+    GemVal _t22295 = gem_table_new_braces();
+    gem_table_set(_t22295, GEM_STR_LIT("open", 4), gem_make_fn(gem_fn___mod_doc_open, NULL));
+    gem_table_set(_t22295, GEM_STR_LIT("change", 6), gem_make_fn(gem_fn___mod_doc_change, NULL));
+    gem_table_set(_t22295, GEM_STR_LIT("close", 5), gem_make_fn(gem_fn___mod_doc_close, NULL));
+    gem_table_set(_t22295, GEM_STR_LIT("get_text", 8), gem_make_fn(gem_fn___mod_doc_get_text, NULL));
+    gem_table_set(_t22295, GEM_STR_LIT("get_symbols", 11), gem_make_fn(gem_fn___mod_doc_get_symbols, NULL));
+    gem_table_set(_t22295, GEM_STR_LIT("get_cache", 9), gem_make_fn(gem_fn___mod_doc_get_cache, NULL));
+    gem_table_set(_t22295, GEM_STR_LIT("publish_diagnostics", 19), gem_make_fn(gem_fn___mod_doc_publish_diagnostics, NULL));
+    gem_table_set(_t22295, GEM_STR_LIT("uri_to_path", 11), gem_make_fn(gem_fn___mod_doc_uri_to_path, NULL));
+    gem_table_freeze(_t22295);
+    gem_global_set(gem_gi___mod_definition_doc, _t22295);
 #line 5 "compiler/main.gem"
     gem_set_line(5);
     gem_global_set(gem_gi___mod_workspace_build_symbols, gem_make_fn(gem_fn___mod_symbols_build_symbols, NULL));
@@ -97793,93 +97899,93 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_workspace_compute_stdlib_root, gem_make_fn(gem_fn___mod_loader_compute_stdlib_root, NULL));
 #line 12 "lsp/workspace.gem"
     gem_set_line(12);
-    GemVal _t22268 = gem_g___mod_workspace_find_install_root;
-    gem_check_callable(_t22268, "lsp/workspace.gem", 12);
-    gem_global_set(gem_gi___mod_workspace__install_root_path, _t22268.fn(_t22268.env, NULL, 0));
+    GemVal _t22296 = gem_g___mod_workspace_find_install_root;
+    gem_check_callable(_t22296, "lsp/workspace.gem", 12);
+    gem_global_set(gem_gi___mod_workspace__install_root_path, _t22296.fn(_t22296.env, NULL, 0));
 #line 5 "compiler/main.gem"
     gem_set_line(5);
-    GemVal _t22269 = gem_table_new_braces();
-    gem_table_set(_t22269, GEM_STR_LIT("start", 5), gem_make_fn(gem_fn___mod_workspace_start, NULL));
-    gem_table_set(_t22269, GEM_STR_LIT("lookup", 6), gem_make_fn(gem_fn___mod_workspace_lookup, NULL));
-    gem_table_freeze(_t22269);
-    gem_global_set(gem_gi___mod_definition_workspace, _t22269);
+    GemVal _t22297 = gem_table_new_braces();
+    gem_table_set(_t22297, GEM_STR_LIT("start", 5), gem_make_fn(gem_fn___mod_workspace_start, NULL));
+    gem_table_set(_t22297, GEM_STR_LIT("lookup", 6), gem_make_fn(gem_fn___mod_workspace_lookup, NULL));
+    gem_table_freeze(_t22297);
+    gem_global_set(gem_gi___mod_definition_workspace, _t22297);
 #line 6 "compiler/main.gem"
     gem_set_line(6);
-    GemVal _t22270 = gem_table_new_braces();
-    gem_table_set(_t22270, GEM_STR_LIT("identifier_at", 13), gem_make_fn(gem_fn___mod_position_identifier_at, NULL));
-    gem_table_set(_t22270, GEM_STR_LIT("line_col_to_offset", 18), gem_make_fn(gem_fn___mod_position_line_col_to_offset, NULL));
-    gem_table_set(_t22270, GEM_STR_LIT("prefix_at", 9), gem_make_fn(gem_fn___mod_position_prefix_at, NULL));
-    gem_table_set(_t22270, GEM_STR_LIT("is_ident_char", 13), gem_make_fn(gem_fn___mod_position_is_ident_char, NULL));
-    gem_table_set(_t22270, GEM_STR_LIT("is_ident_start", 14), gem_make_fn(gem_fn___mod_position_is_ident_start, NULL));
-    gem_table_freeze(_t22270);
-    gem_global_set(gem_gi___mod_definition_position, _t22270);
+    GemVal _t22298 = gem_table_new_braces();
+    gem_table_set(_t22298, GEM_STR_LIT("identifier_at", 13), gem_make_fn(gem_fn___mod_position_identifier_at, NULL));
+    gem_table_set(_t22298, GEM_STR_LIT("line_col_to_offset", 18), gem_make_fn(gem_fn___mod_position_line_col_to_offset, NULL));
+    gem_table_set(_t22298, GEM_STR_LIT("prefix_at", 9), gem_make_fn(gem_fn___mod_position_prefix_at, NULL));
+    gem_table_set(_t22298, GEM_STR_LIT("is_ident_char", 13), gem_make_fn(gem_fn___mod_position_is_ident_char, NULL));
+    gem_table_set(_t22298, GEM_STR_LIT("is_ident_start", 14), gem_make_fn(gem_fn___mod_position_is_ident_start, NULL));
+    gem_table_freeze(_t22298);
+    gem_global_set(gem_gi___mod_definition_position, _t22298);
 #line 6 "compiler/main.gem"
     gem_set_line(6);
-    GemVal _t22271 = gem_table_new_braces();
-    gem_table_set(_t22271, GEM_STR_LIT("handle", 6), gem_make_fn(gem_fn___mod_definition_handle, NULL));
-    gem_table_freeze(_t22271);
-    gem_global_set(gem_gi___mod_handlers_definition, _t22271);
+    GemVal _t22299 = gem_table_new_braces();
+    gem_table_set(_t22299, GEM_STR_LIT("handle", 6), gem_make_fn(gem_fn___mod_definition_handle, NULL));
+    gem_table_freeze(_t22299);
+    gem_global_set(gem_gi___mod_handlers_definition, _t22299);
 #line 4 "compiler/main.gem"
     gem_set_line(4);
-    GemVal _t22272 = gem_table_new_braces();
-    gem_table_set(_t22272, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
-    gem_table_set(_t22272, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
-    gem_table_set(_t22272, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
-    gem_table_set(_t22272, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
-    gem_table_set(_t22272, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
-    gem_table_set(_t22272, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
-    gem_table_set(_t22272, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
-    gem_table_set(_t22272, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
-    gem_table_set(_t22272, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
-    gem_table_set(_t22272, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
-    gem_table_set(_t22272, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
-    gem_table_set(_t22272, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
-    gem_table_set(_t22272, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
-    gem_table_set(_t22272, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
-    gem_table_freeze(_t22272);
-    gem_global_set(gem_gi___mod_completion_rpc, _t22272);
+    GemVal _t22300 = gem_table_new_braces();
+    gem_table_set(_t22300, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
+    gem_table_set(_t22300, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
+    gem_table_set(_t22300, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
+    gem_table_set(_t22300, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
+    gem_table_set(_t22300, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
+    gem_table_set(_t22300, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
+    gem_table_set(_t22300, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
+    gem_table_set(_t22300, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
+    gem_table_set(_t22300, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
+    gem_table_set(_t22300, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
+    gem_table_set(_t22300, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
+    gem_table_set(_t22300, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
+    gem_table_set(_t22300, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
+    gem_table_set(_t22300, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
+    gem_table_freeze(_t22300);
+    gem_global_set(gem_gi___mod_completion_rpc, _t22300);
 #line 5 "compiler/main.gem"
     gem_set_line(5);
-    GemVal _t22273 = gem_table_new_braces();
-    gem_table_set(_t22273, GEM_STR_LIT("open", 4), gem_make_fn(gem_fn___mod_doc_open, NULL));
-    gem_table_set(_t22273, GEM_STR_LIT("change", 6), gem_make_fn(gem_fn___mod_doc_change, NULL));
-    gem_table_set(_t22273, GEM_STR_LIT("close", 5), gem_make_fn(gem_fn___mod_doc_close, NULL));
-    gem_table_set(_t22273, GEM_STR_LIT("get_text", 8), gem_make_fn(gem_fn___mod_doc_get_text, NULL));
-    gem_table_set(_t22273, GEM_STR_LIT("get_symbols", 11), gem_make_fn(gem_fn___mod_doc_get_symbols, NULL));
-    gem_table_set(_t22273, GEM_STR_LIT("get_cache", 9), gem_make_fn(gem_fn___mod_doc_get_cache, NULL));
-    gem_table_set(_t22273, GEM_STR_LIT("publish_diagnostics", 19), gem_make_fn(gem_fn___mod_doc_publish_diagnostics, NULL));
-    gem_table_set(_t22273, GEM_STR_LIT("uri_to_path", 11), gem_make_fn(gem_fn___mod_doc_uri_to_path, NULL));
-    gem_table_freeze(_t22273);
-    gem_global_set(gem_gi___mod_completion_doc, _t22273);
+    GemVal _t22301 = gem_table_new_braces();
+    gem_table_set(_t22301, GEM_STR_LIT("open", 4), gem_make_fn(gem_fn___mod_doc_open, NULL));
+    gem_table_set(_t22301, GEM_STR_LIT("change", 6), gem_make_fn(gem_fn___mod_doc_change, NULL));
+    gem_table_set(_t22301, GEM_STR_LIT("close", 5), gem_make_fn(gem_fn___mod_doc_close, NULL));
+    gem_table_set(_t22301, GEM_STR_LIT("get_text", 8), gem_make_fn(gem_fn___mod_doc_get_text, NULL));
+    gem_table_set(_t22301, GEM_STR_LIT("get_symbols", 11), gem_make_fn(gem_fn___mod_doc_get_symbols, NULL));
+    gem_table_set(_t22301, GEM_STR_LIT("get_cache", 9), gem_make_fn(gem_fn___mod_doc_get_cache, NULL));
+    gem_table_set(_t22301, GEM_STR_LIT("publish_diagnostics", 19), gem_make_fn(gem_fn___mod_doc_publish_diagnostics, NULL));
+    gem_table_set(_t22301, GEM_STR_LIT("uri_to_path", 11), gem_make_fn(gem_fn___mod_doc_uri_to_path, NULL));
+    gem_table_freeze(_t22301);
+    gem_global_set(gem_gi___mod_completion_doc, _t22301);
 #line 6 "compiler/main.gem"
     gem_set_line(6);
-    GemVal _t22274 = gem_table_new_braces();
-    gem_table_set(_t22274, GEM_STR_LIT("start", 5), gem_make_fn(gem_fn___mod_workspace_start, NULL));
-    gem_table_set(_t22274, GEM_STR_LIT("lookup", 6), gem_make_fn(gem_fn___mod_workspace_lookup, NULL));
-    gem_table_freeze(_t22274);
-    gem_global_set(gem_gi___mod_completion_workspace, _t22274);
+    GemVal _t22302 = gem_table_new_braces();
+    gem_table_set(_t22302, GEM_STR_LIT("start", 5), gem_make_fn(gem_fn___mod_workspace_start, NULL));
+    gem_table_set(_t22302, GEM_STR_LIT("lookup", 6), gem_make_fn(gem_fn___mod_workspace_lookup, NULL));
+    gem_table_freeze(_t22302);
+    gem_global_set(gem_gi___mod_completion_workspace, _t22302);
 #line 7 "compiler/main.gem"
     gem_set_line(7);
-    GemVal _t22275 = gem_table_new_braces();
-    gem_table_set(_t22275, GEM_STR_LIT("identifier_at", 13), gem_make_fn(gem_fn___mod_position_identifier_at, NULL));
-    gem_table_set(_t22275, GEM_STR_LIT("line_col_to_offset", 18), gem_make_fn(gem_fn___mod_position_line_col_to_offset, NULL));
-    gem_table_set(_t22275, GEM_STR_LIT("prefix_at", 9), gem_make_fn(gem_fn___mod_position_prefix_at, NULL));
-    gem_table_set(_t22275, GEM_STR_LIT("is_ident_char", 13), gem_make_fn(gem_fn___mod_position_is_ident_char, NULL));
-    gem_table_set(_t22275, GEM_STR_LIT("is_ident_start", 14), gem_make_fn(gem_fn___mod_position_is_ident_start, NULL));
-    gem_table_freeze(_t22275);
-    gem_global_set(gem_gi___mod_completion_position, _t22275);
+    GemVal _t22303 = gem_table_new_braces();
+    gem_table_set(_t22303, GEM_STR_LIT("identifier_at", 13), gem_make_fn(gem_fn___mod_position_identifier_at, NULL));
+    gem_table_set(_t22303, GEM_STR_LIT("line_col_to_offset", 18), gem_make_fn(gem_fn___mod_position_line_col_to_offset, NULL));
+    gem_table_set(_t22303, GEM_STR_LIT("prefix_at", 9), gem_make_fn(gem_fn___mod_position_prefix_at, NULL));
+    gem_table_set(_t22303, GEM_STR_LIT("is_ident_char", 13), gem_make_fn(gem_fn___mod_position_is_ident_char, NULL));
+    gem_table_set(_t22303, GEM_STR_LIT("is_ident_start", 14), gem_make_fn(gem_fn___mod_position_is_ident_start, NULL));
+    gem_table_freeze(_t22303);
+    gem_global_set(gem_gi___mod_completion_position, _t22303);
 #line 8 "compiler/main.gem"
     gem_set_line(8);
     gem_global_set(gem_gi___mod_completion_BUILTIN_NAMES, gem_g___mod_builtins_BUILTIN_NAMES);
@@ -97888,41 +97994,41 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_completion_MAX_ITEMS, gem_int(200));
 #line 7 "compiler/main.gem"
     gem_set_line(7);
-    GemVal _t22276 = gem_table_new_braces();
-    gem_table_set(_t22276, GEM_STR_LIT("handle", 6), gem_make_fn(gem_fn___mod_completion_handle, NULL));
-    gem_table_freeze(_t22276);
-    gem_global_set(gem_gi___mod_handlers_completion, _t22276);
+    GemVal _t22304 = gem_table_new_braces();
+    gem_table_set(_t22304, GEM_STR_LIT("handle", 6), gem_make_fn(gem_fn___mod_completion_handle, NULL));
+    gem_table_freeze(_t22304);
+    gem_global_set(gem_gi___mod_handlers_completion, _t22304);
 #line 5 "compiler/main.gem"
     gem_set_line(5);
-    GemVal _t22277 = gem_table_new_braces();
-    gem_table_set(_t22277, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
-    gem_table_set(_t22277, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
-    gem_table_set(_t22277, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
-    gem_table_set(_t22277, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
-    gem_table_set(_t22277, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
-    gem_table_set(_t22277, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
-    gem_table_set(_t22277, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
-    gem_table_set(_t22277, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
-    gem_table_set(_t22277, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
-    gem_table_set(_t22277, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
-    gem_table_set(_t22277, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
-    gem_table_set(_t22277, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
-    gem_table_set(_t22277, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
-    gem_table_set(_t22277, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
-    gem_table_freeze(_t22277);
-    gem_global_set(gem_gi___mod_diagnostics_rpc, _t22277);
+    GemVal _t22305 = gem_table_new_braces();
+    gem_table_set(_t22305, GEM_STR_LIT("read_message", 12), gem_make_fn(gem_fn___mod_rpc_read_message, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("write_message", 13), gem_make_fn(gem_fn___mod_rpc_write_message, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("make_response", 13), gem_make_fn(gem_fn___mod_rpc_make_response, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("make_error_response", 19), gem_make_fn(gem_fn___mod_rpc_make_error_response, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("make_notification", 17), gem_make_fn(gem_fn___mod_rpc_make_notification, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("make_position", 13), gem_make_fn(gem_fn___mod_rpc_make_position, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("make_range", 10), gem_make_fn(gem_fn___mod_rpc_make_range, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("make_diagnostic", 15), gem_make_fn(gem_fn___mod_rpc_make_diagnostic, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("make_location", 13), gem_make_fn(gem_fn___mod_rpc_make_location, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("make_completion_item", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_item, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("make_completion_list", 20), gem_make_fn(gem_fn___mod_rpc_make_completion_list, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("utf16_col_to_byte_col", 21), gem_make_fn(gem_fn___mod_rpc_utf16_col_to_byte_col, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("byte_col_to_utf16_col", 21), gem_make_fn(gem_fn___mod_rpc_byte_col_to_utf16_col, NULL));
+    gem_table_set(_t22305, GEM_STR_LIT("ERR_PARSE", 9), gem_g___mod_rpc_ERR_PARSE);
+    gem_table_set(_t22305, GEM_STR_LIT("ERR_INVALID_REQUEST", 19), gem_g___mod_rpc_ERR_INVALID_REQUEST);
+    gem_table_set(_t22305, GEM_STR_LIT("ERR_METHOD_NOT_FOUND", 20), gem_g___mod_rpc_ERR_METHOD_NOT_FOUND);
+    gem_table_set(_t22305, GEM_STR_LIT("ERR_INVALID_PARAMS", 18), gem_g___mod_rpc_ERR_INVALID_PARAMS);
+    gem_table_set(_t22305, GEM_STR_LIT("ERR_INTERNAL", 12), gem_g___mod_rpc_ERR_INTERNAL);
+    gem_table_set(_t22305, GEM_STR_LIT("ERR_SERVER_NOT_INITIALIZED", 26), gem_g___mod_rpc_ERR_SERVER_NOT_INITIALIZED);
+    gem_table_set(_t22305, GEM_STR_LIT("CIK_TEXT", 8), gem_g___mod_rpc_CIK_TEXT);
+    gem_table_set(_t22305, GEM_STR_LIT("CIK_METHOD", 10), gem_g___mod_rpc_CIK_METHOD);
+    gem_table_set(_t22305, GEM_STR_LIT("CIK_FUNCTION", 12), gem_g___mod_rpc_CIK_FUNCTION);
+    gem_table_set(_t22305, GEM_STR_LIT("CIK_FIELD", 9), gem_g___mod_rpc_CIK_FIELD);
+    gem_table_set(_t22305, GEM_STR_LIT("CIK_VARIABLE", 12), gem_g___mod_rpc_CIK_VARIABLE);
+    gem_table_set(_t22305, GEM_STR_LIT("CIK_MODULE", 10), gem_g___mod_rpc_CIK_MODULE);
+    gem_table_set(_t22305, GEM_STR_LIT("CIK_KEYWORD", 11), gem_g___mod_rpc_CIK_KEYWORD);
+    gem_table_freeze(_t22305);
+    gem_global_set(gem_gi___mod_diagnostics_rpc, _t22305);
 #line 6 "compiler/main.gem"
     gem_set_line(6);
     gem_global_set(gem_gi___mod_diagnostics_get_source_line, gem_make_fn(gem_fn___mod_errors_get_source_line, NULL));
@@ -97931,38 +98037,38 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi___mod_diagnostics_DIAGNOSTIC_SOURCE, GEM_STR_LIT("gem", 3));
 #line 8 "compiler/main.gem"
     gem_set_line(8);
-    GemVal _t22278 = gem_table_new_braces();
-    gem_table_set(_t22278, GEM_STR_LIT("build_publishes", 15), gem_make_fn(gem_fn___mod_diagnostics_build_publishes, NULL));
-    gem_table_set(_t22278, GEM_STR_LIT("path_to_uri", 11), gem_make_fn(gem_fn___mod_diagnostics_path_to_uri, NULL));
-    gem_table_freeze(_t22278);
-    gem_global_set(gem_gi___mod_handlers_diagnostics, _t22278);
+    GemVal _t22306 = gem_table_new_braces();
+    gem_table_set(_t22306, GEM_STR_LIT("build_publishes", 15), gem_make_fn(gem_fn___mod_diagnostics_build_publishes, NULL));
+    gem_table_set(_t22306, GEM_STR_LIT("path_to_uri", 11), gem_make_fn(gem_fn___mod_diagnostics_path_to_uri, NULL));
+    gem_table_freeze(_t22306);
+    gem_global_set(gem_gi___mod_handlers_diagnostics, _t22306);
 #line 5 "compiler/main.gem"
     gem_set_line(5);
-    GemVal _t22279 = gem_table_new_braces();
-    gem_table_set(_t22279, GEM_STR_LIT("make_dispatcher", 15), gem_make_fn(gem_fn___mod_handlers_make_dispatcher, NULL));
-    gem_table_freeze(_t22279);
-    gem_global_set(gem_gi___mod_server_handlers, _t22279);
+    GemVal _t22307 = gem_table_new_braces();
+    gem_table_set(_t22307, GEM_STR_LIT("make_dispatcher", 15), gem_make_fn(gem_fn___mod_handlers_make_dispatcher, NULL));
+    gem_table_freeze(_t22307);
+    gem_global_set(gem_gi___mod_server_handlers, _t22307);
 #line 6 "compiler/main.gem"
     gem_set_line(6);
-    GemVal _t22280 = gem_table_new_braces();
-    gem_table_set(_t22280, GEM_STR_LIT("start", 5), gem_make_fn(gem_fn___mod_workspace_start, NULL));
-    gem_table_set(_t22280, GEM_STR_LIT("lookup", 6), gem_make_fn(gem_fn___mod_workspace_lookup, NULL));
-    gem_table_freeze(_t22280);
-    gem_global_set(gem_gi___mod_server_workspace, _t22280);
+    GemVal _t22308 = gem_table_new_braces();
+    gem_table_set(_t22308, GEM_STR_LIT("start", 5), gem_make_fn(gem_fn___mod_workspace_start, NULL));
+    gem_table_set(_t22308, GEM_STR_LIT("lookup", 6), gem_make_fn(gem_fn___mod_workspace_lookup, NULL));
+    gem_table_freeze(_t22308);
+    gem_global_set(gem_gi___mod_server_workspace, _t22308);
 #line 3 "compiler/main.gem"
     gem_set_line(3);
-    GemVal _t22281 = gem_table_new_braces();
-    gem_table_set(_t22281, GEM_STR_LIT("run", 3), gem_make_fn(gem_fn___mod_server_run, NULL));
-    gem_table_freeze(_t22281);
-    gem_global_set(gem_gi___mod_main_server, _t22281);
+    GemVal _t22309 = gem_table_new_braces();
+    gem_table_set(_t22309, GEM_STR_LIT("run", 3), gem_make_fn(gem_fn___mod_server_run, NULL));
+    gem_table_freeze(_t22309);
+    gem_global_set(gem_gi___mod_main_server, _t22309);
 #line 16 "compiler/main.gem"
     gem_set_line(16);
     gem_global_set(gem_gi_run_lsp, gem_make_fn(gem_fn___mod_main_run_lsp, NULL));
 #line 18 "compiler/main.gem"
     gem_set_line(18);
-    GemVal _t22282 = gem_g_find_install_root;
-    gem_check_callable(_t22282, "compiler/main.gem", 18);
-    gem_global_set(gem_gi_install_root, _t22282.fn(_t22282.env, NULL, 0));
+    GemVal _t22310 = gem_g_find_install_root;
+    gem_check_callable(_t22310, "compiler/main.gem", 18);
+    gem_global_set(gem_gi_install_root, _t22310.fn(_t22310.env, NULL, 0));
 #line 33 "compiler/main.gem"
     gem_set_line(33);
     gem_global_set(gem_gi_argc, gem_len_1(gem_argv_fn(NULL, NULL, 0)));
@@ -97971,294 +98077,294 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     if (gem_truthy(gem_lt(gem_g_argc, gem_int(2)))) {
 #line 35 "compiler/main.gem"
         gem_set_line(35);
-    GemVal _t22284 = gem_g_usage_error;
-    GemVal _t22283[] = {GEM_STR_LIT("no source file given", 20)};
-    gem_check_callable(_t22284, "compiler/main.gem", 35);
-        (void)(_t22284.fn(_t22284.env, _t22283, 1));
+    GemVal _t22312 = gem_g_usage_error;
+    GemVal _t22311[] = {GEM_STR_LIT("no source file given", 20)};
+    gem_check_callable(_t22312, "compiler/main.gem", 35);
+        (void)(_t22312.fn(_t22312.env, _t22311, 1));
     }
 #line 38 "compiler/main.gem"
     gem_set_line(38);
     if (gem_truthy(gem_eq(gem_table_get(gem_argv_fn(NULL, NULL, 0), gem_int(1)), GEM_STR_LIT("lsp", 3)))) {
 #line 39 "compiler/main.gem"
         gem_set_line(39);
-    GemVal _t22285 = gem_g_run_lsp;
-    gem_check_callable(_t22285, "compiler/main.gem", 39);
-        (void)(_t22285.fn(_t22285.env, NULL, 0));
+    GemVal _t22313 = gem_g_run_lsp;
+    gem_check_callable(_t22313, "compiler/main.gem", 39);
+        (void)(_t22313.fn(_t22313.env, NULL, 0));
 #line 40 "compiler/main.gem"
         gem_set_line(40);
-    GemVal _t22286[] = {gem_int(0)};
-        (void)(gem_exit_process_fn(NULL, _t22286, 1));
+    GemVal _t22314[] = {gem_int(0)};
+        (void)(gem_exit_process_fn(NULL, _t22314, 1));
     }
 #line 43 "compiler/main.gem"
     gem_set_line(43);
-    GemVal _t22290 = gem_g_parse_args;
-    GemVal _t22288 = gem_g_project_command_args;
-    GemVal _t22287[] = {gem_argv_fn(NULL, NULL, 0)};
-    gem_check_callable(_t22288, "compiler/main.gem", 43);
-    GemVal _t22289[] = {_t22288.fn(_t22288.env, _t22287, 1)};
-    gem_check_callable(_t22290, "compiler/main.gem", 43);
-    gem_global_set(gem_gi_cli, _t22290.fn(_t22290.env, _t22289, 1));
+    GemVal _t22318 = gem_g_parse_args;
+    GemVal _t22316 = gem_g_project_command_args;
+    GemVal _t22315[] = {gem_argv_fn(NULL, NULL, 0)};
+    gem_check_callable(_t22316, "compiler/main.gem", 43);
+    GemVal _t22317[] = {_t22316.fn(_t22316.env, _t22315, 1)};
+    gem_check_callable(_t22318, "compiler/main.gem", 43);
+    gem_global_set(gem_gi_cli, _t22318.fn(_t22318.env, _t22317, 1));
 #line 45 "compiler/main.gem"
     gem_set_line(45);
-    GemVal _t22291 = gem_g_cli;
-    static GemICacheSlot _ic_3450 = {0};
-    if (gem_truthy(gem_eq(gem_table_get_cached(_t22291, "src_path", &_ic_3450), GEM_NIL))) {
+    GemVal _t22319 = gem_g_cli;
+    static GemICacheSlot _ic_3457 = {0};
+    if (gem_truthy(gem_eq(gem_table_get_cached(_t22319, "src_path", &_ic_3457), GEM_NIL))) {
 #line 46 "compiler/main.gem"
         gem_set_line(46);
-    GemVal _t22293 = gem_g_usage_error;
-    GemVal _t22292[] = {GEM_STR_LIT("no source file given", 20)};
-    gem_check_callable(_t22293, "compiler/main.gem", 46);
-        (void)(_t22293.fn(_t22293.env, _t22292, 1));
+    GemVal _t22321 = gem_g_usage_error;
+    GemVal _t22320[] = {GEM_STR_LIT("no source file given", 20)};
+    gem_check_callable(_t22321, "compiler/main.gem", 46);
+        (void)(_t22321.fn(_t22321.env, _t22320, 1));
     }
 #line 49 "compiler/main.gem"
     gem_set_line(49);
-    GemVal _t22294 = gem_g_cli;
-    static GemICacheSlot _ic_3451 = {0};
-    gem_global_set(gem_gi_src_path, gem_table_get_cached(_t22294, "src_path", &_ic_3451));
+    GemVal _t22322 = gem_g_cli;
+    static GemICacheSlot _ic_3458 = {0};
+    gem_global_set(gem_gi_src_path, gem_table_get_cached(_t22322, "src_path", &_ic_3458));
 #line 50 "compiler/main.gem"
     gem_set_line(50);
-    GemVal _t22295[] = {gem_g_src_path};
-    if (gem_truthy(gem_is_dir_fn(NULL, _t22295, 1))) {
+    GemVal _t22323[] = {gem_g_src_path};
+    if (gem_truthy(gem_is_dir_fn(NULL, _t22323, 1))) {
 #line 51 "compiler/main.gem"
         gem_set_line(51);
-    GemVal _t22296[] = {gem_add(gem_add(GEM_STR_LIT("gem: '", 6), gem_g_src_path), GEM_STR_LIT("' is a directory, not a source file", 35))};
-        (void)(gem_eprint_fn(NULL, _t22296, 1));
+    GemVal _t22324[] = {gem_add(gem_add(GEM_STR_LIT("gem: '", 6), gem_g_src_path), GEM_STR_LIT("' is a directory, not a source file", 35))};
+        (void)(gem_eprint_fn(NULL, _t22324, 1));
 #line 52 "compiler/main.gem"
         gem_set_line(52);
-    GemVal _t22297[] = {gem_int(1)};
-        (void)(gem_exit_process_fn(NULL, _t22297, 1));
+    GemVal _t22325[] = {gem_int(1)};
+        (void)(gem_exit_process_fn(NULL, _t22325, 1));
     }
 #line 54 "compiler/main.gem"
     gem_set_line(54);
-    GemVal _t22298[] = {gem_g_src_path};
-    if (gem_truthy(gem_not(gem_file_exists_fn(NULL, _t22298, 1)))) {
+    GemVal _t22326[] = {gem_g_src_path};
+    if (gem_truthy(gem_not(gem_file_exists_fn(NULL, _t22326, 1)))) {
 #line 55 "compiler/main.gem"
         gem_set_line(55);
-    GemVal _t22299[] = {gem_add(gem_add(GEM_STR_LIT("gem: cannot open '", 18), gem_g_src_path), GEM_STR_LIT("'", 1))};
-        (void)(gem_eprint_fn(NULL, _t22299, 1));
+    GemVal _t22327[] = {gem_add(gem_add(GEM_STR_LIT("gem: cannot open '", 18), gem_g_src_path), GEM_STR_LIT("'", 1))};
+        (void)(gem_eprint_fn(NULL, _t22327, 1));
 #line 56 "compiler/main.gem"
         gem_set_line(56);
-    GemVal _t22300[] = {gem_int(1)};
-        (void)(gem_exit_process_fn(NULL, _t22300, 1));
+    GemVal _t22328[] = {gem_int(1)};
+        (void)(gem_exit_process_fn(NULL, _t22328, 1));
     }
 #line 58 "compiler/main.gem"
     gem_set_line(58);
-    GemVal _t22303 = gem_g_normalize_newlines;
-    GemVal _t22301[] = {gem_g_src_path};
-    GemVal _t22302[] = {gem_read_file_fn(NULL, _t22301, 1)};
-    gem_check_callable(_t22303, "compiler/main.gem", 58);
-    gem_global_set(gem_gi_source, _t22303.fn(_t22303.env, _t22302, 1));
+    GemVal _t22331 = gem_g_normalize_newlines;
+    GemVal _t22329[] = {gem_g_src_path};
+    GemVal _t22330[] = {gem_read_file_fn(NULL, _t22329, 1)};
+    gem_check_callable(_t22331, "compiler/main.gem", 58);
+    gem_global_set(gem_gi_source, _t22331.fn(_t22331.env, _t22330, 1));
 #line 60 "compiler/main.gem"
     gem_set_line(60);
-    GemVal _t22304 = gem_g_make_error_sink;
-    gem_check_callable(_t22304, "compiler/main.gem", 60);
-    gem_global_set(gem_gi_sink, _t22304.fn(_t22304.env, NULL, 0));
+    GemVal _t22332 = gem_g_make_error_sink;
+    gem_check_callable(_t22332, "compiler/main.gem", 60);
+    gem_global_set(gem_gi_sink, _t22332.fn(_t22332.env, NULL, 0));
 #line 62 "compiler/main.gem"
     gem_set_line(62);
-    GemVal _t22308 = gem_g_parse_source;
-    GemVal _t22306 = gem_g_source;
-    GemVal _t22305 = gem_g_src_path;
-    GemVal _t22307[] = {_t22306, _t22305, gem_g_sink};
-    gem_check_callable(_t22308, "compiler/main.gem", 62);
-    gem_global_set(gem_gi_ast, _t22308.fn(_t22308.env, _t22307, 3));
+    GemVal _t22336 = gem_g_parse_source;
+    GemVal _t22334 = gem_g_source;
+    GemVal _t22333 = gem_g_src_path;
+    GemVal _t22335[] = {_t22334, _t22333, gem_g_sink};
+    gem_check_callable(_t22336, "compiler/main.gem", 62);
+    gem_global_set(gem_gi_ast, _t22336.fn(_t22336.env, _t22335, 3));
 #line 63 "compiler/main.gem"
     gem_set_line(63);
-    GemVal _t22311 = gem_g_tag_file;
-    GemVal _t22309 = gem_g_ast;
-    GemVal _t22310[] = {_t22309, gem_g_src_path};
-    gem_check_callable(_t22311, "compiler/main.gem", 63);
-    (void)(_t22311.fn(_t22311.env, _t22310, 2));
+    GemVal _t22339 = gem_g_tag_file;
+    GemVal _t22337 = gem_g_ast;
+    GemVal _t22338[] = {_t22337, gem_g_src_path};
+    gem_check_callable(_t22339, "compiler/main.gem", 63);
+    (void)(_t22339.fn(_t22339.env, _t22338, 2));
 #line 64 "compiler/main.gem"
     gem_set_line(64);
-    GemVal _t22312[] = {gem_g_src_path};
-    gem_global_set(gem_gi_base_dir, gem_dirname_fn(NULL, _t22312, 1));
+    GemVal _t22340[] = {gem_g_src_path};
+    gem_global_set(gem_gi_base_dir, gem_dirname_fn(NULL, _t22340, 1));
 #line 65 "compiler/main.gem"
     gem_set_line(65);
-    GemVal _t22314 = gem_g_find_project_root;
-    GemVal _t22313[] = {gem_g_base_dir};
-    gem_check_callable(_t22314, "compiler/main.gem", 65);
-    gem_global_set(gem_gi_project_root, _t22314.fn(_t22314.env, _t22313, 1));
+    GemVal _t22342 = gem_g_find_project_root;
+    GemVal _t22341[] = {gem_g_base_dir};
+    gem_check_callable(_t22342, "compiler/main.gem", 65);
+    gem_global_set(gem_gi_project_root, _t22342.fn(_t22342.env, _t22341, 1));
 #line 66 "compiler/main.gem"
     gem_set_line(66);
     if (gem_truthy(gem_neq(gem_g_project_root, GEM_NIL))) {
 #line 67 "compiler/main.gem"
         gem_set_line(67);
-    GemVal _t22315[] = {gem_g_project_root};
-        gem_global_set(gem_gi_project_root, gem_normalize_path_fn(NULL, _t22315, 1));
+    GemVal _t22343[] = {gem_g_project_root};
+        gem_global_set(gem_gi_project_root, gem_normalize_path_fn(NULL, _t22343, 1));
     }
 #line 69 "compiler/main.gem"
     gem_set_line(69);
-    GemVal _t22318 = gem_g_compute_stdlib_root;
-    GemVal _t22316 = gem_g_install_root;
-    GemVal _t22317[] = {_t22316, gem_g_project_root};
-    gem_check_callable(_t22318, "compiler/main.gem", 69);
-    gem_global_set(gem_gi_stdlib_root, _t22318.fn(_t22318.env, _t22317, 2));
+    GemVal _t22346 = gem_g_compute_stdlib_root;
+    GemVal _t22344 = gem_g_install_root;
+    GemVal _t22345[] = {_t22344, gem_g_project_root};
+    gem_check_callable(_t22346, "compiler/main.gem", 69);
+    gem_global_set(gem_gi_stdlib_root, _t22346.fn(_t22346.env, _t22345, 2));
 #line 70 "compiler/main.gem"
     gem_set_line(70);
-    GemVal _t22321 = gem_g_make_show_path;
-    GemVal _t22319 = gem_g_src_path;
-    GemVal _t22320[] = {_t22319, gem_g_project_root};
-    gem_check_callable(_t22321, "compiler/main.gem", 70);
-    gem_global_set(gem_gi_show_path, _t22321.fn(_t22321.env, _t22320, 2));
+    GemVal _t22349 = gem_g_make_show_path;
+    GemVal _t22347 = gem_g_src_path;
+    GemVal _t22348[] = {_t22347, gem_g_project_root};
+    gem_check_callable(_t22349, "compiler/main.gem", 70);
+    gem_global_set(gem_gi_show_path, _t22349.fn(_t22349.env, _t22348, 2));
 #line 71 "compiler/main.gem"
     gem_set_line(71);
-    GemVal _t22322 = gem_table_new_braces();
-    gem_global_set(gem_gi_loaded, _t22322);
+    GemVal _t22350 = gem_table_new_braces();
+    gem_global_set(gem_gi_loaded, _t22350);
 #line 72 "compiler/main.gem"
     gem_set_line(72);
-    GemVal _t22323 = gem_table_new_braces();
-    gem_global_set(gem_gi_module_bindings, _t22323);
+    GemVal _t22351 = gem_table_new_braces();
+    gem_global_set(gem_gi_module_bindings, _t22351);
 #line 73 "compiler/main.gem"
     gem_set_line(73);
-    GemVal _t22324 = gem_table_new_braces();
-    gem_global_set(gem_gi_sources_by_file, _t22324);
+    GemVal _t22352 = gem_table_new_braces();
+    gem_global_set(gem_gi_sources_by_file, _t22352);
 #line 74 "compiler/main.gem"
     gem_set_line(74);
-    GemVal _t22326 = gem_g_sources_by_file;
-    GemVal _t22325 = gem_g_src_path;
-    gem_table_set(_t22326, _t22325, gem_g_source);
+    GemVal _t22354 = gem_g_sources_by_file;
+    GemVal _t22353 = gem_g_src_path;
+    gem_table_set(_t22354, _t22353, gem_g_source);
 #line 76 "compiler/main.gem"
     gem_set_line(76);
-    GemVal _t22330 = gem_g_loaded;
-    GemVal _t22327[] = {gem_g_src_path};
-    GemVal _t22329 = gem_normalize_path_fn(NULL, _t22327, 1);
-    GemVal _t22328 = gem_table_new_braces();
-    gem_table_set(_t22328, GEM_STR_LIT("exported", 8), GEM_NIL);
-    gem_table_set(_t22328, GEM_STR_LIT("loading", 7), gem_bool(1));
-    gem_table_set(_t22328, GEM_STR_LIT("parent", 6), GEM_NIL);
-    gem_table_set(_t22330, _t22329, _t22328);
+    GemVal _t22358 = gem_g_loaded;
+    GemVal _t22355[] = {gem_g_src_path};
+    GemVal _t22357 = gem_normalize_path_fn(NULL, _t22355, 1);
+    GemVal _t22356 = gem_table_new_braces();
+    gem_table_set(_t22356, GEM_STR_LIT("exported", 8), GEM_NIL);
+    gem_table_set(_t22356, GEM_STR_LIT("loading", 7), gem_bool(1));
+    gem_table_set(_t22356, GEM_STR_LIT("parent", 6), GEM_NIL);
+    gem_table_set(_t22358, _t22357, _t22356);
 #line 79 "compiler/main.gem"
     gem_set_line(79);
     gem_global_set(gem_gi_resolved_ast, GEM_NIL);
 #line 80 "compiler/main.gem"
     gem_set_line(80);
-    GemVal _t22331 = gem_g_sink;
-    static GemICacheSlot _ic_3452 = {0};
-    GemVal _t22332 = gem_table_get_cached(_t22331, "has_any", &_ic_3452);
-    gem_check_callable_field(_t22332, "has_any", "compiler/main.gem", 80);
-    if (gem_truthy(gem_not(_t22332.fn(_t22332.env, NULL, 0)))) {
+    GemVal _t22359 = gem_g_sink;
+    static GemICacheSlot _ic_3459 = {0};
+    GemVal _t22360 = gem_table_get_cached(_t22359, "has_any", &_ic_3459);
+    gem_check_callable_field(_t22360, "has_any", "compiler/main.gem", 80);
+    if (gem_truthy(gem_not(_t22360.fn(_t22360.env, NULL, 0)))) {
 #line 81 "compiler/main.gem"
         gem_set_line(81);
-    GemVal _t22337 = gem_g_print_file_warnings;
-    GemVal _t22335 = gem_g_ast;
-    GemVal _t22334 = gem_g_src_path;
-    GemVal _t22333 = gem_g_show_path;
-    GemVal _t22336[] = {_t22335, _t22334, _t22333, gem_g_sink};
-    gem_check_callable(_t22337, "compiler/main.gem", 81);
-        (void)(_t22337.fn(_t22337.env, _t22336, 4));
+    GemVal _t22365 = gem_g_print_file_warnings;
+    GemVal _t22363 = gem_g_ast;
+    GemVal _t22362 = gem_g_src_path;
+    GemVal _t22361 = gem_g_show_path;
+    GemVal _t22364[] = {_t22363, _t22362, _t22361, gem_g_sink};
+    gem_check_callable(_t22365, "compiler/main.gem", 81);
+        (void)(_t22365.fn(_t22365.env, _t22364, 4));
 #line 82 "compiler/main.gem"
         gem_set_line(82);
-    GemVal _t22351 = gem_g_resolve_loads;
-    GemVal _t22349 = gem_g_ast;
-    GemVal _t22348 = gem_g_base_dir;
-    GemVal _t22347 = gem_g_project_root;
-    GemVal _t22346 = gem_g_stdlib_root;
-    GemVal _t22345 = gem_g_loaded;
-    GemVal _t22344 = gem_g_module_bindings;
-    GemVal _t22343 = gem_g_sources_by_file;
-    GemVal _t22342 = gem_g_sink;
-    GemVal _t22341 = gem_g_show_path;
-    GemVal _t22338 = gem_table_new_braces();
-    GemVal _t22339 = gem_table_new_braces();
-    gem_table_set(_t22338, GEM_STR_LIT("prefixes", 8), _t22339);
-    GemVal _t22340 = gem_table_new_braces();
-    gem_table_set(_t22338, GEM_STR_LIT("symbols", 7), _t22340);
-    GemVal _t22350[] = {_t22349, _t22348, _t22347, _t22346, _t22345, _t22344, _t22343, _t22342, _t22341, _t22338};
-    gem_check_callable(_t22351, "compiler/main.gem", 82);
-        gem_global_set(gem_gi_resolved_ast, _t22351.fn(_t22351.env, _t22350, 10));
+    GemVal _t22379 = gem_g_resolve_loads;
+    GemVal _t22377 = gem_g_ast;
+    GemVal _t22376 = gem_g_base_dir;
+    GemVal _t22375 = gem_g_project_root;
+    GemVal _t22374 = gem_g_stdlib_root;
+    GemVal _t22373 = gem_g_loaded;
+    GemVal _t22372 = gem_g_module_bindings;
+    GemVal _t22371 = gem_g_sources_by_file;
+    GemVal _t22370 = gem_g_sink;
+    GemVal _t22369 = gem_g_show_path;
+    GemVal _t22366 = gem_table_new_braces();
+    GemVal _t22367 = gem_table_new_braces();
+    gem_table_set(_t22366, GEM_STR_LIT("prefixes", 8), _t22367);
+    GemVal _t22368 = gem_table_new_braces();
+    gem_table_set(_t22366, GEM_STR_LIT("symbols", 7), _t22368);
+    GemVal _t22378[] = {_t22377, _t22376, _t22375, _t22374, _t22373, _t22372, _t22371, _t22370, _t22369, _t22366};
+    gem_check_callable(_t22379, "compiler/main.gem", 82);
+        gem_global_set(gem_gi_resolved_ast, _t22379.fn(_t22379.env, _t22378, 10));
 #line 83 "compiler/main.gem"
         gem_set_line(83);
-    GemVal _t22354 = gem_g_find_export_node;
-    GemVal _t22352 = gem_g_resolved_ast;
-    static GemICacheSlot _ic_3453 = {0};
-    GemVal _t22353[] = {gem_table_get_cached(_t22352, "stmts", &_ic_3453)};
-    gem_check_callable(_t22354, "compiler/main.gem", 83);
-        GemVal gem_v_entry_export = _t22354.fn(_t22354.env, _t22353, 1);
+    GemVal _t22382 = gem_g_find_export_node;
+    GemVal _t22380 = gem_g_resolved_ast;
+    static GemICacheSlot _ic_3460 = {0};
+    GemVal _t22381[] = {gem_table_get_cached(_t22380, "stmts", &_ic_3460)};
+    gem_check_callable(_t22382, "compiler/main.gem", 83);
+        GemVal gem_v_entry_export = _t22382.fn(_t22382.env, _t22381, 1);
 #line 84 "compiler/main.gem"
         gem_set_line(84);
         if (gem_truthy(gem_neq(gem_v_entry_export, GEM_NIL))) {
 #line 85 "compiler/main.gem"
             gem_set_line(85);
-    GemVal _t22368 = gem_g_checked_exports;
-    GemVal _t22366 = gem_v_entry_export;
-    GemVal _t22357 = gem_g_collect_module_top_names;
-    GemVal _t22355 = gem_g_resolved_ast;
-    static GemICacheSlot _ic_3454 = {0};
-    GemVal _t22356[] = {gem_table_get_cached(_t22355, "stmts", &_ic_3454)};
-    gem_check_callable(_t22357, "compiler/main.gem", 85);
-    GemVal _t22365 = _t22357.fn(_t22357.env, _t22356, 1);
-    GemVal _t22359 = gem_g_module_name_from_path;
-    GemVal _t22358[] = {gem_g_src_path};
-    gem_check_callable(_t22359, "compiler/main.gem", 85);
-    GemVal _t22364 = _t22359.fn(_t22359.env, _t22358, 1);
-    GemVal _t22363 = gem_g_src_path;
-    GemVal _t22362 = gem_g_sources_by_file;
-    GemVal _t22361 = gem_g_sink;
-    GemVal _t22360 = gem_table_new_braces();
-    GemVal _t22367[] = {_t22366, _t22365, _t22364, _t22363, gem_bool(0), _t22362, _t22361, _t22360};
-    gem_check_callable(_t22368, "compiler/main.gem", 85);
-            (void)(_t22368.fn(_t22368.env, _t22367, 8));
+    GemVal _t22396 = gem_g_checked_exports;
+    GemVal _t22394 = gem_v_entry_export;
+    GemVal _t22385 = gem_g_collect_module_top_names;
+    GemVal _t22383 = gem_g_resolved_ast;
+    static GemICacheSlot _ic_3461 = {0};
+    GemVal _t22384[] = {gem_table_get_cached(_t22383, "stmts", &_ic_3461)};
+    gem_check_callable(_t22385, "compiler/main.gem", 85);
+    GemVal _t22393 = _t22385.fn(_t22385.env, _t22384, 1);
+    GemVal _t22387 = gem_g_module_name_from_path;
+    GemVal _t22386[] = {gem_g_src_path};
+    gem_check_callable(_t22387, "compiler/main.gem", 85);
+    GemVal _t22392 = _t22387.fn(_t22387.env, _t22386, 1);
+    GemVal _t22391 = gem_g_src_path;
+    GemVal _t22390 = gem_g_sources_by_file;
+    GemVal _t22389 = gem_g_sink;
+    GemVal _t22388 = gem_table_new_braces();
+    GemVal _t22395[] = {_t22394, _t22393, _t22392, _t22391, gem_bool(0), _t22390, _t22389, _t22388};
+    gem_check_callable(_t22396, "compiler/main.gem", 85);
+            (void)(_t22396.fn(_t22396.env, _t22395, 8));
         }
     }
 #line 89 "compiler/main.gem"
     gem_set_line(89);
-    GemVal _t22369 = gem_g_sink;
-    static GemICacheSlot _ic_3455 = {0};
-    GemVal _t22370 = gem_table_get_cached(_t22369, "has_any", &_ic_3455);
-    gem_check_callable_field(_t22370, "has_any", "compiler/main.gem", 89);
-    if (gem_truthy(_t22370.fn(_t22370.env, NULL, 0))) {
+    GemVal _t22397 = gem_g_sink;
+    static GemICacheSlot _ic_3462 = {0};
+    GemVal _t22398 = gem_table_get_cached(_t22397, "has_any", &_ic_3462);
+    gem_check_callable_field(_t22398, "has_any", "compiler/main.gem", 89);
+    if (gem_truthy(_t22398.fn(_t22398.env, NULL, 0))) {
 #line 90 "compiler/main.gem"
         gem_set_line(90);
-    GemVal _t22373 = gem_g_print_all_errors;
-    GemVal _t22371 = gem_g_sink;
-    GemVal _t22372[] = {_t22371, gem_g_show_path};
-    gem_check_callable(_t22373, "compiler/main.gem", 90);
-        (void)(_t22373.fn(_t22373.env, _t22372, 2));
+    GemVal _t22401 = gem_g_print_all_errors;
+    GemVal _t22399 = gem_g_sink;
+    GemVal _t22400[] = {_t22399, gem_g_show_path};
+    gem_check_callable(_t22401, "compiler/main.gem", 90);
+        (void)(_t22401.fn(_t22401.env, _t22400, 2));
 #line 91 "compiler/main.gem"
         gem_set_line(91);
-    GemVal _t22374[] = {gem_int(1)};
-        (void)(gem_exit_process_fn(NULL, _t22374, 1));
+    GemVal _t22402[] = {gem_int(1)};
+        (void)(gem_exit_process_fn(NULL, _t22402, 1));
     }
 #line 94 "compiler/main.gem"
     gem_set_line(94);
-    GemVal _t22378 = gem_g_shadow_entry_builtins;
-    GemVal _t22375 = gem_g_resolved_ast;
-    static GemICacheSlot _ic_3456 = {0};
-    GemVal _t22376 = gem_table_get_cached(_t22375, "stmts", &_ic_3456);
-    GemVal _t22377[] = {_t22376, gem_g_module_bindings};
-    gem_check_callable(_t22378, "compiler/main.gem", 94);
-    (void)(_t22378.fn(_t22378.env, _t22377, 2));
+    GemVal _t22406 = gem_g_shadow_entry_builtins;
+    GemVal _t22403 = gem_g_resolved_ast;
+    static GemICacheSlot _ic_3463 = {0};
+    GemVal _t22404 = gem_table_get_cached(_t22403, "stmts", &_ic_3463);
+    GemVal _t22405[] = {_t22404, gem_g_module_bindings};
+    gem_check_callable(_t22406, "compiler/main.gem", 94);
+    (void)(_t22406.fn(_t22406.env, _t22405, 2));
 #line 95 "compiler/main.gem"
     gem_set_line(95);
-    GemVal _t22380 = gem_g_lower;
-    GemVal _t22379[] = {gem_g_resolved_ast};
-    gem_check_callable(_t22380, "compiler/main.gem", 95);
-    gem_global_set(gem_gi_resolved_ast, _t22380.fn(_t22380.env, _t22379, 1));
+    GemVal _t22408 = gem_g_lower;
+    GemVal _t22407[] = {gem_g_resolved_ast};
+    gem_check_callable(_t22408, "compiler/main.gem", 95);
+    gem_global_set(gem_gi_resolved_ast, _t22408.fn(_t22408.env, _t22407, 1));
 #line 97 "compiler/main.gem"
     gem_set_line(97);
-    GemVal _t22382 = gem_g_fold_constants;
-    GemVal _t22381[] = {gem_g_resolved_ast};
-    gem_check_callable(_t22382, "compiler/main.gem", 97);
-    (void)(_t22382.fn(_t22382.env, _t22381, 1));
+    GemVal _t22410 = gem_g_fold_constants;
+    GemVal _t22409[] = {gem_g_resolved_ast};
+    gem_check_callable(_t22410, "compiler/main.gem", 97);
+    (void)(_t22410.fn(_t22410.env, _t22409, 1));
 #line 99 "compiler/main.gem"
     gem_set_line(99);
-    GemVal _t22395 = gem_g_make_codegen;
-    GemVal _t22393 = gem_g_src_path;
-    GemVal _t22392 = gem_g_module_bindings;
-    GemVal _t22391 = gem_g_show_path;
-    GemVal _t22390 = gem_g_sources_by_file;
-    GemVal _t22389 = gem_g_sink;
-    GemVal _t22384 = gem_g_build_global_display;
-    GemVal _t22383[] = {gem_g_loaded};
-    gem_check_callable(_t22384, "compiler/main.gem", 99);
-    GemVal _t22388 = _t22384.fn(_t22384.env, _t22383, 1);
-    GemVal _t22387 = gem_g_normalize_load_path;
-    GemVal _t22385[] = {gem_g_stdlib_root, GEM_STR_LIT("std", 3)};
-    GemVal _t22386[] = {gem_path_join_fn(NULL, _t22385, 2)};
-    gem_check_callable(_t22387, "compiler/main.gem", 99);
-    GemVal _t22394[] = {_t22393, _t22392, _t22391, _t22390, _t22389, _t22388, _t22387.fn(_t22387.env, _t22386, 1)};
-    gem_check_callable(_t22395, "compiler/main.gem", 99);
-    gem_global_set(gem_gi_cg, _t22395.fn(_t22395.env, _t22394, 7));
+    GemVal _t22423 = gem_g_make_codegen;
+    GemVal _t22421 = gem_g_src_path;
+    GemVal _t22420 = gem_g_module_bindings;
+    GemVal _t22419 = gem_g_show_path;
+    GemVal _t22418 = gem_g_sources_by_file;
+    GemVal _t22417 = gem_g_sink;
+    GemVal _t22412 = gem_g_build_global_display;
+    GemVal _t22411[] = {gem_g_loaded};
+    gem_check_callable(_t22412, "compiler/main.gem", 99);
+    GemVal _t22416 = _t22412.fn(_t22412.env, _t22411, 1);
+    GemVal _t22415 = gem_g_normalize_load_path;
+    GemVal _t22413[] = {gem_g_stdlib_root, GEM_STR_LIT("std", 3)};
+    GemVal _t22414[] = {gem_path_join_fn(NULL, _t22413, 2)};
+    gem_check_callable(_t22415, "compiler/main.gem", 99);
+    GemVal _t22422[] = {_t22421, _t22420, _t22419, _t22418, _t22417, _t22416, _t22415.fn(_t22415.env, _t22414, 1)};
+    gem_check_callable(_t22423, "compiler/main.gem", 99);
+    gem_global_set(gem_gi_cg, _t22423.fn(_t22423.env, _t22422, 7));
 #line 101 "compiler/main.gem"
     gem_set_line(101);
     gem_global_set(gem_gi_work_dir, GEM_NIL);
@@ -98267,18 +98373,18 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
     gem_global_set(gem_gi_c_file, GEM_NIL);
 #line 103 "compiler/main.gem"
     gem_set_line(103);
-    GemVal _t22396 = gem_g_cli;
-    static GemICacheSlot _ic_3457 = {0};
-    GemVal _t22397 = gem_not(gem_table_get_cached(_t22396, "check", &_ic_3457));
-    GemVal _t22399;
-    if (!gem_truthy(_t22397)) {
-        _t22399 = _t22397;
+    GemVal _t22424 = gem_g_cli;
+    static GemICacheSlot _ic_3464 = {0};
+    GemVal _t22425 = gem_not(gem_table_get_cached(_t22424, "check", &_ic_3464));
+    GemVal _t22427;
+    if (!gem_truthy(_t22425)) {
+        _t22427 = _t22425;
     } else {
-    GemVal _t22398 = gem_g_cli;
-    static GemICacheSlot _ic_3458 = {0};
-        _t22399 = gem_not(gem_table_get_cached(_t22398, "emit_c", &_ic_3458));
+    GemVal _t22426 = gem_g_cli;
+    static GemICacheSlot _ic_3465 = {0};
+        _t22427 = gem_not(gem_table_get_cached(_t22426, "emit_c", &_ic_3465));
     }
-    if (gem_truthy(_t22399)) {
+    if (gem_truthy(_t22427)) {
 #line 104 "compiler/main.gem"
         gem_set_line(104);
         gem_global_set(gem_gi_work_dir, gem_fn_gem_temp_dir(NULL, NULL, 0));
@@ -98287,96 +98393,96 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         if (gem_truthy(gem_eq(gem_g_work_dir, GEM_NIL))) {
 #line 106 "compiler/main.gem"
             gem_set_line(106);
-    GemVal _t22400[] = {GEM_STR_LIT("gem: cannot create a work directory under $TMPDIR (or /tmp)\n", 60)};
-            (void)(gem_eprint_fn(NULL, _t22400, 1));
+    GemVal _t22428[] = {GEM_STR_LIT("gem: cannot create a work directory under $TMPDIR (or /tmp)\n", 60)};
+            (void)(gem_eprint_fn(NULL, _t22428, 1));
 #line 107 "compiler/main.gem"
             gem_set_line(107);
-    GemVal _t22401[] = {gem_int(1)};
-            (void)(gem_exit_process_fn(NULL, _t22401, 1));
+    GemVal _t22429[] = {gem_int(1)};
+            (void)(gem_exit_process_fn(NULL, _t22429, 1));
         }
 #line 109 "compiler/main.gem"
         gem_set_line(109);
-    GemVal _t22404 = gem_add(gem_g_work_dir, GEM_STR_LIT("/", 1));
-    GemVal _t22403 = gem_g_basename_no_ext;
-    GemVal _t22402[] = {gem_g_src_path};
-    gem_check_callable(_t22403, "compiler/main.gem", 109);
-        gem_global_set(gem_gi_c_file, gem_add(gem_add(_t22404, _t22403.fn(_t22403.env, _t22402, 1)), GEM_STR_LIT(".c", 2)));
+    GemVal _t22432 = gem_add(gem_g_work_dir, GEM_STR_LIT("/", 1));
+    GemVal _t22431 = gem_g_basename_no_ext;
+    GemVal _t22430[] = {gem_g_src_path};
+    gem_check_callable(_t22431, "compiler/main.gem", 109);
+        gem_global_set(gem_gi_c_file, gem_add(gem_add(_t22432, _t22431.fn(_t22431.env, _t22430, 1)), GEM_STR_LIT(".c", 2)));
     }
 #line 111 "compiler/main.gem"
     gem_set_line(111);
-    GemVal _t22405 = gem_g_cg;
-    static GemICacheSlot _ic_3459 = {0};
-    GemVal _t22408 = gem_table_get_cached(_t22405, "compile", &_ic_3459);
-    GemVal _t22406 = gem_g_resolved_ast;
-    GemVal _t22407[] = {_t22406, gem_g_c_file};
-    gem_check_callable_field(_t22408, "compile", "compiler/main.gem", 111);
-    gem_global_set(gem_gi_c_code, _t22408.fn(_t22408.env, _t22407, 2));
+    GemVal _t22433 = gem_g_cg;
+    static GemICacheSlot _ic_3466 = {0};
+    GemVal _t22436 = gem_table_get_cached(_t22433, "compile", &_ic_3466);
+    GemVal _t22434 = gem_g_resolved_ast;
+    GemVal _t22435[] = {_t22434, gem_g_c_file};
+    gem_check_callable_field(_t22436, "compile", "compiler/main.gem", 111);
+    gem_global_set(gem_gi_c_code, _t22436.fn(_t22436.env, _t22435, 2));
 #line 114 "compiler/main.gem"
     gem_set_line(114);
-    GemVal _t22409 = gem_g_sink;
-    static GemICacheSlot _ic_3460 = {0};
-    GemVal _t22410 = gem_table_get_cached(_t22409, "has_any", &_ic_3460);
-    gem_check_callable_field(_t22410, "has_any", "compiler/main.gem", 114);
-    if (gem_truthy(_t22410.fn(_t22410.env, NULL, 0))) {
+    GemVal _t22437 = gem_g_sink;
+    static GemICacheSlot _ic_3467 = {0};
+    GemVal _t22438 = gem_table_get_cached(_t22437, "has_any", &_ic_3467);
+    gem_check_callable_field(_t22438, "has_any", "compiler/main.gem", 114);
+    if (gem_truthy(_t22438.fn(_t22438.env, NULL, 0))) {
 #line 115 "compiler/main.gem"
         gem_set_line(115);
-    GemVal _t22413 = gem_g_print_all_errors;
-    GemVal _t22411 = gem_g_sink;
-    GemVal _t22412[] = {_t22411, gem_g_show_path};
-    gem_check_callable(_t22413, "compiler/main.gem", 115);
-        (void)(_t22413.fn(_t22413.env, _t22412, 2));
+    GemVal _t22441 = gem_g_print_all_errors;
+    GemVal _t22439 = gem_g_sink;
+    GemVal _t22440[] = {_t22439, gem_g_show_path};
+    gem_check_callable(_t22441, "compiler/main.gem", 115);
+        (void)(_t22441.fn(_t22441.env, _t22440, 2));
 #line 116 "compiler/main.gem"
         gem_set_line(116);
-    GemVal _t22414[] = {gem_int(1)};
-        (void)(gem_exit_process_fn(NULL, _t22414, 1));
+    GemVal _t22442[] = {gem_int(1)};
+        (void)(gem_exit_process_fn(NULL, _t22442, 1));
     }
 #line 119 "compiler/main.gem"
     gem_set_line(119);
-    GemVal _t22415 = gem_g_cli;
-    static GemICacheSlot _ic_3461 = {0};
-    if (gem_truthy(gem_table_get_cached(_t22415, "check", &_ic_3461))) {
+    GemVal _t22443 = gem_g_cli;
+    static GemICacheSlot _ic_3468 = {0};
+    if (gem_truthy(gem_table_get_cached(_t22443, "check", &_ic_3468))) {
 #line 120 "compiler/main.gem"
         gem_set_line(120);
-    GemVal _t22416[] = {gem_int(0)};
-        (void)(gem_exit_process_fn(NULL, _t22416, 1));
+    GemVal _t22444[] = {gem_int(0)};
+        (void)(gem_exit_process_fn(NULL, _t22444, 1));
     }
 #line 123 "compiler/main.gem"
     gem_set_line(123);
-    GemVal _t22417 = gem_g_cli;
-    static GemICacheSlot _ic_3462 = {0};
-    if (gem_truthy(gem_table_get_cached(_t22417, "emit_c", &_ic_3462))) {
+    GemVal _t22445 = gem_g_cli;
+    static GemICacheSlot _ic_3469 = {0};
+    if (gem_truthy(gem_table_get_cached(_t22445, "emit_c", &_ic_3469))) {
 #line 124 "compiler/main.gem"
         gem_set_line(124);
-    GemVal _t22418[] = {gem_g_c_code};
-        (void)(gem_print(NULL, _t22418, 1));
+    GemVal _t22446[] = {gem_g_c_code};
+        (void)(gem_print(NULL, _t22446, 1));
     } else {
 #line 126 "compiler/main.gem"
         gem_set_line(126);
-    GemVal _t22420 = gem_g_basename_no_ext;
-    GemVal _t22419[] = {gem_g_src_path};
-    gem_check_callable(_t22420, "compiler/main.gem", 126);
-        GemVal gem_v_base = _t22420.fn(_t22420.env, _t22419, 1);
+    GemVal _t22448 = gem_g_basename_no_ext;
+    GemVal _t22447[] = {gem_g_src_path};
+    gem_check_callable(_t22448, "compiler/main.gem", 126);
+        GemVal gem_v_base = _t22448.fn(_t22448.env, _t22447, 1);
 #line 127 "compiler/main.gem"
         gem_set_line(127);
         GemVal *gem_v_tmp_c = gem_box_alloc();
         *gem_v_tmp_c = gem_g_c_file;
 #line 129 "compiler/main.gem"
         gem_set_line(129);
-    GemVal _t22421 = gem_g_cli;
-    static GemICacheSlot _ic_3463 = {0};
-        GemVal gem_v_out_name = gem_table_get_cached(_t22421, "out_name", &_ic_3463);
+    GemVal _t22449 = gem_g_cli;
+    static GemICacheSlot _ic_3470 = {0};
+        GemVal gem_v_out_name = gem_table_get_cached(_t22449, "out_name", &_ic_3470);
 #line 130 "compiler/main.gem"
         gem_set_line(130);
         if (gem_truthy(gem_eq(gem_v_out_name, GEM_NIL))) {
 #line 131 "compiler/main.gem"
             gem_set_line(131);
-    GemVal _t22422 = gem_g_cli;
-    static GemICacheSlot _ic_3464 = {0};
-            if (gem_truthy(gem_table_get_cached(_t22422, "run", &_ic_3464))) {
+    GemVal _t22450 = gem_g_cli;
+    static GemICacheSlot _ic_3471 = {0};
+            if (gem_truthy(gem_table_get_cached(_t22450, "run", &_ic_3471))) {
 #line 132 "compiler/main.gem"
                 gem_set_line(132);
-    GemVal _t22423 = gem_add(gem_g_work_dir, GEM_STR_LIT("/", 1));
-                gem_v_out_name = gem_add(_t22423, gem_v_base);
+    GemVal _t22451 = gem_add(gem_g_work_dir, GEM_STR_LIT("/", 1));
+                gem_v_out_name = gem_add(_t22451, gem_v_base);
             } else {
 #line 134 "compiler/main.gem"
                 gem_set_line(134);
@@ -98385,25 +98491,25 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         }
 #line 138 "compiler/main.gem"
         gem_set_line(138);
-    GemVal _t22424[] = {gem_g_install_root, GEM_STR_LIT("runtime", 7)};
-        GemVal gem_v_runtime_dir = gem_path_join_fn(NULL, _t22424, 2);
+    GemVal _t22452[] = {gem_g_install_root, GEM_STR_LIT("runtime", 7)};
+        GemVal gem_v_runtime_dir = gem_path_join_fn(NULL, _t22452, 2);
 #line 141 "compiler/main.gem"
         gem_set_line(141);
-    GemVal _t22425[] = {GEM_STR_LIT("GEM_RUNTIME", 11)};
-        GemVal gem_v_runtime_kind = gem_getenv_fn(NULL, _t22425, 1);
+    GemVal _t22453[] = {GEM_STR_LIT("GEM_RUNTIME", 11)};
+        GemVal gem_v_runtime_kind = gem_getenv_fn(NULL, _t22453, 1);
 #line 142 "compiler/main.gem"
         gem_set_line(142);
-    GemVal _t22426[] = {gem_g_install_root, GEM_STR_LIT("build/libgem_runtime.a", 22)};
+    GemVal _t22454[] = {gem_g_install_root, GEM_STR_LIT("build/libgem_runtime.a", 22)};
         GemVal *gem_v_runtime_lib = gem_box_alloc();
-        *gem_v_runtime_lib = gem_path_join_fn(NULL, _t22426, 2);
+        *gem_v_runtime_lib = gem_path_join_fn(NULL, _t22454, 2);
 #line 144 "compiler/main.gem"
         gem_set_line(144);
         GemVal gem_v___val_606 = GEM_NIL;
 #line 144 "compiler/main.gem"
         gem_set_line(144);
-    GemVal _t22427 = gem_g_cli;
-    static GemICacheSlot _ic_3465 = {0};
-        if (gem_truthy(gem_table_get_cached(_t22427, "run", &_ic_3465))) {
+    GemVal _t22455 = gem_g_cli;
+    static GemICacheSlot _ic_3472 = {0};
+        if (gem_truthy(gem_table_get_cached(_t22455, "run", &_ic_3472))) {
 #line 144 "compiler/main.gem"
             gem_set_line(144);
             gem_v___val_606 = GEM_STR_LIT(" -std=gnu11 -O0 -pthread", 24);
@@ -98418,33 +98524,33 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         *gem_v_c_flags = gem_v___val_606;
 #line 145 "compiler/main.gem"
         gem_set_line(145);
-    GemVal _t22428 = gem_eq(gem_v_runtime_kind, GEM_STR_LIT("debug", 5));
-    GemVal _t22429;
-    if (gem_truthy(_t22428)) {
-        _t22429 = _t22428;
+    GemVal _t22456 = gem_eq(gem_v_runtime_kind, GEM_STR_LIT("debug", 5));
+    GemVal _t22457;
+    if (gem_truthy(_t22456)) {
+        _t22457 = _t22456;
     } else {
-        _t22429 = gem_eq(gem_v_runtime_kind, GEM_STR_LIT("asan", 4));
+        _t22457 = gem_eq(gem_v_runtime_kind, GEM_STR_LIT("asan", 4));
     }
-        if (gem_truthy(_t22429)) {
+        if (gem_truthy(_t22457)) {
 #line 146 "compiler/main.gem"
             gem_set_line(146);
-    GemVal _t22430 = gem_g_install_root;
-    GemVal _t22431[] = {_t22430, gem_add(gem_add(GEM_STR_LIT("build/", 6), gem_v_runtime_kind), GEM_STR_LIT("/libgem_runtime.a", 17))};
-            (*gem_v_runtime_lib) = gem_path_join_fn(NULL, _t22431, 2);
+    GemVal _t22458 = gem_g_install_root;
+    GemVal _t22459[] = {_t22458, gem_add(gem_add(GEM_STR_LIT("build/", 6), gem_v_runtime_kind), GEM_STR_LIT("/libgem_runtime.a", 17))};
+            (*gem_v_runtime_lib) = gem_path_join_fn(NULL, _t22459, 2);
 #line 147 "compiler/main.gem"
             gem_set_line(147);
-    GemVal _t22432[] = {(*gem_v_runtime_lib)};
-            if (gem_truthy(gem_not(gem_file_exists_fn(NULL, _t22432, 1)))) {
+    GemVal _t22460[] = {(*gem_v_runtime_lib)};
+            if (gem_truthy(gem_not(gem_file_exists_fn(NULL, _t22460, 1)))) {
 #line 148 "compiler/main.gem"
                 gem_set_line(148);
-    GemVal _t22433 = gem_add(gem_add(GEM_STR_LIT("gem: GEM_RUNTIME=", 17), gem_v_runtime_kind), GEM_STR_LIT(" needs ", 7));
-    GemVal _t22434 = gem_add(gem_add(_t22433, (*gem_v_runtime_lib)), GEM_STR_LIT(": run 'make ", 12));
-    GemVal _t22435[] = {gem_add(gem_add(_t22434, gem_v_runtime_kind), GEM_STR_LIT("' first", 7))};
-                (void)(gem_eprint_fn(NULL, _t22435, 1));
+    GemVal _t22461 = gem_add(gem_add(GEM_STR_LIT("gem: GEM_RUNTIME=", 17), gem_v_runtime_kind), GEM_STR_LIT(" needs ", 7));
+    GemVal _t22462 = gem_add(gem_add(_t22461, (*gem_v_runtime_lib)), GEM_STR_LIT(": run 'make ", 12));
+    GemVal _t22463[] = {gem_add(gem_add(_t22462, gem_v_runtime_kind), GEM_STR_LIT("' first", 7))};
+                (void)(gem_eprint_fn(NULL, _t22463, 1));
 #line 149 "compiler/main.gem"
                 gem_set_line(149);
-    GemVal _t22436[] = {gem_int(2)};
-                (void)(gem_exit_process_fn(NULL, _t22436, 1));
+    GemVal _t22464[] = {gem_int(2)};
+                (void)(gem_exit_process_fn(NULL, _t22464, 1));
             }
 #line 151 "compiler/main.gem"
             gem_set_line(151);
@@ -98459,59 +98565,59 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         } else {
 #line 155 "compiler/main.gem"
             gem_set_line(155);
-    GemVal _t22437 = gem_neq(gem_v_runtime_kind, GEM_NIL);
-    GemVal _t22438;
-    if (!gem_truthy(_t22437)) {
-        _t22438 = _t22437;
+    GemVal _t22465 = gem_neq(gem_v_runtime_kind, GEM_NIL);
+    GemVal _t22466;
+    if (!gem_truthy(_t22465)) {
+        _t22466 = _t22465;
     } else {
-        _t22438 = gem_neq(gem_v_runtime_kind, GEM_STR_LIT("", 0));
+        _t22466 = gem_neq(gem_v_runtime_kind, GEM_STR_LIT("", 0));
     }
-    GemVal _t22439;
-    if (!gem_truthy(_t22438)) {
-        _t22439 = _t22438;
+    GemVal _t22467;
+    if (!gem_truthy(_t22466)) {
+        _t22467 = _t22466;
     } else {
-        _t22439 = gem_neq(gem_v_runtime_kind, GEM_STR_LIT("release", 7));
+        _t22467 = gem_neq(gem_v_runtime_kind, GEM_STR_LIT("release", 7));
     }
-            if (gem_truthy(_t22439)) {
+            if (gem_truthy(_t22467)) {
 #line 156 "compiler/main.gem"
                 gem_set_line(156);
-    GemVal _t22441 = gem_g_usage_error;
-    GemVal _t22440[] = {gem_add(gem_add(GEM_STR_LIT("GEM_RUNTIME must be release, debug or asan, not '", 49), gem_v_runtime_kind), GEM_STR_LIT("'", 1))};
-    gem_check_callable(_t22441, "compiler/main.gem", 156);
-                (void)(_t22441.fn(_t22441.env, _t22440, 1));
+    GemVal _t22469 = gem_g_usage_error;
+    GemVal _t22468[] = {gem_add(gem_add(GEM_STR_LIT("GEM_RUNTIME must be release, debug or asan, not '", 49), gem_v_runtime_kind), GEM_STR_LIT("'", 1))};
+    gem_check_callable(_t22469, "compiler/main.gem", 156);
+                (void)(_t22469.fn(_t22469.env, _t22468, 1));
             }
         }
 #line 158 "compiler/main.gem"
         gem_set_line(158);
-    GemVal _t22442[] = {gem_v_runtime_dir};
-        GemVal gem_v_q_rt = gem_fn_shell_quote(NULL, _t22442, 1);
+    GemVal _t22470[] = {gem_v_runtime_dir};
+        GemVal gem_v_q_rt = gem_fn_shell_quote(NULL, _t22470, 1);
 #line 160 "compiler/main.gem"
         gem_set_line(160);
-    GemVal _t22443[] = {GEM_STR_LIT("CC", 2)};
+    GemVal _t22471[] = {GEM_STR_LIT("CC", 2)};
         GemVal *gem_v_cc = gem_box_alloc();
-        *gem_v_cc = gem_getenv_fn(NULL, _t22443, 1);
+        *gem_v_cc = gem_getenv_fn(NULL, _t22471, 1);
 #line 161 "compiler/main.gem"
         gem_set_line(161);
-    GemVal _t22444 = gem_eq((*gem_v_cc), GEM_NIL);
-    GemVal _t22445;
-    if (gem_truthy(_t22444)) {
-        _t22445 = _t22444;
+    GemVal _t22472 = gem_eq((*gem_v_cc), GEM_NIL);
+    GemVal _t22473;
+    if (gem_truthy(_t22472)) {
+        _t22473 = _t22472;
     } else {
-        _t22445 = gem_eq((*gem_v_cc), GEM_STR_LIT("", 0));
+        _t22473 = gem_eq((*gem_v_cc), GEM_STR_LIT("", 0));
     }
-        if (gem_truthy(_t22445)) {
+        if (gem_truthy(_t22473)) {
 #line 162 "compiler/main.gem"
             gem_set_line(162);
             (*gem_v_cc) = GEM_STR_LIT("cc", 2);
         }
 #line 164 "compiler/main.gem"
         gem_set_line(164);
-    GemVal _t22446[] = {GEM_STR_LIT("CFLAGS", 6)};
-        GemVal gem_v_env_cflags = gem_getenv_fn(NULL, _t22446, 1);
+    GemVal _t22474[] = {GEM_STR_LIT("CFLAGS", 6)};
+        GemVal gem_v_env_cflags = gem_getenv_fn(NULL, _t22474, 1);
 #line 165 "compiler/main.gem"
         gem_set_line(165);
-    GemVal _t22447[] = {GEM_STR_LIT("LDFLAGS", 7)};
-        GemVal gem_v_env_ldflags = gem_getenv_fn(NULL, _t22447, 1);
+    GemVal _t22475[] = {GEM_STR_LIT("LDFLAGS", 7)};
+        GemVal gem_v_env_ldflags = gem_getenv_fn(NULL, _t22475, 1);
 #line 166 "compiler/main.gem"
         gem_set_line(166);
         GemVal *gem_v_inc_flags = gem_box_alloc();
@@ -98522,15 +98628,15 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         *gem_v_lib_flags = GEM_STR_LIT("", 0);
 #line 168 "compiler/main.gem"
         gem_set_line(168);
-    GemVal _t22448 = gem_g_cli;
-    static GemICacheSlot _ic_3466 = {0};
-        GemVal gem_v___for_items_607 = gem_for_items_1(gem_table_get_cached(_t22448, "cc_flags", &_ic_3466));
+    GemVal _t22476 = gem_g_cli;
+    static GemICacheSlot _ic_3473 = {0};
+        GemVal gem_v___for_items_607 = gem_for_items_1(gem_table_get_cached(_t22476, "cc_flags", &_ic_3473));
 #line 168 "compiler/main.gem"
         gem_set_line(168);
         GemVal gem_v___for_i_607 = gem_int(0);
 #line 168 "compiler/main.gem"
         gem_set_line(168);
-        int _t22450 = 0;
+        int _t22478 = 0;
         GemArenaMark _mk580;
         gem_arena_mark(&_mk580);
         while (1) {
@@ -98540,142 +98646,142 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
                 GemVal *_rp[] = {gem_v_tmp_c, gem_v_cc, gem_v_lib_flags, gem_v_runtime_lib, gem_v_c_flags, gem_v_inc_flags};
                 gem_arena_reset_region(&_mk580, _rr, 8, _rp, 6);
             }
-    GemVal _t22449 = gem_v___for_i_607;
-            if (!gem_truthy(gem_lt(_t22449, gem_for_len_1(gem_v___for_items_607)))) break;
+    GemVal _t22477 = gem_v___for_i_607;
+            if (!gem_truthy(gem_lt(_t22477, gem_for_len_1(gem_v___for_items_607)))) break;
 #line 168 "compiler/main.gem"
             gem_set_line(168);
-    GemVal _t22451 = gem_v___for_items_607;
-            GemVal gem_v_f = gem_table_get(_t22451, gem_v___for_i_607);
+    GemVal _t22479 = gem_v___for_items_607;
+            GemVal gem_v_f = gem_table_get(_t22479, gem_v___for_i_607);
 #line 168 "compiler/main.gem"
             gem_set_line(168);
             gem_v___for_i_607 = gem_add(gem_v___for_i_607, gem_int(1));
 #line 169 "compiler/main.gem"
             gem_set_line(169);
-    GemVal _t22452[] = {gem_v_f, gem_int(0), gem_int(2)};
-            if (gem_truthy(gem_eq(gem_substr_fn(NULL, _t22452, 3), GEM_STR_LIT("-I", 2)))) {
+    GemVal _t22480[] = {gem_v_f, gem_int(0), gem_int(2)};
+            if (gem_truthy(gem_eq(gem_substr_fn(NULL, _t22480, 3), GEM_STR_LIT("-I", 2)))) {
 #line 170 "compiler/main.gem"
                 gem_set_line(170);
-    GemVal _t22454 = gem_add((*gem_v_inc_flags), GEM_STR_LIT(" ", 1));
-    GemVal _t22453[] = {gem_v_f};
-                (*gem_v_inc_flags) = gem_add(_t22454, gem_fn_shell_quote(NULL, _t22453, 1));
+    GemVal _t22482 = gem_add((*gem_v_inc_flags), GEM_STR_LIT(" ", 1));
+    GemVal _t22481[] = {gem_v_f};
+                (*gem_v_inc_flags) = gem_add(_t22482, gem_fn_shell_quote(NULL, _t22481, 1));
             } else {
 #line 172 "compiler/main.gem"
                 gem_set_line(172);
-                gem_string_append_to(&(*gem_v_lib_flags), GEM_STR_LIT(" ", 1), &_t22450);
-    GemVal _t22455[] = {gem_v_f};
-                gem_string_append_to(&(*gem_v_lib_flags), gem_fn_shell_quote(NULL, _t22455, 1), &_t22450);
+                gem_string_append_to(&(*gem_v_lib_flags), GEM_STR_LIT(" ", 1), &_t22478);
+    GemVal _t22483[] = {gem_v_f};
+                gem_string_append_to(&(*gem_v_lib_flags), gem_fn_shell_quote(NULL, _t22483, 1), &_t22478);
 
             }
         }
-        if (_t22450) (*gem_v_lib_flags) = gem_string_finish((*gem_v_lib_flags));
+        if (_t22478) (*gem_v_lib_flags) = gem_string_finish((*gem_v_lib_flags));
 
 #line 175 "compiler/main.gem"
         gem_set_line(175);
-    GemVal _t22456 = gem_neq(gem_v_env_ldflags, GEM_NIL);
-    GemVal _t22457;
-    if (!gem_truthy(_t22456)) {
-        _t22457 = _t22456;
+    GemVal _t22484 = gem_neq(gem_v_env_ldflags, GEM_NIL);
+    GemVal _t22485;
+    if (!gem_truthy(_t22484)) {
+        _t22485 = _t22484;
     } else {
-        _t22457 = gem_neq(gem_v_env_ldflags, GEM_STR_LIT("", 0));
+        _t22485 = gem_neq(gem_v_env_ldflags, GEM_STR_LIT("", 0));
     }
-        if (gem_truthy(_t22457)) {
+        if (gem_truthy(_t22485)) {
 #line 176 "compiler/main.gem"
             gem_set_line(176);
-    GemVal _t22458 = gem_add(GEM_STR_LIT(" ", 1), gem_v_env_ldflags);
-            (*gem_v_lib_flags) = gem_add(_t22458, (*gem_v_lib_flags));
+    GemVal _t22486 = gem_add(GEM_STR_LIT(" ", 1), gem_v_env_ldflags);
+            (*gem_v_lib_flags) = gem_add(_t22486, (*gem_v_lib_flags));
         }
 #line 179 "compiler/main.gem"
         gem_set_line(179);
-    GemVal _t22459[] = {gem_g_install_root, GEM_STR_LIT("build/tls_libs", 14)};
-        GemVal gem_v_tls_libs_file = gem_path_join_fn(NULL, _t22459, 2);
+    GemVal _t22487[] = {gem_g_install_root, GEM_STR_LIT("build/tls_libs", 14)};
+        GemVal gem_v_tls_libs_file = gem_path_join_fn(NULL, _t22487, 2);
 #line 180 "compiler/main.gem"
         gem_set_line(180);
-    GemVal _t22460[] = {gem_g_c_code, GEM_STR_LIT("gem_tls_connect_fn", 18)};
-    GemVal _t22461 = gem_ge(gem_find_fn(NULL, _t22460, 2), gem_int(0));
-    GemVal _t22463;
-    if (!gem_truthy(_t22461)) {
-        _t22463 = _t22461;
+    GemVal _t22488[] = {gem_g_c_code, GEM_STR_LIT("gem_tls_connect_fn", 18)};
+    GemVal _t22489 = gem_ge(gem_find_fn(NULL, _t22488, 2), gem_int(0));
+    GemVal _t22491;
+    if (!gem_truthy(_t22489)) {
+        _t22491 = _t22489;
     } else {
-    GemVal _t22462[] = {gem_v_tls_libs_file};
-        _t22463 = gem_file_exists_fn(NULL, _t22462, 1);
+    GemVal _t22490[] = {gem_v_tls_libs_file};
+        _t22491 = gem_file_exists_fn(NULL, _t22490, 1);
     }
-        if (gem_truthy(_t22463)) {
+        if (gem_truthy(_t22491)) {
 #line 181 "compiler/main.gem"
             gem_set_line(181);
-    GemVal _t22466 = gem_make_fn(gem_fn___mod_string_trim, NULL);
-    GemVal _t22464[] = {gem_v_tls_libs_file};
-    GemVal _t22465[] = {gem_read_file_fn(NULL, _t22464, 1)};
-    gem_check_callable_field(_t22466, "trim", "compiler/main.gem", 181);
-            GemVal gem_v_tls_libs = _t22466.fn(_t22466.env, _t22465, 1);
+    GemVal _t22494 = gem_make_fn(gem_fn___mod_string_trim, NULL);
+    GemVal _t22492[] = {gem_v_tls_libs_file};
+    GemVal _t22493[] = {gem_read_file_fn(NULL, _t22492, 1)};
+    gem_check_callable_field(_t22494, "trim", "compiler/main.gem", 181);
+            GemVal gem_v_tls_libs = _t22494.fn(_t22494.env, _t22493, 1);
 #line 182 "compiler/main.gem"
             gem_set_line(182);
             if (gem_truthy(gem_neq(gem_v_tls_libs, GEM_STR_LIT("", 0)))) {
 #line 183 "compiler/main.gem"
                 gem_set_line(183);
-    GemVal _t22467 = gem_add((*gem_v_lib_flags), GEM_STR_LIT(" ", 1));
-                (*gem_v_lib_flags) = gem_add(_t22467, gem_v_tls_libs);
+    GemVal _t22495 = gem_add((*gem_v_lib_flags), GEM_STR_LIT(" ", 1));
+                (*gem_v_lib_flags) = gem_add(_t22495, gem_v_tls_libs);
             }
         }
 #line 186 "compiler/main.gem"
         gem_set_line(186);
-    GemVal _t22468 = gem_neq(gem_v_env_cflags, GEM_NIL);
-    GemVal _t22469;
-    if (!gem_truthy(_t22468)) {
-        _t22469 = _t22468;
+    GemVal _t22496 = gem_neq(gem_v_env_cflags, GEM_NIL);
+    GemVal _t22497;
+    if (!gem_truthy(_t22496)) {
+        _t22497 = _t22496;
     } else {
-        _t22469 = gem_neq(gem_v_env_cflags, GEM_STR_LIT("", 0));
+        _t22497 = gem_neq(gem_v_env_cflags, GEM_STR_LIT("", 0));
     }
-        if (gem_truthy(_t22469)) {
+        if (gem_truthy(_t22497)) {
 #line 187 "compiler/main.gem"
             gem_set_line(187);
-    GemVal _t22470 = gem_add((*gem_v_c_flags), GEM_STR_LIT(" ", 1));
-            (*gem_v_c_flags) = gem_add(_t22470, gem_v_env_cflags);
+    GemVal _t22498 = gem_add((*gem_v_c_flags), GEM_STR_LIT(" ", 1));
+            (*gem_v_c_flags) = gem_add(_t22498, gem_v_env_cflags);
         }
 #line 189 "compiler/main.gem"
         gem_set_line(189);
-    GemVal _t22471[] = {(*gem_v_runtime_lib)};
-        GemVal gem_v_have_runtime_lib = gem_file_exists_fn(NULL, _t22471, 1);
+    GemVal _t22499[] = {(*gem_v_runtime_lib)};
+        GemVal gem_v_have_runtime_lib = gem_file_exists_fn(NULL, _t22499, 1);
 #line 192 "compiler/main.gem"
         gem_set_line(192);
-    struct _closure___anon_264 *_t22502 = gem_alloc(sizeof(struct _closure___anon_264));
-    _t22502->_num_captures = 8;
-    _t22502->gem_v_c_flags = gem_v_c_flags;
-    _t22502->gem_v_cc = gem_v_cc;
-    GemVal *_t22503 = gem_alloc(sizeof(GemVal));
-    *_t22503 = gem_v_have_runtime_lib;
-    _t22502->gem_v_have_runtime_lib = _t22503;
-    _t22502->gem_v_inc_flags = gem_v_inc_flags;
-    _t22502->gem_v_lib_flags = gem_v_lib_flags;
-    GemVal *_t22504 = gem_alloc(sizeof(GemVal));
-    *_t22504 = gem_v_q_rt;
-    _t22502->gem_v_q_rt = _t22504;
-    _t22502->gem_v_runtime_lib = gem_v_runtime_lib;
-    _t22502->gem_v_tmp_c = gem_v_tmp_c;
-        GemVal gem_v_build = gem_make_fn(__anon_264, _t22502);
+    struct _closure___anon_265 *_t22530 = gem_alloc(sizeof(struct _closure___anon_265));
+    _t22530->_num_captures = 8;
+    _t22530->gem_v_c_flags = gem_v_c_flags;
+    _t22530->gem_v_cc = gem_v_cc;
+    GemVal *_t22531 = gem_alloc(sizeof(GemVal));
+    *_t22531 = gem_v_have_runtime_lib;
+    _t22530->gem_v_have_runtime_lib = _t22531;
+    _t22530->gem_v_inc_flags = gem_v_inc_flags;
+    _t22530->gem_v_lib_flags = gem_v_lib_flags;
+    GemVal *_t22532 = gem_alloc(sizeof(GemVal));
+    *_t22532 = gem_v_q_rt;
+    _t22530->gem_v_q_rt = _t22532;
+    _t22530->gem_v_runtime_lib = gem_v_runtime_lib;
+    _t22530->gem_v_tmp_c = gem_v_tmp_c;
+        GemVal gem_v_build = gem_make_fn(__anon_265, _t22530);
 #line 216 "compiler/main.gem"
         gem_set_line(216);
-    GemVal _t22505 = gem_g_cli;
-    static GemICacheSlot _ic_3467 = {0};
-        if (gem_truthy(gem_not(gem_table_get_cached(_t22505, "run", &_ic_3467)))) {
+    GemVal _t22533 = gem_g_cli;
+    static GemICacheSlot _ic_3474 = {0};
+        if (gem_truthy(gem_not(gem_table_get_cached(_t22533, "run", &_ic_3474)))) {
 #line 217 "compiler/main.gem"
             gem_set_line(217);
-    GemVal _t22507 = gem_v_build;
-    GemVal _t22506[] = {gem_v_out_name, GEM_NIL};
-    gem_check_callable(_t22507, "compiler/main.gem", 217);
-            (void)(_t22507.fn(_t22507.env, _t22506, 2));
+    GemVal _t22535 = gem_v_build;
+    GemVal _t22534[] = {gem_v_out_name, GEM_NIL};
+    gem_check_callable(_t22535, "compiler/main.gem", 217);
+            (void)(_t22535.fn(_t22535.env, _t22534, 2));
 #line 218 "compiler/main.gem"
             gem_set_line(218);
-    GemVal _t22508[] = {gem_g_work_dir};
-            (void)(gem_fn_gem_rmdir(NULL, _t22508, 1));
+    GemVal _t22536[] = {gem_g_work_dir};
+            (void)(gem_fn_gem_rmdir(NULL, _t22536, 1));
 #line 219 "compiler/main.gem"
             gem_set_line(219);
-    GemVal _t22509[] = {gem_int(0)};
-            (void)(gem_exit_process_fn(NULL, _t22509, 1));
+    GemVal _t22537[] = {gem_int(0)};
+            (void)(gem_exit_process_fn(NULL, _t22537, 1));
         }
 #line 224 "compiler/main.gem"
         gem_set_line(224);
-    GemVal _t22517[] = {gem_make_fn(__anon_265, NULL)};
-        GemVal gem_v_run_args = gem_build_string_fn(NULL, _t22517, 1);
+    GemVal _t22545[] = {gem_make_fn(__anon_266, NULL)};
+        GemVal gem_v_run_args = gem_build_string_fn(NULL, _t22545, 1);
 #line 231 "compiler/main.gem"
         gem_set_line(231);
         GemVal gem_v___val_610 = GEM_NIL;
@@ -98684,8 +98790,8 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         if (gem_truthy(gem_v_have_runtime_lib)) {
 #line 231 "compiler/main.gem"
             gem_set_line(231);
-    GemVal _t22518[] = {(*gem_v_runtime_lib)};
-            gem_v___val_610 = gem_fn_gem_file_hash(NULL, _t22518, 1);
+    GemVal _t22546[] = {(*gem_v_runtime_lib)};
+            gem_v___val_610 = gem_fn_gem_file_hash(NULL, _t22546, 1);
         } else {
 #line 231 "compiler/main.gem"
             gem_set_line(231);
@@ -98696,24 +98802,24 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
         GemVal gem_v_runtime_hash = gem_v___val_610;
 #line 232 "compiler/main.gem"
         gem_set_line(232);
-    GemVal _t22526 = gem_g_cache_slot;
-    GemVal _t22524 = gem_g_c_code;
-    GemVal _t22523 = (*gem_v_tmp_c);
-    GemVal _t22519 = gem_table_new();
-    gem_table_set(_t22519, gem_int(0), (*gem_v_cc));
-    gem_table_set(_t22519, gem_int(1), (*gem_v_inc_flags));
-    gem_table_set(_t22519, gem_int(2), (*gem_v_c_flags));
-    gem_table_set(_t22519, gem_int(3), (*gem_v_lib_flags));
-    gem_table_set(_t22519, gem_int(4), (*gem_v_runtime_lib));
-    gem_table_set(_t22519, gem_int(5), gem_v_runtime_hash);
-    GemVal _t22522 = gem_g_runtime_file_hashes;
-    GemVal _t22520 = gem_v_runtime_dir;
-    GemVal _t22521[] = {_t22520, gem_not(gem_v_have_runtime_lib)};
-    gem_check_callable(_t22522, "compiler/main.gem", 232);
-    gem_table_set(_t22519, gem_int(6), _t22522.fn(_t22522.env, _t22521, 2));
-    GemVal _t22525[] = {_t22524, _t22523, _t22519, gem_v_base};
-    gem_check_callable(_t22526, "compiler/main.gem", 232);
-        GemVal gem_v_slot = _t22526.fn(_t22526.env, _t22525, 4);
+    GemVal _t22554 = gem_g_cache_slot;
+    GemVal _t22552 = gem_g_c_code;
+    GemVal _t22551 = (*gem_v_tmp_c);
+    GemVal _t22547 = gem_table_new();
+    gem_table_set(_t22547, gem_int(0), (*gem_v_cc));
+    gem_table_set(_t22547, gem_int(1), (*gem_v_inc_flags));
+    gem_table_set(_t22547, gem_int(2), (*gem_v_c_flags));
+    gem_table_set(_t22547, gem_int(3), (*gem_v_lib_flags));
+    gem_table_set(_t22547, gem_int(4), (*gem_v_runtime_lib));
+    gem_table_set(_t22547, gem_int(5), gem_v_runtime_hash);
+    GemVal _t22550 = gem_g_runtime_file_hashes;
+    GemVal _t22548 = gem_v_runtime_dir;
+    GemVal _t22549[] = {_t22548, gem_not(gem_v_have_runtime_lib)};
+    gem_check_callable(_t22550, "compiler/main.gem", 232);
+    gem_table_set(_t22547, gem_int(6), _t22550.fn(_t22550.env, _t22549, 2));
+    GemVal _t22553[] = {_t22552, _t22551, _t22547, gem_v_base};
+    gem_check_callable(_t22554, "compiler/main.gem", 232);
+        GemVal gem_v_slot = _t22554.fn(_t22554.env, _t22553, 4);
 #line 233 "compiler/main.gem"
         gem_set_line(233);
         GemVal gem_v_vanished = gem_int(0);
@@ -98731,37 +98837,37 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
             if (!gem_truthy(gem_neq(gem_v_slot, GEM_NIL))) break;
 #line 235 "compiler/main.gem"
             gem_set_line(235);
-    GemVal _t22527 = gem_v_slot;
-    static GemICacheSlot _ic_3469 = {0};
-    GemVal _t22528[] = {gem_table_get_cached(_t22527, "bin", &_ic_3469)};
-            if (gem_truthy(gem_file_exists_fn(NULL, _t22528, 1))) {
+    GemVal _t22555 = gem_v_slot;
+    static GemICacheSlot _ic_3476 = {0};
+    GemVal _t22556[] = {gem_table_get_cached(_t22555, "bin", &_ic_3476)};
+            if (gem_truthy(gem_file_exists_fn(NULL, _t22556, 1))) {
 #line 236 "compiler/main.gem"
                 gem_set_line(236);
-    GemVal _t22529[] = {gem_g_work_dir};
-                (void)(gem_fn_gem_rmdir(NULL, _t22529, 1));
+    GemVal _t22557[] = {gem_g_work_dir};
+                (void)(gem_fn_gem_rmdir(NULL, _t22557, 1));
 #line 237 "compiler/main.gem"
                 gem_set_line(237);
-    GemVal _t22530 = gem_v_slot;
-    static GemICacheSlot _ic_3470 = {0};
-    GemVal _t22531 = gem_table_get_cached(_t22530, "bin", &_ic_3470);
-    GemVal _t22532[] = {_t22531, gem_v_run_args, gem_int(1)};
-                (void)(gem_fn_gem_run_program(NULL, _t22532, 3));
+    GemVal _t22558 = gem_v_slot;
+    static GemICacheSlot _ic_3477 = {0};
+    GemVal _t22559 = gem_table_get_cached(_t22558, "bin", &_ic_3477);
+    GemVal _t22560[] = {_t22559, gem_v_run_args, gem_int(1)};
+                (void)(gem_fn_gem_run_program(NULL, _t22560, 3));
 #line 238 "compiler/main.gem"
                 gem_set_line(238);
-    GemVal _t22533 = gem_v_slot;
-    static GemICacheSlot _ic_3471 = {0};
-    GemVal _t22534[] = {gem_table_get_cached(_t22533, "bin", &_ic_3471)};
-                if (gem_truthy(gem_file_exists_fn(NULL, _t22534, 1))) {
+    GemVal _t22561 = gem_v_slot;
+    static GemICacheSlot _ic_3478 = {0};
+    GemVal _t22562[] = {gem_table_get_cached(_t22561, "bin", &_ic_3478)};
+                if (gem_truthy(gem_file_exists_fn(NULL, _t22562, 1))) {
 #line 239 "compiler/main.gem"
                     gem_set_line(239);
-    GemVal _t22535 = gem_v_slot;
-    static GemICacheSlot _ic_3472 = {0};
-    GemVal _t22536[] = {gem_add(GEM_STR_LIT("gem: cannot run ", 16), gem_table_get_cached(_t22535, "bin", &_ic_3472))};
-                    (void)(gem_eprint_fn(NULL, _t22536, 1));
+    GemVal _t22563 = gem_v_slot;
+    static GemICacheSlot _ic_3479 = {0};
+    GemVal _t22564[] = {gem_add(GEM_STR_LIT("gem: cannot run ", 16), gem_table_get_cached(_t22563, "bin", &_ic_3479))};
+                    (void)(gem_eprint_fn(NULL, _t22564, 1));
 #line 240 "compiler/main.gem"
                     gem_set_line(240);
-    GemVal _t22537[] = {gem_int(1)};
-                    (void)(gem_exit_process_fn(NULL, _t22537, 1));
+    GemVal _t22565[] = {gem_int(1)};
+                    (void)(gem_exit_process_fn(NULL, _t22565, 1));
                 }
 #line 243 "compiler/main.gem"
                 gem_set_line(243);
@@ -98774,30 +98880,30 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
                 if (gem_truthy(gem_eq(gem_g_work_dir, GEM_NIL))) {
 #line 246 "compiler/main.gem"
                     gem_set_line(246);
-    GemVal _t22538[] = {GEM_STR_LIT("gem: cannot create a work directory under $TMPDIR (or /tmp)\n", 60)};
-                    (void)(gem_eprint_fn(NULL, _t22538, 1));
+    GemVal _t22566[] = {GEM_STR_LIT("gem: cannot create a work directory under $TMPDIR (or /tmp)\n", 60)};
+                    (void)(gem_eprint_fn(NULL, _t22566, 1));
 #line 247 "compiler/main.gem"
                     gem_set_line(247);
-    GemVal _t22539[] = {gem_int(1)};
-                    (void)(gem_exit_process_fn(NULL, _t22539, 1));
+    GemVal _t22567[] = {gem_int(1)};
+                    (void)(gem_exit_process_fn(NULL, _t22567, 1));
                 }
 #line 249 "compiler/main.gem"
                 gem_set_line(249);
-    GemVal _t22540 = gem_add(gem_g_work_dir, GEM_STR_LIT("/", 1));
-                GemVal gem_v_new_c = gem_add(gem_add(_t22540, gem_v_base), GEM_STR_LIT(".c", 2));
+    GemVal _t22568 = gem_add(gem_g_work_dir, GEM_STR_LIT("/", 1));
+                GemVal gem_v_new_c = gem_add(gem_add(_t22568, gem_v_base), GEM_STR_LIT(".c", 2));
 #line 250 "compiler/main.gem"
                 gem_set_line(250);
-    GemVal _t22542 = gem_g_c_code;
-    GemVal _t22541 = (*gem_v_tmp_c);
-    GemVal _t22543[] = {_t22542, _t22541, gem_v_new_c};
-                gem_global_set(gem_gi_c_code, gem_str_replace_fn(NULL, _t22543, 3));
+    GemVal _t22570 = gem_g_c_code;
+    GemVal _t22569 = (*gem_v_tmp_c);
+    GemVal _t22571[] = {_t22570, _t22569, gem_v_new_c};
+                gem_global_set(gem_gi_c_code, gem_str_replace_fn(NULL, _t22571, 3));
 #line 251 "compiler/main.gem"
                 gem_set_line(251);
                 (*gem_v_tmp_c) = gem_v_new_c;
 #line 252 "compiler/main.gem"
                 gem_set_line(252);
-    GemVal _t22544 = gem_add(gem_g_work_dir, GEM_STR_LIT("/", 1));
-                gem_v_out_name = gem_add(_t22544, gem_v_base);
+    GemVal _t22572 = gem_add(gem_g_work_dir, GEM_STR_LIT("/", 1));
+                gem_v_out_name = gem_add(_t22572, gem_v_base);
 #line 253 "compiler/main.gem"
                 gem_set_line(253);
                 if (gem_truthy(gem_ge(gem_v_vanished, gem_int(2)))) {
@@ -98806,10 +98912,10 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
             }
 #line 257 "compiler/main.gem"
             gem_set_line(257);
-    GemVal _t22545 = gem_v_slot;
-    static GemICacheSlot _ic_3473 = {0};
-    GemVal _t22546[] = {gem_table_get_cached(_t22545, "staging", &_ic_3473)};
-            GemVal gem_v_run_dir = gem_fn_gem_temp_dir_in(NULL, _t22546, 1);
+    GemVal _t22573 = gem_v_slot;
+    static GemICacheSlot _ic_3480 = {0};
+    GemVal _t22574[] = {gem_table_get_cached(_t22573, "staging", &_ic_3480)};
+            GemVal gem_v_run_dir = gem_fn_gem_temp_dir_in(NULL, _t22574, 1);
 #line 258 "compiler/main.gem"
             gem_set_line(258);
             if (gem_truthy(gem_eq(gem_v_run_dir, GEM_NIL))) {
@@ -98817,117 +98923,117 @@ static GemVal gem_user_main(void *_env, GemVal *_args, int _argc) {
             }
 #line 261 "compiler/main.gem"
             gem_set_line(261);
-    GemVal _t22547 = gem_v_run_dir;
-    GemVal _t22548[] = {_t22547, gem_v_base};
-            GemVal gem_v_run_bin = gem_path_join_fn(NULL, _t22548, 2);
+    GemVal _t22575 = gem_v_run_dir;
+    GemVal _t22576[] = {_t22575, gem_v_base};
+            GemVal gem_v_run_bin = gem_path_join_fn(NULL, _t22576, 2);
 #line 262 "compiler/main.gem"
             gem_set_line(262);
-    GemVal _t22551 = gem_v_build;
-    GemVal _t22549 = gem_v_run_bin;
-    GemVal _t22550[] = {_t22549, gem_v_run_dir};
-    gem_check_callable(_t22551, "compiler/main.gem", 262);
-            (void)(_t22551.fn(_t22551.env, _t22550, 2));
+    GemVal _t22579 = gem_v_build;
+    GemVal _t22577 = gem_v_run_bin;
+    GemVal _t22578[] = {_t22577, gem_v_run_dir};
+    gem_check_callable(_t22579, "compiler/main.gem", 262);
+            (void)(_t22579.fn(_t22579.env, _t22578, 2));
 #line 264 "compiler/main.gem"
             gem_set_line(264);
-    GemVal _t22552 = gem_v_slot;
-    static GemICacheSlot _ic_3474 = {0};
-    GemVal _t22553[] = {gem_table_get_cached(_t22552, "bin", &_ic_3474)};
-    GemVal _t22554[] = {gem_dirname_fn(NULL, _t22553, 1)};
-            (void)(gem_fn_gem_mkdirs(NULL, _t22554, 1));
+    GemVal _t22580 = gem_v_slot;
+    static GemICacheSlot _ic_3481 = {0};
+    GemVal _t22581[] = {gem_table_get_cached(_t22580, "bin", &_ic_3481)};
+    GemVal _t22582[] = {gem_dirname_fn(NULL, _t22581, 1)};
+            (void)(gem_fn_gem_mkdirs(NULL, _t22582, 1));
 #line 265 "compiler/main.gem"
             gem_set_line(265);
-    GemVal _t22556 = gem_v_run_bin;
-    GemVal _t22555 = gem_v_slot;
-    static GemICacheSlot _ic_3475 = {0};
-    GemVal _t22557[] = {_t22556, gem_table_get_cached(_t22555, "bin", &_ic_3475)};
-    GemVal _t22558 = gem_eq(gem_fn_gem_link(NULL, _t22557, 2), gem_int(1));
-    GemVal _t22561;
-    if (gem_truthy(_t22558)) {
-        _t22561 = _t22558;
+    GemVal _t22584 = gem_v_run_bin;
+    GemVal _t22583 = gem_v_slot;
+    static GemICacheSlot _ic_3482 = {0};
+    GemVal _t22585[] = {_t22584, gem_table_get_cached(_t22583, "bin", &_ic_3482)};
+    GemVal _t22586 = gem_eq(gem_fn_gem_link(NULL, _t22585, 2), gem_int(1));
+    GemVal _t22589;
+    if (gem_truthy(_t22586)) {
+        _t22589 = _t22586;
     } else {
-    GemVal _t22559 = gem_v_slot;
-    static GemICacheSlot _ic_3476 = {0};
-    GemVal _t22560[] = {gem_table_get_cached(_t22559, "bin", &_ic_3476)};
-        _t22561 = gem_file_exists_fn(NULL, _t22560, 1);
+    GemVal _t22587 = gem_v_slot;
+    static GemICacheSlot _ic_3483 = {0};
+    GemVal _t22588[] = {gem_table_get_cached(_t22587, "bin", &_ic_3483)};
+        _t22589 = gem_file_exists_fn(NULL, _t22588, 1);
     }
-            if (gem_truthy(_t22561)) {
+            if (gem_truthy(_t22589)) {
 #line 266 "compiler/main.gem"
                 gem_set_line(266);
-    GemVal _t22562[] = {gem_v_run_bin};
-                (void)(gem_remove_file_fn(NULL, _t22562, 1));
+    GemVal _t22590[] = {gem_v_run_bin};
+                (void)(gem_remove_file_fn(NULL, _t22590, 1));
 #line 267 "compiler/main.gem"
                 gem_set_line(267);
-    GemVal _t22563[] = {gem_v_run_dir};
-                (void)(gem_fn_gem_rmdir(NULL, _t22563, 1));
+    GemVal _t22591[] = {gem_v_run_dir};
+                (void)(gem_fn_gem_rmdir(NULL, _t22591, 1));
             } else {
 #line 269 "compiler/main.gem"
                 gem_set_line(269);
-    GemVal _t22564 = gem_v_run_bin;
-    GemVal _t22565[] = {_t22564, gem_v_run_args, gem_int(0)};
-                GemVal gem_v_run_ret = gem_fn_gem_run_program(NULL, _t22565, 3);
+    GemVal _t22592 = gem_v_run_bin;
+    GemVal _t22593[] = {_t22592, gem_v_run_args, gem_int(0)};
+                GemVal gem_v_run_ret = gem_fn_gem_run_program(NULL, _t22593, 3);
 #line 270 "compiler/main.gem"
                 gem_set_line(270);
-    GemVal _t22566[] = {gem_v_run_bin};
-                (void)(gem_remove_file_fn(NULL, _t22566, 1));
+    GemVal _t22594[] = {gem_v_run_bin};
+                (void)(gem_remove_file_fn(NULL, _t22594, 1));
 #line 271 "compiler/main.gem"
                 gem_set_line(271);
-    GemVal _t22567[] = {gem_v_run_dir};
-                (void)(gem_fn_gem_rmdir(NULL, _t22567, 1));
+    GemVal _t22595[] = {gem_v_run_dir};
+                (void)(gem_fn_gem_rmdir(NULL, _t22595, 1));
 #line 272 "compiler/main.gem"
                 gem_set_line(272);
-    GemVal _t22568[] = {gem_g_work_dir};
-                (void)(gem_fn_gem_rmdir(NULL, _t22568, 1));
+    GemVal _t22596[] = {gem_g_work_dir};
+                (void)(gem_fn_gem_rmdir(NULL, _t22596, 1));
 #line 273 "compiler/main.gem"
                 gem_set_line(273);
                 if (gem_truthy(gem_lt(gem_v_run_ret, gem_int(0)))) {
 #line 274 "compiler/main.gem"
                     gem_set_line(274);
-    GemVal _t22569[] = {gem_add(GEM_STR_LIT("gem: cannot run ", 16), gem_v_run_bin)};
-                    (void)(gem_eprint_fn(NULL, _t22569, 1));
+    GemVal _t22597[] = {gem_add(GEM_STR_LIT("gem: cannot run ", 16), gem_v_run_bin)};
+                    (void)(gem_eprint_fn(NULL, _t22597, 1));
 #line 275 "compiler/main.gem"
                     gem_set_line(275);
                     gem_v_run_ret = gem_int(1);
                 }
 #line 277 "compiler/main.gem"
                 gem_set_line(277);
-    GemVal _t22570[] = {gem_v_run_ret};
-                (void)(gem_exit_process_fn(NULL, _t22570, 1));
+    GemVal _t22598[] = {gem_v_run_ret};
+                (void)(gem_exit_process_fn(NULL, _t22598, 1));
             }
         }
 #line 281 "compiler/main.gem"
         gem_set_line(281);
-    GemVal _t22572 = gem_v_build;
-    GemVal _t22571[] = {gem_v_out_name, GEM_NIL};
-    gem_check_callable(_t22572, "compiler/main.gem", 281);
-        (void)(_t22572.fn(_t22572.env, _t22571, 2));
+    GemVal _t22600 = gem_v_build;
+    GemVal _t22599[] = {gem_v_out_name, GEM_NIL};
+    gem_check_callable(_t22600, "compiler/main.gem", 281);
+        (void)(_t22600.fn(_t22600.env, _t22599, 2));
 #line 282 "compiler/main.gem"
         gem_set_line(282);
-    GemVal _t22573 = gem_v_out_name;
-    GemVal _t22574[] = {_t22573, gem_v_run_args, gem_int(0)};
-        GemVal gem_v_run_ret = gem_fn_gem_run_program(NULL, _t22574, 3);
+    GemVal _t22601 = gem_v_out_name;
+    GemVal _t22602[] = {_t22601, gem_v_run_args, gem_int(0)};
+        GemVal gem_v_run_ret = gem_fn_gem_run_program(NULL, _t22602, 3);
 #line 283 "compiler/main.gem"
         gem_set_line(283);
-    GemVal _t22575[] = {gem_v_out_name};
-        (void)(gem_remove_file_fn(NULL, _t22575, 1));
+    GemVal _t22603[] = {gem_v_out_name};
+        (void)(gem_remove_file_fn(NULL, _t22603, 1));
 #line 284 "compiler/main.gem"
         gem_set_line(284);
-    GemVal _t22576[] = {gem_g_work_dir};
-        (void)(gem_fn_gem_rmdir(NULL, _t22576, 1));
+    GemVal _t22604[] = {gem_g_work_dir};
+        (void)(gem_fn_gem_rmdir(NULL, _t22604, 1));
 #line 285 "compiler/main.gem"
         gem_set_line(285);
         if (gem_truthy(gem_lt(gem_v_run_ret, gem_int(0)))) {
 #line 286 "compiler/main.gem"
             gem_set_line(286);
-    GemVal _t22577[] = {gem_add(GEM_STR_LIT("gem: cannot run ", 16), gem_v_out_name)};
-            (void)(gem_eprint_fn(NULL, _t22577, 1));
+    GemVal _t22605[] = {gem_add(GEM_STR_LIT("gem: cannot run ", 16), gem_v_out_name)};
+            (void)(gem_eprint_fn(NULL, _t22605, 1));
 #line 287 "compiler/main.gem"
             gem_set_line(287);
             gem_v_run_ret = gem_int(1);
         }
 #line 289 "compiler/main.gem"
         gem_set_line(289);
-    GemVal _t22578[] = {gem_v_run_ret};
-        (void)(gem_exit_process_fn(NULL, _t22578, 1));
+    GemVal _t22606[] = {gem_v_run_ret};
+        (void)(gem_exit_process_fn(NULL, _t22606, 1));
     }
     gem_pop_frame();
     return GEM_NIL;

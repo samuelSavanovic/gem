@@ -54,6 +54,28 @@ check "didClose without a document" "" '{"jsonrpc":"2.0","method":"textDocument/
 check "didChange without changes" "" "$OPEN" '{"jsonrpc":"2.0","method":"textDocument/didChange","params":{"textDocument":{"uri":"file:///tmp/m.gem","version":2}}}'
 check "a document ending in x." '"method":"textDocument/publishDiagnostics"' "$OPEN"
 
+# check_raw <name> <expected substring> <bytes>: a broken frame is answered, and the frame after it is read
+check_raw() {
+  local name=$1 want=$2 raw=$3
+  local out
+  out=$({ make_frame "$INIT"; printf '%s' "$raw"; make_frame "$SHUT"; } | "$BIN" lsp 2>/dev/null)
+  if [[ "$out" != *"$want"* ]]; then
+    echo "FAIL: $name: no $want in the output"
+    fails=$((fails + 1))
+  elif [[ "$out" != *'"id":9,"result":null'* ]]; then
+    echo "FAIL: $name: the server didn't answer the shutdown"
+    fails=$((fails + 1))
+  fi
+}
+
+FOO='{"jsonrpc":"2.0","id":7,"method":"foo","params":{}}'
+CRLF=$'\r\n'
+check_raw "a lowercase header name" '"id":7,"error":{"code":-32601' "content-length: ${#FOO}$CRLF$CRLF$FOO"
+check_raw "no Content-Length" '"code":-32700' "Content-Type: x$CRLF$CRLF$FOO"
+check_raw "a Content-Length that isn't a number" '"code":-32700' "Content-Length: abc$CRLF$CRLF$FOO"
+check_raw "a Content-Length over the string limit" '"code":-32700' "Content-Length: 99999999999$CRLF$CRLF$FOO"
+check_raw "a Content-Length short of the body" '"code":-32700' "Content-Length: 10$CRLF$CRLF$FOO"
+
 # after shutdown every request but exit errors, initialize included
 out=$(
   {

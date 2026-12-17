@@ -8,11 +8,13 @@ load "./workspace"
 fn run()
   workspace.start()
   let d = handlers.make_dispatcher()
+  let lost = false
   while true
-    let r = rpc.read_message()
+    let r = rpc.read_message(lost)
     if r == nil
       exit(0)
     end
+    lost = r.lost
     if not r.ok
       if r.code != nil
         rpc.write_message(rpc.make_error_response(r.id, r.code, r.message))
