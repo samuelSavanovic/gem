@@ -24,6 +24,11 @@ fn uri_to_path(uri)
   uri
 end
 
+# the inverse: the path of a document that isn't a file (`untitled:Untitled-1`) is its uri
+fn path_to_uri(path)
+  if string.starts_with(path, "/") then "file://" + path else path end
+end
+
 # reports each top-level `load` whose target is missing or a directory; modules that exist aren't opened
 fn report_load_problems(ast, text, path, base_dir, project_root, stdlib_root, sink)
   let show_path = make_show_path(path, project_root)
@@ -108,9 +113,9 @@ fn open(td)
 end
 
 fn change(td, content_changes)
-  # full sync: one change holding the whole text
+  # full sync: each change holds the whole text, so the last one stands
   if len(content_changes) > 0
-    let new_text = content_changes[0].text
+    let new_text = content_changes[-1].text
     let name = "lsp_doc:" + td.uri
     if whereis(name) != nil
       send(name, {tag: "set_text", text: new_text, version: td.version})
@@ -119,10 +124,16 @@ fn change(td, content_changes)
   nil
 end
 
+# waits until the process is gone and its name is free: a didOpen of the same uri may come next
 fn close(td)
-  let name = "lsp_doc:" + td.uri
-  if whereis(name) != nil
-    send(name, {tag: "close"})
+  let pid = whereis("lsp_doc:" + td.uri)
+  if pid != nil
+    monitor(pid)
+    send(pid, {tag: "close"})
+    receive
+    when {tag: "DOWN", pid: ^pid}
+      nil
+    end
   end
   nil
 end
@@ -182,4 +193,4 @@ fn publish_diagnostics(uri, diagnostics)
   nil
 end
 
-export open, change, close, get_text, get_symbols, get_cache, publish_diagnostics, uri_to_path
+export open, change, close, get_text, get_symbols, get_cache, publish_diagnostics, uri_to_path, path_to_uri

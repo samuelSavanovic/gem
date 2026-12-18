@@ -3,13 +3,10 @@
 # Warnings from codegen and the driver (compiler/warnings.gem) never show up: the LSP runs neither.
 
 load "./rpc"
+load "./doc"
 load "../compiler/errors" (get_source_line)
 
 let DIAGNOSTIC_SOURCE = "gem"
-
-fn path_to_uri(path)
-  "file://" + path
-end
 
 # sink columns are 1-based bytes; LSP wants 0-based UTF-16
 fn entry_range(e)
@@ -91,7 +88,7 @@ fn build_publishes(entry_uri, cache)
   let publishes = []
   let saw_entry = false
   for path in order
-    let uri = path_to_uri(path)
+    let uri = doc.path_to_uri(path)
     if uri == entry_uri
       saw_entry = true
     end
@@ -103,4 +100,4 @@ fn build_publishes(entry_uri, cache)
   publishes
 end
 
-export build_publishes, path_to_uri
+export build_publishes

@@ -155,12 +155,8 @@ fn find_first_by_name(list, name)
   nil
 end
 
-fn file_uri(path)
-  "file://" + path
-end
-
 fn module_data_for_path(path)
-  let cache = doc.get_cache(file_uri(path))
+  let cache = doc.get_cache(doc.path_to_uri(path))
   if cache != nil
     return {ast: cache.ast, symbols: cache.symbols}
   end

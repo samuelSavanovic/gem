@@ -202,6 +202,7 @@ test-lsp: $(GEM)
 	@bash tests/lsp/smoke_diagnostics.sh
 	@bash tests/lsp/smoke_load_diagnostics.sh
 	@bash tests/lsp/smoke_malformed.sh
+	@bash tests/lsp/smoke_sync.sh
 
 test-json: $(GEM)
 	@$(GEM) examples/json_parser.gem --run

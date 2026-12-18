@@ -5,10 +5,6 @@ load "./doc"
 load "./workspace"
 load "./position"
 
-fn file_uri(path)
-  "file://" + path
-end
-
 # with several vars of one name, the last one declared at or above the cursor
 fn find_var_for_cursor(vars, name, cursor_line)
   let best = nil
@@ -39,7 +35,7 @@ end
 fn location_for(path, line)
   let lsp_line = if line != nil and line > 0 then line - 1 else 0 end
   let pos = rpc.make_position(lsp_line, 0)
-  rpc.make_location(file_uri(path), rpc.make_range(pos, pos))
+  rpc.make_location(doc.path_to_uri(path), rpc.make_range(pos, pos))
 end
 
 # {path, line} or nil, within one module (no following imports)
@@ -57,8 +53,7 @@ end
 
 # the open doc's symbols if it's open (fresh), else the workspace cache
 fn symbols_for_path(path)
-  let uri = file_uri(path)
-  let cache = doc.get_cache(uri)
+  let cache = doc.get_cache(doc.path_to_uri(path))
   if cache != nil
     return cache.symbols
   end
