@@ -43,10 +43,13 @@ typedef struct {
     uint64_t pin_seq;               /* stamp for the next pinned box (see GemPinEntry.seq) */
     size_t ret_min;                 /* return-reset hysteresis (gem_arena_reset_return) */
     size_t ret_at;                  /* bytes_allocated after the last return reset */
-    uint64_t wait_clock;            /* gem_mut_clock + 1 when the process last blocked in receive or sleep, or on a socket */
+    uint64_t wait_clock;            /* gem_mut_clock + 1 when the process last blocked in receive or sleep, or on a socket,
+                                       or passed max_memory: marks older than it get an early reset */
     size_t mapped;                  /* bytes of blocks mapped */
-    size_t max_memory;              /* 0: no limit; else the process dies once mapped passes it */
-    int over_memory;                /* passed max_memory; still past it when the scheduler resumes it, it dies */
+    size_t max_memory;              /* 0: no limit; see gem_arena_check_limit */
+    int over_memory;                /* GEM_OVER_* once past max_memory, else 0 */
+    size_t over_at;                 /* GEM_OVER_GRACE ends once mapped passes this */
+    size_t over_from;               /* bytes_allocated below which mapped may stay past max_memory (after a reset) */
 } GemArena;
 
 void gem_arena_init(GemArena *arena);
@@ -54,7 +57,18 @@ void *gem_arena_alloc(GemArena *arena, size_t size);
 void gem_arena_destroy(GemArena *arena);
 GemArenaBlock *gem_arena_append_block(GemArena *arena, GemArenaBlock *after, size_t min_cap);
 void gem_arena_check_limit(GemArena *arena);
-void gem_arena_over_limit(GemArena *arena);
+/* GRACE: every loop older than the moment it passed the limit resets at its next back-edge.
+   JUDGED: the scheduler kills it when it next yields, unless its used bytes, garbage included, are under the limit.
+   GRACE turns into JUDGED at the end of a slice, once mapped passes over_at, or after a reset that leaves it
+   far past the limit. */
+enum { GEM_OVER_GRACE = 1, GEM_OVER_JUDGED = 2 };
+/* GRACE for a process that can still run to a reset, else JUDGED */
+int gem_arena_over_level(const GemArena *arena);
+/* make the running process yield at its next back-edge */
+void gem_arena_force_yield(const GemArena *arena);
+/* 1 if the arena's used bytes are past its limit; else ends over_memory */
+int gem_arena_still_over(GemArena *arena);
+void gem_arena_recheck_limit(GemArena *arena);
 size_t gem_arena_free_blocks(GemArenaBlock *block);
 
 /* minimum allocation between two resets of a loop; the real gap grows with the last reset's cost
@@ -1286,10 +1300,10 @@ static inline void gem_arena_mark(GemArenaMark *m) {
 /* the process blocked since the loop's last reset (or its start) and the loop has allocated
    max(gem_idle_reset_threshold, the last reset's budget) since. trigger is that point plus
    max(gem_reset_threshold, budget), and idle_extra is clamp(budget - idle threshold, 0, gap) (at most UINT32_MAX),
-   0 for a fresh mark. */
+   0 for a fresh mark. Past the memory limit it is due whatever the loop allocated. */
 static inline int gem_arena_idle_due(const GemArena *a, const GemArenaMark *m) {
     return a->wait_clock > m->young.clock &&
-           a->bytes_allocated > m->trigger - gem_idle_reset_gap + m->idle_extra;
+           (a->over_memory || a->bytes_allocated > m->trigger - gem_idle_reset_gap + m->idle_extra);
 }
 
 static inline int gem_arena_reset_due(const GemArenaMark *m) {

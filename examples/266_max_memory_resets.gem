@@ -1,0 +1,96 @@
+# under process_flag("max_memory") a loop resets before it passes the limit, so garbage it can free doesn't kill it
+load "std/string"
+
+fn down_reason(pid)
+  receive
+  when {tag: "DOWN", pid: ^pid, reason: r} then r
+  end
+end
+
+fn replace_records(n, rounds)
+  let kept = []
+  for i = 0, n * rounds
+    kept[i % n] = {id: i, name: "record {i}", tags: ["a", "b"]}
+  end
+  len(kept)
+end
+
+# keeps about 9 MB
+for mb in [14, 20, 28]
+  let {pid} = spawn_monitor do
+    process_flag("max_memory", mb * 1024 * 1024)
+    print("{mb} MB: kept {replace_records(16000, 8)} records")
+  end
+  print("{mb} MB: {down_reason(pid)}")
+end
+
+# what the inner loop drops, only the outer loop can free
+let nested = spawn_monitor do
+  process_flag("max_memory", 20 * 1024 * 1024)
+  let kept = []
+  for i = 0, 40
+    let batch = []
+    for j = 0, 8000
+      push(batch, {id: j, name: "r{j}"})
+    end
+    kept[i % 2] = batch
+  end
+  print("nested: kept {len(kept)} batches")
+end
+print("nested: {down_reason(nested.pid)}")
+
+# every iteration passes the limit, then runs another loop before its own back-edge
+let short = string.repeat("x", 100000)
+let long = string.repeat("y", 60)
+let drops = spawn_monitor do
+  process_flag("max_memory", 4 * 1024 * 1024)
+  let chars = 0
+  for i = 0, 20
+    let big = str_replace(short, "x", long)
+    for c in ["a", "b"]
+      chars += len(c)
+    end
+    chars += len(big)
+  end
+  print("drops: {chars}")
+end
+print("drops: {down_reason(drops.pid)}")
+
+# lifting the limit after passing it
+let lifted = spawn_monitor do
+  let s = str_replace(short, "x", long)
+  process_flag("max_memory", 1024 * 1024)
+  process_flag("max_memory", nil)
+  for i = 0, 10000
+    s = s
+  end
+  print("lifted: {len(s)}")
+end
+print("lifted: {down_reason(lifted.pid)}")
+
+# setting the limit again doesn't put off the end of a runaway
+let again = spawn_monitor do
+  let kept = nil
+  while true
+    process_flag("max_memory", 1024 * 1024)
+    kept = {next: kept}
+  end
+end
+print("again: {down_reason(again.pid)}")
+
+# over the limit when it blocks
+let blocked = spawn_monitor do
+  process_flag("max_memory", 256 * 1024)
+  let kept = [short + "a", short + "b", short + "c"]
+  receive
+  when "stop" then print("not reached: {len(kept)}")
+  end
+end
+print("blocked: {down_reason(blocked.pid)}")
+
+# what it keeps doesn't fit
+let big = spawn_monitor do
+  process_flag("max_memory", 6 * 1024 * 1024)
+  print("not reached: {replace_records(16000, 8)}")
+end
+print("too big: {down_reason(big.pid)}")

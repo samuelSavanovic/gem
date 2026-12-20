@@ -13,6 +13,7 @@ size_t gem_idle_reset_gap;
 
 #define GEM_ARENA_INITIAL_BLOCK (64 * 1024)
 #define GEM_ARENA_MAX_BLOCK    (1024 * 1024)
+#define GEM_ARENA_OVER_SLACK ((size_t)16 << 20)
 #define GEM_ARENA_ALIGN        16
 
 static size_t gem_arena_page_size(void) {
@@ -70,13 +71,51 @@ void gem_arena_init(GemArena *arena) {
     arena->mapped = sizeof(GemArenaBlock) + block->cap;
     arena->max_memory = 0;
     arena->over_memory = 0;
+    arena->over_at = 0;
+    arena->over_from = 0;
 }
 
-/* checked when a block is mapped and after a reset */
+static size_t gem_arena_over_slack(const GemArena *arena) {
+    size_t slack = arena->max_memory / 4;
+    return slack < GEM_ARENA_OVER_SLACK ? slack : GEM_ARENA_OVER_SLACK;
+}
+
+/* checked when a block is mapped, after a reset and when the limit changes */
 void gem_arena_check_limit(GemArena *arena) {
-    if (arena->max_memory && !arena->over_memory && arena->mapped > arena->max_memory) {
-        arena->over_memory = 1;
-        gem_arena_over_limit(arena);
+    if (!arena->max_memory || arena->mapped <= arena->max_memory) return;
+    if (!arena->over_memory) {
+        if (arena->bytes_allocated < arena->over_from) return;
+        arena->over_at = arena->mapped + gem_arena_over_slack(arena);
+        arena->over_memory = gem_arena_over_level(arena);
+        arena->wait_clock = gem_mut_clock + 1;
+    } else if (arena->mapped > arena->over_at) {
+        arena->over_memory = GEM_OVER_JUDGED;
+        gem_arena_force_yield(arena);
+    }
+}
+
+int gem_arena_still_over(GemArena *arena) {
+    if (arena->max_memory && arena->bytes_allocated - arena->bytes_freed > arena->max_memory) return 1;
+    if (arena->over_memory) {
+        size_t gap = gem_arena_over_slack(arena);
+        arena->over_memory = 0;
+        arena->over_from = arena->bytes_allocated + (gap < gem_reset_threshold ? gap : gem_reset_threshold);
+    }
+    return 0;
+}
+
+/* after a reset: one that leaves it far past the limit ends the grace */
+void gem_arena_recheck_limit(GemArena *arena) {
+    if (!arena->over_memory) {
+        gem_arena_check_limit(arena);
+    } else if (gem_arena_still_over(arena)) {
+        size_t slack = gem_arena_over_slack(arena);
+        size_t used = arena->bytes_allocated - arena->bytes_freed;
+        if (arena->over_at > arena->mapped + slack) arena->over_at = arena->mapped + slack;
+        if (used - arena->max_memory > slack) {
+            arena->over_memory = GEM_OVER_JUDGED;
+            gem_arena_force_yield(arena);
+        }
     }
 }
 

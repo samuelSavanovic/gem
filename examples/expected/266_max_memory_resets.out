@@ -1,0 +1,40 @@
+14 MB: kept 16000 records
+14 MB: normal
+20 MB: kept 16000 records
+20 MB: normal
+28 MB: kept 16000 records
+28 MB: normal
+nested: kept 2 batches
+nested: normal
+drops: 120000040
+drops: normal
+lifted: 6000000
+lifted: normal
+
+[Runtime Error in process 7]: out of memory: the process passed its limit of 1048576 bytes (process_flag "max_memory")
+  --> examples/266_max_memory_resets.gem:76
+    |
+ 76 |     kept = {next: kept}
+    |
+Stack trace:
+  at anonymous fn (examples/266_max_memory_resets.gem:76)
+again: out of memory
+
+[Runtime Error in process 8]: out of memory: the process passed its limit of 262144 bytes (process_flag "max_memory")
+  --> examples/266_max_memory_resets.gem:85
+    |
+ 85 |   receive
+    |
+Stack trace:
+  at anonymous fn (examples/266_max_memory_resets.gem:85)
+blocked: out of memory
+
+[Runtime Error in process 9]: out of memory: the process passed its limit of 6291456 bytes (process_flag "max_memory")
+  --> examples/266_max_memory_resets.gem:13
+    |
+ 13 |     kept[i % n] = {id: i, name: "record {i}", tags: ["a", "b"]}
+    |
+Stack trace:
+  at replace_records (examples/266_max_memory_resets.gem:13)
+  at anonymous fn (examples/266_max_memory_resets.gem:94)
+too big: out of memory

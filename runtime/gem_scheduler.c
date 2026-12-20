@@ -954,8 +954,13 @@ static void gem_free_proc_slot(int pid) {
 
 #define GEM_REDUCTION_LIMIT 4000
 
-/* the running process passed its limit: make its next back-edge yield, so the scheduler can kill it */
-void gem_arena_over_limit(GemArena *arena) {
+int gem_arena_over_level(const GemArena *arena) {
+    if (gem_current_pid < 0) return GEM_OVER_JUDGED;
+    const GemProcess *proc = &gem_proc_table[gem_current_pid];
+    return arena == &proc->arena && proc->state == GEM_PROC_READY ? GEM_OVER_GRACE : GEM_OVER_JUDGED;
+}
+
+void gem_arena_force_yield(const GemArena *arena) {
     if (gem_running_slot >= 0 && arena == &gem_proc_table[gem_running_slot].arena)
         gem_proc_table[gem_running_slot].reductions = GEM_REDUCTION_LIMIT;
 }
@@ -1478,10 +1483,9 @@ static void gem_run_proc(int i) {
     gem_running_slot = i;
     gem_stack_limit = (uintptr_t)proc->stack_lo + GEM_STACK_RED_ZONE;
     int oom = 0;
-    if (proc->arena.over_memory) {
-        GemArena *a = &proc->arena;
-        if (a->bytes_allocated - a->bytes_freed > a->max_memory) oom = 1;
-        else a->over_memory = 0;
+    if (proc->arena.over_memory && gem_arena_still_over(&proc->arena)) {
+        if (proc->arena.over_memory == GEM_OVER_JUDGED) oom = 1;
+        else proc->arena.over_memory = GEM_OVER_JUDGED;   /* one more slice to reach a reset */
     }
     if (oom) {
         gem_report_out_of_memory(i);
@@ -1511,8 +1515,9 @@ static void gem_run_proc(int i) {
         gem_deliver_down_messages(i, reason);
         gem_unregister_name_for_pid(i);
         gem_propagate_exit(i, reason);
-    } else if (proc->arena.over_memory && proc->state != GEM_PROC_READY) {
-        /* passed its limit, then blocked: run it again so the check above kills it */
+    } else if (proc->arena.max_memory && proc->state != GEM_PROC_READY && gem_arena_still_over(&proc->arena)) {
+        /* blocked past its limit: run it again so the check above kills it */
+        proc->arena.over_memory = GEM_OVER_JUDGED;
         gem_proc_set_state(i, GEM_PROC_READY);
     }
 }
@@ -2055,6 +2060,9 @@ GemVal gem_process_flag_builtin(void *_env, GemVal *args, int argc) {
             gem_error("process_flag: \"max_memory\" takes a number of bytes above 0, or nil for no limit");
         size_t old = proc->arena.max_memory;
         proc->arena.max_memory = args[1].type == VAL_NIL ? 0 : (size_t)args[1].ival;
+        /* setting a limit again doesn't renew the grace */
+        if (proc->arena.mapped <= proc->arena.max_memory || !proc->arena.max_memory) proc->arena.over_memory = 0;
+        if (proc->arena.max_memory < old || !proc->arena.max_memory) proc->arena.over_from = 0;
         gem_arena_check_limit(&proc->arena);
         return old ? gem_int((int64_t)old) : GEM_NIL;
     }

@@ -877,13 +877,13 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
     GemArena *arena = &proc->arena;
     GEM_ASSERT(mark->base.arena == arena && mark->young.arena == arena,
                "a reset of a mark taken in another process's arena");
-    /* survivors are copied before the region is unmapped: check the limit after */
+    /* survivors are copied before the region is unmapped: check the limit after, against what is left */
     size_t max_memory = arena->max_memory;
     arena->max_memory = 0;
 
     /* full before the first promotion, once kept memory passes old_limit, or past the memory limit */
     int full = mark->young.clock == mark->base.clock || mark->old_bytes > mark->old_limit ||
-               (max_memory && arena->mapped > max_memory);
+               arena->over_memory;
     GemArenaPoint *pt = full ? &mark->base : &mark->young;
     GemArenaBlock *mb = pt->block;
 
@@ -1109,18 +1109,16 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
     *scanned_out = scanned;
     *region_out = region_used;
 
+    /* under a memory limit, promoted garbage gets half the room a full reset leaves, and each budget half
+       the room left: the rest is for what an iteration allocates before it reaches its back-edge */
+    size_t room = max_memory > arena->mapped ? max_memory - arena->mapped : 0;
     size_t budget;
     if (full) {
         /* kept at least half: mostly live, so wait for 4x growth, not 2x */
         size_t factor = (mark->old_bytes > 0 && 2 * copied >= region_bytes) ? 4 : 2;
         mark->old_bytes = copied;
         mark->old_limit = factor * copied + gem_reset_threshold;
-        /* under a memory limit, promoted garbage gets only the room the limit leaves */
-        if (max_memory) {
-            size_t room = max_memory > arena->mapped + gem_reset_threshold
-                              ? max_memory - arena->mapped - gem_reset_threshold : 0;
-            if (mark->old_limit > copied + room) mark->old_limit = copied + room;
-        }
+        if (max_memory && mark->old_limit > copied + room / 2) mark->old_limit = copied + room / 2;
         /* the promotions before it already paid for the full copy */
         budget = scanned / 2;
     } else {
@@ -1128,12 +1126,13 @@ static void gem_region_reset_impl(GemArenaMark *mark, GemVal **roots, int n_root
         mark->old_bytes += copied + (copied > 0 && !tail_free ? mb->cap - mb->used : 0);
         budget = 2 * copied + scanned / 2;
     }
+    if (max_memory && budget > room / 2) budget = room / 2;
     mark->trigger = arena->bytes_allocated + (budget > gem_reset_threshold ? budget : gem_reset_threshold);
     size_t extra = budget > gem_idle_reset_threshold ? budget - gem_idle_reset_threshold : 0;
     if (extra > gem_idle_reset_gap) extra = gem_idle_reset_gap;
     mark->idle_extra = extra > UINT32_MAX ? UINT32_MAX : (uint32_t)extra;
     arena->max_memory = max_memory;
-    gem_arena_check_limit(arena);
+    gem_arena_recheck_limit(arena);
 #ifdef GEM_DEBUG
     gem_debug_check_reset(proc, mark, &region, roots, n_roots, pinned_roots, n_pinned, region_used + copied);
 #endif
@@ -1210,6 +1209,12 @@ void gem_arena_reset_return(const GemArenaPoint *pt, GemVal *ret, int own_frames
        geometrically instead of happening at every level. */
     size_t factor = 2 * copied >= region ? 4 : 2;
     arena->ret_min = factor * copied + scanned / 2;
+    /* under a memory limit it waits for no more than half the room left */
+    if (arena->max_memory) {
+        size_t room = arena->max_memory > arena->mapped ? (arena->max_memory - arena->mapped) / 2 : 0;
+        if (room < gem_reset_threshold) room = gem_reset_threshold;
+        if (arena->ret_min > copied + room) arena->ret_min = copied + room;
+    }
     arena->ret_at = arena->bytes_allocated;
     gem_rstats.ret++;
     gem_rstats.ret_copied += copied;
