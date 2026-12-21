@@ -52,6 +52,8 @@ expected=(
   "module_name_clash:1:1"
   "module_name_not_ident:1:1"
   "double_typo:2:4"
+  "missing_separators:10:10"
+  "unknown_escapes:6:6"
   "missing_end:1:1"
   "missing_end_sibling:1:1"
   "did_you_mean:5:5"

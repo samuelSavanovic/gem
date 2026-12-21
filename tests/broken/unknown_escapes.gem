@@ -1,0 +1,7 @@
+let a = "\x41"
+let b = "a\d{1 + 1}\u"
+let c = """
+  \q
+  """
+let d = "it\'s"
+let e = "\é"

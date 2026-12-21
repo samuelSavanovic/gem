@@ -46,6 +46,8 @@ fn digit_val(ch)
   end
 end
 
+let BLOCK_ENDS = {end: true, elif: true, else: true, when: true, after: true, then: true}
+
 fn str_to_int(s)
   let result = 0
   for i = 0, len(s)
@@ -538,6 +540,31 @@ fn make_parser(tokens, source, file, sink)
     end
   end
 
+  # after an entry of a list closed by `closer`: a comma, or the closer itself
+  let entry_sep = fn(closer)
+    skip_nl()
+    let t = tokens[pos]
+    if t.type == ","
+      pos += 1
+      skip_nl()
+    elif t.type != closer and t.type != "EOF"
+      report_generic(t.line, t.col, span_of(t), "expected `,` or `{closer}`, found {tok_desc(t)}", "entries are separated by commas")
+    end
+  end
+
+  # after a statement: a new line, `;` or the end of the block
+  # tokens not listed here are left for parse_stmt to report
+  let stmt_sep = fn()
+    let t = tokens[pos]
+    let ty = t.type
+    if ty == "NEWLINE" or tokens[pos - 1].type == "NEWLINE"
+      # an error's recovery may have taken the new line already
+      skip_nl()
+    elif (ty == "NAME" or ty == "NUMBER" or ty == "STRING" or ty == "INTERP_START" or ty == "\{" or is_keyword_tok(t)) and not has_key(BLOCK_ENDS, ty)
+      report_generic(t.line, t.col, span_of(t), "expected the end of the line, found {tok_desc(t)}", "write each statement on its own line, or put `;` between them")
+    end
+  end
+
   let parse_expr = nil
   # assignment or value (parse_expr rejects assignments)
   let parse_stmt_expr = nil
@@ -635,11 +662,7 @@ fn make_parser(tokens, source, file, sink)
               bind(rest_tok)
               drest = rest_tok.value
             end
-            skip_nl()
-            if peek().type == ","
-              advance()
-              skip_nl()
-            end
+            entry_sep("}")
             if peek().type != "}"
               let bad = peek()
               report(bad.line, bad.col, len(bad.value), "`...{drest}` must be the last entry of the pattern", nil)
@@ -661,11 +684,7 @@ fn make_parser(tokens, source, file, sink)
           else
             push(ddflts, nil)
           end
-          skip_nl()
-          if peek().type == ","
-            advance()
-            skip_nl()
-          end
+          entry_sep("}")
           force_progress(_lp)
         end
         expect("}")
@@ -766,7 +785,7 @@ fn make_parser(tokens, source, file, sink)
     while peek().type != "end" and peek().type != "elif" and peek().type != "else" and peek().type != "when" and peek().type != "after" and peek().type != "then" and not at_end()
       let _lp = pos
       push(stmts, parse_stmt())
-      skip_nl()
+      stmt_sep()
       force_progress(_lp)
     end
     stmts
@@ -781,7 +800,7 @@ fn make_parser(tokens, source, file, sink)
     while peek().type != "end" and not at_end()
       let _lp = pos
       push(stmts, parse_stmt())
-      skip_nl()
+      stmt_sep()
       force_progress(_lp)
     end
     header_depth = saved_header_depth
@@ -933,11 +952,7 @@ fn make_parser(tokens, source, file, sink)
         let entry = make_table_entry(key_tok.value, val)
         if int_key != nil then set_int_key(entry, int_key) end
         push(entries, entry)
-        skip_nl()
-        if peek().type == ","
-          advance()
-          skip_nl()
-        end
+        entry_sep("}")
         force_progress(_lp)
       end
       expect("}")
@@ -951,11 +966,7 @@ fn make_parser(tokens, source, file, sink)
       while peek().type != "]" and not at_end()
         let _lp = pos
         push(elements, parse_expr())
-        skip_nl()
-        if peek().type == ","
-          advance()
-          skip_nl()
-        end
+        entry_sep("]")
         force_progress(_lp)
       end
       expect("]")
@@ -1491,11 +1502,7 @@ fn make_parser(tokens, source, file, sink)
         let entry = make_pat_table_entry(key_name, sub_pat, key_tok.line)
         if int_key != nil then set_int_key(entry, int_key) end
         push(entries, entry)
-        skip_nl()
-        if peek().type == ","
-          advance()
-          skip_nl()
-        end
+        entry_sep("}")
         force_progress(_lp)
       end
       expect("}")
@@ -1509,11 +1516,7 @@ fn make_parser(tokens, source, file, sink)
       while peek().type != "]" and not at_end()
         let _lp = pos
         push(elements, parse_pattern())
-        skip_nl()
-        if peek().type == ","
-          advance()
-          skip_nl()
-        end
+        entry_sep("]")
         force_progress(_lp)
       end
       expect("]")
@@ -1714,11 +1717,7 @@ fn make_parser(tokens, source, file, sink)
           else
             push(dflts, nil)
           end
-          skip_nl()
-          if peek().type == ","
-            advance()
-            skip_nl()
-          end
+          entry_sep("}")
           force_progress(_lp)
         end
         expect("}")
@@ -1759,11 +1758,7 @@ fn make_parser(tokens, source, file, sink)
           else
             push(dflts, nil)
           end
-          skip_nl()
-          if peek().type == ","
-            advance()
-            skip_nl()
-          end
+          entry_sep("]")
           force_progress(_lp)
         end
         expect("]")
@@ -2189,7 +2184,7 @@ fn make_parser(tokens, source, file, sink)
       let _lp = pos
       top_stmt_pos = pos
       push(stmts, parse_stmt())
-      skip_nl()
+      stmt_sep()
       force_progress(_lp)
     end
     make_program(stmts)

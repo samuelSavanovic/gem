@@ -1,0 +1,15 @@
+# `;` ends a statement like a new line does; entries take a comma, also after the last one
+let a = 1; let b = 2
+let square = fn(x) let y = x * x; y end
+if a < b then print("less"); print(square(3)) end
+for i = 0, 2 print(i) end
+print([1, 2,], {a: a,
+  b: b,
+})
+let [c,
+  d] = [3,
+  4]
+print(c, d);
+
+# single-quoted strings keep an unknown escape, for regexes and Windows paths
+print('\d+\x', "\\d+")

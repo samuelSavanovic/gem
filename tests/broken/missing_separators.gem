@@ -1,0 +1,15 @@
+let a = {x: 1 y: 2}
+let b = [1 "two"]
+let c = [
+  "a"
+  "b",
+]
+let f = fn() print("x") 3 end
+print(1) print(2)
+let {m n} = {m: 1, n: 2}
+fn k({p q}) p end
+match b
+when [a1 b1] then nil
+end
+if m == 1 then print(1) {y: 2} end
+let x = 1 let y = 2

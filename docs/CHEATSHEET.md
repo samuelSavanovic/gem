@@ -5,6 +5,7 @@ Gem's syntax, builtins and standard library modules on one page.
 ```gem
 # Variables
 let x = 10
+let a = 1; let b = 2                 # statements on one line need `;`; entries of a table or array need `,`
 let {a, b} = tbl                     # table destructuring
 let [first, second] = arr            # array destructuring
 let {port = 8080, host = "0.0.0.0"} = opts   # field defaults (fire on a missing key, not nil)

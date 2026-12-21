@@ -22,7 +22,7 @@ for k = 0, 3
   end
   while (match k when 2 then continue else false end)
   end
-  while (if k == 0 then (fn() while true break end true end)() end)
+  while (if k == 0 then (fn() while true break end; true end)() end)
   end
   while (if k == 0 then while true break end; false end)
   end

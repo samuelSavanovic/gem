@@ -72,7 +72,7 @@ print(missing.ok, find(missing.error, "No such file") > 0)
 print(pcall(fn() io.lines(42, fn(l) nil end) end).error)
 
 # a \r\n split across two blocks, and a long line with no final newline
-let crlf = file("crlf", build_string do |add| for i = 0, 65535 add("y") end add("\r\nz\r\n") end)
+let crlf = file("crlf", build_string do |add| for i = 0, 65535; add("y") end; add("\r\nz\r\n") end)
 print(table_lens(io.read_lines(crlf)))
 let tail = file("tail", build_string do |add| for i = 0, 200000 add("t") end end)
 print(table_lens(io.read_lines(tail)), len(io.reader(tail).next()))

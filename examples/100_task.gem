@@ -63,7 +63,7 @@ print("test7: owner still gets {task.await(mine)}")
 let ts = []
 for i = 0, 5
   let k = i
-  push(ts, task.async(fn() sleep(50 - k * 10) k * k end))
+  push(ts, task.async(fn() sleep(50 - k * 10); k * k end))
 end
 let squares = task.await_all(ts)
 print("test8: {squares[0]} {squares[1]} {squares[2]} {squares[3]} {squares[4]}")
@@ -77,7 +77,7 @@ let r9 = pcall task.await_all(mixed)
 print("test9: ok={r9.ok} error={r9.error} second_alive={alive(mixed[1].pid)} mailbox={mailbox_len()}")
 
 let early = task.async(fn() 1 end)
-let failing = task.async(fn() sleep(20) error("late failure") end)
+let failing = task.async(fn() sleep(20); error("late failure") end)
 sleep(5)
 # `early` has exited; spawn until one reuses its slot (pid modulo the 262,144-slot table).
 # Slots are reused once 1,024 have been handed out, so the loop finds one.
@@ -100,7 +100,7 @@ if bystander != nil
   kill(bystander, "cleanup")
 end
 
-let r10 = pcall task.await_all([task.async(fn() sleep(10) 1 end), task.async(fn() sleep(10000) end)], 50)
+let r10 = pcall task.await_all([task.async(fn() sleep(10); 1 end), task.async(fn() sleep(10000) end)], 50)
 print("test10: ok={r10.ok} error={r10.error}")
 
 let outer = task.async do

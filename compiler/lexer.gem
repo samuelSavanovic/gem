@@ -119,6 +119,19 @@ fn apply_escape(esc, mode)
   nil
 end
 
+# an unknown escape in a double-quoted string; single-quoted ones keep it as written
+fn report_escape(sink, source, file, line, col, esc)
+  let msg = if ord(esc) < 33 or ord(esc) > 126 then "this `\\` starts no escape" else "`\\{esc}` is not an escape" end
+  let hint = if esc == "x" or esc == "u" or esc == "U"
+    "`chr(n)` makes a byte from its number; for a backslash, write `\\\\`"
+  elif esc == "'"
+    "in double quotes, `'` needs no `\\`"
+  else
+    "for a backslash, write `\\\\`; the escapes are \\n \\r \\t \\0 \\\\ \\\" \\\{ \\}"
+  end
+  sink.report(source, file, line, col, if ord(esc) > 126 then 1 else 2 end, msg, hint)
+end
+
 # A `"""` string is dedented by its closing line's indentation. These helpers find that line before the real
 # scan, skipping interpolations (which can hold `"""` strings). Unterminated: -1, or nil from tq_scan_body.
 
@@ -489,6 +502,9 @@ fn tokenize(source, file, sink)
             end
             let tqe = source[pos]
             let esc_result = apply_escape(tqe, "dq")
+            if esc_result == nil and tqe != "\n"
+              report_escape(sink, source, file, line, pos - line_start, tqe)
+            end
             if esc_result != nil
               buf_push(val, esc_result)
             else
@@ -540,6 +556,9 @@ fn tokenize(source, file, sink)
             line_start = pos + 1
           end
           let esc_result = apply_escape(esc, "dq")
+          if esc_result == nil and esc != "\n"
+            report_escape(sink, source, file, line, pos - line_start, esc)
+          end
           if esc_result != nil
             buf_push(val, esc_result)
           else
@@ -982,6 +1001,9 @@ fn tokenize(source, file, sink)
             end
             let tqre = source[pos]
             let esc_result = apply_escape(tqre, "dq")
+            if esc_result == nil and tqre != "\n"
+              report_escape(sink, source, file, line, pos - line_start, tqre)
+            end
             if esc_result != nil
               buf_push(val, esc_result)
             else
@@ -1040,6 +1062,9 @@ fn tokenize(source, file, sink)
             line_start = pos + 1
           end
           let esc_result = apply_escape(esc, "dq")
+          if esc_result == nil and esc != "\n"
+            report_escape(sink, source, file, line, pos - line_start, esc)
+          end
           if esc_result != nil
             buf_push(val, esc_result)
           else
