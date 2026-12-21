@@ -213,6 +213,15 @@ fn serve(module, caller, ref)
   loop(module, res.value.state, set_timeout(nil, res.value.timeout))
 end
 
+# for the requests that wait: a process can't answer itself while it does
+fn other_pid(target, caller, problem)
+  let pid = target_pid(target, caller)
+  if pid == self()
+    error("{caller}: {problem}")
+  end
+  pid
+end
+
 fn check_timeout(timeout_ms, caller)
   if timeout_ms != nil and type(timeout_ms) != "int"
     error("{caller}: timeout must be an int (milliseconds) or nil, got {type(timeout_ms)}")
@@ -263,7 +272,7 @@ end
 ## Raises `gen_server.call: timeout` after `timeout_ms` (nil: forever), or `gen_server.call: server exited: <reason>`.
 fn call(target, msg, timeout_ms = 5000)
   # `added` is false when the caller already monitors pid
-  let pid = target_pid(target, "gen_server.call")
+  let pid = other_pid(target, "gen_server.call", "a process can't call itself, it would wait for its own reply")
   check_timeout(timeout_ms, "gen_server.call")
   let ref = make_ref()
   let added = monitor(pid)
@@ -302,7 +311,7 @@ end
 
 ## Stops the server with `reason` after what's already queued and waits for it to exit (`timeout_ms` nil: no limit).
 fn stop(target, reason = "normal", timeout_ms = 5000)
-  let pid = target_pid(target, "gen_server.stop")
+  let pid = other_pid(target, "gen_server.stop", "a server can't stop itself with this; return \{stop: reason\} from the callback")
   if type(reason) != "string"
     error("gen_server.stop: reason must be a string, got {type(reason)}")
   end

@@ -424,6 +424,15 @@ fn start(spec)
   {pid: pid, shutdown: nil}
 end
 
+# for the requests that wait: a child's `start` runs in the supervisor, which can't answer itself
+fn other_pid(target, caller)
+  let pid = target_pid(target, caller)
+  if pid == self()
+    error("{caller}: called from the supervisor itself (a child's start runs in it), which can't answer while it waits")
+  end
+  pid
+end
+
 fn check_timeout(timeout_ms, caller)
   if timeout_ms != nil and type(timeout_ms) != "int"
     error("{caller}: timeout must be an int (milliseconds) or nil, got {type(timeout_ms)}")
@@ -472,7 +481,7 @@ end
 
 ## The children as `{id, pid, restart}` in spec order, pid -1 when not running. Raises on timeout or a dead supervisor.
 fn which_children(target, timeout_ms = 5000)
-  let pid = target_pid(target, "supervisor.which_children")
+  let pid = other_pid(target, "supervisor.which_children")
   check_timeout(timeout_ms, "supervisor.which_children")
   let ref = make_ref()
   let added = monitor(pid)
@@ -496,7 +505,7 @@ end
 
 ## Stops the supervisor and its children (in reverse order), returning once it exits. `timeout_ms` nil: no limit.
 fn stop(target, timeout_ms = nil)
-  let pid = target_pid(target, "supervisor.stop")
+  let pid = other_pid(target, "supervisor.stop")
   check_timeout(timeout_ms, "supervisor.stop")
   let added = monitor(pid)
   kill(pid, "shutdown")

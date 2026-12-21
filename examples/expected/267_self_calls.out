@@ -1,0 +1,16 @@
+in init: gen_server.call: a process can't call itself, it would wait for its own reply
+call by pid: gen_server.call: a process can't call itself, it would wait for its own reply
+call by handle: gen_server.call: a process can't call itself, it would wait for its own reply
+call by name: gen_server.call: a process can't call itself, it would wait for its own reply
+stop: gen_server.stop: a server can't stop itself with this; return {stop: reason} from the callback
+before the cast: 0
+after the cast: 1
+supervisor.which_children: supervisor.which_children: called from the supervisor itself (a child's start runs in it), which can't answer while it waits
+supervisor.stop: supervisor.stop: called from the supervisor itself (a child's start runs in it), which can't answer while it waits
+children: 1
+start_child: dynamic_supervisor.start_child: called from the supervisor itself (a child's start runs in it), which can't answer while it waits
+terminate_child: dynamic_supervisor.terminate_child: called from the supervisor itself (a child's start runs in it), which can't answer while it waits
+which_children: dynamic_supervisor.which_children: called from the supervisor itself (a child's start runs in it), which can't answer while it waits
+dynamic_supervisor.stop: dynamic_supervisor.stop: called from the supervisor itself (a child's start runs in it), which can't answer while it waits
+children: 1
+not a server: gen_server.call: a process can't call itself, it would wait for its own reply

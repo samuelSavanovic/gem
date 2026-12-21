@@ -1,0 +1,68 @@
+# a server or supervisor that calls or stops itself raises at once instead of waiting for its own answer
+load "std/gen_server"
+load "std/supervisor"
+load "std/dynamic_supervisor"
+
+fn attempt(what, f)
+  let t0 = time_ms()
+  let r = pcall f()
+  print("{what}: {r.error}{if time_ms() - t0 > 150 then " (waited)" else "" end}")
+end
+
+fn idle()
+  spawn_link do
+    receive
+    when "stop" then nil
+    end
+  end
+end
+
+let SERVER = {
+  init: fn()
+    attempt("in init", fn() gen_server.call("srv267", "x", 200) end)
+    {state: 0}
+  end,
+  handle_call: fn(msg, from, n)
+    if msg == "self"
+      attempt("call by pid", fn() gen_server.call(self(), "x", 200) end)
+      attempt("call by handle", fn() gen_server.call({pid: self()}, "x", 200) end)
+      attempt("call by name", fn() gen_server.call("srv267", "x", 200) end)
+      attempt("stop", fn() gen_server.stop(self(), "normal", 200) end)
+      # a cast doesn't wait, so a server may send itself one
+      gen_server.cast(self(), "bump")
+    end
+    {reply: n, state: n}
+  end,
+  handle_cast: fn(msg, n) {state: n + 1} end,
+  handle_info: fn(msg, n)
+    print("stray message: {msg}")
+    {state: n}
+  end
+}
+
+let g = gen_server.start(SERVER, {name: "srv267"})
+print("before the cast: {gen_server.call(g, "self")}")
+print("after the cast: {gen_server.call(g, "get")}")
+gen_server.stop(g)
+
+# a child's start runs in the supervisor
+let sup = supervisor.start({children: [{id: "a", start: fn()
+  attempt("supervisor.which_children", fn() supervisor.which_children(self(), 200) end)
+  attempt("supervisor.stop", fn() supervisor.stop(self(), 200) end)
+  idle()
+end}]})
+print("children: {len(supervisor.which_children(sup))}")
+supervisor.stop(sup)
+
+let dyn = dynamic_supervisor.start({child: {start: fn(args)
+  attempt("start_child", fn() dynamic_supervisor.start_child(self(), "y", 200) end)
+  attempt("terminate_child", fn() dynamic_supervisor.terminate_child(self(), self(), 200) end)
+  attempt("which_children", fn() dynamic_supervisor.which_children(self(), 200) end)
+  attempt("dynamic_supervisor.stop", fn() dynamic_supervisor.stop(self(), 200) end)
+  idle()
+end}})
+dynamic_supervisor.start_child(dyn, "x")
+print("children: {len(dynamic_supervisor.which_children(dyn))}")
+dynamic_supervisor.stop(dyn)
+
+attempt("not a server", fn() gen_server.call(self(), "x", 200) end)

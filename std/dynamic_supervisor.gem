@@ -401,6 +401,15 @@ fn start(opts)
   {pid: pid, shutdown: nil}
 end
 
+# for the requests that wait: a child's `start` runs in the supervisor, which can't answer itself
+fn other_pid(target, caller)
+  let pid = target_pid(target, caller)
+  if pid == self()
+    error("{caller}: called from the supervisor itself (a child's start runs in it), which can't answer while it waits")
+  end
+  pid
+end
+
 fn check_timeout(timeout_ms, caller)
   if timeout_ms != nil and type(timeout_ms) != "int"
     error("{caller}: timeout must be an int (milliseconds) or nil, got {type(timeout_ms)}")
@@ -449,7 +458,7 @@ end
 
 # raises `<caller>: ...` on timeout, a dead supervisor, or the error the request failed with
 fn request(target, msg, caller, timeout_ms)
-  let pid = target_pid(target, caller)
+  let pid = other_pid(target, caller)
   check_timeout(timeout_ms, caller)
   let ref = make_ref()
   msg.reply_to = self()
@@ -496,7 +505,7 @@ end
 
 ## Stops the supervisor and its children (last started first), returning once it exits. `timeout_ms` nil: no limit.
 fn stop(target, timeout_ms = nil)
-  let pid = target_pid(target, "dynamic_supervisor.stop")
+  let pid = other_pid(target, "dynamic_supervisor.stop")
   check_timeout(timeout_ms, "dynamic_supervisor.stop")
   let added = monitor(pid)
   kill(pid, "shutdown")
