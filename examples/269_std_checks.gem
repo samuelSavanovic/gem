@@ -1,0 +1,78 @@
+# std functions that raise on input they can't handle, and csv's lone empty field
+load "std/csv"
+load "std/dynamic_supervisor"
+load "std/http"
+load "std/sqlite"
+load "std/supervisor"
+load "std/table"
+
+fn err(what, f)
+  let r = pcall f()
+  print("{what}: {if r.ok then r.value else r.error end}")
+end
+
+let text = csv.encode([{a: ""}, {a: "x"}, {a: nil}], {columns: ["a"]})
+print([text], csv.parse(text, {header: true}))
+print(csv.parse("a\n\n\"\"\n\r\nx", {header: true}), csv.parse("a\n\n\"\""))
+print([csv.encode([[""], ["", ""], [nil, 1]])], csv.parse(csv.encode([[""], ["", ""]])))
+err("encode record", fn() csv.encode([{a: 1}]) end)
+err("encode string", fn() csv.encode(["abc"]) end)
+err("encode_row record", fn() csv.encode_row({a: 1}) end)
+err("encode_row nil", fn() csv.encode_row(nil) end)
+
+let db = sqlite.open(":memory:")
+sqlite.exec(db, "CREATE TABLE a (id, x); CREATE TABLE b (id, y); INSERT INTO a VALUES (1, 'x'); INSERT INTO b VALUES (2, 'y')")
+err("join", fn() sqlite.query(db, "SELECT * FROM a JOIN b") end)
+err("join, no rows", fn() sqlite.query(db, "SELECT * FROM a JOIN b WHERE x = 'z'") end)
+err("alias", fn() sqlite.query(db, "SELECT a.id AS a_id, b.id AS b_id FROM a JOIN b") end)
+err("returning", fn() sqlite.query(db, "INSERT INTO a VALUES (3, 'z') RETURNING id, id") end)
+err("not inserted", fn() sqlite.query(db, "SELECT count(*) AS n FROM a") end)
+sqlite.close(db)
+
+fn child()
+  spawn_link do
+    receive
+    when "stop" then nil
+    end
+  end
+end
+for opts in [{max_restarts: -1}, {period_ms: 0}, {period_ms: -5}]
+  opts.children = []
+  err("supervisor", fn() supervisor.start(opts) end)
+  delete(opts, "children")
+  opts.child = {start: fn(x) child() end}
+  err("dynamic", fn() dynamic_supervisor.start(opts) end)
+end
+let sup = supervisor.start({max_restarts: 0, period_ms: 1, children: []})
+supervisor.stop(sup)
+
+let app = http.router()
+app.get("/users/:id", fn(req) http.ok("id={req.params.id}") end)
+app.get("/users", fn(req) http.ok("all") end)
+for path in ["/users/7", "/users/", "/users", "/users/%20"]
+  let m = app.match("GET", path)
+  print("{path}: {if m == nil then "no route" else m.handler({params: m.params}).body end}")
+end
+
+let resp = http.ok("x")
+fn cookie(name, value, opts = {})
+  http.set_cookie(resp, name, value, opts).headers["Set-Cookie"]
+end
+err("cookie", fn() cookie("__Host-sid", "a=b", {same_site: "None"}) end)
+err("cookie", fn() cookie("a(b)", "v") end)
+err("cookie", fn() cookie("a/b", "v") end)
+err("cookie", fn() cookie("a", "x\"y") end)
+err("cookie", fn() cookie("a", "x\\y") end)
+err("cookie", fn() cookie("a", "v", {same_site: "Laxx"}) end)
+
+let rec = {a: 1, b: 2}
+err("reverse", fn() table.reverse(rec) end)
+err("reverse", fn() table.reverse("abc") end)
+err("slice", fn() table.slice(rec, 0) end)
+err("slice", fn() table.slice([1, 2], "1") end)
+err("slice", fn() table.slice([1, 2], 0, 1.5) end)
+err("zip", fn() table.zip([1], rec) end)
+err("index_of", fn() table.index_of(rec, 1) end)
+err("copy", fn() table.copy("abc") end)
+err("sort", fn() table.sort(rec) end)
+print(table.reverse([]), table.slice([], 0), table.zip([], [1]), table.index_of([], 1), table.copy(rec), table.copy([]))

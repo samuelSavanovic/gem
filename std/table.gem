@@ -12,6 +12,16 @@ fn is_array(t)
   false
 end
 
+fn check_array(arr, what)
+  if type(arr) != "table"
+    error("table.{what} must be an array, got {type(arr)}")
+  end
+  # the same check array patterns compile to
+  if not __is_array_n(arr, len(arr))
+    error("table.{what} must be an array, got a table with keys other than 0 .. n-1")
+  end
+end
+
 ## Calls `f(item)` for each element, in order, and returns nil.
 fn each(arr, f)
   for item in arr
@@ -91,6 +101,7 @@ end
 
 ## Returns a new array in reverse order.
 fn reverse(arr)
+  check_array(arr, "reverse: arr")
   let result = []
   let i = len(arr) - 1
   while i >= 0
@@ -112,6 +123,7 @@ end
 
 ## Returns the index of the first element `==` `value`, or -1.
 fn index_of(arr, value)
+  check_array(arr, "index_of: arr")
   for i, item in arr
     if item == value
       return i
@@ -123,6 +135,13 @@ end
 ## Up to `length` elements from index `start` (the rest without `length`); a negative `start` counts from the end.
 ##   table.slice([1, 2, 3, 4], -2)      # [3, 4]
 fn slice(arr, start, length = nil)
+  check_array(arr, "slice: arr")
+  if type(start) != "int"
+    error("table.slice: start must be an int, got {type(start)}")
+  end
+  if length != nil and type(length) != "int"
+    error("table.slice: length must be an int or nil, got {type(length)}")
+  end
   let n = len(arr)
   if start < 0
     start = n + start
@@ -152,6 +171,9 @@ end
 
 ## Shallow copy of an array or record; nested tables are shared.
 fn copy(tbl)
+  if type(tbl) != "table"
+    error("table.copy: tbl must be a table, got {type(tbl)}")
+  end
   let result = {}
   for k, v in tbl
     # push keeps an array's copy linear (a new int key is otherwise a scan)
@@ -199,6 +221,8 @@ end
 
 ## Pairs `[a[i], b[i]]`, as long as the shorter array.
 fn zip(a, b)
+  check_array(a, "zip: a")
+  check_array(b, "zip: b")
   let n = len(a)
   if len(b) < n
     n = len(b)
@@ -276,13 +300,7 @@ end
 ## Default order: numbers ascend, strings by bytes, mixed types go nil, bools, numbers, strings, fns, tables.
 let sort = fn(arr, cmp = nil)
   # a `let`, not a `fn`, so this body still reaches the `sort` builtin
-  if type(arr) != "table"
-    error("table.sort: arr must be an array, got {type(arr)}")
-  end
-  # the same check array patterns compile to
-  if not __is_array_n(arr, len(arr))
-    error("table.sort: arr must be an array, got a table with keys other than 0 .. n-1")
-  end
+  check_array(arr, "sort: arr")
   if cmp == nil
     return sort(arr)
   end

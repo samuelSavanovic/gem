@@ -1,0 +1,38 @@
+["a\n\"\"\nx\n\"\"\n"] [{a: ""}, {a: "x"}, {a: ""}]
+[{a: ""}, {a: "x"}] [["a"], [""], [""]]
+["\"\"\n,\n,1\n"] [[""], ["", ""]]
+encode record: csv.encode: a row must be an array, got a record (pass `columns` to write records)
+encode string: csv.encode: a row must be an array, got string
+encode_row record: csv.encode_row: a row must be an array, got a record
+encode_row nil: csv.encode_row: a row must be an array, got nil
+join: sqlite.query: two columns are named "id"; rename one with AS
+join, no rows: sqlite.query: two columns are named "id"; rename one with AS
+alias: [{a_id: 1, b_id: 2}]
+returning: sqlite.query: two columns are named "id"; rename one with AS
+not inserted: [{n: 1}]
+supervisor: supervisor.start: max_restarts can't be negative, got -1
+dynamic: dynamic_supervisor.start: max_restarts can't be negative, got -1
+supervisor: supervisor.start: period_ms must be above 0, got 0
+dynamic: dynamic_supervisor.start: period_ms must be above 0, got 0
+supervisor: supervisor.start: period_ms must be above 0, got -5
+dynamic: dynamic_supervisor.start: period_ms must be above 0, got -5
+/users/7: id=7
+/users/: no route
+/users: all
+/users/%20: id= 
+cookie: __Host-sid=a=b; Path=/; HttpOnly; SameSite=None
+cookie: http.set_cookie: invalid cookie name "a(b)" (letters, digits and !#$%&'*+-.^_`|~ only)
+cookie: http.set_cookie: invalid cookie name "a/b" (letters, digits and !#$%&'*+-.^_`|~ only)
+cookie: http.set_cookie: invalid cookie value "x"y" (no ;, comma, quote, backslash, whitespace or control bytes)
+cookie: http.set_cookie: invalid cookie value "x\y" (no ;, comma, quote, backslash, whitespace or control bytes)
+cookie: http.set_cookie: same_site must be "Strict", "Lax", "None" or nil, got "Laxx"
+reverse: table.reverse: arr must be an array, got a table with keys other than 0 .. n-1
+reverse: table.reverse: arr must be an array, got string
+slice: table.slice: arr must be an array, got a table with keys other than 0 .. n-1
+slice: table.slice: start must be an int, got string
+slice: table.slice: length must be an int or nil, got float
+zip: table.zip: b must be an array, got a table with keys other than 0 .. n-1
+index_of: table.index_of: arr must be an array, got a table with keys other than 0 .. n-1
+copy: table.copy: tbl must be a table, got string
+sort: table.sort: arr must be an array, got a table with keys other than 0 .. n-1
+{} {} {} -1 {a: 1, b: 2} {}
