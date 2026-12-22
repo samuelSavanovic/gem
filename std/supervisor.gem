@@ -376,8 +376,14 @@ fn start(spec)
   if type(max_restarts) != "int"
     error("supervisor.start: max_restarts must be an int, got {type(max_restarts)}")
   end
+  if max_restarts < 0
+    error("supervisor.start: max_restarts can't be negative, got {max_restarts}")
+  end
   if type(period_ms) != "int"
     error("supervisor.start: period_ms must be an int, got {type(period_ms)}")
+  end
+  if period_ms <= 0
+    error("supervisor.start: period_ms must be above 0, got {period_ms}")
   end
   if name != nil
     if type(name) != "string"

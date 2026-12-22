@@ -20,7 +20,7 @@ supervisor: exiting on an error raised at:
   at supervisor.start_child (std/supervisor.gem:48)
   at anonymous fn (std/supervisor.gem:291)
 supervisor: exiting on an error raised at:
-  at supervisor.start (std/supervisor.gem:419)
+  at supervisor.start (std/supervisor.gem:425)
   at anonymous fn (examples/201_supervisor_start_waits.gem:98)
   at supervisor.start_child (std/supervisor.gem:48)
   at anonymous fn (std/supervisor.gem:291)

@@ -57,7 +57,7 @@ supervisor: restart of child "six" failed: gen_server.start: init failed: six in
      |
 Stack trace:
   at supervisor.sup_main (std/supervisor.gem:307)
-  at anonymous fn (std/supervisor.gem:395)
+  at anonymous fn (std/supervisor.gem:401)
 6 down: supervisor: max restart intensity reached
 6 inits: ["six1", "six2", "six3", "six4"]
 gen_server: init raised at:

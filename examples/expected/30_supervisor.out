@@ -79,5 +79,5 @@ Stack trace:
      |
 Stack trace:
   at supervisor.sup_main (std/supervisor.gem:307)
-  at anonymous fn (std/supervisor.gem:395)
+  at anonymous fn (std/supervisor.gem:401)
 test4: supervisor crashed: supervisor: max restart intensity reached

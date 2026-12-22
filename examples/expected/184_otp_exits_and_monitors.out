@@ -32,7 +32,7 @@ inner links its children: 3 true
      |
 Stack trace:
   at supervisor.sup_main (std/supervisor.gem:307)
-  at anonymous fn (std/supervisor.gem:395)
+  at anonymous fn (std/supervisor.gem:401)
 inner restarted: true
 old db dead: true
 new db: true 0
@@ -46,7 +46,7 @@ one_for_all restarted inner: true true true
      |
 Stack trace:
   at dynamic_supervisor.dsup_main (std/dynamic_supervisor.gem:311)
-  at anonymous fn (std/dynamic_supervisor.gem:379)
+  at anonymous fn (std/dynamic_supervisor.gem:385)
 dsup and its children dead: true true
 ignores a normal exit signal: true
 dsup killed, child dead: true true
