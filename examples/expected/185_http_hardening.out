@@ -12,7 +12,7 @@ HTTP/1.1 400 Bad Request | Content-Length: 11 | Connection: close | Content-Type
 http: GET /inject: invalid response: header Location has a CR or LF in its value
 HTTP/1.1 500 Internal Server Error | Content-Length: 21 | Connection: close | Content-Type: text/plain; charset=utf-8 |  | Internal Server Error
 http: GET /cookie_inject: http.set_cookie: invalid cookie value "1
-X-Evil: 1" (no ;, comma, whitespace or control bytes)
+X-Evil: 1" (no ;, comma, quote, backslash, whitespace or control bytes)
 Stack trace:
   at anonymous fn (examples/185_http_hardening.gem:19)
 HTTP/1.1 500 Internal Server Error | Content-Length: 21 | Connection: close | Content-Type: text/plain; charset=utf-8 |  | Internal Server Error

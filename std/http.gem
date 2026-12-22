@@ -157,13 +157,16 @@ fn cookie_line(caller, name, value, path, http_only, secure, same_site, max_age,
   end
   let n = "{name}"
   let v = "{value}"
-  if n == "" or has_text(n, "=")
-    error("{caller}: invalid cookie name \"{n}\" (empty or contains =)")
+  if n == "" or gem_bytes_span(n, TOKEN_BYTES) != len(n)
+    error("{caller}: invalid cookie name \"{n}\" (letters, digits and !#$%&'*+-.^_`|~ only)")
   end
-  check_cookie_text(caller, "name", n)
-  check_cookie_text(caller, "value", v)
+  if not cookie_text_ok(v) or has_text(v, "\"") or has_text(v, "\\")
+    error("{caller}: invalid cookie value \"{v}\" (no ;, comma, quote, backslash, whitespace or control bytes)")
+  end
   check_cookie_text(caller, "path", "{path}")
-  check_cookie_text(caller, "same_site", "{same_site}")
+  if same_site != nil and same_site != "Strict" and same_site != "Lax" and same_site != "None"
+    error("{caller}: same_site must be \"Strict\", \"Lax\", \"None\" or nil, got \"{same_site}\"")
+  end
   if max_age != nil and type(max_age) != "int"
     error("{caller}: max_age must be an int or nil, got {type(max_age)} {max_age}")
   end
@@ -272,6 +275,9 @@ fn match_route(pat_segs, path_segs)
   for i, ps in pat_segs
     let us = path_segs[i]
     if len(ps) > 0 and ord(ps, 0) == 58
+      if us == ""
+        return nil
+      end
       params[substr(ps, 1, len(ps) - 1)] = url.decode(str_replace(us, "+", "%2B"))   # `+` is literal in a path
     elif ps != us
       return nil
