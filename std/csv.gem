@@ -16,7 +16,7 @@ fn parse(text, {sep = ",", header = false} = {})
   let s = ord(sep, 0)
   let rows = []
   let row = []
-  # the line each row starts on, for the header check's errors
+  # the line each row starts on, 0 for a blank line (`""` on its own is a row with an empty field)
   let starts = []
   let n = len(text)
   let i = 0
@@ -99,7 +99,7 @@ fn parse(text, {sep = ",", header = false} = {})
       let stop = if i > field_start and ord(text, i - 1) == 13 then i - 1 else i end
       push(row, substr(text, field_start, stop - field_start))
       push(rows, row)
-      push(starts, row_line)
+      push(starts, if len(row) == 1 and row[0] == "" then 0 else row_line end)
       row = []
       line += 1
       row_line = line
@@ -135,7 +135,7 @@ fn records(rows, starts)
   let names = rows[0]
   for r = 1, len(rows)
     let row = rows[r]
-    if len(row) == 1 and row[0] == ""
+    if starts[r] == 0
       continue
     end
     if len(row) > len(names)
@@ -163,9 +163,16 @@ fn field(v, sep)
   t
 end
 
-## One CSV line for the array `row`, no line break. nil is an empty field.
-fn encode_row(row, {sep = ","} = {})
-  check_sep("encode_row", sep)
+fn line(caller, row, sep)
+  if type(row) != "table" or not __is_array_n(row, len(row))
+    let got = if type(row) == "table" then "a record" else type(row) end
+    let hint = if got == "a record" and caller == "encode" then " (pass `columns` to write records)" else "" end
+    error("csv.{caller}: a row must be an array, got {got}{hint}")
+  end
+  # a blank line would be no row at all to `parse`
+  if len(row) == 1 and (row[0] == nil or row[0] == "")
+    return "\"\""
+  end
   build_string do |add|
     for i = 0, len(row)
       if i > 0
@@ -176,22 +183,28 @@ fn encode_row(row, {sep = ","} = {})
   end
 end
 
+## One CSV line for the array `row`, no line break. nil is an empty field.
+fn encode_row(row, {sep = ","} = {})
+  check_sep("encode_row", sep)
+  line("encode_row", row, sep)
+end
+
 ## CSV text for `rows`, one `\n`-ended line each. With `columns`, rows are records written under a header line.
 fn encode(rows, {sep = ",", columns = nil} = {})
   check_sep("encode", sep)
   build_string do |add|
     if columns != nil
-      add(encode_row(columns, {sep: sep}), "\n")
+      add(line("encode", columns, sep), "\n")
     end
     for r in rows
       if columns != nil
-        let line = []
+        let fields = []
         for c in columns
-          push(line, r[c])
+          push(fields, r[c])
         end
-        add(encode_row(line, {sep: sep}), "\n")
+        add(line("encode", fields, sep), "\n")
       else
-        add(encode_row(r, {sep: sep}), "\n")
+        add(line("encode", r, sep), "\n")
       end
     end
   end

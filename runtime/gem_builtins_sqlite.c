@@ -342,6 +342,17 @@ GemVal gem_sqlite_query_fn(void *_env, GemVal *args, int argc) {
     if (stmt == NULL) return result;
     int row_idx = 0;
     int col_count = sqlite3_column_count(stmt);
+    for (int c = 1; c < col_count; c++) {
+        const char *name = sqlite3_column_name(stmt, c);
+        for (int d = 0; name != NULL && d < c; d++) {
+            const char *other = sqlite3_column_name(stmt, d);
+            if (other == NULL || strcmp(name, other) != 0) continue;
+            char buf[384];
+            snprintf(buf, sizeof(buf), "sqlite_query: two columns are named \"%.200s\"; rename one with AS", name);
+            sqlite3_finalize(stmt);
+            gem_error(buf);
+        }
+    }
 
     while ((rc = sqlite3_step(stmt)) == SQLITE_ROW) {
         GemVal row = gem_table_new();
