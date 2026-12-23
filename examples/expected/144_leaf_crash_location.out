@@ -39,4 +39,4 @@ Stack trace:
 Stack trace:
   at add_one (examples/144_leaf_crash_location.gem:8)
   at caller (examples/144_leaf_crash_location.gem:12)
-  at main (examples/144_leaf_crash_location.gem:54)
+  at main (examples/144_leaf_crash_location.gem:59)

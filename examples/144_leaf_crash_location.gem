@@ -43,12 +43,17 @@ fn spin(n, extra)
 end
 let me = self()
 spawn do
-  send(me, spin(100000, 1))
+  send(me, {sum: spin(100000, 1)})
 end
-spawn do
+let failing = spawn do
   spin(150000, "x")
 end
-print(receive())
-sleep(20)
+monitor(failing)
+receive
+when {sum: s} then print(s)
+end
+receive
+when {tag: "DOWN", pid: ^failing} then nil
+end
 
 caller([])

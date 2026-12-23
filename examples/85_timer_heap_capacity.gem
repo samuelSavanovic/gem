@@ -4,9 +4,15 @@ spawn(fn()
   let me = self()
   let n = 1000
 
-  # reverse insertion order, 2 ms apart so the ms clock's jitter can't reorder them
+  # reverse insertion order; each deadline lies between the clock before and after the call, plus the delay
+  let earliest = {}
+  let latest = {}
   for i = 0, n
-    send_after(me, n - i, 1 + (n - i) * 2)
+    let id = n - i
+    let delay = 1 + id * 2
+    earliest["{id}"] = time_ms() + delay
+    send_after(me, id, delay)
+    latest["{id}"] = time_ms() + delay
   end
 
   # and a cancelled batch, for remove-by-ref
@@ -19,13 +25,15 @@ spawn(fn()
     if cancel_timer(refs[i]) then cancelled = cancelled + 1 end
   end
 
-  let prev = 0
+  let prev = nil
   let in_order = true
+  let count = 0
   for i = 0, n
     let m = receive()
-    if m <= prev then in_order = false end
+    if prev != nil and latest["{m}"] < earliest["{prev}"] then in_order = false end
     prev = m
+    count += 1
   end
 
-  print("count={prev} in_order={in_order} cancelled={cancelled}")
+  print("count={count} in_order={in_order} cancelled={cancelled}")
 end)
